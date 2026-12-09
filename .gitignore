@@ -1,0 +1,20 @@
+# 构建产物
+site/
+.cache/
+
+# 教材抽取的中间文本（22 MB，且含原书正文，不随仓库分发）
+_src/
+
+# Python / 编辑器 / 运行期杂物
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+.idea/
+.vscode/
+.ptc-repl-*.js
+*.log
+
+# PDF 与临时产物
+*.pdf
+build/

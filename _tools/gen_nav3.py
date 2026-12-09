@@ -1,0 +1,101 @@
+import os, re, yaml
+ROOT='/home/uker/my/wiki'; DOCS=ROOT+'/docs'
+cfg=open(ROOT+'/mkdocs.yml',encoding='utf-8').read()
+# 先取回当前（可能是坏的）nav 之前备份的路径顺序：改从旧文件读
+old=open('/tmp/nav_backup.txt',encoding='utf-8').read() if os.path.exists('/tmp/nav_backup.txt') else None
+paths=[]
+start=cfg.index('nav:'); end=cfg.index('markdown_extensions:')
+# 用 grep 顺序恢复：从上一版 mkdocs.yml 的备份不可用，改为扫描目录顺序
+def order(d):
+    fs=[f for f in sorted(os.listdir(os.path.join(DOCS,d))) if f.endswith('.md') and f!='index.md']
+    return [d+'/'+f for f in fs]
+def order_by(cur, d):
+    return [p for p in cur if p.startswith(d+'/') and p.endswith('.md') and not p.endswith('index.md')]
+# 从上一版 nav（已坏）里尽量提取路径
+import re as _re
+prev=_re.findall(r':\s*((?:math|opt|graph|ds|algo|misc|systems|compiler|electronics|physics|appendix)/[A-Za-z0-9_/\-]+\.md)\s*$', cfg, _re.M)
+def title_of(rel):
+    p=os.path.join(DOCS,rel)
+    if not os.path.exists(p): return rel
+    for line in open(p,encoding='utf-8'):
+        if line.startswith('# '): return line[2:].strip()
+    return rel
+def files_of(d):
+    o=[p for p in prev if p.startswith(d+'/') and not p.endswith('index.md')]
+    if len(o)==len([f for f in os.listdir(os.path.join(DOCS,d)) if f.endswith('.md') and f!='index.md']):
+        return o
+    return order(d)
+def q(s): return '"%s"'%s.replace('"','\\"')
+tree=[
+ ("首页","index.md"),
+ ("阅读指南","guide.md"),
+ ("数学",[
+   "math/index.md",
+   ("数理逻辑",["math/logic/index.md"]+files_of("math/logic")),
+   ("数值线性代数",["math/numerical-linear-algebra/index.md"]+files_of("math/numerical-linear-algebra")),
+   ("数值分析",["math/numerical-analysis/index.md"]+files_of("math/numerical-analysis")),
+   ("概率与随机过程",["math/probability/index.md"]+files_of("math/probability")),
+   ("数学物理方法",["math/math-physics/index.md",
+      ("复变函数",["math/math-physics/complex.md","math/math-physics/analytic.md","math/math-physics/integration.md","math/math-physics/series.md","math/math-physics/residue.md","math/math-physics/conformal.md","math/math-physics/laplace-transform.md"]),
+      ("数学物理方程",["math/math-physics/pde-modeling.md","math/math-physics/separation.md","math/math-physics/special-functions.md","math/math-physics/integral-transform.md"])]),
+   ("最优化",["opt/index.md",
+      ("导论与凸分析",["opt/intro.md","opt/convex-sets.md","opt/convex-functions.md"]),
+      ("最优性与对偶",["opt/optimality.md","opt/duality.md"]),
+      ("一阶与二阶方法",["opt/gradient-descent.md","opt/gradient-accelerated.md","opt/newton.md"]),
+      ("约束与分解算法",["opt/dual-algorithms.md","opt/alm.md","opt/admm.md"]),
+      ("随机方法与前沿",["opt/sgd.md","opt/variance-reduction.md"])]),
+   ("图论",["graph/index.md",
+      ("图与树",["graph/basics.md","graph/graph-basic.md","graph/trees.md","graph/connectivity.md","graph/planar.md"]),
+      ("匹配与网络流",["graph/matching.md","graph/network-flow.md","graph/maxflow.md"]),
+      ("特殊图与矩阵",["graph/euler-hamilton.md","graph/coloring.md","graph/digraph.md","graph/graph-matrix.md","graph/scale-free.md"]),
+      ("图论算法",["graph/sssp.md","graph/apsp.md","graph/mst.md"])]),
+ ]),
+ ("物理",[
+   "physics/index.md",
+   ("量子物理",["physics/quantum/index.md"]+files_of("physics/quantum")),
+   ("电子电路",[
+      "electronics/index.md",
+      ("数字电路",["electronics/digital/index.md"]+files_of("electronics/digital")),
+      ("模拟电路",["electronics/analog/index.md"]+files_of("electronics/analog")),
+   ]),
+ ]),
+ ("计算机",[
+   "cs/index.md",
+   ("数据结构",["ds/index.md"]+files_of("ds")),
+   ("算法",["algo/index.md",
+      ("复杂度与分析方法",["algo/asymptotics.md","algo/recurrences.md","algo/probabilistic.md","algo/amortized.md"]),
+      ("排序与选择",["algo/elementary-sorting.md","algo/quicksort.md","algo/heapsort.md","algo/linear-sorting.md","algo/order-statistics.md"]),
+      ("算法设计",["algo/divide-conquer.md","algo/dp.md","algo/greedy.md"])]),
+   ("专题",["misc/index.md"]+files_of("misc")),
+   ("计算系统",[
+      "systems/index.md",
+      ("计算机组成",["systems/ics/index.md"]+files_of("systems/ics")),
+      ("操作系统",["systems/os/index.md"]+files_of("systems/os")),
+      ("计算机网络",["systems/network/index.md"]+files_of("systems/network")),
+   ]),
+   ("编译原理",["compiler/index.md"]+files_of("compiler")),
+ ]),
+ ("附录",["appendix/index.md"]+files_of("appendix")),
+ ("关于本站","about.md"),
+]
+L=[]
+def emit(node, depth):
+    pad='  '*depth
+    if isinstance(node,str):
+        L.append('%s- %s'%(pad, node)); return
+    name, val = node
+    if isinstance(val,str):
+        L.append('%s- %s: %s'%(pad, q(name), val)); return
+    L.append('%s- %s:'%(pad, q(name)))
+    for child in val:
+        if isinstance(child,str): L.append('%s    - %s'%(pad, child))
+        else: emit(child, depth+2)
+L.append('nav:')
+for node in tree: emit(node,1)
+navtxt='\n'.join(L)+'\n'
+new=_re.sub(r'\nnav:\n[\s\S]*?\n(?=markdown_extensions:)', '\n'+navtxt+'\n', cfg, count=1)
+assert new!=cfg
+open(ROOT+'/mkdocs.yml','w',encoding='utf-8').write(new)
+yaml.safe_load(open(ROOT+'/mkdocs.yml',encoding='utf-8').read())
+print('nav ok, lines:', navtxt.count('\n'))
+print('\n'.join(L[:14]))

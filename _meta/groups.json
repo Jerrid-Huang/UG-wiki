@@ -1,0 +1,338 @@
+[
+ {
+  "id": "g01",
+  "label": "数值线性代数",
+  "dir": "math/numerical-linear-algebra",
+  "pages": [
+   "norms.md",
+   "gauss-lu.md",
+   "orthogonal-qr.md",
+   "least-squares.md",
+   "classical-iteration.md",
+   "krylov-cg.md",
+   "eigenvalue.md",
+   "svd.md"
+  ]
+ },
+ {
+  "id": "g02",
+  "label": "数值分析",
+  "dir": "math/numerical-analysis",
+  "pages": [
+   "error-arithmetic.md",
+   "nonlinear-equations.md",
+   "linear-systems-direct.md",
+   "interpolation.md",
+   "approximation.md",
+   "numerical-integration.md",
+   "ode.md"
+  ]
+ },
+ {
+  "id": "g03",
+  "label": "随机过程",
+  "dir": "math/probability",
+  "pages": [
+   "basics.md",
+   "poisson.md",
+   "markov-chain.md",
+   "continuous-markov.md",
+   "stationary.md",
+   "brownian.md",
+   "martingale.md"
+  ]
+ },
+ {
+  "id": "g04",
+  "label": "数理逻辑",
+  "dir": "math/logic",
+  "pages": [
+   "preliminaries.md",
+   "propositional.md",
+   "predicate.md",
+   "formal-arithmetic.md",
+   "incompleteness.md"
+  ]
+ },
+ {
+  "id": "g05",
+  "label": "图论·基础",
+  "dir": "math/graph-theory",
+  "pages": [
+   "basics.md",
+   "trees.md",
+   "connectivity.md",
+   "planar.md",
+   "matching.md"
+  ]
+ },
+ {
+  "id": "g06",
+  "label": "图论·进阶",
+  "dir": "math/graph-theory",
+  "pages": [
+   "euler-hamilton.md",
+   "coloring.md",
+   "digraph.md",
+   "network-flow.md",
+   "graph-matrix.md",
+   "scale-free.md"
+  ]
+ },
+ {
+  "id": "g07",
+  "label": "数学物理方法·复变函数",
+  "dir": "math/math-physics",
+  "pages": [
+   "complex.md",
+   "analytic.md",
+   "integration.md",
+   "series.md",
+   "residue.md",
+   "conformal.md",
+   "laplace-transform.md"
+  ]
+ },
+ {
+  "id": "g08",
+  "label": "数学物理方法·方程",
+  "dir": "math/math-physics",
+  "pages": [
+   "pde-modeling.md",
+   "separation.md",
+   "special-functions.md",
+   "integral-transform.md"
+  ]
+ },
+ {
+  "id": "g09",
+  "label": "算法·分析与排序",
+  "dir": "algorithm",
+  "pages": [
+   "asymptotics.md",
+   "recurrences.md",
+   "probabilistic.md",
+   "amortized.md",
+   "elementary-sorting.md",
+   "quicksort.md",
+   "heapsort.md",
+   "linear-sorting.md",
+   "order-statistics.md"
+  ]
+ },
+ {
+  "id": "g10",
+  "label": "算法·数据结构",
+  "dir": "algorithm",
+  "pages": [
+   "elementary-ds.md",
+   "hash.md",
+   "bst.md",
+   "red-black.md",
+   "btree.md",
+   "heap-ds.md",
+   "dsu.md"
+  ]
+ },
+ {
+  "id": "g11",
+  "label": "算法·设计技术与位技巧",
+  "dir": "algorithm",
+  "pages": [
+   "divide-conquer.md",
+   "dp.md",
+   "greedy.md",
+   "bit-tricks.md"
+  ]
+ },
+ {
+  "id": "g12",
+  "label": "算法·图算法",
+  "dir": "algorithm",
+  "pages": [
+   "graph-basic.md",
+   "mst.md",
+   "sssp.md",
+   "apsp.md",
+   "maxflow.md"
+  ]
+ },
+ {
+  "id": "g13",
+  "label": "算法·专题",
+  "dir": "algorithm",
+  "pages": [
+   "number-theory.md",
+   "string.md",
+   "geometry.md",
+   "np.md",
+   "approximation.md"
+  ]
+ },
+ {
+  "id": "g14",
+  "label": "计算机系统·ICS 上",
+  "dir": "systems/ics",
+  "pages": [
+   "representation.md",
+   "logic-structures.md",
+   "von-neumann.md",
+   "isa-lc3.md",
+   "assembly.md"
+  ]
+ },
+ {
+  "id": "g15",
+  "label": "计算机系统·ICS 下",
+  "dir": "systems/ics",
+  "pages": [
+   "data-structures.md",
+   "io.md",
+   "c-programming.md",
+   "pointers.md"
+  ]
+ },
+ {
+  "id": "g16",
+  "label": "操作系统·基础",
+  "dir": "systems/os",
+  "pages": [
+   "intro.md",
+   "structure.md",
+   "process.md",
+   "scheduling.md",
+   "sync.md",
+   "deadlock.md"
+  ]
+ },
+ {
+  "id": "g17",
+  "label": "操作系统·存储与文件",
+  "dir": "systems/os",
+  "pages": [
+   "memory.md",
+   "virtual-memory.md",
+   "filesystem.md",
+   "io-storage.md",
+   "protection.md",
+   "case-studies.md"
+  ]
+ },
+ {
+  "id": "g18",
+  "label": "计算机网络·上",
+  "dir": "systems/network",
+  "pages": [
+   "layers.md",
+   "application.md",
+   "transport.md",
+   "tcp.md",
+   "network-layer.md"
+  ]
+ },
+ {
+  "id": "g19",
+  "label": "计算机网络·下",
+  "dir": "systems/network",
+  "pages": [
+   "routing.md",
+   "link.md",
+   "wireless.md",
+   "security.md",
+   "multimedia.md"
+  ]
+ },
+ {
+  "id": "g20",
+  "label": "编译原理·前端",
+  "dir": "compiler",
+  "pages": [
+   "intro.md",
+   "grammar.md",
+   "lexer.md",
+   "ll.md",
+   "lr.md"
+  ]
+ },
+ {
+  "id": "g21",
+  "label": "编译原理·后端",
+  "dir": "compiler",
+  "pages": [
+   "sdt.md",
+   "runtime.md",
+   "optimize.md"
+  ]
+ },
+ {
+  "id": "g22",
+  "label": "数字电路·上",
+  "dir": "electronics/digital",
+  "pages": [
+   "number-systems.md",
+   "boolean-simplification.md",
+   "combinational.md",
+   "latches.md",
+   "sequential.md"
+  ]
+ },
+ {
+  "id": "g23",
+  "label": "数字电路·下",
+  "dir": "electronics/digital",
+  "pages": [
+   "counters.md",
+   "memory.md",
+   "adc-dac.md",
+   "hdl.md"
+  ]
+ },
+ {
+  "id": "g24",
+  "label": "模拟电路·器件与放大",
+  "dir": "electronics/analog",
+  "pages": [
+   "semiconductor.md",
+   "diode.md",
+   "bjt.md",
+   "mosfet.md",
+   "amplifier-basics.md"
+  ]
+ },
+ {
+  "id": "g25",
+  "label": "模拟电路·频率反馈与电源",
+  "dir": "electronics/analog",
+  "pages": [
+   "frequency-response.md",
+   "feedback.md",
+   "opamp.md",
+   "power-supply.md",
+   "oscillators.md"
+  ]
+ },
+ {
+  "id": "g26",
+  "label": "量子物理·上",
+  "dir": "physics/quantum",
+  "pages": [
+   "light.md",
+   "origins.md",
+   "wave-particle.md",
+   "schrodinger.md",
+   "measurement.md"
+  ]
+ },
+ {
+  "id": "g27",
+  "label": "量子物理·下",
+  "dir": "physics/quantum",
+  "pages": [
+   "hydrogen.md",
+   "spin.md",
+   "many-electron.md",
+   "qubit.md",
+   "quantum-tech.md"
+  ]
+ }
+]

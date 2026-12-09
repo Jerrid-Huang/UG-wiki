@@ -1,0 +1,52 @@
+/* ===== 教材知识库 主题微调 ===== */
+:root {
+  --wiki-theorem: #7e57c2;
+  --wiki-def: #1e88e5;
+  --wiki-proof: #607d8b;
+}
+
+/* 正文宽度与行距：接近 OI-Wiki 的阅读密度 */
+.md-grid { max-width: 76rem; }
+.md-typeset { line-height: 1.75; font-size: .8rem; }
+.md-typeset p, .md-typeset li { margin: .45em 0; }
+
+/* 长公式横向滚动，避免溢出 */
+.md-typeset .arithmatex { overflow-x: auto; overflow-y: hidden; }
+.md-typeset mjx-container[display='true'] { overflow-x: auto; overflow-y: hidden; }
+
+/* 表格更紧凑 */
+.md-typeset table:not([class]) { font-size: .72rem; }
+.md-typeset table:not([class]) th { background-color: var(--md-default-fg-color--lightest); }
+
+/* 定理 / 定义框 */
+.md-typeset .admonition.abstract { border-left-width: .18rem; }
+.md-typeset .admonition.abstract > .admonition-title { font-weight: 700; }
+
+/* 折叠块：证明、解答、推导 —— 默认收起，视觉上弱于正文 */
+.md-typeset details.note {
+  border-left: .18rem solid var(--wiki-proof);
+  background-color: var(--md-code-bg-color);
+  box-shadow: none;
+  margin: .6rem 0;
+}
+.md-typeset details.note > summary {
+  font-weight: 600;
+  color: var(--md-default-fg-color--light);
+  background-color: transparent;
+}
+.md-typeset details.note[open] > summary { border-bottom: 1px dashed var(--md-default-fg-color--lightest); }
+.md-typeset details.note > summary::after { opacity: .55; }
+.md-typeset details.note > summary:hover { color: var(--md-primary-fg-color); }
+
+/* 例题 */
+.md-typeset .admonition.example { border-left-width: .18rem; }
+
+/* 代码块随主题 */
+.md-typeset pre > code { font-size: .72rem; }
+
+/* 首页卡片 */
+.md-typeset .grid.cards > ul > li { border-radius: .35rem; }
+.md-typeset .grid.cards > ul > li:hover { border-color: var(--md-primary-fg-color); }
+
+/* 页脚导航 */
+.md-typeset .md-footer__link { font-size: .7rem; }

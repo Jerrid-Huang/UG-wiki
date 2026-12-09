@@ -1,0 +1,137 @@
+[
+ {
+  "name": "nla",
+  "gid": "g01",
+  "status": "activation"
+ },
+ {
+  "name": "numana",
+  "gid": "g02",
+  "status": "activation"
+ },
+ {
+  "name": "prob",
+  "gid": "g03",
+  "status": "activation"
+ },
+ {
+  "name": "logic",
+  "gid": "g04",
+  "status": "activation"
+ },
+ {
+  "name": "graph1",
+  "gid": "g05",
+  "status": "activation"
+ },
+ {
+  "name": "graph2",
+  "gid": "g06",
+  "status": "activation"
+ },
+ {
+  "name": "mp1",
+  "gid": "g07",
+  "status": "activation"
+ },
+ {
+  "name": "mp2",
+  "gid": "g08",
+  "status": "activation"
+ },
+ {
+  "name": "alg1",
+  "gid": "g09",
+  "status": "activation"
+ },
+ {
+  "name": "alg2",
+  "gid": "g10",
+  "status": "activation"
+ },
+ {
+  "name": "alg3",
+  "gid": "g11",
+  "status": "activation"
+ },
+ {
+  "name": "alg4",
+  "gid": "g12",
+  "status": "activation"
+ },
+ {
+  "name": "alg5",
+  "gid": "g13",
+  "status": "activation"
+ },
+ {
+  "name": "ics1",
+  "gid": "g14",
+  "status": "activation"
+ },
+ {
+  "name": "ics2",
+  "gid": "g15",
+  "status": "activation"
+ },
+ {
+  "name": "os1",
+  "gid": "g16",
+  "status": "activation"
+ },
+ {
+  "name": "os2",
+  "gid": "g17",
+  "status": "activation"
+ },
+ {
+  "name": "net1",
+  "gid": "g18",
+  "status": "activation"
+ },
+ {
+  "name": "net2",
+  "gid": "g19",
+  "status": "activation"
+ },
+ {
+  "name": "comp1",
+  "gid": "g20",
+  "status": "activation"
+ },
+ {
+  "name": "comp2",
+  "gid": "g21",
+  "status": "activation"
+ },
+ {
+  "name": "dig1",
+  "gid": "g22",
+  "status": "activation"
+ },
+ {
+  "name": "dig2",
+  "gid": "g23",
+  "status": "activation"
+ },
+ {
+  "name": "ana1",
+  "gid": "g24",
+  "status": "activation"
+ },
+ {
+  "name": "ana2",
+  "gid": "g25",
+  "status": "activation"
+ },
+ {
+  "name": "q1",
+  "gid": "g26",
+  "status": "activation"
+ },
+ {
+  "name": "q2",
+  "gid": "g27",
+  "status": "activation"
+ }
+]

@@ -1,0 +1,1091 @@
+{
+ "sections": [
+  {
+   "dir": "math/numerical-linear-algebra",
+   "title": "数值线性代数",
+   "index": "数值线性代数",
+   "src": "数值线性代数.pdf（261 页，PDF 无文本层；结构见 _src/num-linalg/outline.md 与 front_ocr.txt）",
+   "pages": [
+    {
+     "path": "norms.md",
+     "title": "向量范数与矩阵范数",
+     "scope": "向量 p 范数与等价性；矩阵算子范数的定义与常见公式（1、2、∞、F 范数）；谱半径与范数的关系；条件数与误差放大",
+     "ref": "第1章"
+    },
+    {
+     "path": "gauss-lu.md",
+     "title": "高斯消去、LU 分解与灵敏度分析",
+     "scope": "Gauss 变换与消元；LU/Cholesky 分解；列主元与舍入误差；线性方程组敏度分析、条件数",
+     "ref": "第1–2章"
+    },
+    {
+     "path": "orthogonal-qr.md",
+     "title": "正交变换与 QR 分解",
+     "scope": "Householder 变换、Givens 变换、Gram-Schmidt 正交化；QR 分解的存在唯一性；数值稳定性比较",
+     "ref": "第3章"
+    },
+    {
+     "path": "least-squares.md",
+     "title": "最小二乘问题",
+     "scope": "最小二乘的几何解释；正规方程；QR 解法；秩亏与 SVD/正则化；摄动分析",
+     "ref": "第3章"
+    },
+    {
+     "path": "classical-iteration.md",
+     "title": "古典迭代法",
+     "scope": "Jacobi、Gauss-Seidel、SOR；收敛的充要条件与充分条件；迭代矩阵谱半径；收敛速度与最佳松弛因子",
+     "ref": "第4章"
+    },
+    {
+     "path": "krylov-cg.md",
+     "title": "Krylov 子空间方法与共轭梯度法",
+     "scope": "最速下降法；共轭梯度法推导与收敛性；预处理；Krylov 子空间的一般框架",
+     "ref": "第4–5章"
+    },
+    {
+     "path": "eigenvalue.md",
+     "title": "特征值问题的数值方法",
+     "scope": "幂法与反幂法；Jacobi 方法；Hessenberg 化与 QR 算法；特征值扰动与敏感性",
+     "ref": "第5章"
+    },
+    {
+     "path": "svd.md",
+     "title": "奇异值分解与低秩逼近",
+     "scope": "SVD 存在性证明；几何意义；伪逆与最小二乘；Eckart–Young 低秩逼近；数值算法",
+     "ref": "第5–6章"
+    }
+   ]
+  },
+  {
+   "dir": "math/numerical-analysis",
+   "title": "数值分析",
+   "index": "数值分析",
+   "src": "数值分析.pdf（646 页，扫描版；结构见 _src/num-analysis/front_ocr.txt，Kincaid–Cheney 体系）",
+   "pages": [
+    {
+     "path": "error-arithmetic.md",
+     "title": "误差分析与计算机算术",
+     "scope": "绝对/相对误差与有效数字；浮点数与舍入；误差传播；算法稳定性与问题病态；计算机算术（规格化、上溢下溢、NaN）",
+     "ref": "第1–2章"
+    },
+    {
+     "path": "nonlinear-equations.md",
+     "title": "非线性方程求根",
+     "scope": "二分法；不动点迭代与收敛阶；Newton 法及其变形；割线法与 Müller 法；多项式求根与 Bairstow 法；非线性方程组",
+     "ref": "第3章"
+    },
+    {
+     "path": "linear-systems-direct.md",
+     "title": "线性方程组直接解法",
+     "scope": "Gauss 消去与主元策略；LU 与 Cholesky；三对角追赶法；舍入误差与迭代改进；稀疏存储",
+     "ref": "第4章"
+    },
+    {
+     "path": "interpolation.md",
+     "title": "插值法",
+     "scope": "Lagrange 与 Newton 插值；Neville 算法；插值误差与 Runge 现象；Hermite 插值；三次样条；插值矩阵",
+     "ref": "第5–6章"
+    },
+    {
+     "path": "approximation.md",
+     "title": "函数逼近与最小二乘拟合",
+     "scope": "最佳一致逼近与 Chebyshev 多项式；正交多项式与 Legendre；最小二乘拟合；离散/连续情形；有理逼近",
+     "ref": "第5–6章"
+    },
+    {
+     "path": "numerical-integration.md",
+     "title": "数值积分与数值微分",
+     "scope": "Newton–Cotes 公式；复合求积与误差；Romberg 积分；Gauss 求积；自适应求积；数值微分与 Richardson 外推",
+     "ref": "第7章"
+    },
+    {
+     "path": "ode.md",
+     "title": "常微分方程数值解",
+     "scope": "Euler 与 Taylor 方法；Runge–Kutta 方法；线性多步法（Adams）；收敛性与稳定性；刚性方程；边值问题打靶法",
+     "ref": "第8章"
+    }
+   ]
+  },
+  {
+   "dir": "math/probability",
+   "title": "概率与随机过程",
+   "index": "随机过程",
+   "src": "随机过程.pdf（177 页，有文本层；第1–6章）+ 随机过程_答案.pdf",
+   "pages": [
+    {
+     "path": "basics.md",
+     "title": "随机过程引论",
+     "scope": "随机过程的定义与有限维分布；均值、协方差函数；独立增量过程；Gauss 过程；条件期望",
+     "ref": "第1章（p.13–24）"
+    },
+    {
+     "path": "poisson.md",
+     "title": "Poisson 过程",
+     "scope": "Poisson 过程的定义与等价刻画；到达时间间隔与等待时间；非齐次 Poisson 过程；复合 Poisson 过程；条件分布与稀疏",
+     "ref": "第2章（p.25–37）"
+    },
+    {
+     "path": "markov-chain.md",
+     "title": "Markov 链",
+     "scope": "转移概率与 C–K 方程；状态分类（常返、周期、遍历）；平稳分布与极限分布；吸收链与基本矩阵",
+     "ref": "第3章（p.38–71）"
+    },
+    {
+     "path": "continuous-markov.md",
+     "title": "连续时间 Markov 链与生灭过程",
+     "scope": "Q 矩阵；Kolmogorov 前进/后退方程；生灭过程；排队论初步（M/M/1）",
+     "ref": "第3章（p.38–71）"
+    },
+    {
+     "path": "stationary.md",
+     "title": "平稳过程",
+     "scope": "宽平稳与严平稳；相关函数与功率谱密度；遍历性；线性滤波与谱分解；各态历经定理",
+     "ref": "第4章（p.72–119）"
+    },
+    {
+     "path": "brownian.md",
+     "title": "Brown 运动",
+     "scope": "Brown 运动的定义与性质；样本轨道；反射原理与首次击中时间；马氏性与鞅性；随机积分初步",
+     "ref": "第5章（p.120–156）"
+    },
+    {
+     "path": "martingale.md",
+     "title": "鞅过程",
+     "scope": "鞅、下鞅、上鞅；停时与可选抽样定理；鞅收敛定理；应用（Wald 方程、分支过程）",
+     "ref": "第6章（p.157–172）"
+    }
+   ]
+  },
+  {
+   "dir": "math/logic",
+   "title": "数理逻辑",
+   "index": "数理逻辑",
+   "src": "数理逻辑.pdf（214 页，扫描版；TOC 见 _src/logic/outline.md）",
+   "pages": [
+    {
+     "path": "preliminaries.md",
+     "title": "预备知识：集合、Peano 公理与可数集",
+     "scope": "集论初等概念；Peano 自然数公理；可数集与不可数集；选择公理与良序",
+     "ref": "第0章（p.11–16）"
+    },
+    {
+     "path": "propositional.md",
+     "title": "命题演算",
+     "scope": "联结词与真值表；公式集与公理系统 L；演绎定理；反证律与归谬律；赋值、语义推论；可靠性与完全性",
+     "ref": "第1章（p.17–68）"
+    },
+    {
+     "path": "predicate.md",
+     "title": "谓词演算",
+     "scope": "项与原子公式；量词与公式集；K 系统；解释与项解释；闭式与语义推论；对偶律与前束范式；K 的可靠性、完全性",
+     "ref": "第2章（p.69–112）"
+    },
+    {
+     "path": "formal-arithmetic.md",
+     "title": "形式算术与递归函数",
+     "scope": "带等词的谓词演算；形式算术 KN；可表示函数与关系；递归函数与 μ 算子；Gödel 数；唯一读法引理",
+     "ref": "第3章（p.113–166）"
+    },
+    {
+     "path": "incompleteness.md",
+     "title": "不完备性定理",
+     "scope": "Gödel 不完备性定理；Gödel–Rosser 定理；Church 论题；不可判定性与递归不可分",
+     "ref": "第4章（p.167–214）"
+    }
+   ]
+  },
+  {
+   "dir": "math/graph-theory",
+   "title": "图论",
+   "index": "图论",
+   "src": "图论导引.pdf（302 页，有文本层；West《Introduction to Graph Theory》中文版）",
+   "subs": [
+    {
+     "title": "基础",
+     "pages": [
+      {
+       "path": "basics.md",
+       "title": "图的基本概念",
+       "scope": "图、子图、补图；顶点度数与握手定理；同构；路、圈与连通；二部图；图的矩阵表示",
+       "ref": "第1章（p.17–39）"
+      },
+      {
+       "path": "trees.md",
+       "title": "树与生成树",
+       "scope": "树的等价刻画；生成树与割边；Cayley 公式与 Prüfer 编码；最小生成树（Kruskal/Prim 引论）",
+       "ref": "第2章（p.40–64）"
+      },
+      {
+       "path": "connectivity.md",
+       "title": "图的连通性",
+       "scope": "割点与块；连通度 κ、边连通度 κ′；Menger 定理；Whitney 定理；2-连通与 ear 分解",
+       "ref": "第3章（p.65–82）"
+      },
+      {
+       "path": "planar.md",
+       "title": "平面图",
+       "scope": "平面嵌入与 Euler 公式；Kuratowski 定理；平面图的对偶；外平面图；平面性判定",
+       "ref": "第4章（p.83–101）"
+      },
+      {
+       "path": "matching.md",
+       "title": "匹配理论",
+       "scope": "匹配与覆盖；Hall 定理；König–Egerváry；完美匹配与 Tutte 定理；匈牙利算法；稳定匹配",
+       "ref": "第5章（p.102–123）"
+      }
+     ]
+    },
+    {
+     "title": "进阶",
+     "pages": [
+      {
+       "path": "euler-hamilton.md",
+       "title": "Euler 图与 Hamilton 图",
+       "scope": "Euler 回路判定；Fleury/Hierholzer 算法；Hamilton 圈；Dirac、Ore 充分条件；TSP 初步",
+       "ref": "第6章（p.124–152）"
+      },
+      {
+       "path": "coloring.md",
+       "title": "图的着色",
+       "scope": "顶点着色与色数；Brooks 定理；边着色与 Vizing 定理；色多项式；完美图与弦图",
+       "ref": "第7章（p.153–179）"
+      },
+      {
+       "path": "digraph.md",
+       "title": "有向图",
+       "scope": "有向路与强连通；竞赛图；传递性；有向图的无圈性；网络（flow）建模",
+       "ref": "第8章（p.180–193）"
+      },
+      {
+       "path": "network-flow.md",
+       "title": "网络流理论",
+       "scope": "最大流最小割定理；Ford–Fulkerson 与增广路；Dinic 算法；最小费用流；匹配与流",
+       "ref": "第9章（p.194–223）"
+      },
+      {
+       "path": "graph-matrix.md",
+       "title": "图矩阵与图空间",
+       "scope": "邻接矩阵与谱；Laplacian 矩阵；关联矩阵与圈空间；矩阵树定理；特征值与图不变量",
+       "ref": "第10章（p.224–259）"
+      },
+      {
+       "path": "scale-free.md",
+       "title": "无标度图与图计算",
+       "scope": "幂律度分布；BA 模型；小世界网络；图计算的存储与并行模型",
+       "ref": "第11–12章（p.260–299）"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "dir": "math/math-physics",
+   "title": "数学物理方法",
+   "index": "数学物理方法",
+   "src": "数学物理方法.pdf（385 页，严镇军；文本层标点错乱但汉字可读）",
+   "subs": [
+    {
+     "title": "复变函数",
+     "pages": [
+      {
+       "path": "complex.md",
+       "title": "复数与平面点集",
+       "scope": "复数运算与共轭；模的不等式；几何表示、乘方与开方；复数列极限与无穷远点；区域与曲线",
+       "ref": "第1章"
+      },
+      {
+       "path": "analytic.md",
+       "title": "解析函数",
+       "scope": "复变函数、极限与连续；导数与解析性；Cauchy–Riemann 方程；初等函数（指数、对数、幂、三角）；调和函数",
+       "ref": "第2章"
+      },
+      {
+       "path": "integration.md",
+       "title": "复积分与 Cauchy 定理",
+       "scope": "复积分的定义与性质；Cauchy 积分定理；原函数；Cauchy 积分公式；Morera 定理与最大模原理",
+       "ref": "第3章"
+      },
+      {
+       "path": "series.md",
+       "title": "解析函数的级数表示",
+       "scope": "幂级数与 Taylor 展开；Laurent 展开；孤立奇点分类；解析延拓初步",
+       "ref": "第4章"
+      },
+      {
+       "path": "residue.md",
+       "title": "留数及其应用",
+       "scope": "留数定理；留数计算；实积分的留数法；辐角原理与 Rouché 定理",
+       "ref": "第5章"
+      },
+      {
+       "path": "conformal.md",
+       "title": "保形变换",
+       "scope": "分式线性变换与 Möbius 群；保角性；常见映射（幂、指数、Joukowski）；边界对应原理",
+       "ref": "第6章"
+      },
+      {
+       "path": "laplace-transform.md",
+       "title": "拉普拉斯变换",
+       "scope": "Laplace 变换定义与存在性；性质；反演公式；卷积定理；在 ODE/电路中的应用",
+       "ref": "第7章"
+      }
+     ]
+    },
+    {
+     "title": "数学物理方程",
+     "pages": [
+      {
+       "path": "pde-modeling.md",
+       "title": "数学物理方程与定解问题",
+       "scope": "三类二阶线性 PDE；定解条件；叠加原理；齐次化原理；方程的分类与特征线",
+       "ref": "第8章"
+      },
+      {
+       "path": "separation.md",
+       "title": "分离变量法",
+       "scope": "直角坐标分离变量；本征值问题与 Sturm–Liouville 理论；Fourier 级数解；非齐次问题",
+       "ref": "第9章"
+      },
+      {
+       "path": "special-functions.md",
+       "title": "特殊函数",
+       "scope": "Legendre 多项式与连带 Legendre 函数；Bessel 函数；球谐函数；正交性与递推关系；渐近行为",
+       "ref": "第10章"
+      },
+      {
+       "path": "integral-transform.md",
+       "title": "积分变换方法与 Green 函数",
+       "scope": "Fourier 变换解 PDE；Laplace 变换解初值问题；δ 函数；基本解；Green 函数与积分表示",
+       "ref": "第11–12章"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "dir": "algorithm",
+   "title": "算法与数据结构",
+   "index": "算法",
+   "src": "算法导论.pdf（CLRS 中文版，794 页，第1–8部分；_src/clrs-zh/ch05–ch12）+ 算法心得：高效算法的奥秘.pdf（78 页）",
+   "subs": [
+    {
+     "title": "分析基础",
+     "pages": [
+      {
+       "path": "asymptotics.md",
+       "title": "渐进记号与算法分析",
+       "scope": "Θ、O、Ω、o、ω 的定义与运算；循环不变式；最坏/平均/最好情形；复杂度分析实例",
+       "ref": "CLRS 第1–3章"
+      },
+      {
+       "path": "recurrences.md",
+       "title": "递归式与主定理",
+       "scope": "代入法、递归树法；主定理及其证明；Akra–Bazzi 方法；常见递归式求解",
+       "ref": "CLRS 第4章"
+      },
+      {
+       "path": "probabilistic.md",
+       "title": "概率分析与随机化算法",
+       "scope": "指示器随机变量；期望的线性性；随机排列与随机化快速排序；随机化选择；概率方法初步",
+       "ref": "CLRS 第5章"
+      },
+      {
+       "path": "amortized.md",
+       "title": "摊还分析",
+       "scope": "聚合分析；记账方法；势能方法；动态表的扩张与收缩；摊还界与最坏界",
+       "ref": "CLRS 第17章"
+      }
+     ]
+    },
+    {
+     "title": "排序与选择",
+     "pages": [
+      {
+       "path": "elementary-sorting.md",
+       "title": "简单排序与比较排序下界",
+       "scope": "插入排序、归并排序、冒泡排序；分治排序的分析；比较排序的 Ω(n log n) 下界（决策树）",
+       "ref": "CLRS 第2、8章"
+      },
+      {
+       "path": "quicksort.md",
+       "title": "快速排序",
+       "scope": "划分过程；最坏与期望时间分析；随机化；三路划分与尾递归优化；工程实践",
+       "ref": "CLRS 第7章"
+      },
+      {
+       "path": "heapsort.md",
+       "title": "堆排序与优先队列",
+       "scope": "堆的定义与性质；建堆 O(n)；堆排序；优先队列操作；堆的变体",
+       "ref": "CLRS 第6章"
+      },
+      {
+       "path": "linear-sorting.md",
+       "title": "线性时间排序",
+       "scope": "计数排序；基数排序；桶排序；稳定性与适用条件",
+       "ref": "CLRS 第8章"
+      },
+      {
+       "path": "order-statistics.md",
+       "title": "顺序统计量",
+       "scope": "最小/最大值；期望线性时间选择；最坏情形线性时间选择（中位数的中位数）",
+       "ref": "CLRS 第9章"
+      }
+     ]
+    },
+    {
+     "title": "数据结构",
+     "pages": [
+      {
+       "path": "elementary-ds.md",
+       "title": "栈、队列、链表与根树",
+       "scope": "数组与链表实现；栈与队列；哨兵；有根树与二叉树表示；应用举例",
+       "ref": "CLRS 第10章"
+      },
+      {
+       "path": "hash.md",
+       "title": "散列表",
+       "scope": "直接寻址；拉链法与开放寻址；全域散列；冲突分析；完全散列",
+       "ref": "CLRS 第11章"
+      },
+      {
+       "path": "bst.md",
+       "title": "二叉搜索树与平衡树",
+       "scope": "查询/插入/删除；期望高度证明；随机 BST；Treap 与 AVL 简介",
+       "ref": "CLRS 第12、13章"
+      },
+      {
+       "path": "red-black.md",
+       "title": "红黑树",
+       "scope": "红黑性质；旋转；插入与删除；黑高与高度界；用于关联数组",
+       "ref": "CLRS 第13章"
+      },
+      {
+       "path": "btree.md",
+       "title": "B 树",
+       "scope": "B 树的定义与性质；查找、插入、删除；磁盘模型与 I/O 复杂度；B+ 树",
+       "ref": "CLRS 第18章"
+      },
+      {
+       "path": "heap-ds.md",
+       "title": "堆与可并堆",
+       "scope": "二叉堆；左偏树/斜堆；斐波那契堆的结构与摊还分析；van Emde Boas 树",
+       "ref": "CLRS 第19–20章"
+      },
+      {
+       "path": "dsu.md",
+       "title": "不相交集合（并查集）",
+       "scope": "不相交集合的链表实现；按秩合并与路径压缩；反向 Ackermann 界；应用",
+       "ref": "CLRS 第21章"
+      }
+     ]
+    },
+    {
+     "title": "算法设计技术",
+     "pages": [
+      {
+       "path": "divide-conquer.md",
+       "title": "分治法",
+       "scope": "分治范式；最大子数组；Strassen 矩阵乘法；快速傅里叶变换；主定理的应用",
+       "ref": "CLRS 第4、30章"
+      },
+      {
+       "path": "dp.md",
+       "title": "动态规划",
+       "scope": "最优子结构与重叠子问题；装配线调度/矩阵链/最长公共子序列/最优二叉搜索树；背包与区间 DP；状态设计与优化",
+       "ref": "CLRS 第15章"
+      },
+      {
+       "path": "greedy.md",
+       "title": "贪心算法",
+       "scope": "贪心选择性质；活动选择；Huffman 编码；拟阵理论；贪心正确性证明方法",
+       "ref": "CLRS 第16章"
+      }
+     ]
+    },
+    {
+     "title": "图算法",
+     "pages": [
+      {
+       "path": "graph-basic.md",
+       "title": "图的表示与遍历",
+       "scope": "邻接表与邻接矩阵；BFS 与最短路径；DFS 与时间戳；拓扑排序；强连通分量",
+       "ref": "CLRS 第22章"
+      },
+      {
+       "path": "mst.md",
+       "title": "最小生成树",
+       "scope": "割性质与环性质；Kruskal 与 Prim；并查集优化；Boruvka 算法；稀疏/稠密选择",
+       "ref": "CLRS 第23章"
+      },
+      {
+       "path": "sssp.md",
+       "title": "单源最短路径",
+       "scope": "松弛技术；Bellman–Ford；DAG 最短路；Dijkstra 及其正确性；差分约束系统",
+       "ref": "CLRS 第24章"
+      },
+      {
+       "path": "apsp.md",
+       "title": "全源最短路径",
+       "scope": "Floyd–Warshall；Johnson 算法；矩阵乘法与 min-plus 闭包；传递闭包",
+       "ref": "CLRS 第25章"
+      },
+      {
+       "path": "maxflow.md",
+       "title": "最大流与最小割",
+       "scope": "流网络与残量网络；Ford–Fulkerson；Dinic 与 ISAP；最小割最大流定理；二分图匹配与顶点覆盖",
+       "ref": "CLRS 第26章"
+      }
+     ]
+    },
+    {
+     "title": "专题",
+     "pages": [
+      {
+       "path": "number-theory.md",
+       "title": "数论算法",
+       "scope": "GCD 与扩展欧几里得；模运算与线性同余；中国剩余定理；Miller–Rabin 与 Pollard–Rho；RSA",
+       "ref": "CLRS 第31章"
+      },
+      {
+       "path": "string.md",
+       "title": "字符串匹配",
+       "scope": "朴素匹配；KMP 与失配函数；Z 函数；AC 自动机；后缀数组与后缀自动机简介",
+       "ref": "CLRS 第32章"
+      },
+      {
+       "path": "geometry.md",
+       "title": "计算几何",
+       "scope": "线段相交与叉积定向；凸包（Graham/Andrew）；最近点对；多边形面积与点定位",
+       "ref": "CLRS 第33章"
+      },
+      {
+       "path": "np.md",
+       "title": "NP 完全性",
+       "scope": "判定问题与归约；P、NP、co-NP；Cook–Levin 定理；经典 NP 完全问题（SAT、团、顶点覆盖、TSP）",
+       "ref": "CLRS 第34章"
+      },
+      {
+       "path": "approximation.md",
+       "title": "近似算法与随机算法",
+       "scope": "近似比与 PTAS；顶点覆盖、集合覆盖、TSP 近似；LP 松弛与舍入；随机化近似",
+       "ref": "CLRS 第35章"
+      }
+     ]
+    },
+    {
+     "title": "位运算技巧",
+     "pages": [
+      {
+       "path": "bit-tricks.md",
+       "title": "位运算技巧",
+       "scope": "位运算恒等式；lowbit 与 2 的幂判定；popcount 与位反转；无分支选择；除法与乘法优化；格雷码与位矩阵转置",
+       "ref": "算法心得 第1–7章"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "dir": "systems/ics",
+   "title": "计算机系统概论 (ICS)",
+   "index": "计算机系统",
+   "src": "Introduction to Computing Systems.pdf（Patt & Patel，801 页，有文本层；第1–19章）",
+   "pages": [
+    {
+     "path": "representation.md",
+     "title": "信息表示：补码、浮点与编码",
+     "scope": "二进制与进制转换；无符号/有符号表示；补码运算与溢出；IEEE 754 浮点；字符编码",
+     "ref": "第2章（p.54–87）"
+    },
+    {
+     "path": "logic-structures.md",
+     "title": "数字逻辑结构",
+     "scope": "MOS 晶体管与门电路；组合逻辑与真值表；时序逻辑与状态机；存储单元",
+     "ref": "第3章（p.88–149）"
+    },
+    {
+     "path": "von-neumann.md",
+     "title": "冯·诺依曼模型",
+     "scope": "CPU、内存与总线；指令周期（取指–译码–执行）；控制单元；LC-3 数据通路",
+     "ref": "第4章（p.150–173）"
+    },
+    {
+     "path": "isa-lc3.md",
+     "title": "LC-3 指令集与机器语言",
+     "scope": "指令格式与操作码；寻址模式；机器语言编码；指令执行语义",
+     "ref": "第5章（p.174–231）"
+    },
+    {
+     "path": "assembly.md",
+     "title": "汇编语言与栈",
+     "scope": "汇编伪指令与符号；条件码与分支；子程序调用与返回；栈与栈帧；递归的汇编实现",
+     "ref": "第7章（p.260–291）"
+    },
+    {
+     "path": "data-structures.md",
+     "title": "数据结构与递归",
+     "scope": "栈、队列、链表、树在内存中的表示；指针与间接寻址；递归与迭代的转换",
+     "ref": "第8章（p.292–341）"
+    },
+    {
+     "path": "io.md",
+     "title": "输入输出与中断",
+     "scope": "设备寄存器与内存映射 I/O；轮询与中断；中断服务程序；DMA 初步",
+     "ref": "第9章（p.342–407）"
+    },
+    {
+     "path": "c-programming.md",
+     "title": "C 语言要素与调试",
+     "scope": "变量、运算符与表达式；控制结构；函数与作用域；编译链接流程；测试与调试方法",
+     "ref": "第11–15章（p.434–565）"
+    },
+    {
+     "path": "pointers.md",
+     "title": "指针、数组与动态数据结构",
+     "scope": "指针与地址算术；数组与字符串；malloc/free；链表、栈、队列的实现；C++ 类与对象入门",
+     "ref": "第16–20章（p.566–681）"
+    }
+   ]
+  },
+  {
+   "dir": "systems/os",
+   "title": "操作系统",
+   "index": "操作系统",
+   "src": "操作系统.pdf（627 页，扫描版；TOC 详细，见 _src/os/outline.md，硅谷《操作系统概念》体系）",
+   "subs": [
+    {
+     "title": "基础",
+     "pages": [
+      {
+       "path": "intro.md",
+       "title": "操作系统导论与体系结构",
+       "scope": "操作系统的功能与定义；计算机系统组成与存储层次；单处理机/多处理机/集群；双模式执行与定时器；内核数据结构",
+       "ref": "第1章（p.23–58）"
+      },
+      {
+       "path": "structure.md",
+       "title": "操作系统结构与服务",
+       "scope": "系统服务与系统调用；命令解释程序与 GUI；内核结构（单体、微内核、模块化、分层）；虚拟机与容器",
+       "ref": "第2章（p.59–92）"
+      },
+      {
+       "path": "process.md",
+       "title": "进程与线程",
+       "scope": "PCB 与进程状态；上下文切换；进程创建与终止；进程间通信（共享内存、消息传递、管道）；线程模型与多线程编程",
+       "ref": "第3–4章（p.93–158）"
+      },
+      {
+       "path": "scheduling.md",
+       "title": "进程调度",
+       "scope": "调度准则；FCFS、SJF、优先级、RR、多级队列；实时调度；多处理器与负载平衡",
+       "ref": "第5章（p.159–195）"
+      },
+      {
+       "path": "sync.md",
+       "title": "同步与互斥",
+       "scope": "临界区问题；Peterson 算法；硬件同步；信号量与管程；经典同步问题；死锁与饥饿的区别",
+       "ref": "第6章（p.196–232）"
+      },
+      {
+       "path": "deadlock.md",
+       "title": "死锁",
+       "scope": "死锁的四个必要条件；资源分配图；预防、避免（银行家算法）、检测与恢复",
+       "ref": "第7章（p.233–254）"
+      }
+     ]
+    },
+    {
+     "title": "存储与文件",
+     "pages": [
+      {
+       "path": "memory.md",
+       "title": "内存管理策略",
+       "scope": "地址绑定与逻辑/物理地址；连续分配与分页；页表与 TLB；分段；交换",
+       "ref": "第8章（p.255–284）"
+      },
+      {
+       "path": "virtual-memory.md",
+       "title": "虚拟内存",
+       "scope": "请求调页；缺页处理；页面置换算法（FIFO/LRU/Clock）；帧分配与工作集；抖动与 thrashing",
+       "ref": "第9章（p.285–330）"
+      },
+      {
+       "path": "filesystem.md",
+       "title": "文件系统",
+       "scope": "文件与目录结构；访问方法与保护；分配方法（连续/链接/索引）；空闲空间管理；日志与一致性",
+       "ref": "第10–11章（p.331–387）"
+      },
+      {
+       "path": "io-storage.md",
+       "title": "I/O 系统与大容量存储",
+       "scope": "I/O 硬件与驱动程序；中断与 DMA；磁盘调度（FCFS/SSTF/SCAN）；RAID；缓存与缓冲",
+       "ref": "第12–13章（p.388–436）"
+      },
+      {
+       "path": "protection.md",
+       "title": "保护与安全",
+       "scope": "访问矩阵与能力；认证与授权；加密与完整性；缓冲区溢出、恶意软件与防御",
+       "ref": "第14–15章（p.437–494）"
+      },
+      {
+       "path": "case-studies.md",
+       "title": "Linux 与 Windows 实例及演化",
+       "scope": "Linux 内核结构与进程/内存/文件管理；Windows 体系结构；影响深远的操作系统",
+       "ref": "第16–18章（p.495–627）"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "dir": "systems/network",
+   "title": "计算机网络",
+   "index": "计算机网络",
+   "src": "计算机网络：自顶向下方法（第七版）.pdf（484 页，有文本层；第1–9章）",
+   "pages": [
+    {
+     "path": "layers.md",
+     "title": "因特网与分层体系",
+     "scope": "端系统、接入网与物理媒体；分组交换与电路交换；时延、丢包与吞吐量；协议层次与封装",
+     "ref": "第1章（p.6–58）"
+    },
+    {
+     "path": "application.md",
+     "title": "应用层",
+     "scope": "CS/BS 架构与套接字；HTTP 与 Web 缓存；DNS；电子邮件（SMTP/IMAP）；P2P；CDN 与视频流",
+     "ref": "第2章（p.59–125）"
+    },
+    {
+     "path": "transport.md",
+     "title": "传输层与可靠数据传输",
+     "scope": "多路复用/分解；UDP；可靠数据传输原理（校验、序号、ACK、定时器、滑动窗口）；回退 N 步与选择重传",
+     "ref": "第3章（p.126–174）"
+    },
+    {
+     "path": "tcp.md",
+     "title": "TCP 与拥塞控制",
+     "scope": "TCP 报文段结构与连接管理；流量控制；超时重传；拥塞控制（慢启动、AIMD、快恢复）；公平性",
+     "ref": "第3章（p.175–202）"
+    },
+    {
+     "path": "network-layer.md",
+     "title": "网络层：数据平面",
+     "scope": "路由器结构与转发；IPv4 数据报、分片与地址；CIDR 与 DHCP；NAT；IPv6；通用转发与 SDN",
+     "ref": "第4章（p.203–246）"
+    },
+    {
+     "path": "routing.md",
+     "title": "网络层：控制平面",
+     "scope": "链路状态与距离向量算法；OSPF；BGP；ICMP；路由策略",
+     "ref": "第5章（p.247–289）"
+    },
+    {
+     "path": "link.md",
+     "title": "链路层与局域网",
+     "scope": "差错检测与纠正；多路访问协议（ALOHA/CSMA/CD）；以太网与交换机；VLAN；链路虚拟化与数据中心网络",
+     "ref": "第6章（p.290–342）"
+    },
+    {
+     "path": "wireless.md",
+     "title": "无线与移动网络",
+     "scope": "无线链路特征；802.11 WiFi；蜂窝网（4G/5G 初步）；移动性管理与切换；对上层协议的影响",
+     "ref": "第7章（p.343–389）"
+    },
+    {
+     "path": "security.md",
+     "title": "网络安全",
+     "scope": "对称/公钥密码；报文完整性与数字签名；端点鉴别；TLS；IPsec 与 VPN；防火墙与 IDS",
+     "ref": "第8章（p.390–443）"
+    },
+    {
+     "path": "multimedia.md",
+     "title": "多媒体网络",
+     "scope": "多媒体应用分类；流式存储视频与 DASH；IP 语音；实时会话协议（RTP/SIP）；多媒体网络支持",
+     "ref": "第9章（p.444–484）"
+    }
+   ]
+  },
+  {
+   "dir": "compiler",
+   "title": "编译原理",
+   "index": "编译原理",
+   "src": "编译原理（清华大学出版社）.pdf（陈意云，411 页，扫描版，TOC 208 条见 _src/compilers-tsinghua/outline.md）+ 编译原理.pdf（456 页，扫描版）",
+   "pages": [
+    {
+     "path": "intro.md",
+     "title": "编译程序与编译过程",
+     "scope": "编译程序的组成与阶段；前端/后端与遍；解释器；编译程序的构造工具；PL/0 示例",
+     "ref": "第1章（p.13–30）"
+    },
+    {
+     "path": "grammar.md",
+     "title": "文法和语言",
+     "scope": "符号串与语言；文法的形式定义；Chomsky 分类（0/1/2/3 型）；语法树与二义性；句型的分析",
+     "ref": "第2章（p.31–48）"
+    },
+    {
+     "path": "lexer.md",
+     "title": "词法分析与有穷自动机",
+     "scope": "词法分析程序的接口与设计；正规文法与正规式；DFA/NFA；子集构造与最小化；lex 工具",
+     "ref": "第3章（p.49–79）"
+    },
+    {
+     "path": "ll.md",
+     "title": "自顶向下语法分析",
+     "scope": "消除左递归与提取左公因子；FIRST/FOLLOW 集；LL(1) 文法与预测分析表；递归下降；错误恢复",
+     "ref": "第4章（p.80–110）"
+    },
+    {
+     "path": "lr.md",
+     "title": "自底向上语法分析",
+     "scope": "规范归约与句柄；LR(0) 项目集与 SLR；LR(1) 与 LALR；二义性文法的冲突处理；yacc 工具",
+     "ref": "第5章（p.110–160）"
+    },
+    {
+     "path": "sdt.md",
+     "title": "语法制导翻译与中间代码",
+     "scope": "属性文法；S 属性与 L 属性定义；语法制导翻译模式；中间代码（三地址、四元式）；回填与类型检查",
+     "ref": "第6–7章"
+    },
+    {
+     "path": "runtime.md",
+     "title": "运行时存储组织与符号表",
+     "scope": "活动记录与运行栈；作用域与名字绑定；参数传递；符号表的数据结构与组织",
+     "ref": "第8–9章"
+    },
+    {
+     "path": "optimize.md",
+     "title": "代码优化与目标代码生成",
+     "scope": "基本块与流图；数据流分析；循环优化（代码外提、强度削弱）；寄存器分配；目标代码生成",
+     "ref": "第10–12章"
+    }
+   ]
+  },
+  {
+   "dir": "electronics/digital",
+   "title": "数字电路",
+   "index": "数字电路",
+   "src": "数字电路.pdf（= 电子技术基础.pdf，538 页，扫描版；康华光《电子技术基础·数字部分》体系）",
+   "pages": [
+    {
+     "path": "number-systems.md",
+     "title": "数制、编码与逻辑代数",
+     "scope": "进制转换与补码；BCD、Gray 码与奇偶校验；逻辑代数基本定理与对偶；最小项与最大项",
+     "ref": "第1章（数字逻辑概论）"
+    },
+    {
+     "path": "boolean-simplification.md",
+     "title": "逻辑函数化简",
+     "scope": "公式化简法；卡诺图（含圈 0、任意项）；Q–M 表格法；多输出逻辑函数化简",
+     "ref": "第2章（逻辑代数与硬件描述语言基础）"
+    },
+    {
+     "path": "combinational.md",
+     "title": "组合逻辑电路",
+     "scope": "分析与设计方法；编码器/译码器；数据选择器与分配器；加法器与数值比较器；竞争与冒险",
+     "ref": "第4章（组合逻辑电路）"
+    },
+    {
+     "path": "latches.md",
+     "title": "锁存器与触发器",
+     "scope": "SR 锁存器；门控 D 锁存器；主从触发器；边沿触发 D/PJK 触发器；触发方式与时间参数",
+     "ref": "第5章（锁存器和触发器）"
+    },
+    {
+     "path": "sequential.md",
+     "title": "时序逻辑电路分析与设计",
+     "scope": "状态表、状态图与 Mealy/Moore 模型；同步时序电路分析；状态化简与状态分配；设计流程",
+     "ref": "第6章（时序逻辑电路）"
+    },
+    {
+     "path": "counters.md",
+     "title": "计数器与寄存器",
+     "scope": "同步/异步计数器；任意进制计数器设计；移位寄存器；序列信号发生器",
+     "ref": "第6章（时序逻辑电路）"
+    },
+    {
+     "path": "memory.md",
+     "title": "半导体存储器与可编程逻辑",
+     "scope": "ROM、RAM、Flash；存储容量扩展；PLD（PAL/GAL/CPLD/FPGA）；用存储器实现逻辑函数",
+     "ref": "第7章（半导体存储器）+ 第8章（FPGA 和 CPLD）"
+    },
+    {
+     "path": "adc-dac.md",
+     "title": "数模与模数转换",
+     "scope": "DAC（权电阻、倒 T 形网络）；ADC（并联、逐次逼近、双积分）；量化误差与分辨率；采样定理",
+     "ref": "第10章（数模与模数转换器）"
+    },
+    {
+     "path": "hdl.md",
+     "title": "硬件描述语言与数字系统设计",
+     "scope": "Verilog 基础语法；组合与时序建模；状态机写法；仿真与综合流程",
+     "ref": "第2章（逻辑代数与硬件描述语言基础）+ 第11章（数字系统设计基础）"
+    }
+   ]
+  },
+  {
+   "dir": "electronics/analog",
+   "title": "模拟电路",
+   "index": "模拟电路",
+   "src": "模拟电路.pdf（536 页，扫描版；童诗白/康华光《模拟电子技术基础》体系）",
+   "pages": [
+    {
+     "path": "semiconductor.md",
+     "title": "半导体基础与 PN 结",
+     "scope": "本征/杂质半导体；漂移与扩散；PN 结形成与伏安特性；势垒电容与扩散电容；击穿",
+     "ref": "第1章"
+    },
+    {
+     "path": "diode.md",
+     "title": "二极管及其应用电路",
+     "scope": "理想模型、恒压降模型、小信号模型；整流与滤波；稳压二极管；限幅与钳位电路",
+     "ref": "第1–2章"
+    },
+    {
+     "path": "bjt.md",
+     "title": "双极型晶体管",
+     "scope": "结构与载流子运动；电流放大系数；输入/输出特性曲线；三个工作区；温度影响",
+     "ref": "第3章"
+    },
+    {
+     "path": "mosfet.md",
+     "title": "场效应管",
+     "scope": "JFET 与 MOSFET 结构与特性；转移特性与输出特性；开启电压与夹断；开关应用",
+     "ref": "第3章"
+    },
+    {
+     "path": "amplifier-basics.md",
+     "title": "基本放大电路",
+     "scope": "共射/共集/共基组态；直流通路与交流通路；图解法；小信号等效模型；增益、输入/输出电阻",
+     "ref": "第4章"
+    },
+    {
+     "path": "frequency-response.md",
+     "title": "频率响应与多级放大",
+     "scope": "BJT 高频小信号模型；单管频率响应；波特图；多级放大电路；增益带宽积",
+     "ref": "第5章"
+    },
+    {
+     "path": "feedback.md",
+     "title": "反馈放大电路",
+     "scope": "反馈类型与判别；负反馈对增益、输入输出电阻、带宽、失真的影响；深度负反馈计算；稳定性与相位裕度",
+     "ref": "第6章"
+    },
+    {
+     "path": "opamp.md",
+     "title": "运算放大电路",
+     "scope": "理想运放与虚短虚断；比例、加减、积分微分运算；有源滤波；比较器与非线性应用",
+     "ref": "第7章"
+    },
+    {
+     "path": "power-supply.md",
+     "title": "功率放大与直流稳压电源",
+     "scope": "甲/乙/甲乙类功放与效率；交越失真；整流滤波；串联型稳压与开关电源；三端稳压器",
+     "ref": "第8–9章"
+    },
+    {
+     "path": "oscillators.md",
+     "title": "信号产生电路",
+     "scope": "正弦波振荡条件；RC 桥式、LC、石英晶体振荡器；方波/三角波发生器；波形整形",
+     "ref": "第10章"
+    }
+   ]
+  },
+  {
+   "dir": "physics/quantum",
+   "title": "量子物理",
+   "index": "量子物理",
+   "src": "量子物理.pdf（231 页，讲义 2025 修订版，有文本层；第1–7章）",
+   "pages": [
+    {
+     "path": "light.md",
+     "title": "光的特性：几何光学、干涉、衍射与偏振",
+     "scope": "粒子说与波动说；费马原理与薄透镜成像；光波与叠加；相干条件与杨氏双缝；惠更斯–菲涅尔与单缝衍射；偏振与布儒斯特角",
+     "ref": "第1章（p.8–53）"
+    },
+    {
+     "path": "origins.md",
+     "title": "量子论的起源：黑体辐射、光电效应与原子模型",
+     "scope": "黑体辐射与 Planck 假设；光电效应与 Einstein 光子理论；Compton 散射；卢瑟福模型与原子光谱；Bohr 模型",
+     "ref": "第2章（p.54–71）"
+    },
+    {
+     "path": "wave-particle.md",
+     "title": "波粒二象性与不确定关系",
+     "scope": "德布罗意物质波；电子衍射；不确定关系与估算；波函数的统计诠释与归一化；态叠加原理",
+     "ref": "第3章（p.72–89）"
+    },
+    {
+     "path": "schrodinger.md",
+     "title": "薛定谔方程与一维定态问题",
+     "scope": "薛定谔方程的建立；无限深势阱；有限深势阱；一维谐振子；势垒贯穿与隧道效应",
+     "ref": "第3章（p.90–102）"
+    },
+    {
+     "path": "measurement.md",
+     "title": "物理量的测量与算符",
+     "scope": "算符与本征方程；期望值与不确定度；对易关系与共同本征态；测量假设；守恒量",
+     "ref": "第3章（p.103–114）"
+    },
+    {
+     "path": "hydrogen.md",
+     "title": "氢原子与角动量",
+     "scope": "球坐标下的定态方程；角动量算符与球谐函数；径向方程与能级；电子云与轨道磁矩；Zeeman 效应",
+     "ref": "第4章（p.115–139）"
+    },
+    {
+     "path": "spin.md",
+     "title": "自旋与泡利矩阵",
+     "scope": "Stern–Gerlach 实验；自旋算符与自旋本征态；Dirac 记号；外场中自旋演化；自旋–轨道耦合",
+     "ref": "第5章（p.140–157）"
+    },
+    {
+     "path": "many-electron.md",
+     "title": "交换对称性与多电子原子",
+     "scope": "全同粒子与交换对称性；Pauli 不相容原理；核外电子填充与周期表；精细结构",
+     "ref": "第5章（p.158–179）"
+    },
+    {
+     "path": "qubit.md",
+     "title": "二能级体系与量子信息",
+     "scope": "二能级体系；量子比特；不可克隆定理；叠加态、混合态与密度算符；纠缠与 Bell 不等式",
+     "ref": "第6–7章（p.180–215）"
+    },
+    {
+     "path": "quantum-tech.md",
+     "title": "量子技术：通信、计算与测量",
+     "scope": "量子密钥分发（BB84）；量子通信与隐形传态；量子计算与典型算法（Deutsch、Grover、Shor）；量子精密测量",
+     "ref": "第7章（p.200–231）"
+    }
+   ]
+  },
+  {
+   "dir": "appendix",
+   "title": "附录",
+   "index": "附录",
+   "src": "全站索引与对照",
+   "pages": [
+    {
+     "path": "notation.md",
+     "title": "符号表",
+     "scope": "数学、算法、系统、电路、物理各领域常用符号及其含义对照"
+    },
+    {
+     "path": "glossary.md",
+     "title": "术语表（中英对照）",
+     "scope": "按字母/主题排列的核心术语中英文对照与一句话解释"
+    },
+    {
+     "path": "sources.md",
+     "title": "教材索引与页码对照",
+     "scope": "18 部教材的书目信息、章节结构与对应本站页面"
+    },
+    {
+     "path": "roadmap.md",
+     "title": "学习路线图",
+     "scope": "按先修关系的依赖图与三条推荐路线（数学/系统/电路）"
+    }
+   ]
+  }
+ ]
+}

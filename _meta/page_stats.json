@@ -1,0 +1,1361 @@
+[
+ {
+  "path": "algorithm/amortized.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "algorithm/approximation.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "algorithm/apsp.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "algorithm/asymptotics.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "algorithm/bit-tricks.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "algorithm/bst.md",
+  "stub": false,
+  "lines": 122,
+  "abstract": 7,
+  "details": 8,
+  "links": 10,
+  "h2": 9
+ },
+ {
+  "path": "algorithm/btree.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "algorithm/divide-conquer.md",
+  "stub": false,
+  "lines": 125,
+  "abstract": 7,
+  "details": 9,
+  "links": 16,
+  "h2": 9
+ },
+ {
+  "path": "algorithm/dp.md",
+  "stub": false,
+  "lines": 106,
+  "abstract": 6,
+  "details": 7,
+  "links": 14,
+  "h2": 9
+ },
+ {
+  "path": "algorithm/dsu.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "algorithm/elementary-ds.md",
+  "stub": false,
+  "lines": 132,
+  "abstract": 11,
+  "details": 8,
+  "links": 17,
+  "h2": 8
+ },
+ {
+  "path": "algorithm/elementary-sorting.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "algorithm/geometry.md",
+  "stub": false,
+  "lines": 104,
+  "abstract": 8,
+  "details": 11,
+  "links": 11,
+  "h2": 9
+ },
+ {
+  "path": "algorithm/graph-basic.md",
+  "stub": false,
+  "lines": 121,
+  "abstract": 8,
+  "details": 9,
+  "links": 13,
+  "h2": 9
+ },
+ {
+  "path": "algorithm/greedy.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "algorithm/hash.md",
+  "stub": false,
+  "lines": 120,
+  "abstract": 8,
+  "details": 9,
+  "links": 12,
+  "h2": 9
+ },
+ {
+  "path": "algorithm/heap-ds.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "algorithm/heapsort.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "algorithm/linear-sorting.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "algorithm/maxflow.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "algorithm/mst.md",
+  "stub": false,
+  "lines": 119,
+  "abstract": 7,
+  "details": 10,
+  "links": 11,
+  "h2": 9
+ },
+ {
+  "path": "algorithm/np.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "algorithm/number-theory.md",
+  "stub": false,
+  "lines": 121,
+  "abstract": 8,
+  "details": 11,
+  "links": 14,
+  "h2": 9
+ },
+ {
+  "path": "algorithm/order-statistics.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "algorithm/probabilistic.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "algorithm/quicksort.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "algorithm/recurrences.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "algorithm/red-black.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "algorithm/sssp.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "algorithm/string.md",
+  "stub": false,
+  "lines": 121,
+  "abstract": 8,
+  "details": 9,
+  "links": 12,
+  "h2": 9
+ },
+ {
+  "path": "appendix/glossary.md",
+  "stub": false,
+  "lines": 155,
+  "abstract": 0,
+  "details": 1,
+  "links": 3,
+  "h2": 9
+ },
+ {
+  "path": "appendix/notation.md",
+  "stub": false,
+  "lines": 87,
+  "abstract": 0,
+  "details": 1,
+  "links": 3,
+  "h2": 10
+ },
+ {
+  "path": "appendix/roadmap.md",
+  "stub": false,
+  "lines": 62,
+  "abstract": 0,
+  "details": 1,
+  "links": 91,
+  "h2": 8
+ },
+ {
+  "path": "appendix/sources.md",
+  "stub": false,
+  "lines": 71,
+  "abstract": 0,
+  "details": 1,
+  "links": 136,
+  "h2": 6
+ },
+ {
+  "path": "compiler/grammar.md",
+  "stub": false,
+  "lines": 103,
+  "abstract": 8,
+  "details": 9,
+  "links": 14,
+  "h2": 9
+ },
+ {
+  "path": "compiler/intro.md",
+  "stub": false,
+  "lines": 133,
+  "abstract": 7,
+  "details": 7,
+  "links": 21,
+  "h2": 9
+ },
+ {
+  "path": "compiler/lexer.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "compiler/ll.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "compiler/lr.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "compiler/optimize.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "compiler/runtime.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "compiler/sdt.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "electronics/analog/amplifier-basics.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "electronics/analog/bjt.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "electronics/analog/diode.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "electronics/analog/feedback.md",
+  "stub": false,
+  "lines": 128,
+  "abstract": 7,
+  "details": 9,
+  "links": 12,
+  "h2": 8
+ },
+ {
+  "path": "electronics/analog/frequency-response.md",
+  "stub": false,
+  "lines": 150,
+  "abstract": 8,
+  "details": 10,
+  "links": 12,
+  "h2": 9
+ },
+ {
+  "path": "electronics/analog/mosfet.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "electronics/analog/opamp.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "electronics/analog/oscillators.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "electronics/analog/power-supply.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "electronics/analog/semiconductor.md",
+  "stub": false,
+  "lines": 133,
+  "abstract": 10,
+  "details": 9,
+  "links": 12,
+  "h2": 10
+ },
+ {
+  "path": "electronics/digital/adc-dac.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "electronics/digital/boolean-simplification.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "electronics/digital/combinational.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "electronics/digital/counters.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "electronics/digital/hdl.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "electronics/digital/latches.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "electronics/digital/memory.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "electronics/digital/number-systems.md",
+  "stub": false,
+  "lines": 129,
+  "abstract": 8,
+  "details": 10,
+  "links": 18,
+  "h2": 9
+ },
+ {
+  "path": "electronics/digital/sequential.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "math/graph-theory/basics.md",
+  "stub": false,
+  "lines": 133,
+  "abstract": 14,
+  "details": 13,
+  "links": 18,
+  "h2": 10
+ },
+ {
+  "path": "math/graph-theory/coloring.md",
+  "stub": false,
+  "lines": 121,
+  "abstract": 8,
+  "details": 13,
+  "links": 12,
+  "h2": 9
+ },
+ {
+  "path": "math/graph-theory/connectivity.md",
+  "stub": false,
+  "lines": 113,
+  "abstract": 10,
+  "details": 12,
+  "links": 13,
+  "h2": 9
+ },
+ {
+  "path": "math/graph-theory/digraph.md",
+  "stub": false,
+  "lines": 121,
+  "abstract": 8,
+  "details": 14,
+  "links": 12,
+  "h2": 9
+ },
+ {
+  "path": "math/graph-theory/euler-hamilton.md",
+  "stub": false,
+  "lines": 133,
+  "abstract": 8,
+  "details": 14,
+  "links": 12,
+  "h2": 9
+ },
+ {
+  "path": "math/graph-theory/graph-matrix.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "math/graph-theory/matching.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "math/graph-theory/network-flow.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "math/graph-theory/planar.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "math/graph-theory/scale-free.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "math/graph-theory/trees.md",
+  "stub": false,
+  "lines": 126,
+  "abstract": 14,
+  "details": 14,
+  "links": 11,
+  "h2": 8
+ },
+ {
+  "path": "math/logic/formal-arithmetic.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "math/logic/incompleteness.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "math/logic/predicate.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "math/logic/preliminaries.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "math/logic/propositional.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "math/math-physics/analytic.md",
+  "stub": false,
+  "lines": 123,
+  "abstract": 8,
+  "details": 8,
+  "links": 11,
+  "h2": 9
+ },
+ {
+  "path": "math/math-physics/complex.md",
+  "stub": false,
+  "lines": 126,
+  "abstract": 9,
+  "details": 7,
+  "links": 10,
+  "h2": 9
+ },
+ {
+  "path": "math/math-physics/conformal.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "math/math-physics/integral-transform.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "math/math-physics/integration.md",
+  "stub": false,
+  "lines": 120,
+  "abstract": 8,
+  "details": 11,
+  "links": 14,
+  "h2": 9
+ },
+ {
+  "path": "math/math-physics/laplace-transform.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "math/math-physics/pde-modeling.md",
+  "stub": false,
+  "lines": 121,
+  "abstract": 8,
+  "details": 7,
+  "links": 11,
+  "h2": 8
+ },
+ {
+  "path": "math/math-physics/residue.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "math/math-physics/separation.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "math/math-physics/series.md",
+  "stub": false,
+  "lines": 120,
+  "abstract": 8,
+  "details": 10,
+  "links": 10,
+  "h2": 8
+ },
+ {
+  "path": "math/math-physics/special-functions.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "math/numerical-analysis/approximation.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "math/numerical-analysis/error-arithmetic.md",
+  "stub": false,
+  "lines": 123,
+  "abstract": 8,
+  "details": 9,
+  "links": 17,
+  "h2": 8
+ },
+ {
+  "path": "math/numerical-analysis/interpolation.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "math/numerical-analysis/linear-systems-direct.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "math/numerical-analysis/nonlinear-equations.md",
+  "stub": false,
+  "lines": 151,
+  "abstract": 7,
+  "details": 11,
+  "links": 13,
+  "h2": 9
+ },
+ {
+  "path": "math/numerical-analysis/numerical-integration.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "math/numerical-analysis/ode.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "math/numerical-linear-algebra/classical-iteration.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "math/numerical-linear-algebra/eigenvalue.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "math/numerical-linear-algebra/gauss-lu.md",
+  "stub": false,
+  "lines": 123,
+  "abstract": 6,
+  "details": 10,
+  "links": 10,
+  "h2": 9
+ },
+ {
+  "path": "math/numerical-linear-algebra/krylov-cg.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "math/numerical-linear-algebra/least-squares.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "math/numerical-linear-algebra/norms.md",
+  "stub": false,
+  "lines": 133,
+  "abstract": 8,
+  "details": 10,
+  "links": 11,
+  "h2": 8
+ },
+ {
+  "path": "math/numerical-linear-algebra/orthogonal-qr.md",
+  "stub": false,
+  "lines": 120,
+  "abstract": 7,
+  "details": 9,
+  "links": 11,
+  "h2": 9
+ },
+ {
+  "path": "math/numerical-linear-algebra/svd.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "math/probability/basics.md",
+  "stub": false,
+  "lines": 120,
+  "abstract": 8,
+  "details": 8,
+  "links": 15,
+  "h2": 8
+ },
+ {
+  "path": "math/probability/brownian.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "math/probability/continuous-markov.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "math/probability/markov-chain.md",
+  "stub": false,
+  "lines": 110,
+  "abstract": 8,
+  "details": 9,
+  "links": 10,
+  "h2": 9
+ },
+ {
+  "path": "math/probability/martingale.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "math/probability/poisson.md",
+  "stub": false,
+  "lines": 120,
+  "abstract": 8,
+  "details": 11,
+  "links": 10,
+  "h2": 9
+ },
+ {
+  "path": "math/probability/stationary.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "physics/quantum/hydrogen.md",
+  "stub": false,
+  "lines": 137,
+  "abstract": 9,
+  "details": 10,
+  "links": 13,
+  "h2": 9
+ },
+ {
+  "path": "physics/quantum/light.md",
+  "stub": false,
+  "lines": 138,
+  "abstract": 8,
+  "details": 10,
+  "links": 8,
+  "h2": 10
+ },
+ {
+  "path": "physics/quantum/many-electron.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "physics/quantum/measurement.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "physics/quantum/origins.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "physics/quantum/quantum-tech.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "physics/quantum/qubit.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "physics/quantum/schrodinger.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "physics/quantum/spin.md",
+  "stub": false,
+  "lines": 108,
+  "abstract": 8,
+  "details": 8,
+  "links": 9,
+  "h2": 9
+ },
+ {
+  "path": "physics/quantum/wave-particle.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "systems/ics/assembly.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "systems/ics/c-programming.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "systems/ics/data-structures.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "systems/ics/io.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "systems/ics/isa-lc3.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "systems/ics/logic-structures.md",
+  "stub": false,
+  "lines": 124,
+  "abstract": 8,
+  "details": 11,
+  "links": 11,
+  "h2": 9
+ },
+ {
+  "path": "systems/ics/pointers.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "systems/ics/representation.md",
+  "stub": false,
+  "lines": 120,
+  "abstract": 8,
+  "details": 11,
+  "links": 9,
+  "h2": 10
+ },
+ {
+  "path": "systems/ics/von-neumann.md",
+  "stub": false,
+  "lines": 90,
+  "abstract": 8,
+  "details": 8,
+  "links": 10,
+  "h2": 9
+ },
+ {
+  "path": "systems/network/application.md",
+  "stub": false,
+  "lines": 135,
+  "abstract": 8,
+  "details": 6,
+  "links": 11,
+  "h2": 10
+ },
+ {
+  "path": "systems/network/layers.md",
+  "stub": false,
+  "lines": 125,
+  "abstract": 9,
+  "details": 9,
+  "links": 17,
+  "h2": 8
+ },
+ {
+  "path": "systems/network/link.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "systems/network/multimedia.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "systems/network/network-layer.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "systems/network/routing.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "systems/network/security.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "systems/network/tcp.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "systems/network/transport.md",
+  "stub": false,
+  "lines": 99,
+  "abstract": 9,
+  "details": 8,
+  "links": 14,
+  "h2": 8
+ },
+ {
+  "path": "systems/network/wireless.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "systems/os/case-studies.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "systems/os/deadlock.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "systems/os/filesystem.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "systems/os/intro.md",
+  "stub": false,
+  "lines": 124,
+  "abstract": 8,
+  "details": 6,
+  "links": 12,
+  "h2": 9
+ },
+ {
+  "path": "systems/os/io-storage.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "systems/os/memory.md",
+  "stub": false,
+  "lines": 121,
+  "abstract": 7,
+  "details": 7,
+  "links": 13,
+  "h2": 9
+ },
+ {
+  "path": "systems/os/process.md",
+  "stub": false,
+  "lines": 125,
+  "abstract": 8,
+  "details": 6,
+  "links": 14,
+  "h2": 10
+ },
+ {
+  "path": "systems/os/protection.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "systems/os/scheduling.md",
+  "stub": false,
+  "lines": 121,
+  "abstract": 8,
+  "details": 8,
+  "links": 10,
+  "h2": 9
+ },
+ {
+  "path": "systems/os/structure.md",
+  "stub": false,
+  "lines": 122,
+  "abstract": 8,
+  "details": 6,
+  "links": 11,
+  "h2": 9
+ },
+ {
+  "path": "systems/os/sync.md",
+  "stub": true,
+  "lines": 0,
+  "abstract": 0,
+  "details": 0,
+  "links": 0,
+  "h2": 0
+ },
+ {
+  "path": "systems/os/virtual-memory.md",
+  "stub": false,
+  "lines": 113,
+  "abstract": 8,
+  "details": 9,
+  "links": 10,
+  "h2": 8
+ }
+]
