@@ -19,14 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-文档正文（docs/ 下的 Markdown）另按 CC BY-SA 4.0 授权：
-https://creativecommons.org/licenses/by-sa/4.0/
-
-注意：本站内容是对下列教材的再组织（重写叙述、补例题、改写证明），
-原始教材的著作权归各自作者与出版方所有，本站不收录原书正文：
-算法导论、图论导引、数值分析、数值线性代数、随机过程、数理逻辑、
-数学物理方法、计算机系统概论、操作系统概念、计算机网络、编译原理（两版）、
-电子技术基础·数字部分、模拟电子技术基础、量子物理（讲义）、优化理论基础（讲义）。
