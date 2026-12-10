@@ -39,11 +39,17 @@
 ??? note "证明"
     **要证**：以 $\boldsymbol{x}_k$ 为条件时，单样本梯度的条件期望恰为全梯度 $\nabla f(\boldsymbol{x}_k)$。
     
-    固定 $\boldsymbol{x}_k=\boldsymbol{x}$ 后 $s_k$ 在 $\{1,\dots,N\}$ 上均匀分布，故条件期望是对 $N$ 个取值求平均：
+    **已知**：定义 1.2 中 $s_k$ 在 $\{1,\dots,N\}$ 上等概率抽取；定义 1.1 中 $f=\frac{1}{N}\sum_{i=1}^{N}f_i$，故 $\nabla f=\frac{1}{N}\sum_{i=1}^{N}\nabla f_i$；$\boldsymbol{x}_k$ 只依赖 $s_0,\dots,s_{k-1}$，与 $s_k$ 独立。
     
-    $$\mathbb{E}\big[\nabla f_{s_k}(\boldsymbol{x})\mid\boldsymbol{x}\big]=\frac{1}{N}\sum_{i=1}^{N}\nabla f_i(\boldsymbol{x})=\nabla f(\boldsymbol{x}).$$
+    **第一步：把条件期望写成 $N$ 项平均。** $\boldsymbol{x}_k$ 固定为 $\boldsymbol{x}$ 后，$s_k$ 的条件分布仍是 $\{1,\dots,N\}$ 上的等概率分布，条件期望就是按概率加权平均；这一步只用到「等概率抽取」，与本页任何光滑性假设无关：
     
-    又 $\boldsymbol{x}_k$ 由 $s_0,\dots,s_{k-1}$ 决定，与 $s_k$ 独立，故上式对 $\boldsymbol{x}_k$ 的每个取值都成立，条件期望逐点等于全梯度。$\square$
+    $$\mathbb{E}\big[\nabla f_{s_k}(\boldsymbol{x})\mid\boldsymbol{x}\big]=\frac{1}{N}\sum_{i=1}^{N}\nabla f_i(\boldsymbol{x}).$$
+    
+    **第二步：把右端认成 $\nabla f(\boldsymbol{x})$。** 右端正是定义 1.1 中 $f$ 的梯度公式本身（$\frac{1}{N}$ 可以提到梯度号外），故逐点有 $\mathbb{E}[\nabla f_{s_k}(\boldsymbol{x})\mid\boldsymbol{x}]=\nabla f(\boldsymbol{x})$。
+    
+    **第三步：把逐点等式升级为随机变量等式。** 条件期望是随机变量，要说明它在 $\boldsymbol{x}_k$ 的每个实现上都等于 $\nabla f(\boldsymbol{x}_k)$；这正是「$\boldsymbol{x}_k$ 与 $s_k$ 独立」的作用：$\boldsymbol{x}_k$ 取什么值都不改变 $s_k$ 的分布，故第二步的等式对每个实现都可用。
+    
+    **结论**：$\mathbb{E}\big[\nabla f_{s_k}(\boldsymbol{x}_k)\mid\boldsymbol{x}_k\big]=\nabla f(\boldsymbol{x}_k)$，即单样本梯度是全梯度的无偏估计。$\square$
     
 ### 1.3 小批量与无放回采样
 
@@ -64,21 +70,31 @@
     $$\mathbb{E}\Big\|\frac{1}{B}\sum_{s\in I}\nabla f_s(\boldsymbol{x})-\nabla f(\boldsymbol{x})\Big\|_2^{2}=\begin{cases}\dfrac{\sigma^{2}}{B}, & \text{有放回},\\\dfrac{\sigma^{2}}{B}\cdot\dfrac{N-B}{N-1}, & \text{无放回}.\end{cases}$$
     
 ??? note "证明"
-    **要证**：有放回时均方误差为 $\sigma^{2}/B$，无放回时多出一个因子 $\frac{N-B}{N-1}$。
+    **要证**：有放回时均方误差为 $\sigma^{2}/B$，无放回时为 $\frac{\sigma^{2}}{B}\cdot\frac{N-B}{N-1}$。
     
-    记 $\boldsymbol{h}_i=\nabla f_i(\boldsymbol{x})-\nabla f(\boldsymbol{x})$，则 $\frac{1}{N}\sum_{i}\boldsymbol{h}_i=\boldsymbol{0}$ 且 $\frac{1}{N}\sum_{i}\|\boldsymbol{h}_i\|_2^{2}=\sigma^{2}$。对任意批 $I$，
+    **已知**：记中心化梯度 $\boldsymbol{h}_i=\nabla f_i(\boldsymbol{x})-\nabla f(\boldsymbol{x})$，则 $\frac{1}{N}\sum_{i}\boldsymbol{h}_i=\boldsymbol{0}$（由命题 1.1 的等概率平均）且 $\frac{1}{N}\sum_{i}\|\boldsymbol{h}_i\|_2^{2}=\sigma^{2}$；有放回时 $B$ 个下标相互独立，无放回时它们相互不重复，但两种方式下单个下标的边缘分布都均匀。
+    
+    **第一步：把误差写成 $B$ 个 $\boldsymbol{h}_s$ 的平均。** 这一步的目的是把确定量 $\nabla f(\boldsymbol{x})$ 从式中消掉，只留下均值为零的 $\boldsymbol{h}_s$，后面的期望才算得动。对任意批 $I$，
+    
+    $$\frac{1}{B}\sum_{s\in I}\nabla f_s(\boldsymbol{x})-\nabla f(\boldsymbol{x})=\frac{1}{B}\sum_{s\in I}\big(\nabla f_s(\boldsymbol{x})-\nabla f(\boldsymbol{x})\big)=\frac{1}{B}\sum_{s\in I}\boldsymbol{h}_s,$$
+    
+    故只需算 $\mathbb{E}\|\frac{1}{B}\sum_{s\in I}\boldsymbol{h}_s\|_2^{2}$。把它的 $B^{2}$ 个内积按 $s=t$ 与 $s\ne t$ 分两组（纯代数）：
     
     $$\mathbb{E}\Big\|\frac{1}{B}\sum_{s\in I}\boldsymbol{h}_s\Big\|_2^{2}=\frac{1}{B^{2}}\Big(\sum_{s\in I}\mathbb{E}\|\boldsymbol{h}_s\|_2^{2}+\sum_{s\ne t\in I}\mathbb{E}\big[\boldsymbol{h}_s^{\top}\boldsymbol{h}_t\big]\Big).$$
     
-    第一项等于 $B\sigma^{2}$。有放回时 $\boldsymbol{h}_s$ 与 $\boldsymbol{h}_t$ 独立，交叉项为 $0$，得 $\sigma^{2}/B$。无放回时有序对 $(s,t)$ 均匀分布，每对的期望为
+    **第二步：算对角项。** 单个下标边缘均匀，故 $\mathbb{E}\|\boldsymbol{h}_s\|_2^{2}=\frac{1}{N}\sum_{i}\|\boldsymbol{h}_i\|_2^{2}=\sigma^{2}$（两种采样方式在这一项上没有区别），$B$ 项合计 $B\sigma^{2}$。
     
-    $$\frac{1}{N(N-1)}\sum_{i\ne j}\boldsymbol{h}_i^{\top}\boldsymbol{h}_j=\frac{1}{N(N-1)}\Big(\Big\|\sum_{i}\boldsymbol{h}_i\Big\|_2^{2}-\sum_{i}\|\boldsymbol{h}_i\|_2^{2}\Big)=-\frac{\sigma^{2}}{N-1},$$
+    **第三步：算交叉项。** 有放回时 $s\ne t$ 的两个下标独立，$\mathbb{E}[\boldsymbol{h}_s^{\top}\boldsymbol{h}_t]$ 由独立性分解成 $\langle\mathbb{E}\boldsymbol{h}_s,\mathbb{E}\boldsymbol{h}_t\rangle=\boldsymbol{0}^{\top}\boldsymbol{0}=0$——这里用的正是中心化 $\frac{1}{N}\sum_i\boldsymbol{h}_i=\boldsymbol{0}$。无放回时有序对 $(s,t)$（$s\ne t$）在全部 $N(N-1)$ 个有序对上均匀，故每对的期望相同；用 $\|\sum_{i}\boldsymbol{h}_i\|_2^{2}=\sum_{i}\|\boldsymbol{h}_i\|_2^{2}+\sum_{i\ne j}\boldsymbol{h}_i^{\top}\boldsymbol{h}_j$ 反解出这个公共值：
     
-    共 $B(B-1)$ 对，代入并整理得
+    $$\frac{1}{N(N-1)}\sum_{i\ne j}\boldsymbol{h}_i^{\top}\boldsymbol{h}_j=\frac{1}{N(N-1)}\Big(\Big\|\sum_{i}\boldsymbol{h}_i\Big\|_2^{2}-\sum_{i}\|\boldsymbol{h}_i\|_2^{2}\Big)=\frac{0-N\sigma^{2}}{N(N-1)}=-\frac{\sigma^{2}}{N-1}.$$
     
-    $$\frac{1}{B^{2}}\Big(B\sigma^{2}-B(B-1)\frac{\sigma^{2}}{N-1}\Big)=\frac{\sigma^{2}}{B}\cdot\frac{N-B}{N-1}.$$
+    这样的有序对有 $B(B-1)$ 个，故交叉项合计 $-B(B-1)\frac{\sigma^{2}}{N-1}$。
     
-    **结论**：因子 $\frac{N-B}{N-1}\le1$ 在 $B\ge2$ 时严格小于 $1$，故同一批量下无放回采样的方差更小，批越大差距越明显。$\square$
+    **第四步：代回并整理。** 把第二步、第三步的结果代回第一步的展开式，并通分：
+    
+    $$\frac{1}{B^{2}}\Big(B\sigma^{2}-B(B-1)\frac{\sigma^{2}}{N-1}\Big)=\frac{\sigma^{2}}{B}\Big(1-\frac{B-1}{N-1}\Big)=\frac{\sigma^{2}}{B}\cdot\frac{N-B}{N-1}.$$
+    
+    **结论**：有放回为 $\frac{\sigma^{2}}{B}$，无放回为 $\frac{\sigma^{2}}{B}\cdot\frac{N-B}{N-1}$；因子 $\frac{N-B}{N-1}\le1$ 在 $B\ge2$ 时严格小于 $1$，故同一批量下无放回采样的方差更小，批越大差距越明显。$\square$
     
 ## 2. 动量方法
 
@@ -101,11 +117,19 @@
 ??? note "推导"
     **目标**：消去速度的递归，把 $\boldsymbol{v}_{k+1}$ 写成 $\nabla f_{s_0},\dots,\nabla f_{s_k}$ 的显式线性组合。
     
-    记 $\boldsymbol{g}_i=\nabla f_{s_i}(\boldsymbol{x}_i)$，由 $\boldsymbol{v}_{k+1}=\mu\boldsymbol{v}_k-\alpha_k\boldsymbol{g}_k$ 逐层代入：
+    **已知**：定义 2.1 的递推 $\boldsymbol{v}_{k+1}=\mu\boldsymbol{v}_k-\alpha_k\boldsymbol{g}_k$（记 $\boldsymbol{g}_i=\nabla f_{s_i}(\boldsymbol{x}_i)$）、$\mu_k\equiv\mu$ 与初值 $\boldsymbol{v}_0=\boldsymbol{0}$。
+    
+    **第一步：逐层代入三层，先看出系数规律。** 把 $\boldsymbol{v}_k$ 用 $\boldsymbol{v}_{k-1}$ 表示再代入，重复三次（这一步只做代入，不做化简）：
     
     $$\boldsymbol{v}_{k+1}=-\alpha_k\boldsymbol{g}_k-\mu\alpha_{k-1}\boldsymbol{g}_{k-1}-\mu^{2}\alpha_{k-2}\boldsymbol{g}_{k-2}-\cdots$$
     
-    第 $i$ 项的系数是 $\mu^{k-i}$，展开到 $i=0$ 时用到 $\boldsymbol{v}_0=\boldsymbol{0}$，累加即得 $\boldsymbol{v}_{k+1}=-\sum_{i=0}^{k}\mu^{k-i}\alpha_i\boldsymbol{g}_i$。
+    第 $j$ 层代进来的项前面累计了 $j$ 个 $\mu$，故 $\boldsymbol{g}_{k-j}$ 的系数是 $\mu^{j}$；换回下标 $i=k-j$，系数就是 $\mu^{k-i}$——这一步只是换指标，不含任何估计。
+    
+    **第二步：用归纳法把规律写成等式。** 三层代入只观察到规律，要对 $k$ 归纳才能断言一般情形。$k=0$ 时 $\boldsymbol{v}_1=\mu\boldsymbol{v}_0-\alpha_0\boldsymbol{g}_0=-\alpha_0\boldsymbol{g}_0=-\sum_{i=0}^{0}\mu^{0-i}\alpha_i\boldsymbol{g}_i$，成立；设 $k$ 时成立，则
+    
+    $$\boldsymbol{v}_{k+1}=\mu\boldsymbol{v}_k-\alpha_k\boldsymbol{g}_k=-\sum_{i=0}^{k-1}\mu^{k-i}\alpha_i\boldsymbol{g}_i-\alpha_k\boldsymbol{g}_k=-\sum_{i=0}^{k}\mu^{k-i}\alpha_i\boldsymbol{g}_i,$$
+    
+    其中第二个等号是把 $\mu$ 乘进求和号（指数由 $k-1-i$ 变成 $k-i$），第三个等号是把 $\boldsymbol{g}_k$ 一项并入求和（此时 $i=k$，系数 $\mu^{0}=1$）。
     
     **结论**：$\boldsymbol{v}_{k+1}=-\sum_{i=0}^{k}\mu^{k-i}\alpha_i\nabla f_{s_i}(\boldsymbol{x}_i)$，权重指数衰减；$\mu=0.9$ 时 $\mu^{10}\approx0.35$，第 $k-10$ 步以前的梯度影响已不足三分之一，等效“记忆长度”约 $\frac{1}{1-\mu}=10$ 步。$\square$
     
@@ -123,11 +147,17 @@ $$\boldsymbol{y}_{k+1}=\boldsymbol{x}_k+\mu_k(\boldsymbol{x}_k-\boldsymbol{x}_{k
 ??? note "推导"
     **目标**：把 Nesterov 格式的两行迭代改写为关于 $\boldsymbol{x}_k$ 与 $\boldsymbol{v}_k$ 的两行迭代，以便与定义 2.1 逐项比较。
     
-    由 $\boldsymbol{y}_{k+1}=\boldsymbol{x}_k+\mu_k(\boldsymbol{x}_k-\boldsymbol{x}_{k-1})=\boldsymbol{x}_k+\mu_k\boldsymbol{v}_k$，第二行给出
+    **已知**：Nesterov 随机格式 $\boldsymbol{y}_{k+1}=\boldsymbol{x}_k+\mu_k(\boldsymbol{x}_k-\boldsymbol{x}_{k-1})$、$\boldsymbol{x}_{k+1}=\boldsymbol{y}_{k+1}-\alpha_k\nabla f_{s_k}(\boldsymbol{y}_{k+1})$；以及 $\boldsymbol{v}_k$ 按 $\boldsymbol{v}_k=\boldsymbol{x}_k-\boldsymbol{x}_{k-1}$ 定义。
     
-    $$\boldsymbol{x}_{k+1}=\boldsymbol{x}_k+\mu_k\boldsymbol{v}_k-\alpha_k\nabla f_{s_k}(\boldsymbol{x}_k+\mu_k\boldsymbol{v}_k),$$
+    **第一步：用 $\boldsymbol{v}_k$ 重写第一行。** 第一行里的 $\boldsymbol{x}_k-\boldsymbol{x}_{k-1}$ 恰是 $\boldsymbol{v}_k$ 的定义，直接换记号得 $\boldsymbol{y}_{k+1}=\boldsymbol{x}_k+\mu_k\boldsymbol{v}_k$；这一步不需要任何假设，只是把未知量从 $\boldsymbol{x}_{k-1}$ 换成 $\boldsymbol{v}_k$。
     
-    两边减去 $\boldsymbol{x}_k$ 即得 $\boldsymbol{v}_{k+1}=\boldsymbol{x}_{k+1}-\boldsymbol{x}_k=\mu_k\boldsymbol{v}_k-\alpha_k\nabla f_{s_k}(\boldsymbol{x}_k+\mu_k\boldsymbol{v}_k)$。
+    **第二步：把 $\boldsymbol{y}_{k+1}$ 代入第二行。** 代换后得到关于 $\boldsymbol{x}_k,\boldsymbol{v}_k$ 的显式表达式：
+    
+    $$\boldsymbol{x}_{k+1}=\boldsymbol{x}_k+\mu_k\boldsymbol{v}_k-\alpha_k\nabla f_{s_k}(\boldsymbol{x}_k+\mu_k\boldsymbol{v}_k).$$
+    
+    **第三步：两边减去 $\boldsymbol{x}_k$，读出 $\boldsymbol{v}_{k+1}$。** 按定义，$k+1$ 处的速度是 $\boldsymbol{v}_{k+1}=\boldsymbol{x}_{k+1}-\boldsymbol{x}_k$，故上式左端减去 $\boldsymbol{x}_k$ 就得到 $\boldsymbol{v}_{k+1}$：
+    
+    $$\boldsymbol{v}_{k+1}=\boldsymbol{x}_{k+1}-\boldsymbol{x}_k=\mu_k\boldsymbol{v}_k-\alpha_k\nabla f_{s_k}(\boldsymbol{x}_k+\mu_k\boldsymbol{v}_k).$$
     
     **结论**：$\boldsymbol{v}_{k+1}=\mu_k\boldsymbol{v}_k-\alpha_k\nabla f_{s_k}(\boldsymbol{x}_k+\mu_k\boldsymbol{v}_k)$、$\boldsymbol{x}_{k+1}=\boldsymbol{x}_k+\boldsymbol{v}_{k+1}$。与定义 2.1 相比，两者只在求梯度的位置上不同：动量法在 $\boldsymbol{x}_k$ 处求，Nesterov 在“先加动量”后的点 $\boldsymbol{x}_k+\mu_k\boldsymbol{v}_k$ 处求，相当于对标准动量做了一步校正。$\square$
     
@@ -155,23 +185,25 @@ $$\boldsymbol{y}_{k+1}=\boldsymbol{x}_k+\mu_k(\boldsymbol{x}_k-\boldsymbol{x}_{k
 ??? note "证明"
     **要证**：在 $\eta_t=\frac{\theta}{t+1}$、$\theta>\frac{1}{2\mu}$ 时，对一切 $t\ge0$ 有 $\mathbb{E}\|\boldsymbol{x}_t-\boldsymbol{x}^{*}\|_2^{2}\le\frac{c_\theta}{t+1}$。
     
-    记 $\boldsymbol{x}^{*}$ 为唯一最小值点，故 $\nabla F(\boldsymbol{x}^{*})=\boldsymbol{0}$。把更新式代入并展开平方，得
+    **已知**：$F$ 是 $\mu$-强凸的，$\boldsymbol{x}^{*}$ 为唯一最小值点，故 $\nabla F(\boldsymbol{x}^{*})=\boldsymbol{0}$；更新式 $\boldsymbol{x}_{t+1}=\boldsymbol{x}_t-\eta_t\boldsymbol{g}_t$；无偏性 $\mathbb{E}[\boldsymbol{g}_t\mid\boldsymbol{x}_t]=\nabla F(\boldsymbol{x}_t)$ 与方差界 $\mathbb{E}\|\boldsymbol{g}_t\|_2^{2}\le\sigma_g^{2}$ 都来自假设 3.1（后者取 $c_g=0$），其中无偏性之所以可以「以 $\boldsymbol{x}_t$ 为条件」，是因为 $\boldsymbol{x}_t$ 只依赖 $\xi_0,\dots,\xi_{t-1}$；记 $D_t=\mathbb{E}\|\boldsymbol{x}_t-\boldsymbol{x}^{*}\|_2^{2}$，$c_\theta=\max\big\{\frac{2\theta^{2}\sigma_g^{2}}{2\mu\theta-1},\ \|\boldsymbol{x}_0-\boldsymbol{x}^{*}\|_2^{2}\big\}$。
+    
+    **第一步：展开平方，得到单步递推。** 这一步把相邻两步的距离平方联系起来；没有它，后面的归纳无从下手。由 $\boldsymbol{x}_{t+1}-\boldsymbol{x}^{*}=(\boldsymbol{x}_t-\boldsymbol{x}^{*})-\eta_t\boldsymbol{g}_t$ 展开：
     
     $$\|\boldsymbol{x}_{t+1}-\boldsymbol{x}^{*}\|_2^{2}=\|\boldsymbol{x}_t-\boldsymbol{x}^{*}\|_2^{2}-2\eta_t(\boldsymbol{x}_t-\boldsymbol{x}^{*})^{\top}\boldsymbol{g}_t+\eta_t^{2}\|\boldsymbol{g}_t\|_2^{2}.$$
     
-    $\boldsymbol{x}_t$ 只依赖 $\xi_0,\dots,\xi_{t-1}$，与 $\xi_t$ 独立，由双期望定理 $\mathbb{E}[(\boldsymbol{x}_t-\boldsymbol{x}^{*})^{\top}\boldsymbol{g}_t]=\mathbb{E}[(\boldsymbol{x}_t-\boldsymbol{x}^{*})^{\top}\nabla F(\boldsymbol{x}_t)]$；再由 $\mu$-强凸性 $(\boldsymbol{x}_t-\boldsymbol{x}^{*})^{\top}\nabla F(\boldsymbol{x}_t)\ge\mu\|\boldsymbol{x}_t-\boldsymbol{x}^{*}\|_2^{2}$ 与 $\mathbb{E}\|\boldsymbol{g}_t\|_2^{2}\le\sigma_g^{2}$，取期望得递推
+    **第二步：逐项取期望，代入无偏性与强凸性。** 交叉项不能直接换成全梯度，需用双期望定理：先对 $\xi_t$ 取条件期望，此时 $\boldsymbol{x}_t-\boldsymbol{x}^{*}$ 可当作常数提出，得 $\mathbb{E}[(\boldsymbol{x}_t-\boldsymbol{x}^{*})^{\top}\boldsymbol{g}_t]=\mathbb{E}[(\boldsymbol{x}_t-\boldsymbol{x}^{*})^{\top}\nabla F(\boldsymbol{x}_t)]$；再用 $\mu$-强凸性 $(\boldsymbol{x}_t-\boldsymbol{x}^{*})^{\top}\nabla F(\boldsymbol{x}_t)\ge\mu\|\boldsymbol{x}_t-\boldsymbol{x}^{*}\|_2^{2}$ 与 $\mathbb{E}\|\boldsymbol{g}_t\|_2^{2}\le\sigma_g^{2}$，得到
     
-    $$\mathbb{E}\|\boldsymbol{x}_{t+1}-\boldsymbol{x}^{*}\|_2^{2}\le(1-2\mu\eta_t)\,\mathbb{E}\|\boldsymbol{x}_t-\boldsymbol{x}^{*}\|_2^{2}+\eta_t^{2}\sigma_g^{2}.$$
+    $$D_{t+1}\le(1-2\mu\eta_t)D_t+\eta_t^{2}\sigma_g^{2}.$$
     
-    下面归纳。$t=0$ 时由 $c_\theta$ 的定义直接成立；设 $t$ 时成立，代入 $\eta_t=\frac{\theta}{t+1}$ 得
+    **第三步：对 $t$ 归纳，把递推积成 $O(1/t)$。** 归纳的实质是把因子 $1-2\mu\eta_t$ 乘到假设 $D_t\le\frac{c_\theta}{t+1}$ 上。$t=0$ 时由 $c_\theta$ 的定义 $D_0\le c_\theta$，成立；设 $t$ 时成立，代入 $\eta_t=\frac{\theta}{t+1}$ 并通分：
     
-    $$\mathbb{E}\|\boldsymbol{x}_{t+1}-\boldsymbol{x}^{*}\|_2^{2}\le\frac{(t+1-2\mu\theta)c_\theta+\theta^{2}\sigma_g^{2}}{(t+1)^{2}},$$
+    $$D_{t+1}\le\frac{(t+1-2\mu\theta)c_\theta+\theta^{2}\sigma_g^{2}}{(t+1)^{2}}.$$
     
-    要它不超过 $\frac{c_\theta}{t+2}$，等价于（两边乘以 $(t+1)^{2}(t+2)$）
+    **第四步：验证归纳所需的代数不等式。** 要上式不超过 $\frac{c_\theta}{t+2}$，等价于两边乘以正数 $(t+1)^{2}(t+2)$、再把含 $c_\theta$ 的项全部移到右边：
     
-    $$(t+2)\theta^{2}\sigma_g^{2}\le c_\theta\big[2\mu\theta(t+2)-(t+1)\big].$$
+    $$(t+2)\theta^{2}\sigma_g^{2}\le c_\theta\big[(t+1)^{2}-(t+2)(t+1-2\mu\theta)\big]=c_\theta\big[2\mu\theta(t+2)-(t+1)\big],$$
     
-    由 $\theta>\frac{1}{2\mu}$ 得 $2\mu\theta-1>0$，故右端括号不小于 $(t+2)(2\mu\theta-1)$；又 $c_\theta\ge\frac{2\theta^{2}\sigma_g^{2}}{2\mu\theta-1}$，故右端不小于 $(t+2)\cdot2\theta^{2}\sigma_g^{2}>(t+2)\theta^{2}\sigma_g^{2}$，不等式成立，归纳完成。
+    最后一步用了 $(t+1)^{2}-(t+2)(t+1)=-(t+1)$ 与 $(t+2)\cdot2\mu\theta=2\mu\theta(t+2)$。现在验证右端确实不小于左端：由 $\theta>\frac{1}{2\mu}$ 得 $2\mu\theta-1>0$，故括号 $2\mu\theta(t+2)-(t+1)$ 比 $(t+2)(2\mu\theta-1)$ 大 $1$，从而为正；又 $c_\theta\ge\frac{2\theta^{2}\sigma_g^{2}}{2\mu\theta-1}$，故右端不小于 $(t+2)\cdot2\theta^{2}\sigma_g^{2}>(t+2)\theta^{2}\sigma_g^{2}$，不等式成立，归纳完成。
     
     **结论**：$\mathbb{E}\|\boldsymbol{x}_t-\boldsymbol{x}^{*}\|_2^{2}\le\frac{c_\theta}{t+1}$，即步长取 $O(1/t)$ 时，$\boldsymbol{x}_t$ 到最优解的距离平方为 $O(1/t)$。$\square$
     
@@ -183,21 +215,27 @@ $$\boldsymbol{y}_{k+1}=\boldsymbol{x}_k+\mu_k(\boldsymbol{x}_k-\boldsymbol{x}_{k
     $$\mathbb{E}\big[F(\bar{\boldsymbol{x}}_t)-F(\boldsymbol{x}^{*})\big]\le\frac{\frac{1}{2}\mathbb{E}\|\boldsymbol{x}_0-\boldsymbol{x}^{*}\|_2^{2}+\frac{1}{2}\sigma_g^{2}\sum_{k=0}^{t}\eta_k^{2}}{\sum_{k=0}^{t}\eta_k}.$$
     
 ??? note "证明"
-    **要证**：加权平均点的次优间隙被“初值项加噪声项”除以 $\sum_{k=0}^{t}\eta_k$ 所控制，即上式成立。
+    **要证**：加权平均点的次优间隙被「初值项加噪声项」除以 $\sum_{k=0}^{t}\eta_k$ 所控制，即命题中的不等式成立。
     
-    由 $F$ 的凸性与 $\nabla F(\boldsymbol{x}^{*})=\boldsymbol{0}$，对每个 $k$ 有 $F(\boldsymbol{x}_k)-F(\boldsymbol{x}^{*})\le(\boldsymbol{x}_k-\boldsymbol{x}^{*})^{\top}\nabla F(\boldsymbol{x}_k)$；又由更新式平方展开得到恒等式
+    **已知**：$F$ 凸（不可微时 $\nabla F$ 为次梯度）且 $\boldsymbol{0}\in\partial F(\boldsymbol{x}^{*})$，故 $F(y)\ge F(\boldsymbol{x}^{*})+\langle\nabla F(\boldsymbol{x}^{*}),y-\boldsymbol{x}^{*}\rangle$；更新式 $\boldsymbol{x}_{k+1}=\boldsymbol{x}_k-\eta_k\boldsymbol{g}_k$；无偏性 $\mathbb{E}[\boldsymbol{g}_k\mid\boldsymbol{x}_k]=\nabla F(\boldsymbol{x}_k)$ 与方差界 $\mathbb{E}\|\boldsymbol{g}_k\|_2^{2}\le\sigma_g^{2}$ 由命题陈述给出；$\bar{\boldsymbol{x}}_t=\sum_k\eta_k\boldsymbol{x}_k/\sum_k\eta_k$ 是权重 $v_k=\eta_k/\sum_j\eta_j$ 的凸组合。
     
-    $$2\eta_k(\boldsymbol{x}_k-\boldsymbol{x}^{*})^{\top}\boldsymbol{g}_k=\|\boldsymbol{x}_k-\boldsymbol{x}^{*}\|_2^{2}-\|\boldsymbol{x}_{k+1}-\boldsymbol{x}^{*}\|_2^{2}+\eta_k^{2}\|\boldsymbol{g}_k\|_2^{2}.$$
+    **第一步：用凸性把函数值换成一次内积。** 这一步把待估的 $F(\boldsymbol{x}_k)-F(\boldsymbol{x}^{*})$ 线性化；只有线性化之后，才能用第二步的范数恒等式去对接。由 $F$ 在 $\boldsymbol{x}^{*}$ 处的一阶下界（凸性）与 $\boldsymbol{x}^{*}$ 的最优性 $\nabla F(\boldsymbol{x}^{*})=\boldsymbol{0}$，对每个 $k$ 有
     
-    两式合并，取期望并用无偏性与 $\mathbb{E}\|\boldsymbol{g}_k\|_2^{2}\le\sigma_g^{2}$，得
+    $$F(\boldsymbol{x}_k)-F(\boldsymbol{x}^{*})\le\langle\nabla F(\boldsymbol{x}_k),\boldsymbol{x}_k-\boldsymbol{x}^{*}\rangle.$$
+    
+    **第二步：由更新式解出范数恒等式。** 这一步把交叉项 $\langle\boldsymbol{g}_k,\boldsymbol{x}_k-\boldsymbol{x}^{*}\rangle$ 表示成两段范数之差，是后面望远镜求和的伏笔。把 $\boldsymbol{x}_{k+1}=\boldsymbol{x}_k-\eta_k\boldsymbol{g}_k$ 代入 $\|\boldsymbol{x}_{k+1}-\boldsymbol{x}^{*}\|_2^{2}$、展开平方后移项：
+    
+    $$2\eta_k\langle\boldsymbol{x}_k-\boldsymbol{x}^{*},\boldsymbol{g}_k\rangle=\|\boldsymbol{x}_k-\boldsymbol{x}^{*}\|_2^{2}-\|\boldsymbol{x}_{k+1}-\boldsymbol{x}^{*}\|_2^{2}+\eta_k^{2}\|\boldsymbol{g}_k\|_2^{2}.$$
+    
+    **第三步：取期望并把 $\boldsymbol{g}_k$ 换成 $\nabla F(\boldsymbol{x}_k)$。** 第一步右端的内积与第二步左端只差一次无偏性代换：由双期望定理 $\mathbb{E}\langle\boldsymbol{x}_k-\boldsymbol{x}^{*},\boldsymbol{g}_k\rangle=\mathbb{E}\langle\boldsymbol{x}_k-\boldsymbol{x}^{*},\nabla F(\boldsymbol{x}_k)\rangle$，故两式可以合并；再用 $\mathbb{E}\|\boldsymbol{g}_k\|_2^{2}\le\sigma_g^{2}$：
     
     $$2\eta_k\mathbb{E}\big[F(\boldsymbol{x}_k)-F(\boldsymbol{x}^{*})\big]\le\mathbb{E}\|\boldsymbol{x}_k-\boldsymbol{x}^{*}\|_2^{2}-\mathbb{E}\|\boldsymbol{x}_{k+1}-\boldsymbol{x}^{*}\|_2^{2}+\eta_k^{2}\sigma_g^{2}.$$
     
-    对 $k=0,\dots,t$ 求和，右端的范数项望远镜式抵消，只剩首项与末项，末项被丢弃：
+    **第四步：对 $k$ 求和，望远镜式抵消。** 这一步消掉全部中间项。把上式从 $k=0$ 加到 $k=t$：每个 $\mathbb{E}\|\boldsymbol{x}_{k}-\boldsymbol{x}^{*}\|^2$（$1\le k\le t$）既是第 $k$ 步的被减数、又是第 $k-1$ 步的减数，恰好抵消，只剩 $k=0$ 的被减数与 $k=t+1$ 的减数；后者 $\le0$，直接丢弃：
     
     $$\sum_{k=0}^{t}2\eta_k\mathbb{E}\big[F(\boldsymbol{x}_k)-F(\boldsymbol{x}^{*})\big]\le\mathbb{E}\|\boldsymbol{x}_0-\boldsymbol{x}^{*}\|_2^{2}+\sigma_g^{2}\sum_{k=0}^{t}\eta_k^{2}.$$
     
-    令 $v_k=\frac{\eta_k}{\sum_{j=0}^{t}\eta_j}$，则 $v_k\ge0$ 且 $\sum_k v_k=1$，由凸性 $F(\bar{\boldsymbol{x}}_t)\le\sum_k v_kF(\boldsymbol{x}_k)$，把上式两边除以 $2\sum_k\eta_k$ 即得所证不等式。
+    **第五步：用权重 $v_k$ 把左端换成 $F(\bar{\boldsymbol{x}}_t)$。** $v_k=\frac{\eta_k}{\sum_j\eta_j}$ 满足 $v_k\ge0$、$\sum_k v_k=1$，由凸性 $F(\bar{\boldsymbol{x}}_t)=F\big(\sum_k v_k\boldsymbol{x}_k\big)\le\sum_k v_kF(\boldsymbol{x}_k)$，故左端 $=2\big(\sum_k\eta_k\big)\sum_k v_k\mathbb{E}[F(\boldsymbol{x}_k)-F(\boldsymbol{x}^{*})]\ge2\big(\sum_k\eta_k\big)\mathbb{E}[F(\bar{\boldsymbol{x}}_t)-F(\boldsymbol{x}^{*})]$；因为 $\eta_k>0$，因子 $2\sum_k\eta_k$ 为正，两边除以它就得到命题中的不等式。
     
     **结论**：$\mathbb{E}[F(\bar{\boldsymbol{x}}_t)-F(\boldsymbol{x}^{*})]\le\frac{\mathbb{E}\|\boldsymbol{x}_0-\boldsymbol{x}^{*}\|_2^{2}+\sigma_g^{2}\sum_k\eta_k^{2}}{2\sum_k\eta_k}$；取 $\eta_k\approx\frac{1}{\sqrt{k}}$ 时 $\sum_k\eta_k\approx2\sqrt{t}$、$\sum_k\eta_k^{2}\approx\ln t$，右端为 $O\big(\frac{\ln t}{\sqrt{t}}\big)$。$\square$
     
@@ -226,42 +264,52 @@ $$\boldsymbol{y}_{k+1}=\boldsymbol{x}_k+\mu_k(\boldsymbol{x}_k-\boldsymbol{x}_{k
     设某个分量上的梯度恒为 $g\ne0$（其他分量不影响它），$\varepsilon=0$，$\boldsymbol{G}_0=\boldsymbol{0}$。则 $K$ 步迭代后该分量的累计位移为 $-\alpha\operatorname{sgn}(g)\sum_{i=1}^{K}\frac{1}{\sqrt{i}}$，其绝对值不超过 $2\alpha\sqrt{K}$，且与 $|g|$ 无关。
     
 ??? note "推导"
-    **目标**：算出 AdaGrad 在常数梯度方向上 $K$ 步的累计位移，并给出它的阶。
+    **目标**：算出 AdaGrad 在常数梯度方向上 $K$ 步的累计位移，并给出它与 $|g|$ 无关的阶。
     
-    第 $i$ 步时该分量的 $\boldsymbol{G}_i$ 等于 $ig^{2}$，故 $\sqrt{G_i}=|g|\sqrt{i}$，该步的位移为 $-\frac{\alpha g}{|g|\sqrt{i}}=-\frac{\alpha\operatorname{sgn}(g)}{\sqrt{i}}$；累加得 $K$ 步的累计位移
+    **已知**：定义 4.1 的累积量 $\boldsymbol{G}_k=\sum_{i=1}^{k}\boldsymbol{g}_i\odot\boldsymbol{g}_i$ 与更新 $\boldsymbol{x}_{k+1}=\boldsymbol{x}_k-\frac{\alpha}{\sqrt{\boldsymbol{G}_k}}\odot\boldsymbol{g}_k$；取 $\varepsilon=0$、$\boldsymbol{G}_0=\boldsymbol{0}$，所考察的分量上 $g_i\equiv g\ne0$，其余分量与该分量逐元运算互不影响。
     
-    $$-\alpha\operatorname{sgn}(g)\sum_{i=1}^{K}\frac{1}{\sqrt{i}}.$$
+    **第一步：算出第 $i$ 步的累积量与分母。** 逐元运算正是 AdaGrad 能「只看自己分量」的原因，所以这一步只对一个坐标做算术：常数梯度使 $\boldsymbol{G}$ 在该分量上是 $i$ 个 $g^{2}$ 之和，即 $G_i=ig^{2}$，故 $\sqrt{G_i}=|g|\sqrt{i}$。
     
-    又 $\sum_{i=1}^{K}\frac{1}{\sqrt{i}}\le1+\int_1^{K}x^{-1/2}\,dx=2\sqrt{K}-1<2\sqrt{K}$，故累计位移的绝对值不超过 $2\alpha\sqrt{K}$。
+    **第二步：把一步的位移化成与 $|g|$ 无关的形式。** 这一步要说清「梯度大小被约掉」不是近似而是代数相消：
     
-    **结论**：该分量的累计位移为 $-\alpha\operatorname{sgn}(g)\sum_{i=1}^{K}\frac{1}{\sqrt{i}}$，量级为 $O(\sqrt{K})$，且与 $|g|$ 无关；固定步长 SGD 在同一方向上要走 $O(K)$，而 AdaGrad 的步长按 $1/\sqrt{k}$ 自动收缩。$\square$
+    $$-\frac{\alpha g}{\sqrt{G_i}}=-\frac{\alpha g}{|g|\sqrt{i}}=-\frac{\alpha\operatorname{sgn}(g)}{\sqrt{i}}.$$
+    
+    **第三步：累加 $K$ 步并用矩形估计定阶。** 求和得累计位移 $-\alpha\operatorname{sgn}(g)\sum_{i=1}^{K}\frac{1}{\sqrt{i}}$；再由 $i^{-1/2}$ 单调递减（在 $[i-1,i]$ 上 $f(x)\ge f(i)$，故 $f(i)\le\int_{i-1}^{i}f(x)dx$）：$\sum_{i=1}^{K}\frac{1}{\sqrt{i}}\le1+\int_1^{K}x^{-1/2}\,dx=2\sqrt{K}-1<2\sqrt{K}$，故累计位移的绝对值不超过 $2\alpha\sqrt{K}$。
+    
+    **结论**：该分量的累计位移为 $-\alpha\operatorname{sgn}(g)\sum_{i=1}^{K}\frac{1}{\sqrt{i}}$，量级为 $O(\sqrt{K})$ 且与 $|g|$ 无关；固定步长 SGD 走同样的步数位移是 $O(K)$，而 AdaGrad 的步长按 $1/\sqrt{k}$ 自动收缩。$\square$
     
 AdaGrad 的优点是适合梯度稀疏的情形：很少更新的分量 $G$ 小，步长保持较大。缺点是 $G_k$ 单调不减，步长单调递减，深度网络训练初期就会把步长压得过小，使训练过早停滞。
 
 !!! abstract "定义 4.2（RMSProp 与 Adam）"
     设衰减率 $\rho\in(0,1)$。RMSProp 用指数滑动平均代替累加，并取均方根的倒数作逐分量步长修正：
     
-    $$\boldsymbol{M}_{k+1}=\rho\boldsymbol{M}_k+(1-\rho)\boldsymbol{g}_{k+1}\odot\boldsymbol{g}_{k+1},\qquad \boldsymbol{x}_{k+1}=\boldsymbol{x}_k-\frac{\alpha}{\sqrt{\boldsymbol{M}_k+\varepsilon\mathbf{1}_n}}\odot\boldsymbol{g}_k,$$
+    $\boldsymbol{M}_k=\rho\boldsymbol{M}_{k-1}+(1-\rho)\boldsymbol{g}_k\odot\boldsymbol{g}_k,\qquad \boldsymbol{x}_{k+1}=\boldsymbol{x}_k-\frac{\alpha}{\sqrt{\boldsymbol{M}_k+\varepsilon\mathbf{1}_n}}\odot\boldsymbol{g}_k,$
     
-    常取 $\rho=0.9$、$\alpha=10^{-3}$。Adam 同时维护一阶矩与二阶矩，并在更新前做偏差修正：
+    两个矩均从零初值启动：$\boldsymbol{S}_0=\boldsymbol{M}_0=\boldsymbol{0}$；常取 $\rho=0.9$、$\alpha=10^{-3}$。Adam 同时维护一阶矩与二阶矩，并在更新前做偏差修正：
     
     $$\boldsymbol{S}_k=\rho_1\boldsymbol{S}_{k-1}+(1-\rho_1)\boldsymbol{g}_k,\qquad \boldsymbol{M}_k=\rho_2\boldsymbol{M}_{k-1}+(1-\rho_2)\boldsymbol{g}_k\odot\boldsymbol{g}_k,$$
     
     $$\hat{\boldsymbol{S}}_k=\frac{\boldsymbol{S}_k}{1-\rho_1^{k}},\qquad \hat{\boldsymbol{M}}_k=\frac{\boldsymbol{M}_k}{1-\rho_2^{k}},\qquad \boldsymbol{x}_{k+1}=\boldsymbol{x}_k-\frac{\alpha}{\sqrt{\hat{\boldsymbol{M}}_k+\varepsilon\mathbf{1}_n}}\odot\hat{\boldsymbol{S}}_k.$$
     
 !!! abstract "命题 4.2（Adam 偏差修正的作用）"
-    设 $\boldsymbol{S}_0=\boldsymbol{0}$ 且 $\boldsymbol{g}_i\equiv\boldsymbol{g}$，则 $\boldsymbol{S}_k=(1-\rho_1^{k})\boldsymbol{g}$，从而 $\hat{\boldsymbol{S}}_k=\boldsymbol{g}$。不做修正时第 $k$ 步的一阶矩只有真值的 $(1-\rho_1^{k})$ 倍，$\rho_1=0.9$ 时首步仅为 $0.1\boldsymbol{g}$。
+    设 $\boldsymbol{S}_0=\boldsymbol{0}$（相应地 $\boldsymbol{M}_0=\boldsymbol{0}$）且 $\boldsymbol{g}_i\equiv\boldsymbol{g}$，则 $\boldsymbol{S}_k=(1-\rho_1^{k})\boldsymbol{g}$，从而 $\hat{\boldsymbol{S}}_k=\boldsymbol{g}$。不做修正时第 $k$ 步的一阶矩只有真值的 $(1-\rho_1^{k})$ 倍，$\rho_1=0.9$ 时首步仅为 $0.1\boldsymbol{g}$。
     
 ??? note "推导"
     **目标**：验证 $\boldsymbol{S}_k=(1-\rho_1^{k})\boldsymbol{g}$，并说明不修正时首步的偏差有多大。
     
-    对 $k$ 归纳。$k=0$ 时 $\boldsymbol{S}_0=\boldsymbol{0}$；设 $\boldsymbol{S}_{k-1}=(1-\rho_1^{k-1})\boldsymbol{g}$，则
+    **已知**：定义 4.2 的一阶矩递推 $\boldsymbol{S}_k=\rho_1\boldsymbol{S}_{k-1}+(1-\rho_1)\boldsymbol{g}_k$ 与修正 $\hat{\boldsymbol{S}}_k=\boldsymbol{S}_k/(1-\rho_1^{k})$、二阶矩递推 $\boldsymbol{M}_k=\rho_2\boldsymbol{M}_{k-1}+(1-\rho_2)\boldsymbol{g}_k\odot\boldsymbol{g}_k$ 与 $\hat{\boldsymbol{M}}_k=\boldsymbol{M}_k/(1-\rho_2^{k})$；$\rho_1,\rho_2\in(0,1)$；$\boldsymbol{g}_i\equiv\boldsymbol{g}$，且命题给出 $\boldsymbol{S}_0=\boldsymbol{0}$（二阶矩同取 $\boldsymbol{M}_0=\boldsymbol{0}$）。
     
-    $$\boldsymbol{S}_k=\rho_1(1-\rho_1^{k-1})\boldsymbol{g}+(1-\rho_1)\boldsymbol{g}=(1-\rho_1^{k})\boldsymbol{g}.$$
+    **第一步：归纳证明 $\boldsymbol{S}_k=(1-\rho_1^{k})\boldsymbol{g}$。** $k=0$ 时 $\boldsymbol{S}_0=\boldsymbol{0}=(1-\rho_1^{0})\boldsymbol{g}$；设 $\boldsymbol{S}_{k-1}=(1-\rho_1^{k-1})\boldsymbol{g}$，代入递推并把 $\boldsymbol{g}$ 提到括号外：
     
-    除以 $1-\rho_1^{k}$ 得 $\hat{\boldsymbol{S}}_k=\boldsymbol{g}$；同理 $\hat{\boldsymbol{M}}_k=\boldsymbol{g}\odot\boldsymbol{g}$，故首步更新为 $\boldsymbol{x}_1=\boldsymbol{x}_0-\alpha\operatorname{sgn}(\boldsymbol{g})$，与普通 SGD 的步长尺度一致。不修正时首步用的是 $0.1\boldsymbol{g}$，偏小一个数量级。
+    $$\boldsymbol{S}_k=\rho_1(1-\rho_1^{k-1})\boldsymbol{g}+(1-\rho_1)\boldsymbol{g}=\big(\rho_1-\rho_1^{k}+1-\rho_1\big)\boldsymbol{g}=(1-\rho_1^{k})\boldsymbol{g}.$$
     
-    **结论**：$\hat{\boldsymbol{S}}_k=\boldsymbol{g}$、$\hat{\boldsymbol{M}}_k=\boldsymbol{g}\odot\boldsymbol{g}$，偏差修正让常数梯度下的首步更新回到 $\alpha$ 的量级，不再依赖 $\rho_1,\rho_2$。$\square$
+    **第二步：除以修正因子。** $\rho_1\in(0,1)$ 保证 $1-\rho_1^{k}>0$，故可除：$\hat{\boldsymbol{S}}_k=\frac{(1-\rho_1^{k})\boldsymbol{g}}{1-\rho_1^{k}}=\boldsymbol{g}$，与 $k$ 无关。
+    
+    **第三步：同一套计算照搬到二阶矩。** 二阶矩的递推与一阶矩同形，只是把 $\boldsymbol{g}$ 换成 $\boldsymbol{g}\odot\boldsymbol{g}$、把 $\rho_1$ 换成 $\rho_2$，故第一步与第二步的结论逐字迁移：$\boldsymbol{M}_k=(1-\rho_2^{k})\boldsymbol{g}\odot\boldsymbol{g}$、$\hat{\boldsymbol{M}}_k=\boldsymbol{g}\odot\boldsymbol{g}$。
+    
+    **第四步：读出首步更新与「不修正」的偏差。** 首步 $k=1$ 时 $\hat{\boldsymbol{S}}_1=\boldsymbol{g}$、$\hat{\boldsymbol{M}}_1=\boldsymbol{g}\odot\boldsymbol{g}$，逐元比值为 $\frac{g_j}{\sqrt{g_j^{2}}}=\operatorname{sgn}(g_j)$，故 $\boldsymbol{x}_1=\boldsymbol{x}_0-\alpha\operatorname{sgn}(\boldsymbol{g})$，与普通 SGD 的步长尺度一致。不修正时首步用的是 $(1-\rho_1)\boldsymbol{g}=0.1\boldsymbol{g}$（$\rho_1=0.9$），偏小一个数量级。
+    
+    **结论**：$\hat{\boldsymbol{S}}_k=\boldsymbol{g}$、$\hat{\boldsymbol{M}}_k=\boldsymbol{g}\odot\boldsymbol{g}$，偏差修正让常数梯度下的首步更新回到 $\alpha$ 的量级，不再受 $\rho_1,\rho_2$ 压低。$\square$
     
 Adam 对某些凸问题并不收敛，AMSGrad 通过让二阶矩的估计单调不减补上了收敛保证；实际训练中 Adam 仍是最常用的默认优化器，AdaFactor 则用低秩分解压缩 $\boldsymbol{M}_k$ 的内存。
 
@@ -281,9 +329,15 @@ Adam 对某些凸问题并不收敛，AMSGrad 通过让二阶矩的估计单调�
 ??? note "推导"
     **目标**：证明小批量平均梯度的均方误差随批大小 $B$ 按 $1/B$ 衰减。
     
-    有放回采样使 $B$ 个样本独立同分布，且 $\mathbb{E}\bar{\boldsymbol{g}}_B=\nabla f(\boldsymbol{x})$，故
+    **已知**：$B$ 个下标 $s\in I$ 有放回地独立抽取，都服从 $\{1,\dots,N\}$ 上的均匀分布；记 $\boldsymbol{h}_s=\nabla f_s(\boldsymbol{x})-\nabla f(\boldsymbol{x})$，由命题 1.1 得 $\mathbb{E}\boldsymbol{h}_s=\boldsymbol{0}$，且 $\mathbb{E}\|\boldsymbol{h}_s\|_2^{2}=\frac{1}{N}\sum_{i}\|\nabla f_i(\boldsymbol{x})-\nabla f(\boldsymbol{x})\|_2^{2}=\sigma^{2}$。
     
-    $$\mathbb{E}\|\bar{\boldsymbol{g}}_B-\nabla f(\boldsymbol{x})\|_2^{2}=\frac{1}{B^{2}}\sum_{s\in I}\mathbb{E}\|\nabla f_s(\boldsymbol{x})-\nabla f(\boldsymbol{x})\|_2^{2}=\frac{1}{B^{2}}\cdot B\sigma^{2}=\frac{\sigma^{2}}{B}.$$
+    **第一步：把待估的误差改写成 $\boldsymbol{h}_s$ 的平均。** 这一步说明为什么只需研究中心化向量：$\bar{\boldsymbol{g}}_B-\nabla f(\boldsymbol{x})=\frac{1}{B}\sum_{s\in I}\big(\nabla f_s(\boldsymbol{x})-\nabla f(\boldsymbol{x})\big)=\frac{1}{B}\sum_{s\in I}\boldsymbol{h}_s$。又 $\mathbb{E}\boldsymbol{h}_s=\boldsymbol{0}$，故 $\bar{\boldsymbol{g}}_B$ 仍无偏，下一步只需算它偏离零的程度。
+    
+    **第二步：展开平方，交叉项因独立而消失。** $\|\frac{1}{B}\sum_{s}\boldsymbol{h}_s\|_2^{2}=\frac{1}{B^{2}}\sum_{s,t}\boldsymbol{h}_s^{\top}\boldsymbol{h}_t$；当 $s\ne t$ 时两个下标独立，$\mathbb{E}[\boldsymbol{h}_s^{\top}\boldsymbol{h}_t]=\langle\mathbb{E}\boldsymbol{h}_s,\mathbb{E}\boldsymbol{h}_t\rangle=0$，只剩 $s=t$ 的 $B$ 个对角项：
+    
+    $$\mathbb{E}\|\bar{\boldsymbol{g}}_B-\nabla f(\boldsymbol{x})\|_2^{2}=\frac{1}{B^{2}}\sum_{s\in I}\mathbb{E}\|\boldsymbol{h}_s\|_2^{2}.$$
+    
+    **第三步：代入 $\sigma^{2}$。** 每个 $\mathbb{E}\|\boldsymbol{h}_s\|_2^{2}=\sigma^{2}$，求和得 $B\sigma^{2}$，故均方误差为 $\frac{B\sigma^{2}}{B^{2}}=\sigma^{2}/B$。
     
     **结论**：$\mathbb{E}\|\bar{\boldsymbol{g}}_B-\nabla f(\boldsymbol{x})\|_2^{2}=\frac{\sigma^{2}}{B}$；代入定理 3.1 的邻域项，噪声决定的邻域为 $\frac{\eta L\sigma^{2}}{2\mu B}$，批量扩大 $k$ 倍可让它缩小 $k$ 倍。$\square$
     

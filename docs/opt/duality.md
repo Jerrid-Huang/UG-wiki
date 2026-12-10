@@ -30,18 +30,28 @@ $$\begin{aligned}\min_{x\in\mathbb{R}^n}\ & f(x)\\ \text{s.t.}\ & c_i(x)\le 0,\ 
 对偶函数是仿射函数族 $\{L(x,\cdot,\cdot)\}_{x\in\mathbb{R}^n}$ 的逐点下确界，这一结构性事实给出下面的凹性；注意它完全不依赖 $f$ 与 $c_i$ 的凸性。
 
 !!! abstract "定理 1.1（对偶函数的凹性）"
-    对任意 $x$，映射 $(\lambda,\nu)\mapsto L(x,\lambda,\nu)$ 是仿射函数，故 $g$ 作为一族仿射函数的逐点下确界是凹函数；这一结论对非凸的原问题同样成立。
+    对偶函数 $g(\lambda,\nu)=\inf_{\boldsymbol{x}}L(\boldsymbol{x},\lambda,\nu)$ 在其定义域上恒为凹函数——不论原问题是否凸，也不论 $f$、$c_i$ 是否凸。
 
 ??? note "证明"
-    **要证**：$g$ 在 $\operatorname{dom}g$ 上是凹函数，即对任意对偶可行点 $(\lambda_1,\nu_1)$、$(\lambda_2,\nu_2)$ 与 $\theta\in[0,1]$，有
+    **要证**：$g$ 在 $\operatorname{dom}g$ 上是凹函数，即对任意两个对偶可行点 $(\lambda_1,\nu_1)$、$(\lambda_2,\nu_2)$ 与 $\theta\in[0,1]$，有 $g(\theta\lambda_1+(1-\theta)\lambda_2,\ \theta\nu_1+(1-\theta)\nu_2)\ge\theta g(\lambda_1,\nu_1)+(1-\theta)g(\lambda_2,\nu_2)$。
 
-    $$g(\theta\lambda_1+(1-\theta)\lambda_2,\ \theta\nu_1+(1-\theta)\nu_2)\ \ge\ \theta g(\lambda_1,\nu_1)+(1-\theta)g(\lambda_2,\nu_2).$$
+    **已知**：$L(x,\lambda,\nu)=f(x)+\sum_{i\in I}\lambda_ic_i(x)+\sum_{i\in E}\nu_ic_i(x)$（定义 1.1），它关于 $(\lambda,\nu)$ 是仿射的；$g(\lambda,\nu)=\inf_x L(x,\lambda,\nu)$（定义 1.2）。下面只用到这两条，**不用**到 $f$ 或 $c_i$ 的任何凸性——这正是本定理对非凸问题也成立的原因。
 
-    固定 $x$。由 $L(x,\lambda,\nu)$ 对 $(\lambda,\nu)$ 仿射，
+    **第一步：把 $L$ 关于 $(\lambda,\nu)$ 的仿射性写成等式。** 这一步是为了把“加权平均点处的值”与“两处的值”联系起来。固定 $x$，映射 $(\lambda,\nu)\mapsto L(x,\lambda,\nu)$ 是仿射映射，而仿射映射按定义就满足 $\ell(\theta u_1+(1-\theta)u_2)=\theta\ell(u_1)+(1-\theta)\ell(u_2)$，故
 
-    $$L(x,\theta\lambda_1+(1-\theta)\lambda_2,\theta\nu_1+(1-\theta)\nu_2)=\theta L(x,\lambda_1,\nu_1)+(1-\theta)L(x,\lambda_2,\nu_2)\ \ge\ \theta g(\lambda_1,\nu_1)+(1-\theta)g(\lambda_2,\nu_2).$$
+    $$L(x,\theta\lambda_1+(1-\theta)\lambda_2,\theta\nu_1+(1-\theta)\nu_2)=\theta L(x,\lambda_1,\nu_1)+(1-\theta)L(x,\lambda_2,\nu_2).$$
 
-    右端与 $x$ 无关，而左端对每个 $x$ 都不小于右端，故左端关于 $x$ 的下确界也不小于右端，即得所要的不等式；某一侧取 $-\infty$ 时不等式自动成立。$\square$
+    **第二步：用 $g\le L$ 把等式换成不等式。** 需要这一步是因为目标式的右端是 $g$ 而不是 $L$。由 $g$ 是下确界，对 $j=1,2$ 与一切 $x$ 有 $g(\lambda_j,\nu_j)\le L(x,\lambda_j,\nu_j)$；分别乘正数 $\theta$ 与 $1-\theta$ 后相加（不等式同向相加），再接第一步的等式，得
+
+    $$L(x,\theta\lambda_1+(1-\theta)\lambda_2,\theta\nu_1+(1-\theta)\nu_2)\ \ge\ \theta g(\lambda_1,\nu_1)+(1-\theta)g(\lambda_2,\nu_2)\qquad(\forall x).$$
+
+    **第三步：对 $x$ 取下确界，把左端化成 $g$。** 上式的右端与 $x$ 无关，故它是左端关于 $x$ 的一个下界；而下确界是最大的下界，于是
+
+    $$g(\theta\lambda_1+(1-\theta)\lambda_2,\theta\nu_1+(1-\theta)\nu_2)=\inf_x L(x,\theta\lambda_1+(1-\theta)\lambda_2,\theta\nu_1+(1-\theta)\nu_2)\ \ge\ \theta g(\lambda_1,\nu_1)+(1-\theta)g(\lambda_2,\nu_2).$$
+
+    若某个 $g(\lambda_j,\nu_j)=-\infty$，右端为 $-\infty$，不等式自动成立；故上式在扩充实数范围内恒成立。
+
+    **结论**：$g$ 是凹函数，因此对偶问题（定义 2.1）总是“极大化凹函数”的凸优化问题，与原问题凸不凸无关。$\square$
 
 凹性是对偶方法的基础：无论原问题是否凸，对偶问题总是一个最大化凹函数的凸优化问题，可以用凸优化的全部工具处理。当约束是向量值的广义不等式 $c_i(x)\preceq_{K_i}0$（$K_i$ 为适当锥）时，只需把乘子限制在对偶锥 $K_i^*=\{y:\langle x,y\rangle\ge0,\ \forall x\in K_i\}$ 中，把 $\lambda_i c_i(x)$ 换成 $\langle c_i(x),\lambda_i\rangle$；取 $K_i=\mathbb{R}^{k_i}_+$ 时 $K_i^*=\mathbb{R}^{k_i}_+$，即退化为定义 1.1。半定规划、二阶锥规划都由这一推广纳入同一框架。
 
@@ -60,13 +70,21 @@ $$\begin{aligned}\min_{x\in\mathbb{R}^n}\ & f(x)\\ \text{s.t.}\ & c_i(x)\le 0,\ 
     对任意 $\lambda\ge0$ 与 $\nu\in\mathbb{R}^p$，有 $g(\lambda,\nu)\le p^*$；从而 $q^*\le p^*$，对偶间隙非负。该结论对凸问题与非凸问题一律成立。
 
 ??? note "证明"
-    **要证**：每个对偶可行点处的对偶值都不超过原问题的最优值，即 $g(\lambda,\nu)\le p^*$。
+    **要证**：$g(\lambda,\nu)\le p^*$ 对一切 $\lambda\ge0$、$\nu\in\mathbb{R}^p$ 成立；于是对 $(\lambda,\nu)$ 取上确界得 $q^*\le p^*$，对偶间隙非负。
 
-    任取可行点 $\tilde{x}\in X$。由 $\lambda_i\ge 0$、$c_i(\tilde{x})\le 0\ (i\in I)$ 与 $c_i(\tilde{x})=0\ (i\in E)$ 得
+    **已知**：可行域 $X=\{x:c_i(x)\le0\ (i\in I),\ c_i(x)=0\ (i\in E)\}$ 与 $p^*=\inf_{x\in X}f(x)$ 的定义；$L$ 的表达式（定义 1.1）；$g(\lambda,\nu)=\inf_{x\in\mathbb{R}^n}L(x,\lambda,\nu)$（定义 1.2）；约束 $\lambda_i\ge0$。
 
-    $$L(\tilde{x},\lambda,\nu)=f(\tilde{x})+\sum_{i\in I}\lambda_i c_i(\tilde{x})+\sum_{i\in E}\nu_i c_i(\tilde{x})\ \le\ f(\tilde{x}).$$
+    **第一步：在可行点上把乘子项压成非正。** 这一步给出 $L(\tilde{x},\lambda,\nu)$ 与 $f(\tilde{x})$ 的大小关系，是全部论证的关键。对 $i\in I$，$\lambda_i\ge0$ 乘上 $c_i(\tilde{x})\le0$ 得 $\lambda_ic_i(\tilde{x})\le0$；对 $i\in E$，$c_i(\tilde{x})=0$ 故 $\nu_ic_i(\tilde{x})=0$。相加得
 
-    另一方面，由下确界的定义 $g(\lambda,\nu)=\inf_x L(x,\lambda,\nu)\le L(\tilde{x},\lambda,\nu)$。合并两式得 $g(\lambda,\nu)\le f(\tilde{x})$ 对一切可行点成立，再对右端取下确界，即得 $g(\lambda,\nu)\le\inf_{\tilde{x}\in X}f(\tilde{x})=p^*$。$\square$
+    $$L(\tilde{x},\lambda,\nu)=f(\tilde{x})+\sum_{i\in I}\lambda_ic_i(\tilde{x})+\sum_{i\in E}\nu_ic_i(\tilde{x})\ \le\ f(\tilde{x}).$$
+
+    **第二步：用下确界的定义把 $g$ 压到 $L(\tilde{x},\lambda,\nu)$ 以下。** 这一步不需任何假设：$g$ 是对**全体** $x\in\mathbb{R}^n$ 取下确界，而 $\tilde{x}$ 只是其中一个点，故
+
+    $$g(\lambda,\nu)=\inf_{x\in\mathbb{R}^n}L(x,\lambda,\nu)\ \le\ L(\tilde{x},\lambda,\nu).$$
+
+    **第三步：串起来，并对可行点取下确界。** 两步合起来给出 $g(\lambda,\nu)\le f(\tilde{x})$，它对每个 $\tilde{x}\in X$ 都成立，即 $g(\lambda,\nu)$ 是数集 $\{f(\tilde{x}):\tilde{x}\in X\}$ 的下界；而 $p^*=\inf_{\tilde{x}\in X}f(\tilde{x})$ 是最大的下界，故 $g(\lambda,\nu)\le p^*$。若 $X=\varnothing$ 则 $p^*=+\infty$，不等式同样成立。最后对一切 $\lambda\ge0$、$\nu$ 取上确界，得 $q^*\le p^*$。
+
+    **结论**：每个对偶可行点都给出最优值 $p^*$ 的一个下界，故 $p^*-q^*\ge0$；论证只用到 $\lambda_i\ge0$ 与可行性，所以对凸与非凸问题一律成立。$\square$
 
 弱对偶的价值在于它无条件成立：即便原问题非凸、可行域不连通，它仍给出一个可计算的下界，这正是松弛方法与分支定界的基础。反方向的两个结论同样由它立即得到：若 $p^*=-\infty$（原问题可行但无界），则 $q^*\le p^*=-\infty$，对偶问题没有可行解；若 $q^*=+\infty$，则 $+\infty=q^*\le p^*$，原问题不可行。至于强对偶，它对一般问题通常不成立，对凸问题也需要附加的**约束品性条件**（constraint qualification condition）才能保证，见第 4 节。
 
@@ -84,15 +102,25 @@ $$\begin{aligned}\min_{x\in\mathbb{R}^n}\ & f(x)\\ \text{s.t.}\ & c_i(x)\le 0,\ 
     $$g(\lambda,\nu)=\inf_{(u,v,t)\in A}\left\{\lambda^Tu+\nu^Tv+t\right\}\ \le\ p^*.$$
 
 ??? note "证明"
-    **要证**：$g(\lambda,\nu)$ 等于仿射函数 $\lambda^Tu+\nu^Tv+t$ 在 $A$ 上的下确界，且该下确界不超过 $p^*$。
+    **要证**：$g(\lambda,\nu)$ 等于仿射函数 $(u,v,t)\mapsto\lambda^Tu+\nu^Tv+t$ 在扰动集 $A$ 上的下确界，且这个下确界不超过 $p^*$。
 
-    先证“$\le$”。设 $x\in D$，取 $u_i=c_i(x)$、$v=Ax-b$、$t=f(x)$，则 $(u,v,t)\in A$ 且 $\lambda^Tu+\nu^Tv+t=L(x,\lambda,\nu)$，故 $\inf_A\{\lambda^Tu+\nu^Tv+t\}\le\inf_x L(x,\lambda,\nu)=g(\lambda,\nu)$。
+    **已知**：命题 3.1 中扰动集 $A$ 的定义（$A$ 既是集合名，也出现在 $Ax=b$ 中作为约束矩阵，按上下文区分）；$D$ 为 $f$ 与各 $c_i$ 的公共定义域；$g(\lambda,\nu)=\inf_{x}L(x,\lambda,\nu)$（定义 1.2）；$\lambda\ge0$；可行域 $X$ 与最优值 $p^*$ 的定义。
 
-    再证“$\ge$”。任取 $(u,v,t)\in A$，存在 $x\in D$ 使 $c_i(x)\le u_i$、$Ax-b=v$、$f(x)\le t$。由 $\lambda\ge0$ 得
+    **第一步：证“$\le$”，即 $\inf_A\{\lambda^Tu+\nu^Tv+t\}\le g(\lambda,\nu)$。** 思路是让每个 $x\in D$ 都对应 $A$ 中的一个点。设 $x\in D$，取 $u_i=c_i(x)$、$v=Ax-b$、$t=f(x)$（三组条件都取等号，故满足定义），则 $(u,v,t)\in A$ 且三项相加恰好是 $L(x,\lambda,\nu)$：
+
+    $$\lambda^Tu+\nu^Tv+t=\lambda^Tc(x)+\nu^T(Ax-b)+f(x)=L(x,\lambda,\nu).$$
+
+    于是 $\inf_{(u,v,t)\in A}\{\lambda^Tu+\nu^Tv+t\}\le\inf_{x\in D}L(x,\lambda,\nu)$。又若某个函数在 $x$ 处无定义（取值为 $+\infty$），则 $L(x,\lambda,\nu)=+\infty$，把这些点并入下确界不改变结果，故 $\inf_{x\in D}L(x,\lambda,\nu)=\inf_{x\in\mathbb{R}^n}L(x,\lambda,\nu)=g(\lambda,\nu)$。
+
+    **第二步：证“$\ge$”，即 $A$ 中每个点都满足 $\lambda^Tu+\nu^Tv+t\ge g(\lambda,\nu)$。** 这一步要用 $\lambda\ge0$。任取 $(u,v,t)\in A$，按定义存在 $x\in D$ 使 $c_i(x)\le u_i\ (i\in I)$、$Ax-b=v$、$f(x)\le t$。由 $\lambda_i\ge0$ 得 $\lambda_iu_i\ge\lambda_ic_i(x)$，逐项比较即得
 
     $$\lambda^Tu+\nu^Tv+t\ \ge\ \lambda^Tc(x)+\nu^T(Ax-b)+f(x)=L(x,\lambda,\nu)\ \ge\ g(\lambda,\nu),$$
 
-    对 $A$ 中一切点取下确界即得反向不等式，两式合并为等号。最后，对任意可行点 $x\in X$，由于 $c_i(x)\le 0=u_i$ 与 $Ax-b=0$，有 $(0,0,f(x))\in A$，于是 $\inf_A\{\lambda^Tu+\nu^Tv+t\}\le f(x)$，再对可行点取 $f$ 的下确界得 $\le p^*$。$\square$
+    最后一个不等号用的是“$g$ 是 $L$ 在全体 $x$ 上的下确界”。对 $A$ 中一切点取下确界得反向不等式，与第一步合并即为等号。
+
+    **第三步：证 $\inf_A\{\lambda^Tu+\nu^Tv+t\}\le p^*$。** 这一步把扰动集与原问题接上。取任意可行点 $x\in X$（即 $c_i(x)\le0$、$Ax=b$），则 $u=0$、$v=0$、$t=f(x)$ 给出 $(0,0,f(x))\in A$，故 $\inf_{(u,v,t)\in A}\{\lambda^Tu+\nu^Tv+t\}\le f(x)$；对可行点取下确界即得 $\le p^*$（$X$ 为空时 $p^*=+\infty$，不等式自动成立）。
+
+    **结论**：$g(\lambda,\nu)$ 是把超平面沿方向 $(-\lambda,-\nu,-1)$ 从下方推到接触扰动集 $A$ 时的高度，而弱对偶保证这个高度不超过 $p^*$。$\square$
 
 几何上，$A$ 是约束右端被放松后的“可行图形”，$B=\{(0,0,s):s<p^*\}$ 是从原点正下方射出的一条射线。命题 3.1 说明：沿方向 $(-\lambda,-\nu,-1)$ 把一张超平面从下方推到恰好接触 $A$，它的高度就是对偶值 $g(\lambda,\nu)$，而弱对偶保证这个高度总不超过 $p^*$。对偶间隙因此有了图形含义：最优的支撑超平面够不到射线的顶点 $(0,0,p^*)$。第 4 节的强对偶证明正是此事的逆命题——用超平面分离定理把 $A$ 与 $B$ 分开，若所得分离超平面在 $t$ 方向有非零系数（$\mu>0$），除以 $\mu$ 归一化便得到一张高度恰为 $p^*$ 的支撑超平面，即强对偶成立。
 
@@ -113,19 +141,43 @@ $$\begin{aligned}\min_{x\in\mathbb{R}^n}\ & f(x)\\ \text{s.t.}\ & c_i(x)\le 0,\ 
     若凸优化问题满足 Slater 条件，则强对偶成立，即 $p^*=q^*$。进一步，若 $q^*>-\infty$，则对偶最优值可达：存在对偶可行点 $(\lambda^*,\nu^*)$ 使 $g(\lambda^*,\nu^*)=p^*$。
 
 ??? note "证明"
-    **要证**：在 Slater 条件下 $p^*=q^*$，且 $q^*>-\infty$ 时存在对偶可行点取到 $q^*$。
+    **要证**：Slater 条件下 $p^*=q^*$；且当 $q^*>-\infty$ 时存在对偶可行点 $(\lambda^*,\nu^*)$ 使 $g(\lambda^*,\nu^*)=p^*$。
 
-    为简化记号，设 $\operatorname{relint}D=\operatorname{int}D$、$A$ 行满秩、$p^*$ 有限。沿用命题 3.1 的集合 $A$，并令 $B=\{(0,0,s)\in\mathbb{R}^m\times\mathbb{R}^p\times\mathbb{R}:s<p^*\}$。
+    **已知**：分离超平面定理（[凸集](convex-sets.md) 定理 6.1）：两个不相交的凸集可被一张超平面分离——本页的两个集合只有相对内点，故用的是它的相对内部形式；命题 3.1 的扰动集 $A$ 与恒等式 $g(\lambda,\nu)=\inf_{(u,v,t)\in A}\{\lambda^Tu+\nu^Tv+t\}$；弱对偶（定理 2.1）；$f$ 与各 $c_i$ 凸，即问题凸；Slater 条件给出 $x_S\in\operatorname{int}D$ 满足 $c_i(x_S)<0$、$Ax_S=b$。为简化记号，设 $\operatorname{relint}D=\operatorname{int}D$、$A$ 行满秩、$p^*$ 有限。
 
-    首先 $A$ 与 $B$ 不相交：若 $(0,0,t)\in A\cap B$，则存在可行点 $x\in D$ 使 $f(x)\le t<p^*$，与 $p^*$ 是最优值矛盾。又 $A$、$B$ 均为凸集，由超平面分离定理，存在 $(\lambda,\nu,\mu)\neq0$ 与 $\alpha$ 使
+    **第一步：构造两个不相交的凸集。** 取 $B=\{(0,0,s)\in\mathbb{R}^m\times\mathbb{R}^p\times\mathbb{R}:s<p^*\}$，即第三坐标轴上一段向下的半射线。先说明 $A$ 凸：设 $(u_j,v_j,t_j)\in A$ 由 $x_j\in D$ 实现（$j=1,2$），取 $x=\theta x_1+(1-\theta)x_2$，则由 $c_i$ 凸、$f$ 凸与 $A$ 的线性性，
+
+    $$c_i(x)\le\theta c_i(x_1)+(1-\theta)c_i(x_2)\le\theta u_{1i}+(1-\theta)u_{2i},\quad Ax-b=\theta(Ax_1-b)+(1-\theta)(Ax_2-b),\quad f(x)\le\theta t_1+(1-\theta)t_2,$$
+
+    故 $\theta(u_1,v_1,t_1)+(1-\theta)(u_2,v_2,t_2)$ 由同一个 $x$ 实现，仍属于 $A$。$B$ 显然凸（一条直线上的一段，对凸组合封闭）。再说明 $A\cap B=\varnothing$：若 $(0,0,t)\in A\cap B$，则存在 $x\in D$ 使 $c_i(x)\le0$、$Ax=b$、$f(x)\le t<p^*$，即 $x$ 可行而目标值小于最优值，矛盾。
+
+    **第二步：分离，并把三个系数的符号定下来。** 由第一步与分离超平面定理，存在 $(\lambda,\nu,\mu)\ne0$ 与实数 $\alpha$ 使
 
     $$\lambda^Tu+\nu^Tv+\mu t\ge\alpha\ \ \big((u,v,t)\in A\big),\qquad \lambda^Tu+\nu^Tv+\mu t\le\alpha\ \ \big((u,v,t)\in B\big).$$
 
-    由 $B$ 中 $t$ 可任意趋于 $-\infty$ 知 $\mu\ge0$；由 $A$ 中 $u_i$ 与 $t$ 可任意增大知 $\lambda\ge0$；又对一切 $t<p^*$ 有 $\mu t\le\alpha$，故 $\mu p^*\le\alpha$。
+    下面三个符号的定法都用“某个集合在该方向上无界”。(i) $\mu\ge0$：$B$ 中的点形如 $(0,0,t)$ 而 $t$ 可取任意小于 $p^*$ 的值；若 $\mu<0$，令 $t\to-\infty$ 则左端 $\mu t\to+\infty$，与“$\le\alpha$”矛盾。(ii) $\lambda_i\ge0$：$A$ 对 $u_i$ 单调——若 $(u,v,t)$ 由 $x$ 实现，则把 $u_i$ 换成更大的值后同一个 $x$ 仍是实现者，故仍属 $A$；若某 $\lambda_i<0$，令 $u_i\to+\infty$ 则左端 $\to-\infty$，与“$\ge\alpha$”矛盾。(iii) $\mu p^*\le\alpha$：由分离不等式中关于 $B$ 的那一半，$\mu t\le\alpha$ 对一切 $t<p^*$ 成立，令 $t\uparrow p^*$ 即得。
 
-    若 $\mu>0$：对任意 $x\in D$，取 $(c(x),Ax-b,f(x))\in A$ 代入得 $\lambda^Tc(x)+\nu^T(Ax-b)+\mu f(x)\ge\alpha\ge\mu p^*$，两边除以 $\mu$ 得 $L(x,\lambda/\mu,\nu/\mu)\ge p^*$ 对一切 $x$ 成立，故 $g(\lambda/\mu,\nu/\mu)\ge p^*$；与弱对偶（定理 2.1）合并即得 $g(\lambda/\mu,\nu/\mu)=p^*$，强对偶成立且对偶最优值可达。
+    **第三步：$\mu>0$ 时归一化，得到强对偶与可达性。** 对任意 $x\in D$，向量 $(c(x),Ax-b,f(x))$ 按定义属于 $A$（三条要求都取等号），代入分离不等式，得 $\lambda^Tc(x)+\nu^T(Ax-b)+\mu f(x)\ge\alpha\ge\mu p^*$；两边除以正数 $\mu$，记 $\lambda^*=\lambda/\mu$、$\nu^*=\nu/\mu$，则 $\lambda^*\ge0$ 且
 
-    若 $\mu=0$：对一切 $x\in D$ 有 $\lambda^Tc(x)+\nu^T(Ax-b)\ge0$。取 Slater 点 $x_S$（$c_i(x_S)<0$，$Ax_S=b$），由 $\lambda_i\ge0$ 得 $\sum_i\lambda_i c_i(x_S)\ge0$，而每一项都 $\le0$，故 $\lambda=0$，上式化为 $\nu^T(Ax-b)\ge0$ 对一切 $x\in D$ 成立。由于 $(\lambda,\nu,\mu)\neq0$，此时 $\nu\neq0$，再由 $A$ 行满秩得 $A^T\nu\neq0$，于是可取向量 $e$ 使 $x_S+e\in D$ 且 $\nu^TAe<0$，从而 $\nu^T(A(x_S+e)-b)<0$，与上式矛盾。故必有 $\mu>0$。$\square$
+    $$L(x,\lambda^*,\nu^*)=f(x)+\lambda^{*T}c(x)+\nu^{*T}(Ax-b)\ \ge\ p^*\qquad(\forall x\in D),$$
+
+    而 $x\notin D$ 时 $L(x,\lambda^*,\nu^*)=+\infty$，不等式自动成立，故 $g(\lambda^*,\nu^*)=\inf_x L(x,\lambda^*,\nu^*)\ge p^*$。另一方面弱对偶（定理 2.1）给出 $g(\lambda^*,\nu^*)\le p^*$，两式合并得 $g(\lambda^*,\nu^*)=p^*$。于是 $q^*\ge g(\lambda^*,\nu^*)=p^*$，再与弱对偶的 $q^*\le p^*$ 合并得 $p^*=q^*$；又 $p^*$ 有限，故 $q^*=p^*>-\infty$，定理第二句的条件自动满足，且 $(\lambda^*,\nu^*)$ 就是取到它的对偶可行点。
+
+    **第四步：$\mu=0$ 时用 Slater 条件导出矛盾，故必有 $\mu>0$。** 由 $\mu=0$ 与 $\mu p^*\le\alpha$ 得 $\alpha\ge0$；把 $(c(x),Ax-b,f(x))\in A$ 代入第二步第一个不等式，并去掉乘零的 $\mu f(x)$，得
+
+    $$\lambda^Tc(x)+\nu^T(Ax-b)\ \ge\ \alpha\ \ge\ 0\qquad(\forall x\in D).$$
+
+    取 Slater 点 $x_S$：由 $Ax_S=b$ 代入上式得 $\lambda^Tc(x_S)\ge0$；另一方面 $c_i(x_S)<0$ 与 $\lambda_i\ge0$ 给出逐项 $\lambda_ic_i(x_S)\le0$，求和得 $\lambda^Tc(x_S)\le0$。两者推出 $\lambda^Tc(x_S)=0$，而每一项都 $\le0$，故 $\lambda_i=0\ (i\in I)$。此时上式化为
+
+    $$\nu^T(Ax-b)\ \ge\ 0\qquad(\forall x\in D).$$
+
+    又 $(\lambda,\nu,\mu)\ne0$ 而 $\lambda=0$、$\mu=0$，故 $\nu\ne0$；$A$ 行满秩等价于 $A^T$ 列满秩，故 $A^T\nu\ne0$。取 $e=-\epsilon A^T\nu$（$\epsilon>0$），则 $Ae=-\epsilon AA^T\nu$，从而
+
+    $$\nu^T\big(A(x_S+e)-b\big)=\nu^T(Ax_S-b)-\epsilon\|A^T\nu\|_2^2=-\epsilon\|A^T\nu\|_2^2<0.$$
+
+    而 $x_S\in\operatorname{int}D$，故 $\epsilon$ 充分小时 $x_S+e\in D$，这与 $\nu^T(Ax-b)\ge0$ 对一切 $x\in D$ 成立矛盾。故 $\mu>0$。
+
+    **结论**：Slater 条件的作用是排除 $\mu=0$；$\mu>0$ 时归一化的分离超平面就是高度恰为 $p^*$ 的支撑超平面，故强对偶成立且对偶最优值可达。$\square$
 
 证明的关键是 Slater 条件保证 $\mu\neq0$：正是严格可行的 $x_S$ 排除了 $\mu=0$ 的分支。反过来，Slater 条件不满足时，即使凸问题有全局最优解，也可能不存在任何乘子使 KKT 条件成立。例如
 
@@ -144,29 +196,36 @@ $$\min_{x}\ x\qquad \text{s.t.}\ \ x^2\le0$$
 
     (ii) $x^*$ 与 $(\lambda^*,\nu^*)$ 分别是原问题与对偶问题的最优解，且强对偶成立 $p^*=q^*$。
 
-??? note "证明（由鞍点得强对偶）"
-    **要证**：若 (i) 成立，则 $f(x^*)=p^*=q^*=g(\lambda^*,\nu^*)$，即两端最优且对偶间隙为零。
+??? note "证明"
+    **要证**：两条断言等价：(i) $L(x^*,\lambda,\nu)\le L(x^*,\lambda^*,\nu^*)\le L(x,\lambda^*,\nu^*)$ 对一切 $x\in\mathbb{R}^n$、$\lambda\ge0$、$\nu\in\mathbb{R}^p$ 成立；(ii) $x^*$ 与 $(\lambda^*,\nu^*)$ 分别是原问题与对偶问题的最优解，且 $p^*=q^*$。
 
-    由 (i) 的左半不等式，$x^*$ 是 $L(\cdot,\lambda^*,\nu^*)$ 的极小点，故 $g(\lambda^*,\nu^*)=\inf_x L(x,\lambda^*,\nu^*)=L(x^*,\lambda^*,\nu^*)$。由右半不等式，对一切 $\lambda\ge0$ 与 $\nu$ 有
+    **已知**：$x^*\in X$、$\lambda^*\ge0$、$\nu^*\in\mathbb{R}^p$；$g$ 与 $q^*$ 的定义（定义 1.2、定义 2.1）；弱对偶 $q^*\le p^*$（定理 2.1）。两个方向都要用同一件事：$x^*$ 可行时乘子项非正。
 
-    $$f(x^*)+\sum_{i\in I}\lambda_i c_i(x^*)+\nu^T(Ax^*-b)\ \le\ L(x^*,\lambda^*,\nu^*).$$
+    **第一步（(i) ⇒ (ii)：右半不等式给出极小点）。** (i) 的右半正是 $L(x^*,\lambda^*,\nu^*)\le L(x,\lambda^*,\nu^*)$ 对一切 $x\in\mathbb{R}^n$ 成立，即 $x^*$ 取到了 $L(\cdot,\lambda^*,\nu^*)$ 的下确界，故
 
-    若某个 $c_i(x^*)>0$，令对应的 $\lambda_i\to+\infty$ 即可使左端无界；若 $Ax^*-b\neq0$，令 $\nu$ 沿 $Ax^*-b$ 方向趋于无穷同样使左端无界。两者都与左端被有限的 $L(x^*,\lambda^*,\nu^*)$ 控制矛盾，故 $x^*$ 可行，且此时 $L(x^*,\lambda^*,\nu^*)\le f(x^*)$，结合上式得 $L(x^*,\lambda^*,\nu^*)=f(x^*)$。于是
+    $$g(\lambda^*,\nu^*)=\inf_x L(x,\lambda^*,\nu^*)=L(x^*,\lambda^*,\nu^*).$$
 
-    $$p^*\ \le\ f(x^*)=L(x^*,\lambda^*,\nu^*)=g(\lambda^*,\nu^*)\ \le\ q^*\ \le\ p^*,$$
+    **第二步（(i) ⇒ (ii)：左半不等式给出可行性）。** 左半写成显式形式（注意 $\nu$ 无符号限制，可正可负）：
 
-    其中最后一个不等号是弱对偶（定理 2.1）。故两端全部取等号。$\square$
+    $$L(x^*,\lambda,\nu)=f(x^*)+\sum_{i\in I}\lambda_i c_i(x^*)+\nu^T(Ax^*-b)\ \le\ L(x^*,\lambda^*,\nu^*)\qquad(\forall\lambda\ge0,\ \forall\nu).$$
 
-??? note "证明（由强对偶得鞍点）"
-    **要证**：若 $f(x^*)=p^*=q^*=g(\lambda^*,\nu^*)$，则 (i) 中的双侧不等式成立。
+    右端是与 $\lambda,\nu$ 无关的实数，故左端必须有上界。若某个 $c_i(x^*)>0$，令对应 $\lambda_i\to+\infty$ 则左端 $\to+\infty$，矛盾；若 $Ax^*-b\ne0$，取 $\nu=s(Ax^*-b)$，左端含 $s\|Ax^*-b\|_2^2\to+\infty$（$s\to+\infty$），同样矛盾。故 $x^*\in X$。
 
-    先证右侧。由 $g(\lambda^*,\nu^*)=\inf_x L(x,\lambda^*,\nu^*)=p^*$ 得 $L(x,\lambda^*,\nu^*)\ge p^*$ 对一切 $x$ 成立；另一方面，由 $x^*$ 可行、$\lambda^*\ge0$ 得 $L(x^*,\lambda^*,\nu^*)=f(x^*)+\sum_i\lambda_i^*c_i(x^*)\le f(x^*)=p^*$。两式比较得 $L(x^*,\lambda^*,\nu^*)=p^*$，于是 $L(x,\lambda^*,\nu^*)\ge L(x^*,\lambda^*,\nu^*)$。
+    **第三步（(i) ⇒ (ii)：算出 $f(x^*)=L(x^*,\lambda^*,\nu^*)$）。** 由可行性（$c_i(x^*)\le0$、$\lambda^*\ge0$、$Ax^*=b$），上侧 $L(x^*,\lambda^*,\nu^*)=f(x^*)+\sum_i\lambda_i^*c_i(x^*)\le f(x^*)$；反向取自左半在 $(\lambda,\nu)=(0,0)$ 处的取值 $f(x^*)=L(x^*,0,0)\le L(x^*,\lambda^*,\nu^*)$。两式合并得 $f(x^*)=L(x^*,\lambda^*,\nu^*)$。
 
-    再证左侧。对任意 $\lambda\ge0$ 与 $\nu$，利用 $c_i(x^*)\le0$、$\lambda_i\ge0$ 与 $Ax^*=b$，
+    **第四步（(i) ⇒ (ii)：串成一条链，两端夹住）。** $x^*$ 可行给出 $p^*\le f(x^*)$；第一步给出 $f(x^*)=g(\lambda^*,\nu^*)$；上确界的定义给出 $g(\lambda^*,\nu^*)\le q^*$；弱对偶（定理 2.1）给出 $q^*\le p^*$。合起来
 
-    $$L(x^*,\lambda,\nu)=f(x^*)+\sum_{i\in I}\lambda_i c_i(x^*)\ \le\ f(x^*)=L(x^*,\lambda^*,\nu^*).$$
+    $$p^*\ \le\ f(x^*)=g(\lambda^*,\nu^*)\ \le\ q^*\ \le\ p^*,$$
 
-    两侧不等式合起来即 (i)。$\square$
+    首尾相等，故四个量全部相等，对偶间隙为零，(ii) 成立。
+
+    **第五步（(ii) ⇒ (i)：右侧不等式）。** 由 $g(\lambda^*,\nu^*)=p^*$ 与下确界的含义，$L(x,\lambda^*,\nu^*)\ge p^*$ 对一切 $x$ 成立；另一方面可行性给出 $L(x^*,\lambda^*,\nu^*)=f(x^*)+\sum_i\lambda_i^*c_i(x^*)\le f(x^*)=p^*$。两式比较得 $L(x^*,\lambda^*,\nu^*)=p^*$，于是 $L(x,\lambda^*,\nu^*)\ge L(x^*,\lambda^*,\nu^*)$。
+
+    **第六步（(ii) ⇒ (i)：左侧不等式）。** 对任意 $\lambda\ge0$ 与 $\nu$，用 $x^*$ 可行（$c_i(x^*)\le0$、$Ax^*=b$）把乘子项压成非正：
+
+    $$L(x^*,\lambda,\nu)=f(x^*)+\sum_{i\in I}\lambda_i c_i(x^*)+\nu^T(Ax^*-b)=f(x^*)+\sum_{i\in I}\lambda_i c_i(x^*)\ \le\ f(x^*)=L(x^*,\lambda^*,\nu^*).$$
+
+    **结论**：两个方向合起来给出 (i) $\iff$ (ii)，即鞍点、两端同时最优、强对偶三者是同一件事。$\square$
 
 鞍点刻画把强对偶翻译成一个无约束的极小极大问题：$x^*$ 使 $L(\cdot,\lambda^*,\nu^*)$ 取极小，$(\lambda^*,\nu^*)$ 使 $L(x^*,\cdot,\cdot)$ 取极大，因而 $L(x^*,\lambda^*,\nu^*)$ 同时是两侧的最优值。这正是[对偶算法](dual-algorithms.md) 的出发点：交替地对 $x$ 做极小、对 $(\lambda,\nu)$ 做极大，把带约束问题拆成两个容易求解的子问题；[增广拉格朗日函数法](alm.md) 则在 $L$ 上再加一项二次罚，改善对偶问题的条件数。
 
@@ -179,16 +238,38 @@ $$\min_{x}\ x\qquad \text{s.t.}\ \ x^2\le0$$
 
     (1) **互补松弛**（complementary slackness）：$\lambda_i^*c_i(x^*)=0$ 对一切 $i\in I$ 成立；
 
-    (2) **敏感性**（sensitivity）：把约束改为 $c_i(x)\le u_i\ (i\in I)$ 与 $Ax-b=v$，相应问题的最优值记作 $p^*(u,v)$，则对一切 $u\in\mathbb{R}^m$、$v\in\mathbb{R}^p$，
+    (2) **敏感性**（sensitivity）：把约束改为 $c_i(x)\le u_i\ (i\in I)$ 与 $c_i(x)=v_i\ (i\in E)$，相应问题的最优值记作 $p^*(u,v)$，则对一切 $u\in\mathbb{R}^{|I|}$、$v\in\mathbb{R}^{|E|}$，
 
     $$p^*(u,v)\ \ge\ p^*-\sum_{i\in I}\lambda_i^*u_i-\sum_{j\in E}\nu_j^*v_j.$$
 
 ??? note "证明"
-    **要证**：(1) 每个 $i\in I$ 都有 $\lambda_i^*c_i(x^*)=0$；(2) 扰动问题的最优值满足上述下界。
+    **要证**：(1) 每个 $i\in I$ 都有 $\lambda_i^*c_i(x^*)=0$；(2) 扰动问题的最优值满足 $p^*(u,v)\ge p^*-\lambda^{*T}u-\nu^{*T}v$ 对一切 $(u,v)\in\mathbb{R}^m\times\mathbb{R}^p$ 成立。
 
-    (1) 由 $x^*$ 可行与 $\lambda^*\ge0$，有 $L(x^*,\lambda^*,\nu^*)=f(x^*)+\sum_i\lambda_i^*c_i(x^*)\le f(x^*)$；另一方面 $L(x^*,\lambda^*,\nu^*)\ge\inf_x L(x,\lambda^*,\nu^*)=g(\lambda^*,\nu^*)=p^*=f(x^*)$。两式给出 $\sum_i\lambda_i^*c_i(x^*)=0$，而每一项 $\lambda_i^*c_i(x^*)$ 都 $\le0$，故每项为零。
+    **已知**：强对偶 $p^*=q^*$；$x^*$ 可行、$(\lambda^*,\nu^*)$ 对偶可行且最优，故 $g(\lambda^*,\nu^*)=q^*=p^*$（定义 2.1）；$g(\lambda,\nu)\le L(x,\lambda,\nu)$ 恒成立（定义 1.2）；弱对偶（定理 2.1）。
 
-    (2) 扰动问题的 Lagrange 函数为 $L_{u,v}(x,\lambda,\nu)=L(x,\lambda,\nu)-\lambda^Tu-\nu^Tv$，其对偶函数 $g_{u,v}(\lambda,\nu)=g(\lambda,\nu)-\lambda^Tu-\nu^Tv$。对扰动问题用弱对偶（定理 2.1）并代入对偶可行点 $(\lambda^*,\nu^*)$，得 $p^*(u,v)\ge g_{u,v}(\lambda^*,\nu^*)=p^*-\lambda^{*T}u-\nu^{*T}v$。$\square$
+    **第一步：用 $L(x^*,\lambda^*,\nu^*)$ 从两侧夹住 $f(x^*)$。** 这一步的目的是把“最优”与“可行”两个条件拼成一个等式。上侧：$x^*$ 可行与 $\lambda^*\ge0$ 给出 $\lambda_i^*c_i(x^*)\le0$、$\nu^{*T}(Ax^*-b)=0$（$Ax^*=b$），故
+
+    $$L(x^*,\lambda^*,\nu^*)=f(x^*)+\sum_{i\in I}\lambda_i^*c_i(x^*)\ \le\ f(x^*).$$
+
+    下侧：$g$ 是 $L$ 关于 $x$ 的下确界，故 $L(x^*,\lambda^*,\nu^*)\ge g(\lambda^*,\nu^*)$；而对偶最优给出 $g(\lambda^*,\nu^*)=q^*=p^*=f(x^*)$，所以 $L(x^*,\lambda^*,\nu^*)\ge f(x^*)$。两式合并得 $L(x^*,\lambda^*,\nu^*)=f(x^*)$，即
+
+    $$\sum_{i\in I}\lambda_i^*c_i(x^*)=0.$$
+
+    **第二步：由和式为零推出逐项为零。** 和式共有 $|I|$ 项，每一项 $\lambda_i^*c_i(x^*)\le0$（非负乘子乘非正数）。有限个非正数之和若为零，则每个都必须是零——否则和严格小于零，故 $\lambda_i^*c_i(x^*)=0$，即 (1)。
+
+    **第三步：写出扰动问题的对偶函数。** 这一步是为了使用弱对偶做准备。扰动问题把约束换成 $c_i(x)\le u_i$ 与 $Ax-b=v$，其 Lagrange 函数逐项展开为
+
+    $$L_{u,v}(x,\lambda,\nu)=f(x)+\sum_i\lambda_i\left(c_i(x)-u_i\right)+\sum_i\nu_i\left((Ax-b)_i-v_i\right)=L(x,\lambda,\nu)-\lambda^Tu-\nu^Tv.$$
+
+    其中后两项正好是 $-\lambda^Tu$ 与 $-\nu^Tv$，与 $x$ 无关；对 $x$ 取下确界得 $g_{u,v}(\lambda,\nu)=g(\lambda,\nu)-\lambda^Tu-\nu^Tv$。
+
+    **第四步：在扰动问题上用弱对偶。** $(\lambda^*,\nu^*)$ 对扰动问题仍是对偶可行的：$\lambda^*\ge0$，且 $g_{u,v}(\lambda^*,\nu^*)=p^*-\lambda^{*T}u-\nu^{*T}v>-\infty$。把定理 2.1 用于扰动问题（原问题换成 $(u,v)$ 参数化的这一族），得
+
+    $$p^*(u,v)\ \ge\ g_{u,v}(\lambda^*,\nu^*)=g(\lambda^*,\nu^*)-\lambda^{*T}u-\nu^{*T}v=p^*-\lambda^{*T}u-\nu^{*T}v,$$
+
+    即 (2)。
+
+    **结论**：强对偶下“紧约束的乘子可以非零、不紧约束的乘子必为零”，且最优乘子给出扰动最优值的一阶下界（影子价格）。$\square$
 
 互补松弛的含义是：$c_i(x^*)<0$ 的约束（不起作用的约束）必有 $\lambda_i^*=0$，而 $\lambda_i^*>0$ 的约束必定取等号（是紧约束）；而对每个 $i$，$\lambda_i^*$ 与 $c_i(x^*)$ 恰有一个为零时，称**严格互补松弛**（strict complementary slackness）成立。敏感性不等式说明乘子是**影子价格**（shadow price）：放松第 $i$ 个约束至多使最优值下降 $\lambda_i^*u_i$，收紧它至少使最优值上升 $\lambda_i^*|u_i|$；对凸问题，$p^*(u,v)$ 关于 $(u,v)$ 是凸函数，$(-\lambda^*,-\nu^*)$ 正是它在原点的次梯度。
 

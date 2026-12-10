@@ -25,15 +25,19 @@
     2. $\boldsymbol{x}^*$ 是 $f$ 的全局极小点，当且仅当 $\boldsymbol{0}\in\partial f(\boldsymbol{x}^*)$。
 
 ??? note "证明"
-    **要证**：(1) 凸函数在定义域的内点处必有次梯度；(2) 全局极小点与“零向量属于次微分”互为充要条件。
+    **要证**：凸函数在定义域的内点处必有次梯度；并且「$\boldsymbol{x}^*$ 全局极小」与「$\boldsymbol{0}\in\partial f(\boldsymbol{x}^*)$」互为充要条件。
     
-    (1) 点 $(\boldsymbol{x},f(\boldsymbol{x}))$ 位于 $\operatorname{epi} f$ 的边界上，故存在过该点的支撑超平面：存在 $(\boldsymbol{a},b)\neq\boldsymbol{0}$ 使
+    **已知**：$f$ 为适当凸函数、$\operatorname{epi} f=\{(\boldsymbol{y},t):f(\boldsymbol{y})\le t\}$ 为凸集；支撑超平面定理（[凸集](convex-sets.md) 定理 6.3：凸集 $C$ 的每个边界点 $\boldsymbol{x}_0$ 处存在非零向量 $\boldsymbol{a}$ 使 $\boldsymbol{a}^T\boldsymbol{x}\le\boldsymbol{a}^T\boldsymbol{x}_0$ 对一切 $\boldsymbol{x}\in C$ 成立）；定义 1.1 的次梯度不等式。
     
-    $$\boldsymbol{a}^T(\boldsymbol{y}-\boldsymbol{x})+b\,(t-f(\boldsymbol{x}))\le0,\qquad\forall(\boldsymbol{y},t)\in\operatorname{epi} f.$$
+    **第一步（把 $(\boldsymbol{x},f(\boldsymbol{x}))$ 放到 $\operatorname{epi} f$ 的边界上）**：支撑超平面定理只对边界点成立，所以先确认这一条。若 $t<f(\boldsymbol{x})$，则 $(\boldsymbol{x},t)\notin\operatorname{epi} f$ 而 $(\boldsymbol{x},t)\to(\boldsymbol{x},f(\boldsymbol{x}))$，故 $(\boldsymbol{x},f(\boldsymbol{x}))$ 是边界点。于是存在 $(\boldsymbol{a},b)\ne\boldsymbol{0}$ 使在 $\operatorname{epi} f$ 上
     
-    令 $t\to+\infty$ 得 $b\le0$；再取 $\boldsymbol{y}=\boldsymbol{x}+\epsilon\boldsymbol{a}\in\operatorname{dom} f$（$\boldsymbol{x}$ 是内点，$\epsilon>0$ 充分小），若 $b=0$ 则 $\epsilon\|\boldsymbol{a}\|_2^2\le0$，与 $\boldsymbol{a}\neq\boldsymbol{0}$ 矛盾，故 $b<0$。令 $\boldsymbol{g}=\boldsymbol{a}/|b|$ 并代入 $t=f(\boldsymbol{y})$，得 $\boldsymbol{g}^T(\boldsymbol{y}-\boldsymbol{x})\le f(\boldsymbol{y})-f(\boldsymbol{x})$，即 $\boldsymbol{g}\in\partial f(\boldsymbol{x})$。
+    $$\boldsymbol{a}^T(\boldsymbol{y}-\boldsymbol{x})+b\,(t-f(\boldsymbol{x}))\le0 .$$
     
-    (2) 若 $\boldsymbol{0}\in\partial f(\boldsymbol{x}^*)$，定义 1.1 直接给出 $f(\boldsymbol{y})\ge f(\boldsymbol{x}^*)$，故 $\boldsymbol{x}^*$ 全局极小。反之设 $\boldsymbol{x}^*$ 全局极小，取 $\boldsymbol{g}\in\partial f(\boldsymbol{x}^*)$ 并在定义中令 $\boldsymbol{y}=\boldsymbol{x}^*+\epsilon\boldsymbol{g}$：由全局极小性 $f(\boldsymbol{x}^*+\epsilon\boldsymbol{g})\le f(\boldsymbol{x}^*)$，而定义给出 $f(\boldsymbol{x}^*+\epsilon\boldsymbol{g})\ge f(\boldsymbol{x}^*) +\epsilon\|\boldsymbol{g}\|_2^2$，故 $\epsilon\|\boldsymbol{g}\|_2^2\le0$，即 $\boldsymbol{g}=\boldsymbol{0}$，于是 $\boldsymbol{0}\in\partial f(\boldsymbol{x}^*)$。$\square$
+    **第二步（先证 $b<0$，再把不等式除以 $|b|$ 得到次梯度）**：只有当 $b\ne0$ 时才能把超平面法向归一成 $\boldsymbol{g}=\boldsymbol{a}/|b|$，所以这一步先排除 $b=0$。固定 $\boldsymbol{y}\in\operatorname{dom} f$ 并令 $t\to+\infty$：若 $b>0$ 则左端无界，与「不超过 $0$」矛盾，故 $b\le0$。若 $b=0$，则 $\boldsymbol{a}\ne\boldsymbol{0}$；由 $\boldsymbol{x}\in\operatorname{int}\operatorname{dom} f$ 可取 $\epsilon>0$ 充分小使 $\boldsymbol{x}+\epsilon\boldsymbol{a}\in\operatorname{dom} f$，把 $(\boldsymbol{x}+\epsilon\boldsymbol{a},f(\boldsymbol{x}+\epsilon\boldsymbol{a}))$ 代入上式得 $\epsilon\|\boldsymbol{a}\|_2^2\le0$，矛盾。故 $b<0$。取 $t=f(\boldsymbol{y})$、两端同除以 $|b|>0$，得 $\boldsymbol{g}^T(\boldsymbol{y}-\boldsymbol{x})\le\frac{-b}{|b|}\big(f(\boldsymbol{y})-f(\boldsymbol{x})\big)=f(\boldsymbol{y})-f(\boldsymbol{x})$，即 $\boldsymbol{g}\in\partial f(\boldsymbol{x})$，次梯度存在。
+    
+    **第三步（把 $\boldsymbol{g}=\boldsymbol{0}$ 代入定义 1.1，可见最优性条件就是极小性本身）**：这一步不需要任何估计。「$\boldsymbol{x}^*$ 全局极小」即「对一切 $\boldsymbol{y}\in\operatorname{dom} f$ 有 $f(\boldsymbol{y})\ge f(\boldsymbol{x}^*)$」；「$\boldsymbol{0}\in\partial f(\boldsymbol{x}^*)$」即「对一切 $\boldsymbol{y}\in\operatorname{dom} f$ 有 $f(\boldsymbol{y})\ge f(\boldsymbol{x}^*)+\boldsymbol{0}^T(\boldsymbol{y}-\boldsymbol{x}^*)$」。两式右端逐字相同，故互为充要条件。（若 $\boldsymbol{x}^*$ 还是 $\operatorname{dom} f$ 的内点，也可取 $\partial f(\boldsymbol{x}^*)$ 中任一 $\boldsymbol{g}$、令 $\boldsymbol{y}=\boldsymbol{x}^*+\epsilon\boldsymbol{g}$，得 $\epsilon\|\boldsymbol{g}\|_2^2\le0$，故非零次梯度不存在——这与上面的等价性一致。）
+    
+    **结论**：内点处次梯度必存在，且 $\boldsymbol{0}\in\partial f(\boldsymbol{x}^*)$ 与全局极小性逐字等价。$\square$
 
 定理 1.1 把“梯度为零”换成“零属于次微分”，这是非光滑问题最优性理论的起点，也说明非光滑时不能照搬梯度下降：讲义 p.12–13 用 $f(u,v)=\max\{\frac12u^2+(v-1)^2,\frac12u^2+(v+1)^2\}=\frac12u^2+(1+|v|)^2$ 说明，带精确线搜索的梯度法从 $(2+2|\delta|,\delta)^T$ 出发迭代点趋于 $(2,0)^T$，而 $\partial f(2,0)=\{2\}\times[-2,2]$ 不含零向量，收敛到的是非稳定点。
 
@@ -47,21 +51,25 @@
     $$f(\bar{\boldsymbol{x}}^N)-f^*\le\frac{RG}{\sqrt{N}},\qquad \bar{\boldsymbol{x}}^N=\arg\min_{0\le k\le N-1}f(\boldsymbol{x}^k).$$
 
 ??? note "证明"
-    **要证**：在步长 $\alpha=R/(G\sqrt{N})$ 下，前 $N$ 步中最优函数值满足 $f(\bar{\boldsymbol{x}}^N)-f^*\le RG/\sqrt{N}$。
+    **要证**：步长取 $\alpha=R/(G\sqrt{N})$ 时，前 $N$ 步中最优的函数值满足 $f(\bar{\boldsymbol{x}}^N)-f^*\le RG/\sqrt{N}$。
     
-    展开平方得
+    **已知**：$f$ 凸、$R=\|\boldsymbol{x}^0-\boldsymbol{x}^*\|_2$、$\|\boldsymbol{g}_k\|_2\le G$（$k=0,\dots,N-1$）、$\alpha=R/(G\sqrt{N})$；定义 1.1 的次梯度不等式（取 $\boldsymbol{y}=\boldsymbol{x}^*$、$\boldsymbol{g}=\boldsymbol{g}_k$）即 $\langle\boldsymbol{g}_k,\boldsymbol{x}^k-\boldsymbol{x}^*\rangle\ge f(\boldsymbol{x}^k)-f^*$。
     
-    $$\|\boldsymbol{x}^{k+1}-\boldsymbol{x}^*\|_2^2=\|\boldsymbol{x}^k-\boldsymbol{x}^*\|_2^2-2\alpha\langle\boldsymbol{g}_k,\boldsymbol{x}^k-\boldsymbol{x}^*\rangle+\alpha^2\|\boldsymbol{g}_k\|_2^2,$$
+    **第一步（展开距离平方，把迭代写成「距离递推」）**：目标是让 $f(\boldsymbol{x}^k)-f^*$ 出现在一个可以逐项相消的距离式子里。由 $\boldsymbol{x}^{k+1}-\boldsymbol{x}^*=\boldsymbol{x}^k-\boldsymbol{x}^*-\alpha\boldsymbol{g}_k$ 与 $\|\boldsymbol{a}-\boldsymbol{c}\|_2^2=\|\boldsymbol{a}\|_2^2-2\boldsymbol{a}^T\boldsymbol{c}+\|\boldsymbol{c}\|_2^2$，
     
-    而次梯度不等式给出 $\langle\boldsymbol{g}_k,\boldsymbol{x}^k-\boldsymbol{x}^*\rangle\ge f(\boldsymbol{x}^k)-f^*$，故
+    $$\|\boldsymbol{x}^{k+1}-\boldsymbol{x}^*\|_2^2=\|\boldsymbol{x}^k-\boldsymbol{x}^*\|_2^2-2\alpha\langle\boldsymbol{g}_k,\boldsymbol{x}^k-\boldsymbol{x}^*\rangle+\alpha^2\|\boldsymbol{g}_k\|_2^2 .$$
+    
+    **第二步（用凸性把内积换成函数值差，再用 $\|\boldsymbol{g}_k\|_2\le G$）**：这是唯一用到凸性的地方。内积 $\ge f(\boldsymbol{x}^k)-f^*$ 使中间项变成 $-2\alpha\big(f(\boldsymbol{x}^k)-f^*\big)$，而 $\alpha^2\|\boldsymbol{g}_k\|_2^2\le\alpha^2G^2$，故
     
     $$\|\boldsymbol{x}^{k+1}-\boldsymbol{x}^*\|_2^2\le\|\boldsymbol{x}^k-\boldsymbol{x}^*\|_2^2-2\alpha\big(f(\boldsymbol{x}^k)-f^*\big)+\alpha^2G^2 .$$
     
-    对 $k=0,\dots,N-1$ 求和，中间项相互抵消，得
+    **第三步（对 $k$ 求和，中间项相消）**：把 $k=0,\dots,N-1$ 的 $N$ 个式子相加，$\|\boldsymbol{x}^k-\boldsymbol{x}^*\|_2^2$（$1\le k\le N-1$）在右端与下一式左端各出现一次而抵消，只剩 $\|\boldsymbol{x}^N-\boldsymbol{x}^*\|_2^2\ge0$ 与初值：
     
-    $$2\alpha\sum_{k=0}^{N-1}\big(f(\boldsymbol{x}^k)-f^*\big)\le R^2+\alpha^2G^2N\ \Longrightarrow\ \sum_{k=0}^{N-1}\big(f(\boldsymbol{x}^k)-f^*\big)\le\frac{R^2}{2\alpha}+\frac{\alpha G^2N}{2}.$$
+    $$2\alpha\sum_{k=0}^{N-1}\big(f(\boldsymbol{x}^k)-f^*\big)\le\|\boldsymbol{x}^0-\boldsymbol{x}^*\|_2^2+\alpha^2G^2N=R^2+\alpha^2G^2N .$$
     
-    代入 $\alpha=R/(G\sqrt{N})$，右端两项都等于 $RG\sqrt{N}/2$，故总和不超过 $RG\sqrt{N}$；除以 $N$ 后最小值不超过平均值，即 $f(\bar{\boldsymbol{x}}^N)-f^*\le RG/\sqrt{N}$。$\square$
+    **第四步（代入 $\alpha$，再用「最小值不超过平均值」）**：两端除以 $2\alpha N$ 得 $\frac1N\sum_k\big(f(\boldsymbol{x}^k)-f^*\big)\le\frac{R^2}{2\alpha N}+\frac{\alpha G^2}{2}$；代入 $\alpha=R/(G\sqrt{N})$，两项都等于 $\frac{RG}{2\sqrt{N}}$，合计 $RG/\sqrt{N}$。又 $\bar{\boldsymbol{x}}^N$ 是这 $N$ 个点中函数值最小的，故 $f(\bar{\boldsymbol{x}}^N)-f^*$ 不超过算术平均。
+    
+    **结论**：$f(\bar{\boldsymbol{x}}^N)-f^*\le RG/\sqrt{N}$，次梯度法以 $O(1/\sqrt{N})$ 收敛，常数含梯度上界 $G$。$\square$
 
 次梯度法结构极简、能处理一般不可微凸函数，但代价是收敛很慢（$O(1/\sqrt{k})$，且常数含梯度上界 $G$）、没有可靠的停机准则（$\|\boldsymbol{g}_k\|$ 与最优性的距离没有直接关系）。讲义 p.17–18 用 $\ell_1$ 极小化 $\min\|\boldsymbol{Ax}-\boldsymbol{b}\|_1$（$\boldsymbol{A}\in\mathbb{R}^{500\times100}$，取次梯度 $\boldsymbol{A}^T\operatorname{sign}(\boldsymbol{Ax}-\boldsymbol{b})$）对比了固定位移步长与两类消失步长的效果。
 
@@ -84,13 +92,19 @@
     $$\|\operatorname{Proj}_C(\boldsymbol{x})-\operatorname{Proj}_C(\boldsymbol{y})\|_2\le\|\boldsymbol{x}-\boldsymbol{y}\|_2 .$$
 
 ??? note "证明"
-    **要证**：闭凸集上的投影是 1-Lipschitz 映射，即 $\|\boldsymbol{u}-\boldsymbol{v}\|_2\le\|\boldsymbol{x}-\boldsymbol{y}\|_2$，其中 $\boldsymbol{u}=\operatorname{Proj}_C(\boldsymbol{x})$、$\boldsymbol{v}=\operatorname{Proj}_C(\boldsymbol{y})$。
+    **要证**：$\|\boldsymbol{u}-\boldsymbol{v}\|_2\le\|\boldsymbol{x}-\boldsymbol{y}\|_2$，其中 $\boldsymbol{u}=\operatorname{Proj}_C(\boldsymbol{x})$、$\boldsymbol{v}=\operatorname{Proj}_C(\boldsymbol{y})$。
     
-    由投影的最优性条件 $\boldsymbol{0}\in\boldsymbol{u}-\boldsymbol{x}+\partial I_C(\boldsymbol{u})$ 知 $\boldsymbol{x}-\boldsymbol{u}\in\partial I_C(\boldsymbol{u})$，按次梯度定义对一切 $\boldsymbol{z}\in C$ 有 $(\boldsymbol{x}-\boldsymbol{u})^T(\boldsymbol{z}-\boldsymbol{u})\le0$。取 $\boldsymbol{z}=\boldsymbol{v}$ 得 $(\boldsymbol{x}-\boldsymbol{u})^T(\boldsymbol{v}-\boldsymbol{u})\le0$；对称地 $(\boldsymbol{y}-\boldsymbol{v})^T(\boldsymbol{u}-\boldsymbol{v})\le0$。两式相加，利用 $\boldsymbol{u}-\boldsymbol{v}=-(\boldsymbol{v}-\boldsymbol{u})$ 得
+    **已知**：$C$ 非空闭凸，$\operatorname{Proj}_C$ 由定义 3.1 给出；本节开头的有约束一阶条件：若 $\boldsymbol{u}$ 是 $\min_{\boldsymbol{z}\in C}g(\boldsymbol{z})$ 的解、$g$ 可微，则 $(\boldsymbol{z}-\boldsymbol{u})^T\nabla g(\boldsymbol{u})\ge0$ 对一切 $\boldsymbol{z}\in C$ 成立。
     
-    $$\|\boldsymbol{u}-\boldsymbol{v}\|_2^2\le(\boldsymbol{x}-\boldsymbol{y})^T(\boldsymbol{u}-\boldsymbol{v})\le\|\boldsymbol{x}-\boldsymbol{y}\|_2\|\boldsymbol{u}-\boldsymbol{v}\|_2,$$
+    **第一步（把「$\boldsymbol{u}$ 是投影」翻译成两个变分不等式）**：投影 $\boldsymbol{u}$ 是 $g(\boldsymbol{z})=\frac12\|\boldsymbol{z}-\boldsymbol{x}\|_2^2$ 在 $C$ 上的极小点，$\nabla g(\boldsymbol{u})=\boldsymbol{u}-\boldsymbol{x}$；代入一阶条件得 $(\boldsymbol{z}-\boldsymbol{u})^T(\boldsymbol{u}-\boldsymbol{x})\ge0$，即 $(\boldsymbol{x}-\boldsymbol{u})^T(\boldsymbol{z}-\boldsymbol{u})\le0$ 对一切 $\boldsymbol{z}\in C$ 成立。对 $\boldsymbol{v}$ 同理有 $(\boldsymbol{y}-\boldsymbol{v})^T(\boldsymbol{z}-\boldsymbol{v})\le0$。
     
-    最后一步是 Cauchy–Schwarz 不等式；约去 $\|\boldsymbol{u}-\boldsymbol{v}\|_2>0$（为零时结论平凡）即得非扩张性。$\square$
+    **第二步（在 $C$ 内分别取 $\boldsymbol{z}=\boldsymbol{v}$ 与 $\boldsymbol{z}=\boldsymbol{u}$，两式相加）**：取 $\boldsymbol{z}=\boldsymbol{v}$ 得 $(\boldsymbol{x}-\boldsymbol{u})^T(\boldsymbol{v}-\boldsymbol{u})\le0$；取 $\boldsymbol{z}=\boldsymbol{u}$ 得 $(\boldsymbol{y}-\boldsymbol{v})^T(\boldsymbol{u}-\boldsymbol{v})\le0$，等价地 $(\boldsymbol{v}-\boldsymbol{y})^T(\boldsymbol{v}-\boldsymbol{u})\le0$。两式相加得 $\big[(\boldsymbol{x}-\boldsymbol{y})-(\boldsymbol{u}-\boldsymbol{v})\big]^T(\boldsymbol{v}-\boldsymbol{u})\le0$，即 $\|\boldsymbol{u}-\boldsymbol{v}\|_2^2\le(\boldsymbol{x}-\boldsymbol{y})^T(\boldsymbol{u}-\boldsymbol{v})$；再用 Cauchy–Schwarz 不等式（[凸集](convex-sets.md) 定理 1.1）：
+    
+    $$\|\boldsymbol{u}-\boldsymbol{v}\|_2^2\le(\boldsymbol{x}-\boldsymbol{y})^T(\boldsymbol{u}-\boldsymbol{v})\le\|\boldsymbol{x}-\boldsymbol{y}\|_2\|\boldsymbol{u}-\boldsymbol{v}\|_2 .$$
+    
+    **第三步（约去 $\|\boldsymbol{u}-\boldsymbol{v}\|_2$）**：若 $\|\boldsymbol{u}-\boldsymbol{v}\|_2>0$，两端同除以这个正数，结论立即成立。若 $\|\boldsymbol{u}-\boldsymbol{v}\|_2=0$，结论化成 $0\le\|\boldsymbol{x}-\boldsymbol{y}\|_2$，由范数非负成立——之所以「显然」，是因为两端被同一个非负量隔开，而不是省略了计算。
+    
+    **结论**：$\|\operatorname{Proj}_C(\boldsymbol{x})-\operatorname{Proj}_C(\boldsymbol{y})\|_2\le\|\boldsymbol{x}-\boldsymbol{y}\|_2$，投影是 $1$-Lipschitz 映射。$\square$
 
 有了定理 3.1，投影梯度法的分析与无约束梯度法平行：利用 $\operatorname{Proj}_C(\boldsymbol{x}^*)=\boldsymbol{x}^*$，
 
@@ -118,15 +132,21 @@ $t=1$ 时简记为 $\operatorname{prox}_h(\boldsymbol{x})$；$h$ 取闭凸集 $C
     2. $\boldsymbol{u}=\operatorname{prox}_{th}(\boldsymbol{x})$ 当且仅当 $\boldsymbol{x}-\boldsymbol{u}\in t\,\partial h(\boldsymbol{u})$。
 
 ??? note "证明"
-    **要证**：(1) $\varphi(\boldsymbol{u})=h(\boldsymbol{u})+\frac{1}{2t}\|\boldsymbol{u}-\boldsymbol{x}\|_2^2$ 的最小点存在且唯一；(2) $\boldsymbol{u}=\operatorname{prox}_{th}(\boldsymbol{x})\iff\boldsymbol{x}-\boldsymbol{u}\in t\,\partial h(\boldsymbol{u})$。
+    **要证**：(1) $\varphi(\boldsymbol{u})=h(\boldsymbol{u})+\frac{1}{2t}\|\boldsymbol{u}-\boldsymbol{x}\|_2^2$ 的最小点存在且唯一；(2) $\boldsymbol{u}=\operatorname{prox}_{th}(\boldsymbol{x})$ 当且仅当 $\boldsymbol{x}-\boldsymbol{u}\in t\,\partial h(\boldsymbol{u})$。
     
-    (1) $h$ 闭凸保证 $\varphi$ 是闭函数，且 $\varphi$ 以 $1/t$ 强凸。强凸函数的所有下水平集有界，由 Weierstrass 定理 $\varphi$ 的最小点存在；强凸性保证最小点唯一。
+    **已知**：$h$ 为适当闭凸函数、$t>0$；正常凸函数有仿射下界（存在 $\boldsymbol{s},c$ 使 $h(\boldsymbol{u})\ge\boldsymbol{s}^T\boldsymbol{u}+c$，即凸函数不会下降得比线性更快）；$\varphi$ 以 $1/t$ 强凸（二次项的强凸模为 $1/t$，见[凸函数](convex-functions.md) 定义 1.4）；Weierstrass 定理（下半连续函数在非空紧集上取到最小值）；定理 1.1 的最优性判据。
     
-    (2) $\varphi$ 的最优性条件是 $\boldsymbol{0}\in\partial h(\boldsymbol{u})+\frac{1}{t}(\boldsymbol{u}-\boldsymbol{x})$，即 $\boldsymbol{x}-\boldsymbol{u}\in t\,\partial h(\boldsymbol{u})$。反之若 $\boldsymbol{x}-\boldsymbol{u}\in t\,\partial h(\boldsymbol{u})$，则对任意 $\boldsymbol{v}\in\operatorname{dom} h$ 有 $h(\boldsymbol{v})\ge h(\boldsymbol{u})+(\boldsymbol{x}-\boldsymbol{u})^T(\boldsymbol{v}-\boldsymbol{u})/t$，两边加上 $\frac{1}{2t}\|\boldsymbol{v}-\boldsymbol{x}\|_2^2$，并把 $\|\boldsymbol{v}-\boldsymbol{x}\|_2^2=\|\boldsymbol{v}-\boldsymbol{u}\|_2^2+2(\boldsymbol{v}-\boldsymbol{u})^T(\boldsymbol{u}-\boldsymbol{x})+\|\boldsymbol{u}-\boldsymbol{x}\|_2^2$ 代入，得
+    **第一步（存在性：$\varphi$ 强制增长，故下水平集有界，再用 Weierstrass）**：取 $\boldsymbol{s},c$ 为 $h$ 的仿射下界，则 $\varphi(\boldsymbol{u})\ge\boldsymbol{s}^T\boldsymbol{u}+c+\frac{1}{2t}\|\boldsymbol{u}-\boldsymbol{x}\|_2^2\to+\infty$（$\|\boldsymbol{u}\|_2\to\infty$ 时二次项增长更快），故每个下水平集 $\{\varphi\le M\}$ 有界；又 $\varphi$ 闭（$h$ 闭、二次项连续）且下水平集非空（取 $\boldsymbol{u}\in\operatorname{dom} h$、$M=\varphi(\boldsymbol{u})$），故该水平集紧，Weierstrass 给出最小值点。
     
-    $$h(\boldsymbol{v})+\frac{1}{2t}\|\boldsymbol{v}-\boldsymbol{x}\|_2^2\ge h(\boldsymbol{u})+\frac{1}{2t}\|\boldsymbol{v}-\boldsymbol{u}\|_2^2+\frac{1}{2t}\|\boldsymbol{u}-\boldsymbol{x}\|_2^2\ge h(\boldsymbol{u})+\frac{1}{2t}\|\boldsymbol{u}-\boldsymbol{x}\|_2^2,$$
+    **第二步（唯一性：中点会更小）**：设 $\boldsymbol{u}_1\ne\boldsymbol{u}_2$ 都取到最小值 $\varphi^*$。强凸性在 $\lambda=\frac12$ 处的形式是 $\varphi\big(\frac{\boldsymbol{u}_1+\boldsymbol{u}_2}{2}\big)\le\frac12\varphi(\boldsymbol{u}_1)+\frac12\varphi(\boldsymbol{u}_2)-\frac{1}{8t}\|\boldsymbol{u}_1-\boldsymbol{u}_2\|_2^2<\varphi^*$，矛盾；故最小点唯一。
     
-    即 $\boldsymbol{u}$ 是 $\varphi$ 的最小点，于是 $\boldsymbol{u}=\operatorname{prox}_{th}(\boldsymbol{x})$。$\square$
+    **第三步（等价刻画：把二次项配方到 $h$ 的次梯度不等式中，残差与修正项分离）**：这一步是定理的实质，且不需要次微分的和规则。由恒等式
+    
+    $$\varphi(\boldsymbol{v})-\varphi(\boldsymbol{u})=\Big[h(\boldsymbol{v})-h(\boldsymbol{u})-\frac{1}{t}(\boldsymbol{x}-\boldsymbol{u})^T(\boldsymbol{v}-\boldsymbol{u})\Big]+\frac{1}{2t}\|\boldsymbol{v}-\boldsymbol{u}\|_2^2 ,$$
+    
+    方括号正是「$\frac{1}{t}(\boldsymbol{x}-\boldsymbol{u})$ 作为 $h$ 在 $\boldsymbol{u}$ 处次梯度的残差」，它对一切 $\boldsymbol{v}$ 非负 $\iff$ $\boldsymbol{x}-\boldsymbol{u}\in t\,\partial h(\boldsymbol{u})$。若如此，则 $\varphi(\boldsymbol{v})\ge\varphi(\boldsymbol{u})$，即 $\boldsymbol{u}=\operatorname{prox}_{th}(\boldsymbol{x})$。反之，若 $\boldsymbol{u}$ 是 $\varphi$ 的最小点而某个 $\boldsymbol{v}$ 使方括号为负，令 $\boldsymbol{u}_\lambda=\boldsymbol{u}+\lambda(\boldsymbol{v}-\boldsymbol{u})$：由 $h$ 的凸性，方括号在 $\boldsymbol{u}_\lambda$ 处不超过原方括号的 $\lambda$ 倍，仍为负，而修正项 $\frac{1}{2t}\|\boldsymbol{u}_\lambda-\boldsymbol{u}\|_2^2=\frac{\lambda^2}{2t}\|\boldsymbol{v}-\boldsymbol{u}\|_2^2$ 是 $\lambda$ 的二阶小量，$\lambda>0$ 充分小时 $\varphi(\boldsymbol{u}_\lambda)<\varphi(\boldsymbol{u})$，与最小性矛盾。
+    
+    **结论**：$\operatorname{prox}_{th}(\boldsymbol{x})$ 存在唯一，且 $\boldsymbol{u}=\operatorname{prox}_{th}(\boldsymbol{x})\iff\boldsymbol{x}-\boldsymbol{u}\in t\,\partial h(\boldsymbol{u})$。$\square$
 
 !!! abstract "定理 4.2（$\ell_1$ 范数的邻近算子是软阈值）"
     设 $h(\boldsymbol{x})=\|\boldsymbol{x}\|_1$，$t>0$，则 $\operatorname{prox}_{th}$ 逐分量作用：
@@ -136,13 +156,19 @@ $t=1$ 时简记为 $\operatorname{prox}_h(\boldsymbol{x})$；$h$ 取闭凸集 $C
     该算子把每个分量向零收缩 $t$，绝对值不超过 $t$ 的分量被直接置零，故称**软阈值**（soft thresholding）；它正是 LASSO 产生稀疏解的原因。
 
 ??? note "证明"
-    **要证**：$\ell_1$ 范数的邻近算子把每个分量向零收缩 $t$ 并保留符号，即 $u=\operatorname{sgn}(x)\max\{|x|-t,0\}$ 逐分量成立。
+    **要证**：$[\operatorname{prox}_{th}(\boldsymbol{x})]_i=\operatorname{sgn}(x_i)\max\{|x_i|-t,0\}$ 对 $i=1,\dots,n$ 逐分量成立。
     
-    一维情形即 $\min_u\{t|u|+\frac12(u-x)^2\}$，由定理 4.1 的变分刻画 $x-u\in t\,\partial|u|$，而
+    **已知**：定理 4.1（变分刻画与唯一性）、第 1 节给出的 $\partial|u|$ 公式（$u>0$ 时为 $\{1\}$、$u=0$ 时为 $[-1,1]$、$u<0$ 时为 $\{-1\}$）；$\ell_1$ 范数与 $\frac12\|\cdot\|_2^2$ 都按坐标分离。
+    
+    **第一步（解耦：$\mathbb{R}^n$ 上的问题拆成 $n$ 个一元问题）**：此时目标函数是 $\sum_i\big(t|u_i|+\frac12(u_i-x_i)^2\big)$，即各坐标一元函数之和，对每个坐标分别取极小，把这些极小点拼起来就是全局极小（各一元极小点存在且唯一）。故只需解 $\min_u\{t|u|+\frac12(u-x)^2\}$。
+    
+    **第二步（用定理 4.1 的变分刻画代替求导，写出 $t\,\partial|u|$）**：一元问题的最优性条件是 $x-u\in t\,\partial|u|$，其中
     
     $$\partial|u|=\begin{cases}\{1\},&u>0,\\ [-1,1],&u=0,\\ \{-1\},&u<0.\end{cases}$$
     
-    当 $x>t$ 时取 $u=x-t>0$，确有 $x-u=t\in t\,\partial|u|$；当 $x<-t$ 时取 $u=x+t<0$ 同理；当 $|x|\le t$ 时取 $u=0$，此时 $x\in[-t,t]=t\,\partial|u|$。三种情形合并即 $u=\operatorname{sgn}(x)\max\{|x|-t,0\}$。由于 $\|\cdot\|_1$ 与 $\frac12\|\cdot\|_2^2$ 都可分离变量，$\mathbb{R}^n$ 上的问题逐分量解耦，结论对每个坐标成立。$\square$
+    **第三步（分三种情形把 $u$ 算出来，再合并成一个公式）**：$x>t$ 时取 $u=x-t>0$，则 $x-u=t\in t\,\partial|u|=\{t\}$；$x<-t$ 时取 $u=x+t<0$，则 $x-u=-t\in\{-t\}$；$|x|\le t$ 时取 $u=0$，则 $x\in[-t,t]=t\,\partial|u|$。这三种情形分别落在 $u>0$、$u<0$、$u=0$，既无遗漏也无重叠，故解唯一（定理 4.1(1)），并能合并写成 $u=\operatorname{sgn}(x)\max\{|x|-t,0\}$：$x>t$ 时右端为 $x-t$，$x<-t$ 时为 $x+t$，$|x|\le t$ 时为 $0$。
+    
+    **结论**：软阈值逐分量作用，绝对值不超过 $t$ 的分量被精确置零，这正是 LASSO 产生稀疏解的原因。$\square$
 
 ## 5. 近似点梯度法与 ISTA
 
@@ -165,15 +191,23 @@ LASSO 是标准例子：$f(\boldsymbol{x})=\frac12\|\boldsymbol{Ax}-\boldsymbol{
     并且存在 $\boldsymbol{s}_k\in\partial h(\boldsymbol{x}^{k+1})$ 使 $\boldsymbol{x}^{k+1}=\boldsymbol{x}^k-t_k\boldsymbol{g}_k-t_k\boldsymbol{s}_k$。
 
 ??? note "推导"
-    **目标**：把定义 5.1 的迭代改写成“对 $f$ 显式、对 $h$ 隐式”的二次模型极小化，并读出其中的次梯度关系。
+    **目标**：把定义 5.1 的迭代改写为「对 $f$ 线性化、对 $h$ 隐式」的二次模型极小化，并读出其中的次梯度关系。
     
-    记 $\hat{\boldsymbol{x}}^k=\boldsymbol{x}^k-t_k\boldsymbol{g}_k$。由定义 4.1，$\boldsymbol{x}^{k+1}=\arg\min_{\boldsymbol{u}}\{h(\boldsymbol{u})+\frac{1}{2t_k}\|\boldsymbol{u}-\hat{\boldsymbol{x}}^k\|_2^2\}$。把
+    **已知**：定义 4.1（邻近算子）、定理 4.1(2) 的变分刻画、定义 5.1 的迭代 $\boldsymbol{x}^{k+1}=\operatorname{prox}_{t_kh}(\boldsymbol{x}^k-t_k\boldsymbol{g}_k)$，其中 $\boldsymbol{g}_k=\nabla f(\boldsymbol{x}^k)$。
     
-    $$\|\boldsymbol{u}-\hat{\boldsymbol{x}}^k\|_2^2=\|\boldsymbol{u}-\boldsymbol{x}^k\|_2^2+2t_k\boldsymbol{g}_k^T(\boldsymbol{u}-\boldsymbol{x}^k)+t_k^2\|\boldsymbol{g}_k\|_2^2$$
+    **第一步（记 $\hat{\boldsymbol{x}}^k=\boldsymbol{x}^k-t_k\boldsymbol{g}_k$，把 prox 的平方项展开）**：这样 prox 的自变量就与 $\boldsymbol{x}^k$ 只差一个梯度步，展开后 $\boldsymbol{g}_k$ 会变成一个线性项。由 $\boldsymbol{u}-\hat{\boldsymbol{x}}^k=(\boldsymbol{u}-\boldsymbol{x}^k)+t_k\boldsymbol{g}_k$，
     
-    代入并除以 $2t_k$，末项 $\frac{t_k}{2}\|\boldsymbol{g}_k\|_2^2$ 与 $\boldsymbol{u}$ 无关，可以丢掉，即得命题 5.1 的第一式：用 $f$ 在 $\boldsymbol{x}^k$ 处的线性化加上曲率 $1/t_k$ 的二次项代替 $f$，再对 $h$ 精确求解。再由定理 4.1 的变分刻画，$\boldsymbol{x}^k-\boldsymbol{x}^{k+1}\in t_k\partial h(\boldsymbol{x}^{k+1})+t_k\boldsymbol{g}_k$，故存在 $\boldsymbol{s}_k\in\partial h(\boldsymbol{x}^{k+1})$ 使 $\boldsymbol{x}^{k+1}=\boldsymbol{x}^k-t_k\boldsymbol{g}_k-t_k\boldsymbol{s}_k$。
+    $$\|\boldsymbol{u}-\hat{\boldsymbol{x}}^k\|_2^2=\|\boldsymbol{u}-\boldsymbol{x}^k\|_2^2+2t_k\boldsymbol{g}_k^T(\boldsymbol{u}-\boldsymbol{x}^k)+t_k^2\|\boldsymbol{g}_k\|_2^2 .$$
     
-    **结论**：对光滑部分取显式（前向）梯度步、对非光滑部分取隐式（后向）梯度步，故该法也称前向–后向分裂（forward–backward splitting）。$\square$
+    **第二步（除以 $2t_k$ 并丢掉与 $\boldsymbol{u}$ 无关的项，得到二次模型）**：这一步把「离 $\hat{\boldsymbol{x}}^k$ 近」翻译成「离 $\boldsymbol{x}^k$ 近 + 沿 $-\boldsymbol{g}_k$ 的线性项」；末项 $t_k^2\|\boldsymbol{g}_k\|_2^2/(2t_k)$ 不含 $\boldsymbol{u}$，删去不改变极小点，于是得到命题 5.1 的第一式
+    
+    $$\boldsymbol{x}^{k+1}=\arg\min_{\boldsymbol{u}}\Big\{h(\boldsymbol{u})+f(\boldsymbol{x}^k)+\boldsymbol{g}_k^T(\boldsymbol{u}-\boldsymbol{x}^k)+\frac{1}{2t_k}\|\boldsymbol{u}-\boldsymbol{x}^k\|_2^2\Big\} ,$$
+    
+    即对光滑部分 $f$ 用线性化加曲率 $1/t_k$ 的二次项代替，对 $h$ 精确求解。
+    
+    **第三步（由定理 4.1(2) 读出次梯度关系）**：把 $\hat{\boldsymbol{x}}^k$ 当作定理 4.1 中的 $\boldsymbol{x}$、$\boldsymbol{x}^{k+1}$ 当作 $\boldsymbol{u}$，得 $\hat{\boldsymbol{x}}^k-\boldsymbol{x}^{k+1}\in t_k\,\partial h(\boldsymbol{x}^{k+1})$；代入 $\hat{\boldsymbol{x}}^k=\boldsymbol{x}^k-t_k\boldsymbol{g}_k$ 并除以 $t_k>0$，得 $\boldsymbol{x}^k-\boldsymbol{x}^{k+1}-t_k\boldsymbol{g}_k\in t_k\,\partial h(\boldsymbol{x}^{k+1})$，即存在 $\boldsymbol{s}_k\in\partial h(\boldsymbol{x}^{k+1})$ 使 $\boldsymbol{x}^{k+1}=\boldsymbol{x}^k-t_k\boldsymbol{g}_k-t_k\boldsymbol{s}_k$。
+    
+    **结论**：迭代等于「$f$ 线性化 + 曲率 $1/t_k$ 的二次项 + 对 $h$ 精确求解」，且光滑部分取显式（前向）梯度步、非光滑部分取隐式（后向）梯度步，故也称前向–后向分裂。$\square$
 
 !!! abstract "定理 5.1（固定步长近似点梯度法的 $O(1/k)$ 收敛率）"
     设 $f$ 凸且 $L$-光滑，$h$ 为适当闭凸函数，$\psi$ 的最小值 $\psi^*$ 在 $\boldsymbol{x}^*$ 处取到，步长取定 $t_k\equiv t\le1/L$。则由定义 5.1 生成的序列满足
@@ -183,21 +217,27 @@ LASSO 是标准例子：$f(\boldsymbol{x})=\frac12\|\boldsymbol{Ax}-\boldsymbol{
     对比定理 2.1，$O(1/k)$ 优于次梯度法的 $O(1/\sqrt{k})$，这正是引入邻近算子的回报。
 
 ??? note "证明"
-    **要证**：在 $t\le1/L$ 下，$\psi(\boldsymbol{x}^k)-\psi^*\le\|\boldsymbol{x}^0-\boldsymbol{x}^*\|_2^2/(2kt)$。
+    **要证**：$t\le1/L$ 时 $\psi(\boldsymbol{x}^k)-\psi^*\le\|\boldsymbol{x}^0-\boldsymbol{x}^*\|_2^2/(2kt)$ 对一切 $k\ge1$ 成立。
     
-    记 $\boldsymbol{G}_k=(\boldsymbol{x}^k-\boldsymbol{x}^{k+1})/t$，由命题 5.1 有 $\boldsymbol{G}_k=\nabla f(\boldsymbol{x}^k)+\boldsymbol{s}_k$，$\boldsymbol{s}_k\in\partial h(\boldsymbol{x}^{k+1})$。对任意 $\boldsymbol{u}$，由 $h$ 的凸性 $h(\boldsymbol{x}^{k+1})\le h(\boldsymbol{u})+\langle\boldsymbol{G}_k-\nabla f(\boldsymbol{x}^k),\boldsymbol{x}^{k+1}-\boldsymbol{u}\rangle$，由 $f$ 的 $L$-光滑性 $f(\boldsymbol{x}^{k+1})\le f(\boldsymbol{x}^k)+\langle\nabla f(\boldsymbol{x}^k),\boldsymbol{x}^{k+1}-\boldsymbol{x}^k\rangle+\frac L2\|\boldsymbol{x}^{k+1}-\boldsymbol{x}^k\|_2^2$，由 $f$ 的凸性 $f(\boldsymbol{x}^k)\le f(\boldsymbol{u})-\langle\nabla f(\boldsymbol{x}^k),\boldsymbol{u}-\boldsymbol{x}^k\rangle$。三式相加并用 $\boldsymbol{x}^{k+1}-\boldsymbol{x}^k=-t\boldsymbol{G}_k$ 消去所有 $\nabla f(\boldsymbol{x}^k)$ 的项，得三点点估计
+    **已知**：$f$ 凸且 $L$-光滑（$\operatorname{dom} f=\mathbb{R}^n$）、$h$ 适当闭凸、$t\le1/L$、$\psi^*=\psi(\boldsymbol{x}^*)$；命题 5.1 给出的 $\boldsymbol{G}_k:=(\boldsymbol{x}^k-\boldsymbol{x}^{k+1})/t=\nabla f(\boldsymbol{x}^k)+\boldsymbol{s}_k$，其中 $\boldsymbol{s}_k\in\partial h(\boldsymbol{x}^{k+1})$。
     
-    $$\psi(\boldsymbol{x}^{k+1})\le\psi(\boldsymbol{u})+\langle\boldsymbol{G}_k,\boldsymbol{x}^k-\boldsymbol{u}\rangle-t\Big(1-\frac{Lt}{2}\Big)\|\boldsymbol{G}_k\|_2^2,\qquad\forall\boldsymbol{u}.$$
+    **第一步（三条基本不等式相加，消去 $\nabla f(\boldsymbol{x}^k)$）**：这一步把 $\psi(\boldsymbol{x}^{k+1})-\psi(\boldsymbol{u})$ 估成「关于 $\boldsymbol{G}_k$ 的二次式」，之后所有估计都从它来。三条不等式是：$h$ 的凸性（$\boldsymbol{s}_k=\boldsymbol{G}_k-\nabla f(\boldsymbol{x}^k)\in\partial h(\boldsymbol{x}^{k+1})$）给出 $h(\boldsymbol{x}^{k+1})\le h(\boldsymbol{u})+\langle\boldsymbol{G}_k-\nabla f(\boldsymbol{x}^k),\boldsymbol{x}^{k+1}-\boldsymbol{u}\rangle$；$f$ 的 $L$-光滑给出 $f(\boldsymbol{x}^{k+1})\le f(\boldsymbol{x}^k)+\langle\nabla f(\boldsymbol{x}^k),\boldsymbol{x}^{k+1}-\boldsymbol{x}^k\rangle+\frac L2\|\boldsymbol{x}^{k+1}-\boldsymbol{x}^k\|_2^2$；$f$ 的凸性给出 $f(\boldsymbol{x}^k)\le f(\boldsymbol{u})+\langle\nabla f(\boldsymbol{x}^k),\boldsymbol{x}^k-\boldsymbol{u}\rangle$。三式相加时 $\nabla f(\boldsymbol{x}^k)$ 的系数和为 $-\big(\boldsymbol{x}^{k+1}-\boldsymbol{u}\big)+\big(\boldsymbol{x}^{k+1}-\boldsymbol{x}^k\big)+\big(\boldsymbol{x}^k-\boldsymbol{u}\big)=\boldsymbol{0}$，于是只剩 $\psi(\boldsymbol{u})$、一个 $\boldsymbol{G}_k$ 的内积与二次项；再代入 $\boldsymbol{x}^{k+1}-\boldsymbol{x}^k=-t\boldsymbol{G}_k$、把 $\|\boldsymbol{G}_k\|_2^2$ 的系数合并：
     
-    取 $\boldsymbol{u}=\boldsymbol{x}^k$ 得下降性 $\psi(\boldsymbol{x}^{k+1})\le\psi(\boldsymbol{x}^k)$；取 $\boldsymbol{u}=\boldsymbol{x}^*$ 并利用 $\boldsymbol{x}^{k+1}=\boldsymbol{x}^k-t\boldsymbol{G}_k$ 的恒等式
+    $$\psi(\boldsymbol{x}^{k+1})\le\psi(\boldsymbol{u})+\langle\boldsymbol{G}_k,\boldsymbol{x}^k-\boldsymbol{u}\rangle-t\Big(1-\frac{Lt}{2}\Big)\|\boldsymbol{G}_k\|_2^2 .$$
     
-    $$\langle\boldsymbol{G}_k,\boldsymbol{x}^k-\boldsymbol{x}^*\rangle=\frac{1}{2t}\big(\|\boldsymbol{x}^k-\boldsymbol{x}^*\|_2^2-\|\boldsymbol{x}^{k+1}-\boldsymbol{x}^*\|_2^2\big)+\frac{t}{2}\|\boldsymbol{G}_k\|_2^2,$$
+    **第二步（取 $\boldsymbol{u}=\boldsymbol{x}^k$：函数值单调下降）**：此时内积为 $0$，而 $t\le1/L$ 蕴含 $1-\frac{Lt}{2}\ge\frac12>0$，故 $\psi(\boldsymbol{x}^{k+1})\le\psi(\boldsymbol{x}^k)-\frac t2\|\boldsymbol{G}_k\|_2^2\le\psi(\boldsymbol{x}^k)$。
     
-    以及 $t\le1/L$ 蕴含 $1-\frac{Lt}{2}\ge\frac12$，便得到单步估计 $\psi(\boldsymbol{x}^{k+1})-\psi^*\le\frac{1}{2t}\big(\|\boldsymbol{x}^k-\boldsymbol{x}^*\|_2^2-\|\boldsymbol{x}^{k+1}-\boldsymbol{x}^*\|_2^2\big)$。对 $k=0,\dots,N-1$ 求和得 $\sum_{k=1}^{N}\big(\psi(\boldsymbol{x}^k)-\psi^*\big)\le\|\boldsymbol{x}^0-\boldsymbol{x}^*\|_2^2/(2t)$；再由下降性 $\psi(\boldsymbol{x}^N)\le\psi(\boldsymbol{x}^k)$（$k\le N$），有
+    **第三步（取 $\boldsymbol{u}=\boldsymbol{x}^*$：把 $\langle\boldsymbol{G}_k,\boldsymbol{x}^k-\boldsymbol{x}^*\rangle$ 换成距离差）**：由 $\boldsymbol{x}^{k+1}-\boldsymbol{x}^*=\boldsymbol{x}^k-\boldsymbol{x}^*-t\boldsymbol{G}_k$ 展开得 $\langle\boldsymbol{G}_k,\boldsymbol{x}^k-\boldsymbol{x}^*\rangle=\frac{1}{2t}\big(\|\boldsymbol{x}^k-\boldsymbol{x}^*\|_2^2-\|\boldsymbol{x}^{k+1}-\boldsymbol{x}^*\|_2^2\big)+\frac t2\|\boldsymbol{G}_k\|_2^2$；代回第一步，并把两个 $\|\boldsymbol{G}_k\|_2^2$ 的系数合并为 $-\frac t2(1-Lt)\le0$：
     
-    $$\psi(\boldsymbol{x}^N)-\psi^*\le\frac1N\sum_{k=1}^{N}\big(\psi(\boldsymbol{x}^k)-\psi^*\big)\le\frac{\|\boldsymbol{x}^0-\boldsymbol{x}^*\|_2^2}{2Nt},$$
+    $$\psi(\boldsymbol{x}^{k+1})-\psi^*\le\frac{1}{2t}\big(\|\boldsymbol{x}^k-\boldsymbol{x}^*\|_2^2-\|\boldsymbol{x}^{k+1}-\boldsymbol{x}^*\|_2^2\big)-\frac t2(1-Lt)\|\boldsymbol{G}_k\|_2^2 .$$
     
-    把 $N$ 换成任意正整数 $k$ 即得所证收敛率。$\square$
+    **第四步（对 $k$ 求和，再用第二步的下降性让 $\psi(\boldsymbol{x}^N)$ 小于平均值）**：丢掉末项（非正）并对 $k=0,\dots,N-1$ 求和，中间项相消得 $\sum_{k=1}^{N}\big(\psi(\boldsymbol{x}^k)-\psi^*\big)\le\|\boldsymbol{x}^0-\boldsymbol{x}^*\|_2^2/(2t)$；由第二步 $\psi(\boldsymbol{x}^N)\le\psi(\boldsymbol{x}^k)$（$k\le N$），故
+    
+    $$\psi(\boldsymbol{x}^N)-\psi^*\le\frac1N\sum_{k=1}^{N}\big(\psi(\boldsymbol{x}^k)-\psi^*\big)\le\frac{\|\boldsymbol{x}^0-\boldsymbol{x}^*\|_2^2}{2Nt} ,$$
+    
+    把 $N$ 换成任意正整数 $k$ 就是命题中的不等式。
+    
+    **结论**：$\psi(\boldsymbol{x}^k)-\psi^*\le\|\boldsymbol{x}^0-\boldsymbol{x}^*\|_2^2/(2kt)$，比定理 2.1 的 $O(1/\sqrt{k})$ 高一阶。$\square$
 
 步长可取固定值 $t\le1/L$；$L$ 未知时可用线搜索 $f(\boldsymbol{x}^{k+1})\le f(\boldsymbol{x}^k)+\langle\nabla f(\boldsymbol{x}^k),\boldsymbol{x}^{k+1}-\boldsymbol{x}^k\rangle+\frac{1}{2t_k}\|\boldsymbol{x}^{k+1}-\boldsymbol{x}^k\|_2^2$，或用 BB 步长 $t_k^{\mathrm{BB1}}=\boldsymbol{s}_{k-1}^T\boldsymbol{y}_{k-1}/\|\boldsymbol{y}_{k-1}\|_2^2$、$t_k^{\mathrm{BB2}}=\|\boldsymbol{s}_{k-1}\|_2^2/(\boldsymbol{s}_{k-1}^T\boldsymbol{y}_{k-1})$ 作为 $t_k$ 的初值再配非单调线搜索，其中 $\boldsymbol{s}_{k-1}=\boldsymbol{x}^k-\boldsymbol{x}^{k-1}$、$\boldsymbol{y}_{k-1}=\nabla f(\boldsymbol{x}^k)-\nabla f(\boldsymbol{x}^{k-1})$。
 
@@ -257,19 +297,25 @@ $$\begin{pmatrix}\boldsymbol{e}^{k+1}\\ \boldsymbol{e}^{k}\end{pmatrix}=H_k\begi
     $$\ddot{\boldsymbol{X}}+\frac{3}{\tau}\dot{\boldsymbol{X}}+\nabla f(\boldsymbol{X})=0,\qquad \boldsymbol{X}(0)=\boldsymbol{x}^0,\quad\dot{\boldsymbol{X}}(0)=0.$$
 
 ??? note "推导"
-    **目标**：由上面的差分格式导出 $\ddot{\boldsymbol{X}}+\frac3\tau\dot{\boldsymbol{X}}+\nabla f(\boldsymbol{X})=0$ 及初值条件。
+    **目标**：由命题 6.1 的差分格式导出 $\ddot{\boldsymbol{X}}+\frac{3}{\tau}\dot{\boldsymbol{X}}+\nabla f(\boldsymbol{X})=0$ 与初值条件 $\boldsymbol{X}(0)=\boldsymbol{x}^0$、$\dot{\boldsymbol{X}}(0)=\boldsymbol{0}$。
     
-    令 $\tau=k\sqrt s$，则 $\boldsymbol{x}^k\approx\boldsymbol{X}(\tau)$、$\boldsymbol{x}^{k\pm1}\approx\boldsymbol{X}(\tau\pm\sqrt s)$。Taylor 展开给出
+    **已知**：定义 6.2 的迭代与命题 6.1 的改写形式 $(\boldsymbol{x}^{k+1}-\boldsymbol{x}^k)/\sqrt s=\frac{k-1}{k+2}\cdot(\boldsymbol{x}^k-\boldsymbol{x}^{k-1})/\sqrt s-\sqrt s\,\nabla f(\boldsymbol{y}^k)$；存在光滑曲线使 $\boldsymbol{x}^k\approx\boldsymbol{X}(k\sqrt s)$；$\sqrt s>0$ 是小参数。
     
-    $$\frac{\boldsymbol{x}^{k+1}-\boldsymbol{x}^k}{\sqrt s}=\dot{\boldsymbol{X}}+\frac{\sqrt s}{2}\ddot{\boldsymbol{X}}+o(\sqrt s),\qquad \frac{\boldsymbol{x}^{k}-\boldsymbol{x}^{k-1}}{\sqrt s}=\dot{\boldsymbol{X}}-\frac{\sqrt s}{2}\ddot{\boldsymbol{X}}+o(\sqrt s),$$
+    **第一步（把时间尺度换成 $\tau=k\sqrt s$，让差分变成导数）**：$\tau=k\sqrt s$ 时 $(\boldsymbol{x}^{k+1}-\boldsymbol{x}^k)/\sqrt s$ 是 $\boldsymbol{X}$ 在 $\tau$ 处的**前向**差分、$(\boldsymbol{x}^k-\boldsymbol{x}^{k-1})/\sqrt s$ 是**后向**差分，两者的二阶项相差一个符号：
     
-    又 $\frac{k-1}{k+2}=1-\frac3k+\mathcal{O}(1/k^2)=1-\frac{3\sqrt s}{\tau}+\mathcal{O}(s)$，且 $\sqrt s\nabla f(\boldsymbol{y}^k)=\sqrt s\nabla f(\boldsymbol{X}(\tau))+o(\sqrt s)$。代入命题 6.1 的格式并比较 $\sqrt s$ 的一次项：
+    $$\frac{\boldsymbol{x}^{k+1}-\boldsymbol{x}^k}{\sqrt s}=\dot{\boldsymbol{X}}+\frac{\sqrt s}{2}\ddot{\boldsymbol{X}}+o(\sqrt s),\qquad \frac{\boldsymbol{x}^{k}-\boldsymbol{x}^{k-1}}{\sqrt s}=\dot{\boldsymbol{X}}-\frac{\sqrt s}{2}\ddot{\boldsymbol{X}}+o(\sqrt s).$$
     
-    $$\frac{\sqrt s}{2}\ddot{\boldsymbol{X}}=-\frac{\sqrt s}{2}\ddot{\boldsymbol{X}}-\frac{3\sqrt s}{\tau}\dot{\boldsymbol{X}}-\sqrt s\nabla f(\boldsymbol{X})+o(\sqrt s),$$
+    **第二步（把动量系数展开到 $\sqrt s$ 的一阶）**：这是唯一产生 $\frac{3}{\tau}\dot{\boldsymbol{X}}$ 的地方。由 $k=\tau/\sqrt s$ 得 $\frac{k-1}{k+2}=1-\frac{3}{k+2}=1-\frac{3}{\tau/\sqrt s+2}=1-\frac{3\sqrt s}{\tau}+\mathcal{O}(s)$；又由第一步知 $\boldsymbol{x}^k-\boldsymbol{x}^{k-1}=\mathcal{O}(\sqrt s)$，故 $\boldsymbol{y}^k=\boldsymbol{X}(\tau)+\mathcal{O}(\sqrt s)$，从而 $\sqrt s\,\nabla f(\boldsymbol{y}^k)=\sqrt s\,\nabla f(\boldsymbol{X}(\tau))+o(\sqrt s)$。
     
-    两边除以 $\sqrt s$ 即 $\ddot{\boldsymbol{X}}+\frac3\tau\dot{\boldsymbol{X}}+\nabla f(\boldsymbol{X})=0$；$k=1$ 时 $(\boldsymbol{x}^2-\boldsymbol{x}^1)/\sqrt s=-\sqrt s\nabla f(\boldsymbol{y}^1)=o(1)$，故 $\dot{\boldsymbol{X}}(0)=0$。
+    **第三步（代入并比较 $\sqrt s$ 的一次项）**：把前两步代回命题 6.1 的改写格式，只保留到 $\sqrt s$ 的一阶：
     
-    **结论**：Nesterov 加速的连续极限是阻尼系数 $3/\tau$ 的二阶方程；$r=3$ 是保证 $\mathcal{O}(1/\tau^2)$ 收敛的最小常数（换成任意 $r\ge3$ 仍收敛，见 Su–Boyd–Candès 2016）。$\square$
+    $$\frac{\sqrt s}{2}\ddot{\boldsymbol{X}}=-\frac{\sqrt s}{2}\ddot{\boldsymbol{X}}-\frac{3\sqrt s}{\tau}\dot{\boldsymbol{X}}-\sqrt s\,\nabla f(\boldsymbol{X})+o(\sqrt s),$$
+    
+    两端除以 $\sqrt s>0$，得到 $\ddot{\boldsymbol{X}}+\frac{3}{\tau}\dot{\boldsymbol{X}}+\nabla f(\boldsymbol{X})=0$。
+    
+    **第四步（初值：$\boldsymbol{X}(0)=\boldsymbol{x}^0$ 与 $\dot{\boldsymbol{X}}(0)=\boldsymbol{0}$）**：$k=0$ 时 $\tau=0$，而定义 6.2 取 $\boldsymbol{y}^0=\boldsymbol{x}^0$，故 $\boldsymbol{X}(0)=\boldsymbol{x}^0$。又 $k=1$ 时 $\tau=\sqrt s$：由 $\boldsymbol{x}^1=\boldsymbol{y}^0-s\nabla f(\boldsymbol{y}^0)=\boldsymbol{x}^0-s\nabla f(\boldsymbol{x}^0)$ 得 $(\boldsymbol{x}^1-\boldsymbol{x}^0)/\sqrt s=-\sqrt s\,\nabla f(\boldsymbol{x}^0)=o(1)$，即初始速度 $\dot{\boldsymbol{X}}(0)=\boldsymbol{0}$。
+    
+    **结论**：Nesterov 加速的连续极限是阻尼系数 $3/\tau$ 的二阶方程；$r=3$ 是保证 $\mathcal{O}(1/\tau^2)$ 收敛的最小常数，任意 $r\ge3$ 仍收敛（Su–Boyd–Candès 2016）。$\square$
 
 !!! abstract "定理 6.3（连续极限的 $O(1/\tau^2)$ 收敛率）"
     设 $\boldsymbol{X}(\tau)$ 是命题 6.1 中 ODE 的解，$f$ 凸。则对任意 $\tau>0$，
@@ -277,19 +323,23 @@ $$\begin{pmatrix}\boldsymbol{e}^{k+1}\\ \boldsymbol{e}^{k}\end{pmatrix}=H_k\begi
     $$f(\boldsymbol{X}(\tau))-f^*\le\frac{2\|\boldsymbol{x}^0-\boldsymbol{x}^*\|_2^2}{\tau^2}.$$
 
 ??? note "证明"
-    **要证**：$f(\boldsymbol{X}(\tau))-f^*\le2\|\boldsymbol{x}^0-\boldsymbol{x}^*\|_2^2/\tau^2$，用 Lyapunov 函数的单调性实现。
+    **要证**：对命题 6.1 的 ODE 解 $\boldsymbol{X}$，$f(\boldsymbol{X}(\tau))-f^*\le 2\|\boldsymbol{x}^0-\boldsymbol{x}^*\|_2^2/\tau^2$，办法是找一个关于 $\tau$ 不增的 Lyapunov 函数。
     
-    定义 $E(\tau)=\tau^2\big(f(\boldsymbol{X})-f^*\big)+2\big\|\boldsymbol{X}+\frac\tau2\dot{\boldsymbol{X}}-\boldsymbol{x}^*\big\|_2^2$。沿 ODE 求导并用 $\frac\tau2\ddot{\boldsymbol{X}}=-\frac32\dot{\boldsymbol{X}}-\frac\tau2\nabla f(\boldsymbol{X})$：
+    **已知**：$\boldsymbol{X}$ 满足 $\ddot{\boldsymbol{X}}+\frac3\tau\dot{\boldsymbol{X}}+\nabla f(\boldsymbol{X})=0$ 且 $\boldsymbol{X}(0)=\boldsymbol{x}^0$、$\dot{\boldsymbol{X}}(0)=\boldsymbol{0}$（命题 6.1）；$f$ 凸，故一阶条件给出 $f(\boldsymbol{X})-f^*\le\langle\nabla f(\boldsymbol{X}),\boldsymbol{X}-\boldsymbol{x}^*\rangle$（[凸函数](convex-functions.md) 的一阶条件）。
     
-    $$\dot E=2\tau(f(\boldsymbol{X})-f^*)+\tau^2\big\langle\nabla f(\boldsymbol{X}),\dot{\boldsymbol{X}}\big\rangle+4\Big\langle\boldsymbol{X}+\frac\tau2\dot{\boldsymbol{X}}-\boldsymbol{x}^*,\ \frac32\dot{\boldsymbol{X}}+\frac\tau2\ddot{\boldsymbol{X}}\Big\rangle,$$
+    **第一步（先算 $\boldsymbol{Z}=\boldsymbol{X}+\frac\tau2\dot{\boldsymbol{X}}-\boldsymbol{x}^*$ 的导数）**：Lyapunov 函数里会出现 $\boldsymbol{Z}$，它的导数要靠 ODE 化简。把 ODE 乘以 $\frac\tau2$ 得 $\frac\tau2\ddot{\boldsymbol{X}}=-\frac32\dot{\boldsymbol{X}}-\frac\tau2\nabla f(\boldsymbol{X})$，于是
     
-    把第二处内积的后一项换成 $-\frac\tau2\nabla f(\boldsymbol{X})$，得到 $-2\tau\big\langle\boldsymbol{X}-\boldsymbol{x}^*,\nabla f(\boldsymbol{X})\big\rangle-\tau^2\big\langle\dot{\boldsymbol{X}},\nabla f(\boldsymbol{X})\big\rangle$，与前一内积恰好抵消，于是
+    $$\frac{d}{d\tau}\Big(\boldsymbol{X}+\frac\tau2\dot{\boldsymbol{X}}\Big)=\frac32\dot{\boldsymbol{X}}+\frac\tau2\ddot{\boldsymbol{X}}=-\frac\tau2\nabla f(\boldsymbol{X}).$$
     
-    $$\dot E=2\tau\big(f(\boldsymbol{X})-f^*\big)-2\tau\big\langle\nabla f(\boldsymbol{X}),\boldsymbol{X}-\boldsymbol{x}^*\big\rangle\le0,$$
+    **第二步（对 $E(\tau)=\tau^2\big(f(\boldsymbol{X})-f^*\big)+2\|\boldsymbol{Z}\|_2^2$ 求导：含 $\dot{\boldsymbol{X}}$ 的两项相消）**：由第一步，$\frac{d}{d\tau}\|\boldsymbol{Z}\|_2^2=2\big\langle\boldsymbol{Z},-\frac\tau2\nabla f(\boldsymbol{X})\big\rangle=-\tau\langle\boldsymbol{Z},\nabla f(\boldsymbol{X})\rangle$，乘以系数 $2$ 即 $-2\tau\langle\boldsymbol{Z},\nabla f\rangle$；把 $\boldsymbol{Z}=(\boldsymbol{X}-\boldsymbol{x}^*)+\frac\tau2\dot{\boldsymbol{X}}$ 展开成两项后，其中 $-\tau^2\langle\dot{\boldsymbol{X}},\nabla f\rangle$ 与 $\tau^2\big\langle\nabla f(\boldsymbol{X}),\dot{\boldsymbol{X}}\big\rangle$ 因内积对称而相消：
     
-    最后一步是凸性 $f(\boldsymbol{x}^*)\ge f(\boldsymbol{X})+\langle\nabla f(\boldsymbol{X}),\boldsymbol{x}^*-\boldsymbol{X}\rangle$。故 $E$ 关于 $\tau$ 不增；又 $\|\boldsymbol{X}+\frac\tau2\dot{\boldsymbol{X}}-\boldsymbol{x}^*\|_2^2\ge0$，$E(0)=2\|\boldsymbol{x}^0-\boldsymbol{x}^*\|_2^2$，故
+    $$\dot E=2\tau\big(f(\boldsymbol{X})-f^*\big)+\tau^2\big\langle\nabla f(\boldsymbol{X}),\dot{\boldsymbol{X}}\big\rangle-2\tau\Big\langle(\boldsymbol{X}-\boldsymbol{x}^*)+\frac\tau2\dot{\boldsymbol{X}},\,\nabla f(\boldsymbol{X})\Big\rangle=2\tau\big(f(\boldsymbol{X})-f^*\big)-2\tau\big\langle\nabla f(\boldsymbol{X}),\boldsymbol{X}-\boldsymbol{x}^*\big\rangle .$$
     
-    $$f(\boldsymbol{X}(\tau))-f^*\le\frac{E(\tau)}{\tau^2}\le\frac{E(0)}{\tau^2}=\frac{2\|\boldsymbol{x}^0-\boldsymbol{x}^*\|_2^2}{\tau^2}.$$
+    **第三步（用凸性看出 $\dot E\le0$）**：这一步说明 $E$ 是 Lyapunov 函数。凸性的一阶条件即 $f(\boldsymbol{X})-f^*\le\langle\nabla f(\boldsymbol{X}),\boldsymbol{X}-\boldsymbol{x}^*\rangle$，把它代入第二步的结果得 $\dot E\le0$，故 $E$ 关于 $\tau$ 不增，$E(\tau)\le E(0)$。
+    
+    **第四步（读出结论：丢掉非负项，$E(0)$ 又恰是可算的初值）**：$E(\tau)\ge\tau^2\big(f(\boldsymbol{X}(\tau))-f^*\big)$（丢掉了 $\ge0$ 的范数项），而 $E(0)=2\|\boldsymbol{x}^0+\boldsymbol{0}-\boldsymbol{x}^*\|_2^2=2\|\boldsymbol{x}^0-\boldsymbol{x}^*\|_2^2$（用了 $\boldsymbol{X}(0)=\boldsymbol{x}^0$、$\dot{\boldsymbol{X}}(0)=\boldsymbol{0}$），故
+    
+    $$f(\boldsymbol{X}(\tau))-f^*\le\frac{E(\tau)}{\tau^2}\le\frac{E(0)}{\tau^2}=\frac{2\|\boldsymbol{x}^0-\boldsymbol{x}^*\|_2^2}{\tau^2} .$$
     
     **结论**：$f(\boldsymbol{X}(\tau))-f^*=\mathcal{O}(1/\tau^2)$；以 $\tau\approx k\sqrt s$ 代入就解释了 Nesterov 加速的 $\mathcal{O}(1/k^2)$。$\square$
 

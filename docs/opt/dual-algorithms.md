@@ -26,15 +26,39 @@
     从而 $\nabla f^{*}$ 是 $\frac{1}{\mu}$-Lipschitz 连续的。
     
 ??? note "证明"
-    **要证**：$f^{*}$ 处处有限且可微，并且 $\nabla f^{*}$ 满足常数为 $\frac{1}{\mu}$ 的 Lipschitz 估计。
+    **要证**：$f^{*}$ 在 $\mathbb{R}^n$ 上处处有限、可微，$\nabla f^{*}$ 满足常数为 $\frac{1}{\mu}$ 的 Lipschitz 估计，并且余强制性不等式成立。
     
-    对固定的 $\boldsymbol{y}$，$f(\boldsymbol{x})-\boldsymbol{y}^T\boldsymbol{x}$ 强凸，有唯一极小点 $\boldsymbol{x}(\boldsymbol{y})$，故 $f^{*}(\boldsymbol{y})=\boldsymbol{y}^T\boldsymbol{x}(\boldsymbol{y})-f(\boldsymbol{x}(\boldsymbol{y}))$ 有限。最优性条件 $\boldsymbol{y}\in\partial f(\boldsymbol{x})$ 等价于 $f^{*}(\boldsymbol{y})=\boldsymbol{x}^T\boldsymbol{y}-f(\boldsymbol{x})$，再配合 $f^{**}=f$ 可知 $f^{*}$ 在 $\boldsymbol{y}$ 处的次微分只含唯一的 $\boldsymbol{x}$，故 $f^{*}$ 可微且 $\nabla f^{*}(\boldsymbol{y})=\boldsymbol{x}$。
+    **已知**：$f$ 适当、闭、$\mu$-强凸（[凸函数](convex-functions.md) 定义 1.4）；共轭定义 $f^{*}(\boldsymbol{y})=\sup_{\boldsymbol{x}}\{\boldsymbol{y}^T\boldsymbol{x}-f(\boldsymbol{x})\}$（同页定义 5.1）；共轭的次微分关系（同页第 5 节的 Fenchel 等号情形）
     
-    记 $\boldsymbol{x}_i=\nabla f^{*}(\boldsymbol{y}_i)$。由 $\tilde f(\boldsymbol{x})=f(\boldsymbol{x})-\frac{\mu}{2}\|\boldsymbol{x}\|_2^2$ 是凸函数与 $\boldsymbol{y}_i-\mu\boldsymbol{x}_i\in\partial\tilde f(\boldsymbol{x}_i)$，写出 $i=1,2$ 的两次次梯度不等式并相加，得
+    $$\boldsymbol{y}\in\partial f(\boldsymbol{x})\iff f(\boldsymbol{x})+f^{*}(\boldsymbol{y})=\boldsymbol{x}^T\boldsymbol{y}\iff\boldsymbol{x}\in\partial f^{*}(\boldsymbol{y}).$$
     
-    $$(\boldsymbol{y}_1-\boldsymbol{y}_2)^T(\boldsymbol{x}_1-\boldsymbol{x}_2)\ge\mu\|\boldsymbol{x}_1-\boldsymbol{x}_2\|_2^2,$$
+    **第一步：极小点存在且唯一，故 $f^{*}$ 处处有限。** 对固定 $\boldsymbol{y}$，$\varphi(\boldsymbol{x})=f(\boldsymbol{x})-\boldsymbol{y}^T\boldsymbol{x}$ 仍强凸且闭（减去线性项不改这两条）。强凸函数的下水平集有界，故由 Weierstrass 定理 $\varphi$ 有极小点，强凸性保证唯一，记为 $\boldsymbol{x}(\boldsymbol{y})$；于是 $f^{*}(\boldsymbol{y})=\boldsymbol{y}^T\boldsymbol{x}(\boldsymbol{y})-f(\boldsymbol{x}(\boldsymbol{y}))$ 是有限实数。
     
-    把 $\boldsymbol{x}_i=\nabla f^{*}(\boldsymbol{y}_i)$ 代入即得余强制性；再由 Cauchy–Schwarz 不等式约去公因子 $\|\nabla f^{*}(\boldsymbol{y}_1)-\nabla f^{*}(\boldsymbol{y}_2)\|_2$，就是 $\frac{1}{\mu}$-Lipschitz 估计。$\square$
+    **第二步：$\partial f^{*}(\boldsymbol{y})$ 是单点集，故 $f^{*}$ 可微。** 这一步把上一步的唯一极小点与 $f^{*}$ 的梯度对上。由已知的次微分关系，
+    
+    $$\boldsymbol{x}\in\partial f^{*}(\boldsymbol{y})\iff\boldsymbol{y}\in\partial f(\boldsymbol{x})\iff\boldsymbol{x}\in\arg\min_{\boldsymbol{x}}\left\{\boldsymbol{y}^T\boldsymbol{x}-f(\boldsymbol{x})\right\},$$
+    
+    右端是单点集 $\{\boldsymbol{x}(\boldsymbol{y})\}$，故 $\partial f^{*}(\boldsymbol{y})=\{\boldsymbol{x}(\boldsymbol{y})\}$；凸函数的次微分是单点集当且仅当它在该点可微，所以 $\nabla f^{*}(\boldsymbol{y})=\boldsymbol{x}(\boldsymbol{y})$。
+    
+    **第三步：对 $\tilde f$ 写两条次梯度不等式并相加。** 这一步给出内积 $\langle\boldsymbol{y}_1-\boldsymbol{y}_2,\boldsymbol{x}_1-\boldsymbol{x}_2\rangle$ 的下界。记 $\boldsymbol{x}_i=\nabla f^{*}(\boldsymbol{y}_i)$，则 $\boldsymbol{y}_i\in\partial f(\boldsymbol{x}_i)$。取 $\tilde f(\boldsymbol{x})=f(\boldsymbol{x})-\frac{\mu}{2}\|\boldsymbol{x}\|_2^2$：强凸性说明 $\tilde f$ 凸，且
+    
+    $$\partial\tilde f(\boldsymbol{x}_i)=\partial f(\boldsymbol{x}_i)-\mu\boldsymbol{x}_i\ \ni\ \boldsymbol{y}_i-\mu\boldsymbol{x}_i,$$
+    
+    这里用了 $\partial\big(\frac{\mu}{2}\|\cdot\|_2^2\big)(\boldsymbol{x})=\mu\boldsymbol{x}$。对凸函数 $\tilde f$ 在 $\boldsymbol{x}_1$、$\boldsymbol{x}_2$ 处各写一条次梯度不等式：
+    
+    $$\tilde f(\boldsymbol{x}_2)\ \ge\ \tilde f(\boldsymbol{x}_1)+\left\langle\boldsymbol{y}_1-\mu\boldsymbol{x}_1,\ \boldsymbol{x}_2-\boldsymbol{x}_1\right\rangle,\qquad\tilde f(\boldsymbol{x}_1)\ \ge\ \tilde f(\boldsymbol{x}_2)+\left\langle\boldsymbol{y}_2-\mu\boldsymbol{x}_2,\ \boldsymbol{x}_1-\boldsymbol{x}_2\right\rangle.$$
+    
+    两式相加时 $\tilde f$ 项抵消；记 $\boldsymbol{d}=\boldsymbol{x}_2-\boldsymbol{x}_1$，则第二式里的内积方向是 $-\boldsymbol{d}$，两内积之和为 $(\boldsymbol{y}_1-\boldsymbol{y}_2)^T\boldsymbol{d}+\mu\|\boldsymbol{d}\|_2^2$，故
+    
+    $$0\ \ge\ (\boldsymbol{y}_1-\boldsymbol{y}_2)^T\boldsymbol{d}+\mu\|\boldsymbol{d}\|_2^2\iff(\boldsymbol{y}_1-\boldsymbol{y}_2)^T(\boldsymbol{x}_1-\boldsymbol{x}_2)\ \ge\ \mu\|\boldsymbol{x}_1-\boldsymbol{x}_2\|_2^2.$$
+    
+    **第四步：用 Cauchy–Schwarz 约去公因子，得 Lipschitz 估计。** 把 $\boldsymbol{x}_i=\nabla f^{*}(\boldsymbol{y}_i)$ 代回上式即余强制性。再用 Cauchy–Schwarz 把左端放大，得
+    
+    $$(\boldsymbol{y}_1-\boldsymbol{y}_2)^T(\boldsymbol{x}_1-\boldsymbol{x}_2)\ \le\ \|\boldsymbol{y}_1-\boldsymbol{y}_2\|_2\|\boldsymbol{x}_1-\boldsymbol{x}_2\|_2,\qquad \mu\|\boldsymbol{x}_1-\boldsymbol{x}_2\|_2^2\ \le\ (\boldsymbol{y}_1-\boldsymbol{y}_2)^T(\boldsymbol{x}_1-\boldsymbol{x}_2).$$
+    
+    若 $\|\boldsymbol{x}_1-\boldsymbol{x}_2\|_2=0$，则 $\nabla f^{*}$ 在两点取值相同，Lipschitz 估计平凡；否则两边约去正数 $\|\boldsymbol{x}_1-\boldsymbol{x}_2\|_2$，得 $\|\boldsymbol{x}_1-\boldsymbol{x}_2\|_2\le\frac{1}{\mu}\|\boldsymbol{y}_1-\boldsymbol{y}_2\|_2$，即 $\nabla f^{*}$ 是 $\frac{1}{\mu}$-Lipschitz 的。
+    
+    **结论**：强凸函数的共轭处处可微，其梯度就是强凸函数的最优解映射，Lipschitz 常数为强凸参数的倒数。$\square$
     
 !!! abstract "命题 1.1（复合项的光滑性）"
     在与定理 1.1 相同的假设下，$g(\boldsymbol{z})=f^{*}(-A^T\boldsymbol{z})$ 可微，且 $\nabla g(\boldsymbol{z})=-A\nabla f^{*}(-A^T\boldsymbol{z})$ 是 $\frac{\|A\|_2^2}{\mu}$-Lipschitz 连续的。
@@ -42,11 +66,19 @@
 ??? note "证明"
     **要证**：$\|\nabla g(\boldsymbol{z}_1)-\nabla g(\boldsymbol{z}_2)\|_2\le\frac{\|A\|_2^2}{\mu}\|\boldsymbol{z}_1-\boldsymbol{z}_2\|_2$ 对一切 $\boldsymbol{z}_1,\boldsymbol{z}_2$ 成立。
     
-    由链式法则与算子范数的定义，
+    **已知**：定理 1.1（$f^{*}$ 处处可微，$\nabla f^{*}$ 是 $\frac{1}{\mu}$-Lipschitz）；$g(\boldsymbol{z})=f^{*}(-A^T\boldsymbol{z})$；谱范数的定义 $\|A\boldsymbol{u}\|_2\le\|A\|_2\|\boldsymbol{u}\|_2$，且 $A$ 与 $A^T$ 的谱范数相同。
     
-    $$\left\|\nabla g(\boldsymbol{z}_1)-\nabla g(\boldsymbol{z}_2)\right\|_2\le\|A\|_2\left\|\nabla f^{*}(-A^T\boldsymbol{z}_1)-\nabla f^{*}(-A^T\boldsymbol{z}_2)\right\|_2\le\frac{\|A\|_2}{\mu}\left\|A^T(\boldsymbol{z}_1-\boldsymbol{z}_2)\right\|_2\le\frac{\|A\|_2^2}{\mu}\|\boldsymbol{z}_1-\boldsymbol{z}_2\|_2,$$
+    **第一步：用链式法则说明 $g$ 可微并写出 $\nabla g$。** 内层映射 $\boldsymbol{z}\mapsto-A^T\boldsymbol{z}$ 的 Jacobi 矩阵是 $-A$，$f^{*}$ 处处可微（定理 1.1），故复合后可微且
     
-    第二个不等号用了定理 1.1 的 Lipschitz 估计。故 $\nabla g$ 的 Lipschitz 常数为 $\frac{\|A\|_2^2}{\mu}$，命题得证。$\square$
+    $$\nabla g(\boldsymbol{z})=-A\nabla f^{*}(-A^T\boldsymbol{z}).$$
+    
+    **第二步：把两次取值之差的范数逐层放大。** 下面链条的三个不等号依次是：谱范数不等式（用于 $A$）、定理 1.1 的 Lipschitz 估计（自变量之差为 $-A^T\boldsymbol{z}_1-(-A^T\boldsymbol{z}_2)=-A^T(\boldsymbol{z}_1-\boldsymbol{z}_2)$）、谱范数不等式（用于 $A^T$）：
+    
+    $$\left\|\nabla g(\boldsymbol{z}_1)-\nabla g(\boldsymbol{z}_2)\right\|_2=\left\|A\left(\nabla f^{*}(-A^T\boldsymbol{z}_1)-\nabla f^{*}(-A^T\boldsymbol{z}_2)\right)\right\|_2\le\|A\|_2\left\|\nabla f^{*}(-A^T\boldsymbol{z}_1)-\nabla f^{*}(-A^T\boldsymbol{z}_2)\right\|_2\le\frac{\|A\|_2}{\mu}\left\|A^T(\boldsymbol{z}_1-\boldsymbol{z}_2)\right\|_2\le\frac{\|A\|_2^2}{\mu}\|\boldsymbol{z}_1-\boldsymbol{z}_2\|_2.$$
+    
+    **第三步：读出 Lipschitz 常数。** 上式对任意 $\boldsymbol{z}_1,\boldsymbol{z}_2$ 成立，故 $\nabla g$ 的 Lipschitz 常数不超过 $\frac{\|A\|_2^2}{\mu}$，即命题所说的 $\frac{\|A\|_2^2}{\mu}$-Lipschitz 连续。
+    
+    **结论**：复合项 $g(\boldsymbol{z})=f^{*}(-A^T\boldsymbol{z})$ 与 $f^{*}$ 一样光滑，其梯度 Lipschitz 常数被 $\frac{\|A\|_2^2}{\mu}$ 控制。$\square$
     
 于是 $\varphi(\boldsymbol{z})=-f^{*}(-A^T\boldsymbol{z})-h^{*}(\boldsymbol{z})$ 正好是“光滑项 + 简单非光滑项”的复合结构，适合用近似点梯度法求解；矩阵的尺度通过 $\frac{\|A\|_2^2}{\mu}$ 直接决定了可用的步长。
 
@@ -72,11 +104,25 @@ $$\boldsymbol{z}^{k+1}=\operatorname{prox}_{th^{*}}\left(\boldsymbol{z}^{k}+tA\n
     取 $\lambda=1$ 即 $\boldsymbol{x}=\operatorname{prox}_{f}(\boldsymbol{x})+\operatorname{prox}_{f^{*}}(\boldsymbol{x})$：恒等映射总可以拆成 $f$ 与 $f^{*}$ 两个近似点算子之和。
     
 ??? note "证明"
-    **要证**：若 $\boldsymbol{p}=\operatorname{prox}_{\lambda f}(\boldsymbol{x})$，则 $\boldsymbol{x}-\boldsymbol{p}=\lambda\operatorname{prox}_{\lambda^{-1}f^{*}}(\boldsymbol{x}/\lambda)$。
+    **要证**：记 $\boldsymbol{p}=\operatorname{prox}_{\lambda f}(\boldsymbol{x})$，则 $\operatorname{prox}_{\lambda^{-1}f^{*}}(\boldsymbol{x}/\lambda)=\frac{\boldsymbol{x}-\boldsymbol{p}}{\lambda}$，即 $\boldsymbol{x}-\boldsymbol{p}=\lambda\operatorname{prox}_{\lambda^{-1}f^{*}}(\boldsymbol{x}/\lambda)$。
     
-    由 $\boldsymbol{p}$ 的最优性条件 $0\in\lambda\partial f(\boldsymbol{p})+\boldsymbol{p}-\boldsymbol{x}$ 得 $\frac{\boldsymbol{x}-\boldsymbol{p}}{\lambda}\in\partial f(\boldsymbol{p})$；而共轭理论给出 $\boldsymbol{y}\in\partial f(\boldsymbol{p})$ 与 $\boldsymbol{p}\in\partial f^{*}(\boldsymbol{y})$ 等价，故 $\boldsymbol{p}\in\partial f^{*}\left(\frac{\boldsymbol{x}-\boldsymbol{p}}{\lambda}\right)$。
+    **已知**：邻近算子的变分刻画（[梯度类方法与加速](gradient-accelerated.md) 定理 4.1(2)：$\boldsymbol{u}=\operatorname{prox}_{th}(\boldsymbol{x})\iff\boldsymbol{x}-\boldsymbol{u}\in t\,\partial h(\boldsymbol{u})$）；共轭的次微分关系 $\boldsymbol{y}\in\partial f(\boldsymbol{p})\iff\boldsymbol{p}\in\partial f^{*}(\boldsymbol{y})$（$f$ 适当闭凸，[凸函数](convex-functions.md) 第 5 节的共轭理论）。
     
-    另一方面，$\boldsymbol{w}=\operatorname{prox}_{\lambda^{-1}f^{*}}(\boldsymbol{x}/\lambda)$ 的最优性条件是 $\boldsymbol{x}-\lambda\boldsymbol{w}\in\partial f^{*}(\boldsymbol{w})$。取 $\boldsymbol{w}=\frac{\boldsymbol{x}-\boldsymbol{p}}{\lambda}$ 时左端恰为 $\boldsymbol{p}$，故它就是所求的近似点，即 $\lambda\operatorname{prox}_{\lambda^{-1}f^{*}}(\boldsymbol{x}/\lambda)=\boldsymbol{x}-\boldsymbol{p}$。$\square$
+    **第一步：把 $\boldsymbol{p}$ 的最优性条件写成次微分包含式。** 这一步的目的是在 $\partial f^{*}$ 里找到元素。在变分刻画中取 $h=f$、$t=\lambda$，得 $\boldsymbol{x}-\boldsymbol{p}\in\lambda\partial f(\boldsymbol{p})$，即
+    
+    $$\frac{\boldsymbol{x}-\boldsymbol{p}}{\lambda}\in\partial f(\boldsymbol{p}).$$
+    
+    **第二步：用共轭的次微分关系把它搬到 $f^{*}$ 上。** 由已知的对偶关系，上式等价于
+    
+    $$\boldsymbol{p}\in\partial f^{*}\left(\frac{\boldsymbol{x}-\boldsymbol{p}}{\lambda}\right).$$
+    
+    **第三步：认出这就是 $\operatorname{prox}_{\lambda^{-1}f^{*}}(\boldsymbol{x}/\lambda)$ 的刻画。** 记 $\boldsymbol{w}=\operatorname{prox}_{\lambda^{-1}f^{*}}(\boldsymbol{x}/\lambda)$。在变分刻画中取 $h=\lambda^{-1}f^{*}$、$t=1$，得 $0\in\lambda^{-1}\partial f^{*}(\boldsymbol{w})+\boldsymbol{w}-\boldsymbol{x}/\lambda$；两边乘正数 $\lambda$ 化为
+    
+    $$\boldsymbol{x}-\lambda\boldsymbol{w}\in\partial f^{*}(\boldsymbol{w}).$$
+    
+    于是“$\boldsymbol{w}$ 是 $\operatorname{prox}_{\lambda^{-1}f^{*}}(\boldsymbol{x}/\lambda)$”与“$\boldsymbol{x}-\lambda\boldsymbol{w}\in\partial f^{*}(\boldsymbol{w})$”等价。取 $\boldsymbol{w}=\frac{\boldsymbol{x}-\boldsymbol{p}}{\lambda}$，左端为 $\boldsymbol{x}-(\boldsymbol{x}-\boldsymbol{p})=\boldsymbol{p}$，正是第二步的包含式，故它满足刻画；再由刻画（充分方向）与近似点的唯一性得 $\boldsymbol{w}=\operatorname{prox}_{\lambda^{-1}f^{*}}(\boldsymbol{x}/\lambda)$，从而 $\lambda\operatorname{prox}_{\lambda^{-1}f^{*}}(\boldsymbol{x}/\lambda)=\lambda\boldsymbol{w}=\boldsymbol{x}-\boldsymbol{p}$。
+    
+    **结论**：恒等映射总可以拆成 $f$ 与 $f^{*}$ 两个近似点算子之和，原变量与对偶变量由此可以互算。$\square$
     
 对偶迭代还有一层等价解释：令 $\boldsymbol{x}^{k+1}=\nabla f^{*}(-A^T\boldsymbol{z}^k)$，整步迭代就可以只用原始变量写出，这正是讲义所说的**交替极小**（alternating minimization）形式。
 
@@ -88,19 +134,33 @@ $$\boldsymbol{z}^{k+1}=\operatorname{prox}_{th^{*}}\left(\boldsymbol{z}^{k}+tA\n
     也就是“先对 $\boldsymbol{x}$ 极小化 $L$、再对 $\boldsymbol{y}$ 极小化增广拉格朗日函数 $L_t$、最后对 $\boldsymbol{z}$ 做上升”的交替极小格式。
     
 ??? note "推导"
-    **目标**：用定理 2.1 把 $\boldsymbol{z}^{k+1}=\operatorname{prox}_{th^{*}}(\boldsymbol{z}^k+tA\boldsymbol{x}^{k+1})$ 化为上述关于 $\boldsymbol{x},\boldsymbol{y},\boldsymbol{z}$ 的三步格式。
+    **要证**：对偶近似点梯度法的一步（$\boldsymbol{z}^{k+1}=\operatorname{prox}_{th^{*}}(\boldsymbol{z}^k+tA\boldsymbol{x}^{k+1})$ 与 $\boldsymbol{x}^{k+1}=\nabla f^{*}(-A^T\boldsymbol{z}^k)$）恰好等价于定理 2.2 的三步格式。
     
-    由共轭函数定义 $f^{*}(\boldsymbol{y})=\sup_{\boldsymbol{x}}\{\boldsymbol{y}^T\boldsymbol{x}-f(\boldsymbol{x})\}$，上确界在 $\boldsymbol{x}=\nabla f^{*}(\boldsymbol{y})$ 处取到，取 $\boldsymbol{y}=-A^T\boldsymbol{z}^k$ 即得第一步。在定理 2.1 中取 $\lambda=t$、$f=h^{*}$ 并注意 $h^{**}=h$，
+    **已知**：定理 2.1（Moreau 分解，取 $\lambda=t$ 与 $f=h^{*}$，并用 $h$ 闭凸给出 $(h^{*})^{*}=h$）；共轭的定义 $f^{*}(\boldsymbol{y})=\sup_{\boldsymbol{x}}\{\boldsymbol{y}^T\boldsymbol{x}-f(\boldsymbol{x})\}$ 与定理 1.1（$f^{*}$ 可微，该上确界在 $\boldsymbol{x}=\nabla f^{*}(\boldsymbol{y})$ 处取到）；邻近算子的定义（[梯度类方法与加速](gradient-accelerated.md) 定义 4.1）。
     
-    $$\boldsymbol{z}^k+tA\boldsymbol{x}^{k+1}=\operatorname{prox}_{th^{*}}\left(\boldsymbol{z}^k+tA\boldsymbol{x}^{k+1}\right)+t\operatorname{prox}_{t^{-1}h}\left(\frac{\boldsymbol{z}^k}{t}+A\boldsymbol{x}^{k+1}\right)=\boldsymbol{z}^{k+1}+t\boldsymbol{y}^{k+1},$$
+    **第一步：把 $\boldsymbol{x}$ 的更新写成一次极小化。** 取 $\boldsymbol{y}=-A^T\boldsymbol{z}^k$。由共轭的定义 $f^{*}(\boldsymbol{y})=\sup_{\boldsymbol{x}}\{\boldsymbol{y}^T\boldsymbol{x}-f(\boldsymbol{x})\}$ 与定理 1.1（上确界在 $\nabla f^{*}(\boldsymbol{y})$ 处取到），
     
-    即 $\boldsymbol{z}^{k+1}=\boldsymbol{z}^k+t(A\boldsymbol{x}^{k+1}-\boldsymbol{y}^{k+1})$。另一边，
+    $$\boldsymbol{x}^{k+1}=\nabla f^{*}(-A^T\boldsymbol{z}^k)=\arg\min_{\boldsymbol{x}}\left\{f(\boldsymbol{x})+(A^T\boldsymbol{z}^k)^T\boldsymbol{x}\right\},$$
     
-    $$\frac{t}{2}\left\|\boldsymbol{y}-A\boldsymbol{x}^{k+1}-\frac{\boldsymbol{z}^k}{t}\right\|_2^2=\frac{t}{2}\left\|\boldsymbol{y}-A\boldsymbol{x}^{k+1}\right\|_2^2-(\boldsymbol{z}^k)^T(\boldsymbol{y}-A\boldsymbol{x}^{k+1})+\frac{1}{2t}\|\boldsymbol{z}^k\|_2^2,$$
+    这就是三步格式的第一步。
     
-    末项与 $\boldsymbol{y}$ 无关，故 $\boldsymbol{y}^{k+1}$ 的定义恰是第二步的二次正则极小化。
+    **第二步：用 Moreau 分解把对偶一步拆成两项。** 在定理 2.1 中取 $\boldsymbol{x}=\boldsymbol{z}^k+tA\boldsymbol{x}^{k+1}$、$\lambda=t$、$f=h^{*}$，并注意 $(h^{*})^{*}=h$：
     
-    **结论**：对偶近似点梯度法的每一步都对应原始变量的一次极小化、一次近端极小化与一次对偶上升，故它等价于上述交替极小格式。$\square$
+    $$\boldsymbol{z}^k+tA\boldsymbol{x}^{k+1}=\operatorname{prox}_{th^{*}}\left(\boldsymbol{z}^k+tA\boldsymbol{x}^{k+1}\right)+t\operatorname{prox}_{t^{-1}h}\left(\frac{\boldsymbol{z}^k}{t}+A\boldsymbol{x}^{k+1}\right).$$
+    
+    第一项正是 $\boldsymbol{z}^{k+1}$；把第二项记为 $t\boldsymbol{y}^{k+1}$，则 $\boldsymbol{y}^{k+1}=\operatorname{prox}_{t^{-1}h}\left(\frac{\boldsymbol{z}^k}{t}+A\boldsymbol{x}^{k+1}\right)$，移项得 $\boldsymbol{z}^{k+1}=\boldsymbol{z}^k+t(A\boldsymbol{x}^{k+1}-\boldsymbol{y}^{k+1})$，这就是三步格式的第三步。
+    
+    **第三步：把 $\boldsymbol{y}^{k+1}$ 写成增广拉格朗日函数的极小化。** 由邻近算子的定义（目标乘正数 $t$ 不改变极小点），
+    
+    $$\boldsymbol{y}^{k+1}=\arg\min_{\boldsymbol{y}}\left\{h(\boldsymbol{y})+\frac{t}{2}\left\|\boldsymbol{y}-A\boldsymbol{x}^{k+1}-\frac{\boldsymbol{z}^k}{t}\right\|_2^2\right\}.$$
+    
+    再把平方项展开。记 $\boldsymbol{u}=\boldsymbol{y}-A\boldsymbol{x}^{k+1}$，由 $\left\|\boldsymbol{u}-\boldsymbol{z}^k/t\right\|_2^2=\|\boldsymbol{u}\|_2^2-\frac{2}{t}(\boldsymbol{z}^k)^T\boldsymbol{u}+\frac{1}{t^2}\|\boldsymbol{z}^k\|_2^2$ 得
+    
+    $$\frac{t}{2}\left\|\boldsymbol{y}-A\boldsymbol{x}^{k+1}-\frac{\boldsymbol{z}^k}{t}\right\|_2^2=\frac{t}{2}\left\|\boldsymbol{y}-A\boldsymbol{x}^{k+1}\right\|_2^2-(\boldsymbol{z}^k)^T(\boldsymbol{y}-A\boldsymbol{x}^{k+1})+\frac{1}{2t}\|\boldsymbol{z}^k\|_2^2.$$
+    
+    末项与 $\boldsymbol{y}$ 无关，去掉它即得三步格式的第二步。
+    
+    **结论**：对偶近似点梯度法等价于交替极小格式——先对 $\boldsymbol{x}$ 极小化 $L$，再对 $\boldsymbol{y}$ 极小化 $\boldsymbol{z}^k$ 处的增广拉格朗日函数，最后对 $\boldsymbol{z}$ 做上升。$\square$
     
 ## 3. 应用举例
 
@@ -109,22 +169,32 @@ $$\boldsymbol{z}^{k+1}=\operatorname{prox}_{th^{*}}\left(\boldsymbol{z}^{k}+tA\n
 !!! abstract "命题 3.1（范数项的共轭与近似点算子）"
     设 $\|\cdot\|_*$ 是 $\|\cdot\|$ 的对偶范数，$h(\boldsymbol{y})=\|\boldsymbol{y}-\boldsymbol{b}\|$。则
     
-    $$h^{*}(\boldsymbol{z})=\begin{cases}\boldsymbol{b}^T\boldsymbol{z},&\|\boldsymbol{z}\|_*\le1,\\+\infty,&\text{其他},\end{cases}\qquad \operatorname{prox}_{th^{*}}(\boldsymbol{w})=P_{\|\boldsymbol{z}\|_*\le1}(\boldsymbol{w}-t\boldsymbol{b}),$$
+    $h^{*}(\boldsymbol{z})=\begin{cases}\boldsymbol{b}^T\boldsymbol{z},&\boldsymbol{z}\in B_{*},\\+\infty,&\text{其他},\end{cases}\qquad \operatorname{prox}_{th^{*}}(\boldsymbol{w})=P_{B_{*}}(\boldsymbol{w}-t\boldsymbol{b}),$
     
-    其中 $P$ 表示到集合上的欧氏投影。
+    其中 $B_{*}=\{\boldsymbol{z}:\|\boldsymbol{z}\|_*\le1\}$ 是对偶范数单位球，$P_{S}$ 表示到集合 $S$ 上的欧氏投影。
     
 ??? note "推导"
-    **目标**：求出 $h^{*}$ 的表达式与 $\operatorname{prox}_{th^{*}}$ 的闭式解。
+    **要证**：$h^{*}(\boldsymbol{z})=\boldsymbol{b}^T\boldsymbol{z}+\delta_{\{\|\boldsymbol{z}\|_*\le1\}}(\boldsymbol{z})$，且 $\operatorname{prox}_{th^{*}}(\boldsymbol{w})$ 是 $\boldsymbol{w}-t\boldsymbol{b}$ 到对偶范数单位球的欧氏投影。
     
-    由共轭函数定义并作换元 $\boldsymbol{u}=\boldsymbol{y}-\boldsymbol{b}$，
+    **已知**：共轭定义 $h^{*}(\boldsymbol{z})=\sup_{\boldsymbol{y}}\{\boldsymbol{z}^T\boldsymbol{y}-h(\boldsymbol{y})\}$ 与 $h(\boldsymbol{y})=\|\boldsymbol{y}-\boldsymbol{b}\|$；对偶范数的定义 $\|\boldsymbol{z}\|_*=\sup_{\boldsymbol{u}\ne\boldsymbol{0}}\frac{\boldsymbol{u}^T\boldsymbol{z}}{\|\boldsymbol{u}\|}$，等价说法是 $\boldsymbol{u}^T\boldsymbol{z}\le\|\boldsymbol{z}\|_*\,\|\boldsymbol{u}\|$；$\delta_S$ 是集合 $S$ 的指示函数；投影（[梯度类方法与加速](gradient-accelerated.md) 定义 3.1）与邻近算子（同页定义 4.1）。
     
-    $$h^{*}(\boldsymbol{z})=\sup_{\boldsymbol{u}}\left\{(\boldsymbol{u}+\boldsymbol{b})^T\boldsymbol{z}-\|\boldsymbol{u}\|\right\}=\boldsymbol{b}^T\boldsymbol{z}+\sup_{\boldsymbol{u}}\left\{\boldsymbol{u}^T\boldsymbol{z}-\|\boldsymbol{u}\|\right\},$$
+    **第一步：换元，把 $h^{*}$ 拆成“$\boldsymbol{b}$ 项 + 一个标准上确界”。** 令 $\boldsymbol{u}=\boldsymbol{y}-\boldsymbol{b}$，则 $\boldsymbol{y}=\boldsymbol{u}+\boldsymbol{b}$ 且 $\|\boldsymbol{y}-\boldsymbol{b}\|=\|\boldsymbol{u}\|$，故
     
-    而对偶范数满足 $\|\boldsymbol{z}\|_*=\sup_{\boldsymbol{u}\ne\boldsymbol{0}}\frac{\boldsymbol{u}^T\boldsymbol{z}}{\|\boldsymbol{u}\|}$，故最后一个上确界当 $\|\boldsymbol{z}\|_*\le1$ 时为零，否则为 $+\infty$。再算近似点算子，
+    $$h^{*}(\boldsymbol{z})=\sup_{\boldsymbol{u}}\left\{(\boldsymbol{u}+\boldsymbol{b})^T\boldsymbol{z}-\|\boldsymbol{u}\|\right\}=\boldsymbol{b}^T\boldsymbol{z}+\sup_{\boldsymbol{u}}\left\{\boldsymbol{u}^T\boldsymbol{z}-\|\boldsymbol{u}\|\right\}.$$
     
-    $$\operatorname{prox}_{th^{*}}(\boldsymbol{w})=\arg\min_{\|\boldsymbol{z}\|_*\le1}\left\{t\boldsymbol{b}^T\boldsymbol{z}+\frac{1}{2}\|\boldsymbol{z}-\boldsymbol{w}\|_2^2\right\}=\arg\min_{\|\boldsymbol{z}\|_*\le1}\frac{1}{2}\left\|\boldsymbol{z}-(\boldsymbol{w}-t\boldsymbol{b})\right\|_2^2.$$
+    **第二步：算出剩下的上确界，它决定 $h^{*}$ 的定义域。** 若 $\|\boldsymbol{z}\|_*\le1$，由对偶范数的定义得 $\boldsymbol{u}^T\boldsymbol{z}\le\|\boldsymbol{z}\|_*\,\|\boldsymbol{u}\|\le\|\boldsymbol{u}\|$，故括号内 $\le0$，又 $\boldsymbol{u}=\boldsymbol{0}$ 时它等于 $0$，故上确界为 $0$。若 $\|\boldsymbol{z}\|_*>1$，按上确界的定义存在 $\boldsymbol{u}_0$ 使 $\boldsymbol{u}_0^T\boldsymbol{z}>\|\boldsymbol{u}_0\|$；沿 $\boldsymbol{u}=s\boldsymbol{u}_0$ 令 $s\to+\infty$，括号内变为 $s\left(\boldsymbol{u}_0^T\boldsymbol{z}-\|\boldsymbol{u}_0\|\right)\to+\infty$。故该上确界在 $\|\boldsymbol{z}\|_*\le1$ 时为 $0$、其余情形为 $+\infty$。
     
-    **结论**：$h^{*}(\boldsymbol{z})=\boldsymbol{b}^T\boldsymbol{z}+\delta_{\{\|\boldsymbol{z}\|_*\le1\}}(\boldsymbol{z})$（其中 $\delta_{S}$ 表示集合 $S$ 的指示函数，$S$ 内取 $0$、外取 $+\infty$），$\operatorname{prox}_{th^{*}}$ 是从 $\boldsymbol{w}-t\boldsymbol{b}$ 到对偶范数单位球的投影；相应地 $(D)$ 为 $\max_{\|\boldsymbol{z}\|_*\le1}-f^{*}(-A^T\boldsymbol{z})-\boldsymbol{b}^T\boldsymbol{z}$，迭代为 $\boldsymbol{x}^{k+1}=\arg\min_{\boldsymbol{x}}\{f(\boldsymbol{x})+(A^T\boldsymbol{z}^k)^T\boldsymbol{x}\}$ 与 $\boldsymbol{z}^{k+1}=P_{\|\boldsymbol{z}\|_*\le1}(\boldsymbol{z}^k+t(A\boldsymbol{x}^{k+1}-\boldsymbol{b}))$。
+    **第三步：把 $t\boldsymbol{b}^T\boldsymbol{z}$ 配进平方，认出投影。** 由邻近算子定义并把指示函数写成约束，
+    
+    $$\operatorname{prox}_{th^{*}}(\boldsymbol{w})=\arg\min_{\|\boldsymbol{z}\|_*\le1}\left\{t\boldsymbol{b}^T\boldsymbol{z}+\frac{1}{2}\|\boldsymbol{z}-\boldsymbol{w}\|_2^2\right\}.$$
+    
+    把 $t\boldsymbol{b}^T\boldsymbol{z}$ 并入平方：由 $\frac{1}{2}\|\boldsymbol{z}-(\boldsymbol{w}-t\boldsymbol{b})\|_2^2=\frac{1}{2}\|\boldsymbol{z}-\boldsymbol{w}\|_2^2+t\boldsymbol{b}^T(\boldsymbol{z}-\boldsymbol{w})+\frac{t^2}{2}\|\boldsymbol{b}\|_2^2$ 解出 $\frac{1}{2}\|\boldsymbol{z}-\boldsymbol{w}\|_2^2$ 再与 $t\boldsymbol{b}^T\boldsymbol{z}$ 相加，得
+    
+    $$t\boldsymbol{b}^T\boldsymbol{z}+\frac{1}{2}\|\boldsymbol{z}-\boldsymbol{w}\|_2^2=\frac{1}{2}\left\|\boldsymbol{z}-(\boldsymbol{w}-t\boldsymbol{b})\right\|_2^2+t\boldsymbol{b}^T\boldsymbol{w}-\frac{t^2}{2}\|\boldsymbol{b}\|_2^2,$$
+    
+    末项（$t\boldsymbol{b}^T\boldsymbol{w}-\frac{t^2}{2}\|\boldsymbol{b}\|_2^2$）不含 $\boldsymbol{z}$，与极小点无关，故问题化为“在球 $\{\|\boldsymbol{z}\|_*\le1\}$ 上找离 $\boldsymbol{w}-t\boldsymbol{b}$ 最近的点”，即欧氏投影；对偶范数的单位球是闭凸集，投影存在且唯一。
+    
+    **结论**：$h^{*}(\boldsymbol{z})=\boldsymbol{b}^T\boldsymbol{z}+\delta_{\{\|\boldsymbol{z}\|_*\le1\}}(\boldsymbol{z})$（其中 $\delta_{S}$ 表示集合 $S$ 的指示函数，$S$ 内取 $0$、外取 $+\infty$），$\operatorname{prox}_{th^{*}}$ 是从 $\boldsymbol{w}-t\boldsymbol{b}$ 到对偶范数单位球的投影；相应地 $(D)$ 为 $\max_{\|\boldsymbol{z}\|_*\le1}-f^{*}(-A^T\boldsymbol{z})-\boldsymbol{b}^T\boldsymbol{z}$，迭代为 $\boldsymbol{x}^{k+1}=\arg\min_{\boldsymbol{x}}\{f(\boldsymbol{x})+(A^T\boldsymbol{z}^k)^T\boldsymbol{x}\}$ 与 $\boldsymbol{z}^{k+1}=P_{\|\boldsymbol{z}\|_*\le1}(\boldsymbol{z}^k+t(A\boldsymbol{x}^{k+1}-\boldsymbol{b}))$。$\square$
     
 第二个应用是**分块范数之和**：设 $B_i\in\mathbb{R}^{m_i\times n}$，求解 $\min_{\boldsymbol{x}} f(\boldsymbol{x})+\sum_{i=1}^{p}\|B_i\boldsymbol{x}\|_2$。取 $\boldsymbol{y}=(\boldsymbol{y}_1,\dots,\boldsymbol{y}_p)$、$h(\boldsymbol{y})=\sum_{i}\|\boldsymbol{y}_i\|_2$、$A=[B_1^T\ \cdots\ B_p^T]^T$，则共轭按分块求和，对偶变量被限制在 $p$ 个欧氏单位球里。
 
@@ -162,17 +232,25 @@ PDHG 的思想是分别对两类变量做近似点梯度：先固定 $\boldsymbo
     等价于 $\boldsymbol{z}^{k+1}=\operatorname{prox}_{\delta_kh^{*}}(\boldsymbol{z}^{k}+\delta_kA\boldsymbol{x}^{k})$ 与 $\boldsymbol{x}^{k+1}=\operatorname{prox}_{\alpha_kf}(\boldsymbol{x}^{k}-\alpha_kA^T\boldsymbol{z}^{k+1})$，其中 $\alpha_k,\delta_k$ 分别是原始变量与对偶变量的步长。
     
 ??? note "推导"
-    **目标**：把两个带二次正则的极值问题分别化为 $h^{*}$ 与 $f$ 的近似点算子。
+    **要证**：命题 4.1 中两个带二次正则的极值问题，分别等于 $\operatorname{prox}_{\delta_kh^{*}}(\boldsymbol{z}^{k}+\delta_kA\boldsymbol{x}^{k})$ 与 $\operatorname{prox}_{\alpha_kf}(\boldsymbol{x}^{k}-\alpha_kA^T\boldsymbol{z}^{k+1})$。
     
-    把对偶半步的二次项配方，
+    **已知**：邻近算子的定义与存在唯一性（[梯度类方法与加速](gradient-accelerated.md) 定义 4.1、定理 4.1(1)）；$\boldsymbol{z}$ 半步是**极大化**，$\boldsymbol{x}$ 半步是**极小化**；$f,h^{*}$ 适当闭凸。
     
-    $$-\frac{1}{2\delta_k}\left\|\boldsymbol{z}-\boldsymbol{z}^{k}-\delta_kA\boldsymbol{x}^{k}\right\|_2^2=-\frac{1}{2\delta_k}\|\boldsymbol{z}-\boldsymbol{z}^{k}\|_2^2+\left\langle A\boldsymbol{x}^{k},\boldsymbol{z}-\boldsymbol{z}^{k}\right\rangle-\frac{\delta_k}{2}\left\|A\boldsymbol{x}^{k}\right\|_2^2,$$
+    **第一步：配方，把交叉项并进平方。** 这一步的目的是把 $\langle A\boldsymbol{x}^{k},\boldsymbol{z}-\boldsymbol{z}^{k}\rangle$ 吸收到以 $\boldsymbol{z}^{k}+\delta_kA\boldsymbol{x}^{k}$ 为中心的平方里。取 $\boldsymbol{a}=\boldsymbol{z}-\boldsymbol{z}^{k}$、$\boldsymbol{c}=-\delta_kA\boldsymbol{x}^{k}$，由 $\|\boldsymbol{a}+\boldsymbol{c}\|_2^2=\|\boldsymbol{a}\|_2^2+2\boldsymbol{a}^T\boldsymbol{c}+\|\boldsymbol{c}\|_2^2$ 再除以 $-2\delta_k$，得
     
-    末项与 $\boldsymbol{z}$ 无关，故该极大化等价于极大化 $-h^{*}(\boldsymbol{z})-\frac{1}{2\delta_k}\|\boldsymbol{z}-\boldsymbol{z}^{k}-\delta_kA\boldsymbol{x}^{k}\|_2^2$，即 $\boldsymbol{z}^{k+1}=\operatorname{prox}_{\delta_kh^{*}}(\boldsymbol{z}^{k}+\delta_kA\boldsymbol{x}^{k})$。原始半步同理，
+    $$-\frac{1}{2\delta_k}\left\|\boldsymbol{z}-\boldsymbol{z}^{k}-\delta_kA\boldsymbol{x}^{k}\right\|_2^2=-\frac{1}{2\delta_k}\|\boldsymbol{z}-\boldsymbol{z}^{k}\|_2^2+\left\langle A\boldsymbol{x}^{k},\boldsymbol{z}-\boldsymbol{z}^{k}\right\rangle-\frac{\delta_k}{2}\left\|A\boldsymbol{x}^{k}\right\|_2^2.$$
+    
+    **第二步：删去与 $\boldsymbol{z}$ 无关的项，认出 $\boldsymbol{z}$ 半步是近似点算子。** 上式末项与 $\boldsymbol{z}$ 无关，故对偶半步的极大化等价于极大化 $-h^{*}(\boldsymbol{z})-\frac{1}{2\delta_k}\|\boldsymbol{z}-\boldsymbol{z}^{k}-\delta_kA\boldsymbol{x}^{k}\|_2^2$，也就是极小化
+    
+    $$h^{*}(\boldsymbol{z})+\frac{1}{2\delta_k}\left\|\boldsymbol{z}-\left(\boldsymbol{z}^{k}+\delta_kA\boldsymbol{x}^{k}\right)\right\|_2^2.$$
+    
+    按定义这正是 $\operatorname{prox}_{\delta_kh^{*}}(\boldsymbol{z}^{k}+\delta_kA\boldsymbol{x}^{k})$：把邻近算子的定义 $h(\boldsymbol{z})+\frac{1}{2t}\|\boldsymbol{z}-\boldsymbol{u}\|_2^2$ 中的 $t$ 取 $\delta_k$、$\boldsymbol{u}$ 取 $\boldsymbol{z}^{k}+\delta_kA\boldsymbol{x}^{k}$ 即可对上。
+    
+    **第三步：原始半步同理，只差一个符号。** 现在是极小化，中心点为 $\boldsymbol{x}^{k}-\alpha_kA^T\boldsymbol{z}^{k+1}$。同法展开（取 $\boldsymbol{a}=\boldsymbol{x}-\boldsymbol{x}^{k}$、$\boldsymbol{c}=\alpha_kA^T\boldsymbol{z}^{k+1}$）
     
     $$\frac{1}{2\alpha_k}\left\|\boldsymbol{x}-\boldsymbol{x}^{k}+\alpha_kA^T\boldsymbol{z}^{k+1}\right\|_2^2=\frac{1}{2\alpha_k}\|\boldsymbol{x}-\boldsymbol{x}^{k}\|_2^2+(A^T\boldsymbol{z}^{k+1})^T(\boldsymbol{x}-\boldsymbol{x}^{k})+\frac{\alpha_k}{2}\left\|A^T\boldsymbol{z}^{k+1}\right\|_2^2,$$
     
-    末项与 $\boldsymbol{x}$ 无关，故 $\boldsymbol{x}^{k+1}=\operatorname{prox}_{\alpha_kf}(\boldsymbol{x}^{k}-\alpha_kA^T\boldsymbol{z}^{k+1})$。
+    末项与 $\boldsymbol{x}$ 无关，故 $\boldsymbol{x}^{k+1}=\operatorname{prox}_{\alpha_kf}(\boldsymbol{x}^{k}-\alpha_kA^T\boldsymbol{z}^{k+1})$（取 $t=\alpha_k$、$\boldsymbol{u}=\boldsymbol{x}^{k}-\alpha_kA^T\boldsymbol{z}^{k+1}$）。
     
     **结论**：PDHG 每一步只用到 $f$ 与 $h^{*}$ 的近似点算子，从不需要计算 $h(A\boldsymbol{x})$ 的近似点。$\square$
     
@@ -202,19 +280,25 @@ PDHG 的思想是分别对两类变量做近似点梯度：先固定 $\boldsymbo
     若 $B_1\times B_2$ 含 $(\mathrm{LPD})$ 的一个鞍点 $(\hat{\boldsymbol{x}},\hat{\boldsymbol{z}})$，则对一切 $(\boldsymbol{x},\boldsymbol{z})\in X\times Z$ 有 $G_{B_1\times B_2}(\boldsymbol{x},\boldsymbol{z})\ge0$，且 $G_{B_1\times B_2}(\hat{\boldsymbol{x}},\hat{\boldsymbol{z}})=0$。
     
 ??? note "证明"
-    **要证**：间隙恒非负，并在鞍点处取零。
+    **要证**：$G_{B_1\times B_2}(\boldsymbol{x},\boldsymbol{z})\ge0$ 对一切 $(\boldsymbol{x},\boldsymbol{z})\in X\times Z$ 成立，且 $G_{B_1\times B_2}(\hat{\boldsymbol{x}},\hat{\boldsymbol{z}})=0$。
     
-    因 $(\hat{\boldsymbol{x}},\hat{\boldsymbol{z}})\in B_1\times B_2$，上确界与下确界分别在 $B_2$、$B_1$ 上取，故
+    **已知**：部分原始–对偶间隙的定义（定义 5.1）；鞍点定义（定义 4.1）：$\psi_{\mathrm{PD}}(\boldsymbol{x},\hat{\boldsymbol{z}})\ge\psi_{\mathrm{PD}}(\hat{\boldsymbol{x}},\hat{\boldsymbol{z}})\ge\psi_{\mathrm{PD}}(\hat{\boldsymbol{x}},\boldsymbol{z})$ 对一切 $\boldsymbol{x}\in X$、$\boldsymbol{z}\in Z$ 成立；$(\hat{\boldsymbol{x}},\hat{\boldsymbol{z}})\in B_1\times B_2$。
     
-    $$G_{B_1\times B_2}(\boldsymbol{x},\boldsymbol{z})\ge\psi_{\mathrm{PD}}(\boldsymbol{x},\hat{\boldsymbol{z}})-\psi_{\mathrm{PD}}(\hat{\boldsymbol{x}},\boldsymbol{z})=\left(\psi_{\mathrm{PD}}(\boldsymbol{x},\hat{\boldsymbol{z}})-\psi_{\mathrm{PD}}(\hat{\boldsymbol{x}},\hat{\boldsymbol{z}})\right)+\left(\psi_{\mathrm{PD}}(\hat{\boldsymbol{x}},\hat{\boldsymbol{z}})-\psi_{\mathrm{PD}}(\hat{\boldsymbol{x}},\boldsymbol{z})\right)\ge0,$$
+    **第一步：用鞍点作“替身”，把间隙化成四项之差。** 因为 $\hat{\boldsymbol{z}}\in B_2$、$\hat{\boldsymbol{x}}\in B_1$ 都落在取极值的集合里，上确界不小于“取到某个具体点”的值，下确界不大于它，故
     
-    两个括号由鞍点不等式均非负。在鞍点处，$\psi_{\mathrm{PD}}(\hat{\boldsymbol{x}},\boldsymbol{z}')\le\psi_{\mathrm{PD}}(\hat{\boldsymbol{x}},\hat{\boldsymbol{z}})$ 与 $\psi_{\mathrm{PD}}(\boldsymbol{x}',\hat{\boldsymbol{z}})\ge\psi_{\mathrm{PD}}(\hat{\boldsymbol{x}},\hat{\boldsymbol{z}})$ 给出 $G_{B_1\times B_2}(\hat{\boldsymbol{x}},\hat{\boldsymbol{z}})\le0$，结合非负性即得 $G_{B_1\times B_2}(\hat{\boldsymbol{x}},\hat{\boldsymbol{z}})=0$。$\square$
+    $$G_{B_1\times B_2}(\boldsymbol{x},\boldsymbol{z})\ge\psi_{\mathrm{PD}}(\boldsymbol{x},\hat{\boldsymbol{z}})-\psi_{\mathrm{PD}}(\hat{\boldsymbol{x}},\boldsymbol{z})=\left(\psi_{\mathrm{PD}}(\boldsymbol{x},\hat{\boldsymbol{z}})-\psi_{\mathrm{PD}}(\hat{\boldsymbol{x}},\hat{\boldsymbol{z}})\right)+\left(\psi_{\mathrm{PD}}(\hat{\boldsymbol{x}},\hat{\boldsymbol{z}})-\psi_{\mathrm{PD}}(\hat{\boldsymbol{x}},\boldsymbol{z})\right).$$
+    
+    **第二步：两个括号由鞍点不等式非负，故 $G\ge0$。** 第一个括号 $\ge0$ 就是鞍点定义里“固定 $\hat{\boldsymbol{z}}$ 时 $\psi_{\mathrm{PD}}(\cdot,\hat{\boldsymbol{z}})$ 在 $\hat{\boldsymbol{x}}$ 处取极小”那一条（$\boldsymbol{x}\in X$），第二个括号 $\ge0$ 是“固定 $\hat{\boldsymbol{x}}$ 时 $\psi_{\mathrm{PD}}(\hat{\boldsymbol{x}},\cdot)$ 在 $\hat{\boldsymbol{z}}$ 处取极大”那一条（$\boldsymbol{z}\in Z$）。相加得 $G_{B_1\times B_2}(\boldsymbol{x},\boldsymbol{z})\ge0$。
+    
+    **第三步：在鞍点处把间隙收到零。** 取 $(\boldsymbol{x},\boldsymbol{z})=(\hat{\boldsymbol{x}},\hat{\boldsymbol{z}})$：由鞍点不等式，$B_2$ 内的一切 $\boldsymbol{z}'$ 满足 $\psi_{\mathrm{PD}}(\hat{\boldsymbol{x}},\boldsymbol{z}')\le\psi_{\mathrm{PD}}(\hat{\boldsymbol{x}},\hat{\boldsymbol{z}})$，故上确界就是 $\psi_{\mathrm{PD}}(\hat{\boldsymbol{x}},\hat{\boldsymbol{z}})$；同理 $B_1$ 内的一切 $\boldsymbol{x}'$ 满足 $\psi_{\mathrm{PD}}(\boldsymbol{x}',\hat{\boldsymbol{z}})\ge\psi_{\mathrm{PD}}(\hat{\boldsymbol{x}},\hat{\boldsymbol{z}})$，故下确界也是它。两者相减得 $G_{B_1\times B_2}(\hat{\boldsymbol{x}},\hat{\boldsymbol{z}})=0$。
+    
+    **结论**：部分原始–对偶间隙是非负的最优性残差，且在鞍点处恰好为零，故可用它度量迭代点离鞍点有多远。$\square$
     
 反过来，若 $(\hat{\boldsymbol{x}},\hat{\boldsymbol{z}})\in\operatorname{int}(B_1\times B_2)$ 且间隙为零，则它必是鞍点（习题 3），故间隙为零在有内点的情形下可作为鞍点的判据。
 
 !!! abstract "定理 5.1（Chambolle–Pock 的收敛性）"
     设 $f,h$ 为闭凸函数，$(\mathrm{LPD})$ 存在鞍点 $(\hat{\boldsymbol{x}},\hat{\boldsymbol{z}})$。在命题 4.2 的迭代中取常步长 $\alpha_k=t$、$\delta_k=s$ 且 $st<\frac{1}{L}$，其中 $L=\|A\|_2^2$，则序列 $\{(\boldsymbol{x}^{k},\boldsymbol{z}^{k})\}$ 具有下列性质：
-    (a) 取常数 $C\le(1-Lst)^{-1}$，对一切 $k$ 有
+    (a) 取 $C=(1-Lst)^{-1}$（因 $Lst<1$，有 $C>1$），对一切 $k$ 有
     
     $$\frac{\|\boldsymbol{x}^{k}-\hat{\boldsymbol{x}}\|_2^2}{2t}+\frac{\|\boldsymbol{z}^{k}-\hat{\boldsymbol{z}}\|_2^2}{2s}\le C\left(\frac{\|\boldsymbol{x}^{0}-\hat{\boldsymbol{x}}\|_2^2}{2t}+\frac{\|\boldsymbol{z}^{0}-\hat{\boldsymbol{z}}\|_2^2}{2s}\right);$$
     

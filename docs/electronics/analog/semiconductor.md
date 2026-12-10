@@ -41,11 +41,21 @@ $$n_i^2=A_0T^3e^{-E_g/(kT)},$$
     右端只由温度决定，与掺杂浓度 $N_A$、$N_D$ 无关。
 
 ??? note "证明"
-    **要证**：热平衡下 $np=n_i^2$，且该乘积与掺杂浓度无关。
+    **要证**：热平衡下 $np=n_i^2$，且该乘积只由温度决定、与掺杂浓度 $N_A$、$N_D$ 无关。
     
-    热平衡时，电子-空穴对的产生率与复合率相等。产生率只由温度决定、与掺杂无关，记作 $G$；复合率正比于电子与空穴相遇的概率，记作 $R=\gamma np$。
+    **已知**：热平衡即产生与复合两个过程的速率相等；**产生率** $G$ 只由温度与材料决定，样品无论本征还是掺杂都一样；电子与空穴的复合是双分子过程，**复合率** $R=\gamma np$，$\gamma$ 也只由温度与材料决定；本征半导体中 $n=p=n_i$（定义 1.1）。
     
-    本征情形 $n=p=n_i$ 时平衡给出 $G=\gamma n_i^2$；掺杂后平衡仍要求 $G=\gamma np$。两式相除即得 $np=n_i^2$，而 $n_i^2=G/\gamma$ 只含温度，故该乘积与掺杂无关。$\square$
+    **第一步：把“平衡”写成可以消元的一对方程，并交代为什么要两种样品。** 平衡条件 $G=R$ 在本征样品与掺杂样品里都必须成立，于是同一对未知常数 $(G,\gamma)$ 给出两个等式；只写掺杂样品那一个等式时，$G$ 与 $\gamma$ 都测不到，$np$ 解不出来。两个等式相除可以把它们一起消掉——这是整段证明的关键，也是“产生率与复合系数都与掺杂无关”这一物理假设的唯一用处。
+    
+    **第二步：本征样品定出 $G$ 与 $\gamma$ 的组合。** 本征情形 $n=p=n_i$，代入 $G=\gamma np$ 得 $G=\gamma n_i^2$，即 $n_i^2=G/\gamma$：本征载流子浓度的平方由产生与复合这对过程的常数决定。
+    
+    **第三步：掺杂样品给出同一个组合。** 掺杂不改变 $G$ 与 $\gamma$，平衡仍要求 $G=\gamma np$。把它与第二步的等式相除（$G>0$、$\gamma n_i^2>0$，除法合法）：
+    
+    $$\frac{G}{G}=\frac{\gamma np}{\gamma n_i^2}\quad\Longrightarrow\quad np=n_i^2.$$
+    
+    **第四步：右端为什么不含掺杂浓度。** $n_i^2=G/\gamma$ 里只有与温度（及材料）有关的量。从费米能级 $E_F$ 也可以直接看出这件事：$n=N_Ce^{-(E_C-E_F)/(kT)}$、$p=N_Ve^{-(E_F-E_V)/(kT)}$，其中 $E_C$、$E_V$ 为导带底与价带顶的能量，$N_C$、$N_V$ 为两者的有效状态密度；两式相乘时 $E_F$ 被消去，只剩 $N_CN_Ve^{-E_g/(kT)}$。掺杂的唯一作用是移动 $E_F$，它改变 $n$ 与 $p$ 的**比例**，不改变它们的**乘积**。
+    
+    **结论**：$np=n_i^2$，右端只由温度决定，与掺杂浓度无关。$\square$
 
 这个结论解释了一个反复出现的现象：**多子浓度由掺杂决定、几乎不随温度变化，少子浓度按 $n_i^2/N$ 变化、对温度极其敏感**。后面讨论三极管的 $I_{CBO}$ 与场效应管的温漂时，用的都是这一句话。
 
@@ -70,17 +80,33 @@ $$J_n=qn\mu_n\mathcal{E}+qD_n\frac{\mathrm{d}n}{\mathrm{d}x},\qquad J_p=qp\mu_p\
     即比值只由温度决定，与掺杂浓度和半导体材料无关。
 
 ??? note "推导"
-    **目标**：由热平衡时净电流为零的条件导出 $\dfrac{D}{\mu}=\dfrac{kT}{q}$。
+    **目标**：由热平衡时净电流为零，导出 $\dfrac{D_n}{\mu_n}=\dfrac{D_p}{\mu_p}=\dfrac{kT}{q}\equiv V_T$，电子与空穴各自的比值都给出过程。
     
-    设沿 $x$ 方向同时存在电场 $\mathcal{E}$ 与浓度梯度，热平衡时每种载流子的净电流处处为零，即漂移电流与扩散电流抵消。对电子写出
-
+    **已知**：总电流密度 $J_n=qn\mu_n\mathcal{E}+qD_n\dfrac{\mathrm{d}n}{\mathrm{d}x}$ 与 $J_p=qp\mu_p\mathcal{E}-qD_p\dfrac{\mathrm{d}p}{\mathrm{d}x}$（定义 2.1 之后的两式）；热平衡时两种载流子的净电流处处为零；平衡态载流子按玻尔兹曼分布排布，$n(x)=n_0e^{qV(x)/(kT)}$；电场与电势满足 $\mathcal{E}=-\dfrac{\mathrm{d}V}{\mathrm{d}x}$。
+    
+    **第一步：写出“净电流为零”，并说明它在做什么。** 热平衡下漂移与扩散不是“都没有”，而是“恰好抵消”，于是
+    
     $$qn\mu_n\mathcal{E}+qD_n\frac{\mathrm{d}n}{\mathrm{d}x}=0.$$
-
-    平衡态的玻尔兹曼分布给出 $n(x)=n_0e^{qV(x)/(kT)}$，求导得
-
-    $$\frac{\mathrm{d}n}{\mathrm{d}x}=\frac{q}{kT}n\frac{\mathrm{d}V}{\mathrm{d}x}=-\frac{q}{kT}n\mathcal{E}.$$
-
-    代回第一式得 $qn\mu_n\mathcal{E}-qnD_n\dfrac{q\mathcal{E}}{kT}=0$，约去公因子即得 $D_n/\mu_n=kT/q$；对空穴重复同样的推导得 $D_p/\mu_p=kT/q$。故 $\dfrac{D}{\mu}=\dfrac{kT}{q}=V_T$。$\square$
+    
+    **第二步：对玻尔兹曼分布求导，把浓度梯度换成电场。** 由 $n=n_0e^{qV/(kT)}$ 与链式法则
+    
+    $$\frac{\mathrm{d}n}{\mathrm{d}x}=n_0e^{qV/(kT)}\cdot\frac{q}{kT}\frac{\mathrm{d}V}{\mathrm{d}x}=\frac{q}{kT}n\frac{\mathrm{d}V}{\mathrm{d}x}=-\frac{q}{kT}n\mathcal{E},$$
+    
+    末一步用了 $\mathcal{E}=-\dfrac{\mathrm{d}V}{\mathrm{d}x}$。这一步是整段推导的枢纽：它把“浓度差”与“电势差”这两个本来独立的驱动因素绑成同一个量，也解释了为什么两者的比值会由温度唯一决定。
+    
+    **第三步：代入第一式，约去公因子。** 把第二步的结果乘以 $qD_n$ 后代入：
+    
+    $$qn\mu_n\mathcal{E}+qD_n\left(-\frac{q}{kT}n\mathcal{E}\right)=0\quad\Longrightarrow\quad qn\mathcal{E}\left(\mu_n-\frac{qD_n}{kT}\right)=0.$$
+    
+    $qn\mathcal{E}\neq0$：这里 $n>0$，而 $\mathcal{E}=0$ 处该式恒为零、不提供任何信息，故只需考察 $\mathcal{E}\neq0$ 的一般点。两边约去就得到 $\mu_n=\dfrac{qD_n}{kT}$，也就是 $\dfrac{D_n}{\mu_n}=\dfrac{kT}{q}$。
+    
+    **第四步：空穴要重算，不能只写“同理”。** 对空穴写 $qp\mu_p\mathcal{E}-qD_p\dfrac{\mathrm{d}p}{\mathrm{d}x}=0$，其平衡分布为 $p=p_0e^{-qV/(kT)}$（空穴带正电，指数符号与电子相反），求导得
+    
+    $$\frac{\mathrm{d}p}{\mathrm{d}x}=-\frac{q}{kT}p\frac{\mathrm{d}V}{\mathrm{d}x}=\frac{q}{kT}p\mathcal{E}.$$
+    
+    代入后是 $qp\mathcal{E}\left(\mu_p-\dfrac{qD_p}{kT}\right)=0$，故 $\dfrac{D_p}{\mu_p}=\dfrac{kT}{q}$。注意扩散项前的负号与梯度里的负号相互抵消：若照抄电子的式子省掉这一步，会得到 $D_p/\mu_p=-kT/q$ 的错误符号。
+    
+    **结论**：$\dfrac{D_n}{\mu_n}=\dfrac{D_p}{\mu_p}=\dfrac{kT}{q}=V_T$；右端只含 $k$、$q$、$T$，故与掺杂浓度和材料都无关（材料只改变 $D$ 与 $\mu$ 各自的大小，不改变它们的比值）。$\square$
 
 宏观上，漂移电流可以写成欧姆定律的形式：
 
@@ -113,17 +139,29 @@ $$J=\sigma\mathcal{E},\qquad \sigma=q(n\mu_n+p\mu_p).$$
     硅在 $N_AN_D=10^{32}\ \text{cm}^{-6}$ 时 $V_{bi}\approx0.7\ \text{V}$，锗约 $0.3\ \text{V}$。势垒高度只由两侧掺杂浓度决定，与结面积无关。
 
 ??? note "推导"
-    **目标**：由平衡时零净电流的条件导出 $V_{bi}=V_T\ln\dfrac{N_A N_D}{n_i^2}$。
+    **目标**：由热平衡时电子净电流为零，导出 $V_{bi}=V_T\ln\dfrac{N_A N_D}{n_i^2}$。
     
-    热平衡时净电流为零，扩散电流被漂移电流恰好抵消。以电子为例，令总电流密度为零：
-
-    $$J_n=qn\mu_n\mathcal{E}+qD_n\frac{\mathrm{d}n}{\mathrm{d}x}=0.$$
-
-    用 $\mathcal{E}=-\dfrac{\mathrm{d}V}{\mathrm{d}x}$ 与 $D_n/\mu_n=V_T$ 代入，整理得 $\dfrac{\mathrm{d}n}{n}=-\dfrac{\mathrm{d}V}{V_T}$。从 N 区边缘（$n\approx N_D$，取 $V=0$）积分到 P 区边缘（$n\approx n_i^2/N_A$，$V=V_{bi}$）：
-
-    $$\ln\frac{n_i^2/N_A}{N_D}=-\frac{V_{bi}}{V_T},$$
-
-    移项即得 $V_{bi}=V_T\ln\dfrac{N_A N_D}{n_i^2}$。$\square$
+    **已知**：突变结、远离结的两侧仍是中性区，故 N 区电子浓度 $n_n\approx N_D$、P 区空穴浓度 $p_p\approx N_A$（定义 1.2）；质量作用定律 $np=n_i^2$（命题 1.3），故 P 区电子浓度 $n_p=n_i^2/N_A$；$D_n/\mu_n=V_T$（命题 2.2）；$\mathcal{E}=-\dfrac{\mathrm{d}V}{\mathrm{d}x}$；内建电场由 N 区指向 P 区，故 N 区电势高于 P 区（定义 3.1）。
+    
+    **第一步：先把电势的高低与坐标方向定下来。** 令 $x$ 由 P 指向 N，取 P 侧耗尽层边缘 $V=0$。内建电场沿 $-x$ 方向，即 $\mathcal{E}<0$，而 $\dfrac{\mathrm{d}V}{\mathrm{d}x}=-\mathcal{E}>0$，故 N 侧边缘处 $V=V_{bi}>0$。这一步必须先做：若反过来把 P 侧取作 $V=V_{bi}$，则 $\mathrm{d}V$ 与 $\mathrm{d}n$ 反号，积分会给出负的势垒。
+    
+    **第二步：电子电流为零给出 $\mathrm{d}n$ 与 $\mathrm{d}V$ 的关系。** 令 $J_n=qn\mu_n\mathcal{E}+qD_n\dfrac{\mathrm{d}n}{\mathrm{d}x}=0$，把 $\mathcal{E}=-\dfrac{\mathrm{d}V}{\mathrm{d}x}$ 与 $D_n=\mu_nV_T$ 代入：
+    
+    $$-qn\mu_n\frac{\mathrm{d}V}{\mathrm{d}x}+q\mu_nV_T\frac{\mathrm{d}n}{\mathrm{d}x}=0\quad\Longrightarrow\quad\frac{\mathrm{d}n}{n}=\frac{\mathrm{d}V}{V_T}.$$
+    
+    右端是 $+\mathrm{d}V/V_T$，与“电势高处电子多”（$n\propto e^{qV/(kT)}$）一致，可以拿它当符号的自检。
+    
+    **第三步：沿结从 P 侧积到 N 侧。** 左端 $\displaystyle\int_{n_p}^{n_n}\frac{\mathrm{d}n}{n}=\ln\frac{n_n}{n_p}$，右端 $\displaystyle\int_{0}^{V_{bi}}\frac{\mathrm{d}V}{V_T}=\frac{V_{bi}}{V_T}$。代入两端浓度：
+    
+    $$\ln\frac{N_D}{n_i^2/N_A}=\ln\frac{N_A N_D}{n_i^2}=\frac{V_{bi}}{V_T}.$$
+    
+    **第四步：解出 $V_{bi}$，并说明它为什么与结面积无关。** 两边乘 $V_T$ 得
+    
+    $$V_{bi}=V_T\ln\frac{N_A N_D}{n_i^2}.$$
+    
+    式中只出现两侧掺杂浓度与 $n_i$，不出现结面积、耗尽层宽度或坐标原点，故势垒高度只由掺杂决定。
+    
+    **结论**：$V_{bi}=V_T\ln\dfrac{N_A N_D}{n_i^2}$；硅在 $N_AN_D=10^{32}\ \text{cm}^{-6}$ 时约 $0.7\ \text{V}$。$\square$
 
 !!! example "例 3.1（内建电势的估算）"
     P 区 $N_A=10^{17}\ \text{cm}^{-3}$，N 区 $N_D=10^{15}\ \text{cm}^{-3}$，$n_i=1.5\times10^{10}\ \text{cm}^{-3}$，$V_T=26\ \text{mV}$。求室温下的 $V_{bi}$。
@@ -146,23 +184,51 @@ $$x_nN_D=x_pN_A,\qquad W=x_n+x_p.$$
 !!! abstract "定理 4.1（Shockley 方程）"
     理想 PN 结的伏安特性为
 
-    $$I=I_S\left(e^{U/U_T}-1\right),$$
+    $$I=I_S\left(e^{U/V_T}-1\right),$$
 
-    其中 $I_S$ 为**反向饱和电流**（reverse saturation current），$U_T=kT/q$ 即热电压 $V_T$。$U>0$ 表示正向偏置，$U<0$ 表示反向偏置。
+    其中 $I_S$ 为**反向饱和电流**（reverse saturation current），$V_T=kT/q$ 为热电压（命题 2.2）。$U>0$ 表示正向偏置，$U<0$ 表示反向偏置。
 
 ??? note "推导"
-    **目标**：由结两侧边界少子浓度的变化导出 $I=I_S\left(e^{U/U_T}-1\right)$。
+    **目标**：由结两侧边界少子浓度的变化，导出 $I=I_S\left(e^{U/V_T}-1\right)$，并说清 $I_S$ 由什么决定。
     
-    记 $p_{n0}$ 为 N 区热平衡少子（空穴）浓度，$D_p$ 为空穴扩散系数（定义 2.1），$L_p=\sqrt{D_p\tau_p}$ 为空穴扩散长度，$\tau_p$ 为少子寿命。正偏使势垒由 $V_{bi}$ 降为 $V_{bi}-U$，结两侧边界处的少子浓度按玻尔兹曼因子被抬高：$p_n(0)=p_{n0}e^{U/V_T}$。少子进入中性区后一边扩散一边复合，在扩散长度 $L_p$ 内近似线性衰减，故边界处的扩散电流密度为
-
-    $$J_p=-qD_p\left.\frac{\mathrm{d}p_n}{\mathrm{d}x}\right|_{x=0}=\frac{qD_pp_{n0}}{L_p}\left(e^{U/V_T}-1\right).$$
-
-    电子在 P 区一侧给出的扩散流密度形式相同，只是把 $p_{n0}$、$D_p$、$L_p$ 换成 $n_{p0}$、$D_n$、$L_n$。两者相加即得总电流；把与 $U$ 无关的因子合并记作 $I_S$，便得到 $I=I_S\left(e^{U/U_T}-1\right)$。$\square$
+    **已知**：扩散电流 $J_p=-qD_p\dfrac{\mathrm{d}p_n}{\mathrm{d}x}$（定义 2.1）；$L_p=\sqrt{D_p\tau_p}$ 为空穴扩散长度，$\tau_p$ 为少子寿命；热平衡时 N 区少子（空穴）浓度 $p_{n0}=n_i^2/N_D$（命题 1.3）；正偏 $U$ 使势垒由 $V_{bi}$ 降为 $V_{bi}-U$；平衡分布 $p\propto e^{-qV/(kT)}$（命题 2.2 推导的第四步）。
+    
+    **第一步：边界处的少子浓度被抬高多少。** 势垒降低 $U$，等价于结两侧的电势差少了 $U$；边界浓度与体内平衡浓度之比就是两个玻尔兹曼因子之比：
+    
+    $$\frac{p_n(0)}{p_{n0}}=\frac{e^{-q(V_{bi}-U)/(kT)}}{e^{-qV_{bi}/(kT)}}=e^{U/V_T},$$
+    
+    即 $p_n(0)=p_{n0}e^{U/V_T}$。被抬高的倍数只含 $U$、与 $V_{bi}$ 无关，所以最终表达式里也不该出现 $V_{bi}$。
+    
+    **第二步：写出稳态扩散方程，$-1$ 就是从这里来的。** 中性区里少子一边向体内扩散、一边复合，稳态方程为
+    
+    $$D_p\frac{\mathrm{d}^2p_n}{\mathrm{d}x^2}-\frac{p_n-p_{n0}}{\tau_p}=0,$$
+    
+    边界条件 $p_n(0)=p_{n0}e^{U/V_T}$、$p_n(\infty)=p_{n0}$，解为 $p_n(x)-p_{n0}=p_{n0}\left(e^{U/V_T}-1\right)e^{-x/L_p}$。于是
+    
+    $$\left.\frac{\mathrm{d}p_n}{\mathrm{d}x}\right|_{x=0}=-\frac{p_{n0}}{L_p}\left(e^{U/V_T}-1\right).$$
+    
+    关键是对 $p_n-p_{n0}$ 求导：平衡分布 $p_{n0}$ 是常数、梯度为零，只有“多出来的那部分”携带扩散电流，括号里的 $-1$ 正是减掉它得到的。平时所说的“少子在扩散长度内近似线性衰减”只是该指数解在 $x\ll L_p$ 处的粗略近似，代入边界梯度时必须用准确的 $p_{n0}/L_p$。
+    
+    **第三步：电子侧要把替换写出来。** P 区少子（电子）浓度 $n_{p0}=n_i^2/N_A$，扩散长度 $L_n=\sqrt{D_n\tau_n}$，稳态方程与边界条件同形、$U$ 的依赖也相同，故
+    
+    $$J_n=\frac{qD_nn_{p0}}{L_n}\left(e^{U/V_T}-1\right).$$
+    
+    两股的 $U$ 依赖完全一样，才能合并成一个 $I_S$：所谓“形式相同”，要检查的正是这个指数因子，而不只是两个式子长得像。
+    
+    **第四步：合并并读出 $I_S$。** 正偏时两股少子扩散流方向相同（都由 P 侧指向 N 侧，即正向），故总电流是两者之和乘结面积 $A$：
+    
+    $$I=A\left(\frac{qD_pp_{n0}}{L_p}+\frac{qD_nn_{p0}}{L_n}\right)\left(e^{U/V_T}-1\right)\equiv I_S\left(e^{U/V_T}-1\right).$$
+    
+    $I_S$ 与 $U$ 无关，只由掺杂、少子寿命、扩散系数与温度决定。
+    
+    **第五步：用两个极限核对。** $U=0$ 时 $I=0$，与“无外加电压时净电流为零”一致；反向且 $|U|\gg V_T$ 时 $e^{U/V_T}\to0$，$I\to-I_S$，即反向饱和电流。这两点既是 $I_S$ 这个名称的来历，也说明记号 $V_T$ 与命题 2.2 的 $V_T$ 是同一个量。
+    
+    **结论**：$I=I_S\left(e^{U/V_T}-1\right)$，其中 $I_S=\dfrac{AqD_pp_{n0}}{L_p}+\dfrac{AqD_nn_{p0}}{L_n}$ 与 $U$ 无关。$\square$
 
 由定理 4.1 可以直接读出三条工程结论：
 
-- 正偏且 $U\gg U_T$ 时 $I\approx I_Se^{U/U_T}$，电压每增加 $26\ \text{mV}$ 电流增大 $e$ 倍；反过来，电流每增大 10 倍电压只增加约 $60\ \text{mV}$。
-- 反偏且 $|U|\gg U_T$ 时 $I\approx-I_S$，电流极小但随温度剧烈变化；工程经验是温度每升高 $10\ ^\circ\text{C}$，$I_S$ 约增大一倍。
+- 正偏且 $U\gg V_T$ 时 $I\approx I_Se^{U/V_T}$，电压每增加 $26\ \text{mV}$ 电流增大 $e$ 倍；反过来，电流每增大 10 倍电压只增加约 $60\ \text{mV}$。
+- 反偏且 $|U|\gg V_T$ 时 $I\approx-I_S$，电流极小但随温度剧烈变化；工程经验是温度每升高 $10\ ^\circ\text{C}$，$I_S$ 约增大一倍。
 - 正偏压降具有负温度系数，约 $-2\sim-2.5\ \text{mV}/^\circ\text{C}$，这是三极管温漂与二极管温度传感器的共同基础。
 
 ## 5. 结电容

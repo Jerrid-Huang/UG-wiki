@@ -29,13 +29,25 @@ $$\|\boldsymbol{v}\|_p=\left(\sum_{i=1}^{n}|v_i|^p\right)^{1/p},\qquad \|\boldsy
     设 $\boldsymbol{a},\boldsymbol{b}\in\mathbb{R}^n$，则 $|\boldsymbol{a}^{T}\boldsymbol{b}|\le\|\boldsymbol{a}\|_2\|\boldsymbol{b}\|_2$，且等号成立当且仅当 $\boldsymbol{a}$ 与 $\boldsymbol{b}$ 线性相关。
 
 ??? note "证明"
-    **要证**：对一切实数 $t$ 有 $\|\boldsymbol{a}+t\boldsymbol{b}\|_2^2\ge0$，由此推出 $|\boldsymbol{a}^{T}\boldsymbol{b}|\le\|\boldsymbol{a}\|_2\|\boldsymbol{b}\|_2$，并说明等号成立的充要条件是 $\boldsymbol{a},\boldsymbol{b}$ 线性相关。
+    **要证**：$|\boldsymbol{a}^{T}\boldsymbol{b}|\le\|\boldsymbol{a}\|_2\|\boldsymbol{b}\|_2$ 对一切 $\boldsymbol{a},\boldsymbol{b}\in\mathbb{R}^n$ 成立，且等号当且仅当 $\boldsymbol{a}$ 与 $\boldsymbol{b}$ 线性相关。
     
-    令 $\varphi(t)=\|\boldsymbol{a}+t\boldsymbol{b}\|_2^2=\|\boldsymbol{a}\|_2^2+2t\,\boldsymbol{a}^{T}\boldsymbol{b}+t^2\|\boldsymbol{b}\|_2^2$。$\boldsymbol{b}=\boldsymbol{0}$ 时不等式两端都是零，结论成立；否则 $\varphi$ 是首项系数为正的二次函数，$\varphi(t)\ge0$ 对一切 $t$ 成立意味着判别式非正：
+    **已知**：范数的正定性 $\|\boldsymbol{v}\|_2^2=0$ 当且仅当 $\boldsymbol{v}=\boldsymbol{0}$，以及齐次性（定义 1.1）；内积的展开式 $\|\boldsymbol{a}+t\boldsymbol{b}\|_2^2=\|\boldsymbol{a}\|_2^2+2t\,\boldsymbol{a}^{T}\boldsymbol{b}+t^2\|\boldsymbol{b}\|_2^2$；二次函数 $\alpha t^2+\beta t+\gamma$（$\alpha>0$）在 $\mathbb{R}$ 上非负当且仅当判别式 $\beta^2-4\alpha\gamma\le0$。
+    
+    **第一步（把不等式变成一个二次函数非负）**：范数非负给出一个对一切 $t$ 成立的二次约束，于是把要证的不等式交给判别式去判。令
+    
+    $$\varphi(t)=\|\boldsymbol{a}+t\boldsymbol{b}\|_2^2=\|\boldsymbol{a}\|_2^2+2t\,\boldsymbol{a}^{T}\boldsymbol{b}+t^2\|\boldsymbol{b}\|_2^2,$$
+    
+    由正定性 $\varphi(t)\ge0$ 对一切 $t\in\mathbb{R}$ 成立。
+    
+    **第二步（用判别式非正导出不等式）**：$\boldsymbol{b}=\boldsymbol{0}$ 时 $\boldsymbol{a}^{T}\boldsymbol{b}=0$ 且 $\|\boldsymbol{b}\|_2=0$，两端都是 $0$，结论成立；下面设 $\boldsymbol{b}\neq\boldsymbol{0}$，则二次项系数 $\|\boldsymbol{b}\|_2^2>0$，$\varphi\ge0$ 恒成立等价于判别式非正：
     
     $$(2\boldsymbol{a}^{T}\boldsymbol{b})^2-4\|\boldsymbol{a}\|_2^2\|\boldsymbol{b}\|_2^2\le0,$$
     
-    即 $|\boldsymbol{a}^{T}\boldsymbol{b}|\le\|\boldsymbol{a}\|_2\|\boldsymbol{b}\|_2$。判别式为零时 $\varphi$ 有唯一零点 $t_0=-(\boldsymbol{a}^{T}\boldsymbol{b})/\|\boldsymbol{b}\|_2^2$，此时 $\boldsymbol{a}+t_0\boldsymbol{b}=\boldsymbol{0}$，两者线性相关；反之若 $\boldsymbol{a}=\lambda\boldsymbol{b}$ 则两端都等于 $|\lambda|\|\boldsymbol{b}\|_2^2$。故等号当且仅当 $\boldsymbol{a},\boldsymbol{b}$ 线性相关。$\square$
+    移项得 $4(\boldsymbol{a}^{T}\boldsymbol{b})^2\le4\|\boldsymbol{a}\|_2^2\|\boldsymbol{b}\|_2^2$，两边除以 $4$ 再开平方，得 $|\boldsymbol{a}^{T}\boldsymbol{b}|\le\|\boldsymbol{a}\|_2\|\boldsymbol{b}\|_2$；这一步只用了「两边除以正数不改变不等号方向」。
+    
+    **第三步（等号）**：等号即判别式为零，此时 $\varphi$ 只有唯一零点 $t_0=-(\boldsymbol{a}^{T}\boldsymbol{b})/\|\boldsymbol{b}\|_2^2$，而 $\varphi(t_0)=\|\boldsymbol{a}+t_0\boldsymbol{b}\|_2^2=0$，由正定性得 $\boldsymbol{a}+t_0\boldsymbol{b}=\boldsymbol{0}$，即 $\boldsymbol{a}=-t_0\boldsymbol{b}$；反之若 $\boldsymbol{a}=\lambda\boldsymbol{b}$，则 $|\boldsymbol{a}^{T}\boldsymbol{b}|=|\lambda|\,\|\boldsymbol{b}\|_2^2=\|\boldsymbol{a}\|_2\|\boldsymbol{b}\|_2$，等号成立（$\boldsymbol{b}=\boldsymbol{0}$ 时 $\boldsymbol{a}=\lambda\boldsymbol{b}$ 自动成立，两端为零）。
+    
+    **结论**：$|\boldsymbol{a}^{T}\boldsymbol{b}|\le\|\boldsymbol{a}\|_2\|\boldsymbol{b}\|_2$，且等号当且仅当 $\boldsymbol{a},\boldsymbol{b}$ 线性相关。$\square$
 
 矩阵版本完全平行：把 $m\times n$ 矩阵展成 $mn$ 维向量即得 $|\langle A,B\rangle|\le\|A\|_F\|B\|_F$，等号同样当且仅当 $A,B$ 线性相关。习题 3 与习题 4 都要用到它。
 
@@ -58,11 +70,25 @@ $$\|\boldsymbol{v}\|_p=\left(\sum_{i=1}^{n}|v_i|^p\right)^{1/p},\qquad \|\boldsy
     - 若 $C,D$ 是凸集，则 $C+D=\{\boldsymbol{x}+\boldsymbol{y}\mid \boldsymbol{x}\in C,\ \boldsymbol{y}\in D\}$ 是凸集；
     - 若 $\{C_{\alpha}\}_{\alpha\in\mathcal{A}}$ 是任意一族凸集（指标集 $\mathcal{A}$ 可以无限），则 $\bigcap_{\alpha\in\mathcal{A}}C_{\alpha}$ 是凸集；
     - 凸集的内点集 $\operatorname{int}C$ 与闭包 $\operatorname{cl}C$ 都是凸集。
+    
+    下面只对第三条（任意多凸集的交）给出证明：它是后面所有“不等式约束给出凸可行域”论证的基础；前两条与第四条同型，留作习题。
 
 ??? note "证明（任意多凸集的交）"
-    **要证**：若每个 $C_{\alpha}$ 是凸集，则交集中任意两点的凸组合仍属于交集，且这一步不依赖指标集是否有限。
+    **要证**：若每个 $C_{\alpha}$（$\alpha\in\mathcal{A}$）是凸集，则 $\bigcap_{\alpha\in\mathcal{A}}C_{\alpha}$ 是凸集，并且论证不依赖 $\mathcal{A}$ 是否有限。
     
-    取 $\boldsymbol{x},\boldsymbol{y}\in\bigcap_{\alpha}C_{\alpha}$ 与 $\theta\in[0,1]$，令 $\boldsymbol{z}=\theta\boldsymbol{x}+(1-\theta)\boldsymbol{y}$。对每个固定的 $\alpha$，由 $\boldsymbol{x},\boldsymbol{y}\in C_{\alpha}$ 与 $C_{\alpha}$ 的凸性得 $\boldsymbol{z}\in C_{\alpha}$；$\alpha$ 任意，故 $\boldsymbol{z}\in\bigcap_{\alpha}C_{\alpha}$。论证中没有用到 $\mathcal{A}$ 的有限性，因此无穷多个凸集的交仍凸。$\square$
+    **已知**：凸集的定义 2.2（任意两点的线段在集合内）；交集的定义：$\boldsymbol{z}\in\bigcap_{\alpha\in\mathcal{A}}C_{\alpha}$ 当且仅当对**每个** $\alpha\in\mathcal{A}$ 都有 $\boldsymbol{z}\in C_{\alpha}$——这是全证明中唯一用到指标集的地方。
+    
+    **第一步（写出待验证的对象）**：要证交集凸，按定义只需任取交集中的两点与 $\theta\in[0,1]$，验证它的凸组合仍在交集中。取 $\boldsymbol{x},\boldsymbol{y}\in\bigcap_{\alpha}C_{\alpha}$ 与 $\theta\in[0,1]$，令 $\boldsymbol{z}=\theta\boldsymbol{x}+(1-\theta)\boldsymbol{y}$。
+    
+    **第二步（逐个指标验证）**：$\boldsymbol{z}$ 是否属于交集，要逐个 $\alpha$ 检查。固定任一 $\alpha\in\mathcal{A}$：由交集的定义有 $\boldsymbol{x},\boldsymbol{y}\in C_{\alpha}$，再由 $C_{\alpha}$ 的凸性与定义 2.2 得 $\boldsymbol{z}=\theta\boldsymbol{x}+(1-\theta)\boldsymbol{y}\in C_{\alpha}$。
+    
+    **第三步（把「每个 $\alpha$」收回到交集）**：第二步对任意取定的 $\alpha$ 都成立，故
+    
+    $$\boldsymbol{z}\in C_{\alpha}\ \text{对一切}\ \alpha\in\mathcal{A},\quad\text{即}\quad\boldsymbol{z}\in\bigcap_{\alpha\in\mathcal{A}}C_{\alpha}.$$
+    
+    全程没有用到 $\mathcal{A}$ 有限或可数，所以无穷多个（乃至不可数多个）凸集的交仍凸。
+    
+    **结论**：任意多个凸集的交仍凸；这条性质是把半空间、超平面、半正定锥拼装成复杂凸集的主要依据（见定义 3.2 与第 3 节）。$\square$
 
 第三条是判定复杂集合的主力：只要能把集合写成若干半空间、超平面或半正定锥的交，凸性就自动成立。
 
@@ -76,25 +102,37 @@ $$\|\boldsymbol{v}\|_p=\left(\sum_{i=1}^{n}|v_i|^p\right)^{1/p},\qquad \|\boldsy
     设 $S\subseteq\mathbb{R}^n$，则 $\operatorname{conv}S\subseteq S$（即 $\operatorname{conv}S=S$）当且仅当 $S$ 是凸集。
 
 ??? note "证明"
-    **要证**：$S$ 是凸集当且仅当 $S$ 对有限凸组合封闭。
+    **要证**：$\operatorname{conv}S\subseteq S$（等价于 $\operatorname{conv}S=S$）当且仅当 $S$ 是凸集。
     
-    由定义 $S\subseteq\operatorname{conv}S$ 恒成立，故 $\operatorname{conv}S\subseteq S$ 等价于 $\operatorname{conv}S=S$。
+    **已知**：定义 2.3 与定义 2.4（$\operatorname{conv}S$ 是 $S$ 中有限个点的全体凸组合之集，组合系数非负且和为一）；凸集的定义 2.2；$k=1$ 的凸组合就是该点本身，故 $S\subseteq\operatorname{conv}S$ 恒成立。
     
-    设 $S$ 凸，对凸组合的个数 $k$ 归纳：$k=1$ 时 $\boldsymbol{x}=\boldsymbol{x}_1\in S$；设 $k-1$ 个点的凸组合都在 $S$ 内，把 $\boldsymbol{x}=\sum_{i=1}^{k}\theta_i\boldsymbol{x}_i$ 拆成两层，若 $\sum_{i<k}\theta_i=0$ 则 $\boldsymbol{x}=\boldsymbol{x}_k\in S$，否则
+    **第一步（看清两个包含的方向）**：因为 $S\subseteq\operatorname{conv}S$ 恒成立，「$\operatorname{conv}S\subseteq S$」与「$\operatorname{conv}S=S$」是同一件事，于是只需证「$S$ 凸 $\iff$ 每个有限凸组合都落在 $S$ 内」。$S=\varnothing$ 时两侧都是空集，结论平凡，以下设 $S\neq\varnothing$。
+    
+    **第二步（$S$ 凸 $\Rightarrow$ $\operatorname{conv}S\subseteq S$）**：对凸组合所含的点数 $k$ 归纳。$k=1$：$\boldsymbol{x}=\boldsymbol{x}_1\in S$。设 $k-1$ 个点的凸组合都在 $S$ 内，取 $\boldsymbol{x}=\sum_{i=1}^{k}\theta_i\boldsymbol{x}_i$；若 $\sum_{i<k}\theta_i=0$，则 $\theta_k=1$（系数和为 $1$）且 $\boldsymbol{x}=\boldsymbol{x}_k\in S$，否则 $1-\theta_k=\sum_{i<k}\theta_i>0$，除法合法，可把 $\boldsymbol{x}$ 拆成两层：
     
     $$\boldsymbol{x}=(1-\theta_k)\underbrace{\sum_{i<k}\frac{\theta_i}{1-\theta_k}\boldsymbol{x}_i}_{\in S}+\theta_k\boldsymbol{x}_k\in S,$$
     
-    其中下划线上是 $k-1$ 个点的凸组合（系数非负、和为一），再由 $S$ 的凸性得 $\boldsymbol{x}\in S$。
+    下划线上是 $k-1$ 个点的凸组合：系数 $\frac{\theta_i}{1-\theta_k}\ge0$ 且 $\sum_{i<k}\frac{\theta_i}{1-\theta_k}=1$，按归纳假设属于 $S$；再由 $S$ 的凸性与定义 2.2 得 $\boldsymbol{x}\in S$。
     
-    反之设 $\operatorname{conv}S=S$，取 $\boldsymbol{x},\boldsymbol{y}\in S$ 与 $\theta\in[0,1]$，则 $\theta\boldsymbol{x}+(1-\theta)\boldsymbol{y}$ 是 $S$ 中两点的凸组合，属于 $\operatorname{conv}S=S$，故 $S$ 凸。$\square$
+    **第三步（$\operatorname{conv}S\subseteq S\Rightarrow S$ 凸）**：两点凸组合是点数最少的一类凸组合，直接代入即可。取 $\boldsymbol{x},\boldsymbol{y}\in S$ 与 $\theta\in[0,1]$，则 $\theta\boldsymbol{x}+(1-\theta)\boldsymbol{y}$ 是 $S$ 中两点的凸组合，属于 $\operatorname{conv}S\subseteq S$，故 $S$ 凸。
+    
+    **结论**：$S$ 是凸集当且仅当它对有限凸组合封闭，即 $\operatorname{conv}S=S$。$\square$
 
 !!! abstract "定理 2.3（凸包是包含 $S$ 的最小凸集）"
     对任意 $S\subseteq\mathbb{R}^n$，$\operatorname{conv}S$ 等于包含 $S$ 的一切凸集之交，也是按包含关系最小的含 $S$ 的凸集。
 
 ??? note "证明"
-    **要证**：记 $X$ 为包含 $S$ 的所有凸集之交，则 $X=\operatorname{conv}S$。
+    **要证**：记 $X=\bigcap\{C\supseteq S\mid C\ \text{是凸集}\}$，则 $X=\operatorname{conv}S$；即凸包等于含 $S$ 的一切凸集之交，也是含 $S$ 的最小凸集。
     
-    由定理 2.1 的第三条，$X$ 是凸集；又 $S\subseteq X$，故 $X$ 是含 $S$ 的凸集。一方面 $\operatorname{conv}S$ 本身是含 $S$ 的凸集，按 $X$ 的定义得 $X\subseteq\operatorname{conv}S$。另一方面 $S\subseteq X$ 给出 $\operatorname{conv}S\subseteq\operatorname{conv}X$，而 $X$ 凸并由定理 2.2 得 $\operatorname{conv}X=X$，故 $\operatorname{conv}S\subseteq X$。两向合并即 $X=\operatorname{conv}S$。$\square$
+    **已知**：定理 2.1 第三条（任意多个凸集的交仍凸）；定理 2.2（$C$ 凸 $\iff\operatorname{conv}C=C$）；定义 2.4（$\operatorname{conv}S$ 由 $S$ 中点的有限凸组合组成，故 $S\subseteq T$ 蕴含 $\operatorname{conv}S\subseteq\operatorname{conv}T$）；$k=1$ 的凸组合给出 $S\subseteq\operatorname{conv}S$。
+    
+    **第一步（确认 $X$ 本身是含 $S$ 的凸集）**：只有 $X$ 合规，才有资格参与「最小」的比较。$X$ 是被交的那一族之交集，而族中每个集合都含 $S$，故 $S\subseteq X$；由定理 2.1 第三条，任意多个凸集的交仍凸，故 $X$ 凸。
+    
+    **第二步（$X\subseteq\operatorname{conv}S$）**：用 $X$ 是「一切」含 $S$ 的凸集之交，而 $\operatorname{conv}S$ 恰好是这样一个集合。$\operatorname{conv}S$ 含 $S$（见「已知」末条），且它凸：取它的两个元素 $\sum_i\theta_i\boldsymbol{x}_i$、$\sum_j\theta'_j\boldsymbol{y}_j$，则 $\theta$ 混合 $\sum_i\theta\theta_i\boldsymbol{x}_i+\sum_j(1-\theta)\theta'_j\boldsymbol{y}_j$ 的系数非负且和为 $\theta+(1-\theta)=1$，仍是 $S$ 中点的有限凸组合。于是 $\operatorname{conv}S$ 属于被交的那一族，交集不超过族中任一成员：$X\subseteq\operatorname{conv}S$。
+    
+    **第三步（$\operatorname{conv}S\subseteq X$）**：反方向用定义 2.4 的单调性加定理 2.2。$S\subseteq X$ 时 $S$ 的每个有限凸组合也是 $X$ 中点的有限凸组合，故 $\operatorname{conv}S\subseteq\operatorname{conv}X$；而第一步已证 $X$ 凸，由定理 2.2 得 $\operatorname{conv}X=X$，故 $\operatorname{conv}S\subseteq X$。
+    
+    **结论**：两向包含合并得 $X=\operatorname{conv}S$，即凸包是包含 $S$ 的最小凸集。$\square$
 
 !!! abstract "定义 2.5（仿射组合与仿射包）"
     把凸组合的系数条件 $\theta_i\ge0$ 放宽为 $\theta_i\in\mathbb{R}$（仍要求 $\sum_i\theta_i=1$），所得的点称为**仿射组合**（affine combination）；$S$ 的全体仿射组合构成 $S$ 的**仿射包**（affine hull），记作 $\operatorname{aff}S$，它是包含 $S$ 的最小仿射集。$\mathbb{R}^3$ 中一个圆盘的仿射包就是它所在的整张平面。
@@ -129,13 +167,17 @@ $$\|\boldsymbol{v}\|_p=\left(\sum_{i=1}^{n}|v_i|^p\right)^{1/p},\qquad \|\boldsy
     对 $x,y,z\in\mathbb{R}$，$\begin{pmatrix}x&y\\y&z\end{pmatrix}\in\mathbb{S}^2_+$ 当且仅当 $x\ge0$、$z\ge0$、$xz\ge y^{2}$。
 
 ??? note "证明"
-    **要证**：二阶对称矩阵半正定（两个特征值都非负）当且仅当对角元 $x,z$ 非负且行列式 $xz-y^{2}$ 非负。
+    **要证**：$X=\begin{pmatrix}x&y\\y&z\end{pmatrix}\in\mathbb{S}^2_+$ 当且仅当 $x\ge0$、$z\ge0$、$xz\ge y^{2}$。
     
-    二阶对称矩阵的两个特征值 $\lambda_1,\lambda_2$ 满足 $\lambda_1+\lambda_2=\operatorname{tr}=x+z$ 与 $\lambda_1\lambda_2=\det=xz-y^{2}$。
+    **已知**：$\mathbb{S}^2_+$ 的定义（定义 3.5）：$X\succeq0$ 即 $\boldsymbol{v}^{T}X\boldsymbol{v}\ge0$ 对一切 $\boldsymbol{v}\in\mathbb{R}^2$ 成立；实对称矩阵半正定当且仅当两个特征值都非负（谱定理：$X=Q\Lambda Q^{T}$，正交阵 $Q$，于是 $\boldsymbol{v}^{T}X\boldsymbol{v}=\lambda_1(Q^{T}\boldsymbol{v})_1^{2}+\lambda_2(Q^{T}\boldsymbol{v})_2^{2}$，两个方向的等价性都由这个式子读出）；二阶矩阵的 $\lambda_1+\lambda_2=\operatorname{tr}X=x+z$、$\lambda_1\lambda_2=\det X=xz-y^{2}$。
     
-    必要性：半正定给出 $\lambda_i\ge0$，故 $x+z\ge0$、$xz\ge y^{2}\ge0$。$xz\ge0$ 说明 $x,z$ 同号，若同为负则 $x+z<0$，与 $x+z\ge0$ 矛盾，故 $x,z\ge0$。
+    **第一步（把「半正定」翻译成特征值的条件）**：$\mathbb{S}^2_+$ 的定义是二次型非负，但二次型不便直接计算；二维时特征值被迹与行列式唯一确定，故先把判据换成「$\lambda_1,\lambda_2\ge0$」，再换成 $x,y,z$ 的代数条件。
     
-    充分性：设 $x,z\ge0$、$xz\ge y^{2}$，则 $\det\ge0$、$\operatorname{tr}\ge0$。$\det\ge0$ 说明两特征值同号或有一个为零，而 $\lambda_1+\lambda_2=\operatorname{tr}\ge0$ 排除了同为负的可能，故 $\lambda_1,\lambda_2\ge0$，矩阵半正定。$\square$
+    **第二步（必要性）**：设 $X\succeq0$，则 $\lambda_1,\lambda_2\ge0$。于是 $x+z=\lambda_1+\lambda_2\ge0$，且 $xz-y^{2}=\lambda_1\lambda_2\ge0$，后者即 $xz\ge y^{2}$，特别地 $xz\ge0$。由 $xz\ge0$ 知 $x,z$ 同号或有一个为零；若同为负则 $x+z<0$，与 $x+z\ge0$ 矛盾；故 $x\ge0$、$z\ge0$。
+    
+    **第三步（充分性）**：设 $x,z\ge0$ 且 $xz\ge y^{2}$，则 $\operatorname{tr}X=x+z\ge0$、$\det X=xz-y^{2}\ge0$。$\det\ge0$ 说明 $\lambda_1,\lambda_2$ 同号或有一个为零；若同为负，则 $\lambda_1+\lambda_2<0$，与 $\operatorname{tr}X\ge0$ 矛盾；故 $\lambda_1,\lambda_2\ge0$，即 $X\succeq0$。
+    
+    **结论**：$\begin{pmatrix}x&y\\y&z\end{pmatrix}\in\mathbb{S}^2_+$ 当且仅当 $x\ge0$、$z\ge0$、$xz\ge y^{2}$，三个条件缺一不可（如 $x=z=0$、$y=1$ 时前两条成立而第三条不成立）。$\square$
 
 所以二维半正定锥在 $(x,y,z)$ 坐标下的范围是 $\{(x,y,z)\mid x\ge0,\ z\ge0,\ xz\ge y^{2}\}$：它的边界是锥面 $xz=y^{2}$，而截面 $\operatorname{tr}X=x+z=1$ 恰是以 $(1/2,0,1/2)$ 为心、半径 $1/2$ 的圆盘（因为 $xz\le((x+z)/2)^{2}=1/4$），故整体是一个实心圆锥。
 
@@ -150,15 +192,27 @@ $$\|\boldsymbol{v}\|_p=\left(\sum_{i=1}^{n}|v_i|^p\right)^{1/p},\qquad \|\boldsy
     - 若 $C\subseteq\mathbb{R}^m$ 是凸集，则原像 $f^{-1}(C)=\{\boldsymbol{x}\mid f(\boldsymbol{x})\in C\}$ 是凸集。
 
 ??? note "证明"
-    **要证**：仿射映射把凸集映成凸集，并把凸集的原像拉回成凸集。
+    **要证**：$f(\boldsymbol{x})=A\boldsymbol{x}+\boldsymbol{b}$ 把凸集 $S$ 的像 $f(S)$ 映成凸集，并把凸集 $C$ 的原像 $f^{-1}(C)$ 拉回成凸集。
     
-    设 $\boldsymbol{u},\boldsymbol{v}\in f(S)$，取 $\boldsymbol{x},\boldsymbol{y}\in S$ 使 $\boldsymbol{u}=A\boldsymbol{x}+\boldsymbol{b}$、$\boldsymbol{v}=A\boldsymbol{y}+\boldsymbol{b}$。对 $\theta\in[0,1]$，由 $f$ 的仿射性
+    **已知**：凸集的定义 2.2；$f$ 保持凸组合——这一步不是自动的，要写出计算：
     
-    $$\theta\boldsymbol{u}+(1-\theta)\boldsymbol{v}=A\big(\theta\boldsymbol{x}+(1-\theta)\boldsymbol{y}\big)+\boldsymbol{b}=f\big(\theta\boldsymbol{x}+(1-\theta)\boldsymbol{y}\big),$$
+    $$f\big(\theta\boldsymbol{x}+(1-\theta)\boldsymbol{y}\big)=A\big(\theta\boldsymbol{x}+(1-\theta)\boldsymbol{y}\big)+\boldsymbol{b}=\theta(A\boldsymbol{x}+\boldsymbol{b})+(1-\theta)(A\boldsymbol{y}+\boldsymbol{b})=\theta f(\boldsymbol{x})+(1-\theta)f(\boldsymbol{y}),$$
     
-    而 $S$ 凸保证右边括号属于 $S$，故 $\theta\boldsymbol{u}+(1-\theta)\boldsymbol{v}\in f(S)$，像集凸。
+    其中关键的一步是 $\theta+(1-\theta)=1$ 让 $\boldsymbol{b}=\theta\boldsymbol{b}+(1-\theta)\boldsymbol{b}$ 并能并入两个括号。
     
-    再设 $\boldsymbol{x},\boldsymbol{y}\in f^{-1}(C)$，则 $f(\boldsymbol{x}),f(\boldsymbol{y})\in C$；由 $C$ 凸与 $f$ 的仿射性，$f(\theta\boldsymbol{x}+(1-\theta)\boldsymbol{y})=\theta f(\boldsymbol{x})+(1-\theta)f(\boldsymbol{y})\in C$，即凸组合仍落在原像中。$\square$
+    **第一步（像集：把 $f(S)$ 中的两点拉回 $S$）**：要证 $f(S)$ 凸，按定义取其中两点的凸组合，关键是把它们写成 $S$ 中两点之像。设 $\boldsymbol{u},\boldsymbol{v}\in f(S)$，取 $\boldsymbol{x},\boldsymbol{y}\in S$ 使 $\boldsymbol{u}=f(\boldsymbol{x})$、$\boldsymbol{v}=f(\boldsymbol{y})$。对 $\theta\in[0,1]$，由上面的恒等式
+    
+    $$\theta\boldsymbol{u}+(1-\theta)\boldsymbol{v}=\theta f(\boldsymbol{x})+(1-\theta)f(\boldsymbol{y})=f\big(\theta\boldsymbol{x}+(1-\theta)\boldsymbol{y}\big).$$
+    
+    **第二步（回到 $S$ 的凸性）**：右边括号里的点落在 $S$ 中，这是唯一用到 $S$ 凸的地方：由定义 2.2，$\theta\boldsymbol{x}+(1-\theta)\boldsymbol{y}\in S$，故第一步算出的点属于 $f(S)$，像集凸。
+    
+    **第三步（原像：把 $f^{-1}(C)$ 中的两点送进 $C$）**：方向反过来，先把凸组合送进 $C$。设 $\boldsymbol{x},\boldsymbol{y}\in f^{-1}(C)$，即 $f(\boldsymbol{x}),f(\boldsymbol{y})\in C$；由 $C$ 凸与上面的恒等式，
+    
+    $$f\big(\theta\boldsymbol{x}+(1-\theta)\boldsymbol{y}\big)=\theta f(\boldsymbol{x})+(1-\theta)f(\boldsymbol{y})\in C,$$
+    
+    即 $\theta\boldsymbol{x}+(1-\theta)\boldsymbol{y}\in f^{-1}(C)$，原像凸。
+    
+    **结论**：仿射映射的像与原像都保凸；原像形式的论证只用到「$f$ 保持凸组合」与「$C$ 凸」，故它比像形式更好用（见下一段对椭球、线性矩阵不等式与双曲锥的拼装）。$\square$
 
 原像形式比像形式更好用，因为椭球、线性矩阵不等式解集、双曲锥都是“某个仿射映射在半正定锥或二次锥下的原像”：椭球是 $\boldsymbol{x}\mapsto A^{-1}(\boldsymbol{x}-\boldsymbol{x}_c)$ 在单位球下的原像；$\{\boldsymbol{x}\mid x_1A_1+\dots+x_mA_m\preceq B\}$ 是 $\boldsymbol{x}\mapsto B-\sum_i x_iA_i$ 在半正定锥下的原像；双曲锥 $\{\boldsymbol{x}\mid\boldsymbol{x}^{T}P\boldsymbol{x}\le(c^{T}\boldsymbol{x})^{2},\ c^{T}\boldsymbol{x}\ge0,\ P\in\mathbb{S}^n_+\}$ 是 $\boldsymbol{x}\mapsto(A\boldsymbol{x},c^{T}\boldsymbol{x})$ 在二次锥下的原像（$A^{T}A=P$）。
 
@@ -189,31 +243,55 @@ $$\|\boldsymbol{v}\|_p=\left(\sum_{i=1}^{n}|v_i|^p\right)^{1/p},\qquad \|\boldsy
     设 $K$ 是适当锥，则 $\preceq_K$ 满足自反性、反对称性（$\boldsymbol{x}\preceq_K\boldsymbol{y}$ 且 $\boldsymbol{y}\preceq_K\boldsymbol{x}$ 时 $\boldsymbol{x}=\boldsymbol{y}$）、传递性、可加性（$\boldsymbol{x}\preceq_K\boldsymbol{y}$、$\boldsymbol{u}\preceq_K\boldsymbol{v}$ 时 $\boldsymbol{x}+\boldsymbol{u}\preceq_K\boldsymbol{y}+\boldsymbol{v}$）与非负缩放性（$\boldsymbol{x}\preceq_K\boldsymbol{y}$、$\alpha\ge0$ 时 $\alpha\boldsymbol{x}\preceq_K\alpha\boldsymbol{y}$）。
 
 ??? note "证明（传递性、可加性与反对称性）"
-    **要证**：三个关系式各自成立，即 $\boldsymbol{x}\preceq_K\boldsymbol{y}$ 与 $\boldsymbol{y}\preceq_K\boldsymbol{z}$ 蕴含 $\boldsymbol{x}\preceq_K\boldsymbol{z}$，$\boldsymbol{x}\preceq_K\boldsymbol{y}$ 与 $\boldsymbol{u}\preceq_K\boldsymbol{v}$ 蕴含 $\boldsymbol{x}+\boldsymbol{u}\preceq_K\boldsymbol{y}+\boldsymbol{v}$，以及双向占优迫使两端相等。
+    **要证**：$\boldsymbol{x}\preceq_K\boldsymbol{y}$ 与 $\boldsymbol{y}\preceq_K\boldsymbol{z}$ 蕴含 $\boldsymbol{x}\preceq_K\boldsymbol{z}$；$\boldsymbol{x}\preceq_K\boldsymbol{y}$、$\boldsymbol{u}\preceq_K\boldsymbol{v}$ 蕴含 $\boldsymbol{x}+\boldsymbol{u}\preceq_K\boldsymbol{y}+\boldsymbol{v}$；$\boldsymbol{x}\preceq_K\boldsymbol{y}$ 与 $\boldsymbol{y}\preceq_K\boldsymbol{x}$ 同时成立时 $\boldsymbol{x}=\boldsymbol{y}$。
     
-    三条都只需把广义不等式翻译成“差落在 $K$ 中”，再用 $K$ 是凸锥（对加法与非负数乘封闭）处理。传递性：$\boldsymbol{y}-\boldsymbol{x}\in K$ 且 $\boldsymbol{z}-\boldsymbol{y}\in K$，而 $K$ 对加法封闭，故 $\boldsymbol{z}-\boldsymbol{x}=(\boldsymbol{z}-\boldsymbol{y})+(\boldsymbol{y}-\boldsymbol{x})\in K$。
+    **已知**：定义 5.2：$\boldsymbol{x}\preceq_K\boldsymbol{y}$ 当且仅当 $\boldsymbol{y}-\boldsymbol{x}\in K$；定义 5.1：适当锥 $K$ 是凸锥（对加法与非负数乘封闭，见定义 2.6）且是尖的（$\boldsymbol{h}\in K$ 与 $-\boldsymbol{h}\in K$ 同时成立蕴含 $\boldsymbol{h}=\boldsymbol{0}$）。
     
-    可加性：$(\boldsymbol{y}+\boldsymbol{v})-(\boldsymbol{x}+\boldsymbol{u})=(\boldsymbol{y}-\boldsymbol{x})+(\boldsymbol{v}-\boldsymbol{u})\in K$。反对称性：$\boldsymbol{y}-\boldsymbol{x}\in K$ 与 $\boldsymbol{x}-\boldsymbol{y}\in K$ 同时成立，由 $K$ 尖得 $\boldsymbol{y}-\boldsymbol{x}=\boldsymbol{0}$。$\square$
+    **第一步（把三个关系式统一翻译成「差落在 $K$ 中」）**：$\preceq_K$ 只用差向量定义，所以三条性质都应化归为 $K$ 的封闭性，而不是回到坐标逐个验证。按定义 5.2，三个前提依次读作 $\boldsymbol{y}-\boldsymbol{x}\in K$、$\boldsymbol{z}-\boldsymbol{y}\in K$，$\boldsymbol{y}-\boldsymbol{x}\in K$、$\boldsymbol{v}-\boldsymbol{u}\in K$，以及 $\boldsymbol{h}=\boldsymbol{y}-\boldsymbol{x}$ 满足 $\boldsymbol{h}\in K$、$-\boldsymbol{h}=\boldsymbol{x}-\boldsymbol{y}\in K$。
+    
+    **第二步（传递性与可加性：只用加法封闭）**：这两条都是把 $K$ 中的两个向量相加，只需 $K$ 是凸锥。传递性：
+    
+    $$\boldsymbol{z}-\boldsymbol{x}=(\boldsymbol{z}-\boldsymbol{y})+(\boldsymbol{y}-\boldsymbol{x})\in K\quad\Longrightarrow\quad\boldsymbol{x}\preceq_K\boldsymbol{z}.$$
+    
+    可加性：
+    
+    $$(\boldsymbol{y}+\boldsymbol{v})-(\boldsymbol{x}+\boldsymbol{u})=(\boldsymbol{y}-\boldsymbol{x})+(\boldsymbol{v}-\boldsymbol{u})\in K\quad\Longrightarrow\quad\boldsymbol{x}+\boldsymbol{u}\preceq_K\boldsymbol{y}+\boldsymbol{v}.$$
+    
+    **第三步（反对称性：必须用尖性）**：前两条与「偏序」无关，反对称性才需要 $K$ 不含过原点的直线。$\boldsymbol{h}=\boldsymbol{y}-\boldsymbol{x}$ 同时满足 $\boldsymbol{h}\in K$ 与 $-\boldsymbol{h}\in K$，由 $K$ 的尖性（定义 5.1）得 $\boldsymbol{h}=\boldsymbol{0}$，即 $\boldsymbol{x}=\boldsymbol{y}$。
+    
+    **结论**：$\preceq_K$ 满足传递性、可加性与反对称性；补上自反性（$\boldsymbol{x}-\boldsymbol{x}=\boldsymbol{0}\in K$）与非负缩放性（$K$ 对非负数乘封闭），即知 $\preceq_K$ 是由锥诱导的偏序。$\square$
 
 !!! abstract "定义 5.3（对偶锥与自对偶锥）"
     设 $K\subseteq\mathbb{R}^n$ 是锥，则 $K^{*}=\{\boldsymbol{y}\mid\langle\boldsymbol{x},\boldsymbol{y}\rangle\ge0,\ \forall\boldsymbol{x}\in K\}$ 称为 $K$ 的**对偶锥**（dual cone）；若 $K^{*}=K$，则称 $K$ 为**自对偶锥**（self-dual cone）。$K^{*}$ 由所有与 $K$ 中向量成锐角或直角的向量组成。$\mathbb{R}^n_+$、$\mathbb{S}^n_+$ 与二次锥都是自对偶的（$\mathbb{R}^n_+$ 与二次锥见习题 3）。
 
 !!! abstract "定理 5.2（对偶锥的性质）"
-    设 $K$ 是锥，$K^{*}$ 是其对偶锥，则
+    设 $K\subseteq\mathbb{R}^n$ 是任意集合（不要求是锥），$K^{*}$ 是它的对偶锥，则
     
-    - 即使 $K$ 不是锥（只是任意集合），$K^{*}$ 也总是闭凸锥；
-    - 若 $\operatorname{int}K\ne\varnothing$，则 $K^{*}$ 是尖的；
+    - 无论 $K$ 是否为锥，$K^{*}$ 总是闭凸锥；
+    - 若 $K$ 是锥且 $\operatorname{int}K\ne\varnothing$，则 $K^{*}$ 是尖的；
     - 若 $K$ 是适当锥，则 $K^{*}$ 也是适当锥，故 $K^{*}$ 同样能诱导广义不等式；
     - （二次对偶）$K^{**}$ 是 $K$ 的凸包的闭包，特别地当 $K$ 凸且闭时 $K^{**}=K$。
 
 ??? note "证明（对偶锥是闭凸锥）"
-    **要证**：$K^{*}$ 对非负数乘封闭、对加法与凸组合封闭，并且是闭集。
+    **要证**：$K^{*}=\{\boldsymbol{y}\mid\langle\boldsymbol{x},\boldsymbol{y}\rangle\ge0,\ \forall\boldsymbol{x}\in K\}$ 对非负数乘封闭、对加法与凸组合封闭，并且是闭集。
     
-    锥性：设 $\boldsymbol{y}\in K^{*}$、$t\ge0$，则对一切 $\boldsymbol{x}\in K$ 有 $\langle\boldsymbol{x},t\boldsymbol{y}\rangle=t\langle\boldsymbol{x},\boldsymbol{y}\rangle\ge0$，故 $t\boldsymbol{y}\in K^{*}$。
+    **已知**：对偶锥的定义 5.3；内积对第二个变量线性，$\langle\boldsymbol{x},t\boldsymbol{y}\rangle=t\langle\boldsymbol{x},\boldsymbol{y}\rangle$ 与 $\langle\boldsymbol{x},\theta\boldsymbol{y}_1+(1-\theta)\boldsymbol{y}_2\rangle=\theta\langle\boldsymbol{x},\boldsymbol{y}_1\rangle+(1-\theta)\langle\boldsymbol{x},\boldsymbol{y}_2\rangle$；$H_{\boldsymbol{x}}=\{\boldsymbol{y}\mid\langle\boldsymbol{x},\boldsymbol{y}\rangle\ge0\}$ 是闭半空间（它是连续映射 $\boldsymbol{y}\mapsto\langle\boldsymbol{x},\boldsymbol{y}\rangle$ 把闭集 $[0,\infty)$ 拉回的原像）；闭集的任意交仍闭（一般拓扑事实，凸性的交则由定理 2.1 第三条给出）。
     
-    凸性：设 $\boldsymbol{y}_1,\boldsymbol{y}_2\in K^{*}$、$\theta\in[0,1]$，则 $\langle\boldsymbol{x},\theta\boldsymbol{y}_1+(1-\theta)\boldsymbol{y}_2\rangle=\theta\langle\boldsymbol{x},\boldsymbol{y}_1\rangle+(1-\theta)\langle\boldsymbol{x},\boldsymbol{y}_2\rangle\ge0$ 对一切 $\boldsymbol{x}\in K$ 成立。
+    **第一步（锥性）**：设 $\boldsymbol{y}\in K^{*}$、$t\ge0$。要证 $t\boldsymbol{y}\in K^{*}$，就要对一切 $\boldsymbol{x}\in K$ 验证内积非负，而这只用线性性与 $t\ge0$：
     
-    闭性：$K^{*}=\bigcap_{\boldsymbol{x}\in K}H_{\boldsymbol{x}}$，其中 $H_{\boldsymbol{x}}=\{\boldsymbol{y}\mid\langle\boldsymbol{x},\boldsymbol{y}\rangle\ge0\}$ 是闭半空间，由定理 2.1 任意多个闭凸集的交仍闭且凸。$\square$
+    $$\langle\boldsymbol{x},t\boldsymbol{y}\rangle=t\langle\boldsymbol{x},\boldsymbol{y}\rangle\ge0.$$
+    
+    这里必须 $t\ge0$：$t<0$ 时不等号翻转，$t\boldsymbol{y}$ 会落到 $K^{*}$ 之外——这正是「锥」而非「线性空间」的含义。
+    
+    **第二步（凸性）**：设 $\boldsymbol{y}_1,\boldsymbol{y}_2\in K^{*}$、$\theta\in[0,1]$，则对每个 $\boldsymbol{x}\in K$ 有 $\langle\boldsymbol{x},\boldsymbol{y}_i\rangle\ge0$，于是
+    
+    $$\langle\boldsymbol{x},\theta\boldsymbol{y}_1+(1-\theta)\boldsymbol{y}_2\rangle=\theta\langle\boldsymbol{x},\boldsymbol{y}_1\rangle+(1-\theta)\langle\boldsymbol{x},\boldsymbol{y}_2\rangle\ge0,$$
+    
+    即 $\theta\boldsymbol{y}_1+(1-\theta)\boldsymbol{y}_2\in K^{*}$。
+    
+    **第三步（闭性）**：把 $K^{*}$ 写成闭集之交，再用「闭集之交仍闭」。一方面每个满足 $\langle\boldsymbol{x},\boldsymbol{y}\rangle\ge0$（$\forall\boldsymbol{x}\in K$）的 $\boldsymbol{y}$ 都落在每个 $H_{\boldsymbol{x}}$ 中，故 $K^{*}\subseteq\bigcap_{\boldsymbol{x}\in K}H_{\boldsymbol{x}}$；另一方面落在每个 $H_{\boldsymbol{x}}$ 中就是同一个条件的重述，故反向包含也成立。每个 $H_{\boldsymbol{x}}$ 闭，故交集闭。
+    
+    **结论**：$K^{*}$ 对非负数乘、加法与凸组合封闭且为闭集，即它总是闭凸锥——即使 $K$ 只是任意集合而非锥；定理 5.2 的其余三条（尖性、适当性、二次对偶）另作论证。$\square$
 
 用对偶锥也能诱导广义不等式，记 $\boldsymbol{x}\preceq_{K^{*}}\boldsymbol{y}\iff\boldsymbol{y}-\boldsymbol{x}\in K^{*}$。它把偏序问题化成全序问题：$\boldsymbol{x}\preceq_K\boldsymbol{y}$ 当且仅当对一切 $\boldsymbol{\lambda}\succeq_{K^{*}}\boldsymbol{0}$ 都有 $\boldsymbol{\lambda}^{T}\boldsymbol{x}\le\boldsymbol{\lambda}^{T}\boldsymbol{y}$，右端是普通的实数比较，正是第 6 节分离超平面的代数形式。
 
@@ -222,24 +300,34 @@ $$\|\boldsymbol{v}\|_p=\left(\sum_{i=1}^{n}|v_i|^p\right)^{1/p},\qquad \|\boldsy
 凸性最有力的几何结论是可以用超平面把凸集切开。在分类问题里，若两类样本的取值范围都是凸集，则总存在线性判决面把二者分开；只要有一类不是凸的，线性判决就不够用。
 
 !!! abstract "定理 6.1（分离超平面定理）"
-    设 $C,D\subseteq\mathbb{R}^n$ 是不相交的凸集，则存在非零向量 $\boldsymbol{a}$ 与常数 $b$，使得
+    设 $C,D\subseteq\mathbb{R}^n$ 是**非空**的不相交凸集，则存在非零向量 $\boldsymbol{a}$ 与常数 $b$，使得
     
     $$\boldsymbol{a}^{T}\boldsymbol{x}\le b\ (\forall\boldsymbol{x}\in C),\qquad \boldsymbol{a}^{T}\boldsymbol{x}\ge b\ (\forall\boldsymbol{x}\in D),$$
     
     即超平面 $\{\boldsymbol{x}\mid\boldsymbol{a}^{T}\boldsymbol{x}=b\}$ 分离了 $C$ 与 $D$。
 
 ??? note "证明（距离可达的情形）"
-    **要证**：若存在 $\boldsymbol{c}\in C$、$\boldsymbol{d}\in D$ 使 $\|\boldsymbol{c}-\boldsymbol{d}\|_2=\operatorname{dist}(C,D)>0$，则 $\boldsymbol{a}=\boldsymbol{d}-\boldsymbol{c}$、$b=(\|\boldsymbol{d}\|_2^2-\|\boldsymbol{c}\|_2^2)/2$ 给出的超平面分离 $C$ 与 $D$，即 $f(\boldsymbol{x})=\boldsymbol{a}^{T}\boldsymbol{x}-b$ 在 $C$ 上非正、在 $D$ 上非负。
+    **要证**：若存在 $\boldsymbol{c}\in C$、$\boldsymbol{d}\in D$ 使 $\|\boldsymbol{c}-\boldsymbol{d}\|_2=\operatorname{dist}(C,D)>0$，则取 $\boldsymbol{a}=\boldsymbol{d}-\boldsymbol{c}$、$b=(\|\boldsymbol{d}\|_2^2-\|\boldsymbol{c}\|_2^2)/2$，有 $\boldsymbol{a}^{T}\boldsymbol{x}\le b$（$\boldsymbol{x}\in C$）与 $\boldsymbol{a}^{T}\boldsymbol{x}\ge b$（$\boldsymbol{x}\in D$）。
     
-    先处理 $D$。把 $f$ 改写成以中点 $(\boldsymbol{c}+\boldsymbol{d})/2$ 为基准的偏差：
+    **已知**：$C,D$ 是凸集（定义 2.2）；$\operatorname{dist}(C,D)=\inf\{\|\boldsymbol{x}-\boldsymbol{y}\|_2\mid\boldsymbol{x}\in C,\ \boldsymbol{y}\in D\}$ 且 $\boldsymbol{c},\boldsymbol{d}$ 使该下确界可达、其值 $>0$，故 $\boldsymbol{c}\neq\boldsymbol{d}$；$C\cap D=\varnothing$。
     
-    $$f(\boldsymbol{u})=(\boldsymbol{d}-\boldsymbol{c})^{T}\left(\boldsymbol{u}-\frac{\boldsymbol{d}+\boldsymbol{c}}{2}\right)=(\boldsymbol{d}-\boldsymbol{c})^{T}(\boldsymbol{u}-\boldsymbol{d})+\frac{\|\boldsymbol{d}-\boldsymbol{c}\|_2^2}{2}.$$
+    **第一步（把分离改写成一个函数的符号问题）**：记 $f(\boldsymbol{u})=\boldsymbol{a}^{T}\boldsymbol{u}-b$，则分离等价于 $f\ge0$ 在 $D$ 上、$f\le0$ 在 $C$ 上。先把 $f$ 改写成以中点 $(\boldsymbol{c}+\boldsymbol{d})/2$ 为基准的形式，这一步只是加减同一个常数：
     
-    反设存在 $\boldsymbol{u}\in D$ 使 $f(\boldsymbol{u})<0$，则 $(\boldsymbol{d}-\boldsymbol{c})^{T}(\boldsymbol{u}-\boldsymbol{d})<0$。令 $\boldsymbol{z}(t)=\boldsymbol{d}+t(\boldsymbol{u}-\boldsymbol{d})$（$t\in[0,1]$），由 $D$ 凸知 $\boldsymbol{z}(t)\in D$，且
+    $$f(\boldsymbol{u})=(\boldsymbol{d}-\boldsymbol{c})^{T}\boldsymbol{u}-\frac{\|\boldsymbol{d}\|_2^2-\|\boldsymbol{c}\|_2^2}{2}=(\boldsymbol{d}-\boldsymbol{c})^{T}\Big(\boldsymbol{u}-\frac{\boldsymbol{d}+\boldsymbol{c}}{2}\Big),$$
+    
+    其中用到 $(\boldsymbol{d}-\boldsymbol{c})^{T}(\boldsymbol{d}+\boldsymbol{c})=\|\boldsymbol{d}\|_2^2-\|\boldsymbol{c}\|_2^2$；再把 $\boldsymbol{u}-\frac{\boldsymbol{d}+\boldsymbol{c}}{2}=(\boldsymbol{u}-\boldsymbol{d})+\frac{\boldsymbol{d}-\boldsymbol{c}}{2}$ 代入，得
+    
+    $$f(\boldsymbol{u})=(\boldsymbol{d}-\boldsymbol{c})^{T}(\boldsymbol{u}-\boldsymbol{d})+\frac{\|\boldsymbol{d}-\boldsymbol{c}\|_2^2}{2}.$$
+    
+    **第二步（$D$ 上 $f\ge0$）**：第一项度量 $\boldsymbol{u}$ 相对 $\boldsymbol{d}$ 朝哪个方向偏离，若它为负，$\boldsymbol{u}$ 就比 $\boldsymbol{d}$ 更靠近 $\boldsymbol{c}$，与 $\boldsymbol{d}$ 是最近点矛盾。反设存在 $\boldsymbol{u}\in D$ 使 $f(\boldsymbol{u})<0$，即 $(\boldsymbol{d}-\boldsymbol{c})^{T}(\boldsymbol{u}-\boldsymbol{d})<0$。令 $\boldsymbol{z}(t)=\boldsymbol{d}+t(\boldsymbol{u}-\boldsymbol{d})$（$t\in[0,1]$），由 $D$ 凸知 $\boldsymbol{z}(t)\in D$；对到 $\boldsymbol{c}$ 的距离平方求导（链式法则，且 $\boldsymbol{z}(0)=\boldsymbol{d}$）：
     
     $$\left.\frac{\mathrm{d}}{\mathrm{d}t}\|\boldsymbol{z}(t)-\boldsymbol{c}\|_2^2\right|_{t=0}=2(\boldsymbol{d}-\boldsymbol{c})^{T}(\boldsymbol{u}-\boldsymbol{d})<0,$$
     
-    故存在充分小的 $t_1\in(0,1]$ 使 $\|\boldsymbol{z}(t_1)-\boldsymbol{c}\|_2<\|\boldsymbol{d}-\boldsymbol{c}\|_2=\operatorname{dist}(C,D)$，与下确界的定义矛盾，因此 $f\ge0$ 在 $D$ 上成立。交换 $C$ 与 $D$ 的角色同理可得 $f\le0$ 在 $C$ 上成立，故结论成立。$\square$
+    故存在充分小的 $t_1\in(0,1]$ 使 $\|\boldsymbol{z}(t_1)-\boldsymbol{c}\|_2<\|\boldsymbol{d}-\boldsymbol{c}\|_2=\operatorname{dist}(C,D)$；而 $\boldsymbol{c}\in C$、$\boldsymbol{z}(t_1)\in D$，这一对点的距离小于下确界，与下确界的定义矛盾。故 $f\ge0$ 在 $D$ 上成立。
+    
+    **第三步（$C$ 上 $f\le0$）**：这里不能只写「同理」，要指出交换角色后得到的正是原函数的相反数。交换 $C$ 与 $D$ 后，第一步到第二步给出：以 $\boldsymbol{a}'=\boldsymbol{c}-\boldsymbol{d}=-\boldsymbol{a}$、$b'=(\|\boldsymbol{c}\|_2^2-\|\boldsymbol{d}\|_2^2)/2=-b$ 构造的 $f'(\boldsymbol{u})=\boldsymbol{a}'^{T}\boldsymbol{u}-b'=-f(\boldsymbol{u})$ 在新的 $D$（即原来的 $C$）上 $\ge0$；于是 $-f\ge0$ 在 $C$ 上，即 $f\le0$ 在 $C$ 上。
+    
+    **结论**：超平面 $\{\boldsymbol{x}\mid\boldsymbol{a}^{T}\boldsymbol{x}=b\}$ 分离 $C$ 与 $D$，这是定理 6.1 在「距离可达、$\operatorname{dist}(C,D)>0$」这一情形下的完整论证；$\operatorname{dist}(C,D)=0$ 时最近点对 $\boldsymbol{c},\boldsymbol{d}$ 不存在、本论证失效，$C$ 闭且 $D$ 紧的情形由定理 6.2 另行处理。$\square$
 
 !!! abstract "定理 6.2（严格分离定理）"
     若 $C,D$ 是不相交的凸集，且 $C$ 闭、$D$ 紧，则存在非零向量 $\boldsymbol{a}$ 与常数 $b$，使 $\boldsymbol{a}^{T}\boldsymbol{x}<b$（$\forall\boldsymbol{x}\in C$）且 $\boldsymbol{a}^{T}\boldsymbol{x}>b$（$\forall\boldsymbol{x}\in D$），即该超平面严格分离二者。

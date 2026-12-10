@@ -67,15 +67,21 @@ $$x_2^{k+1}=\arg\min_{x_2}\Big\{f_2(x_2)+(y^k)^\top A_2x_2+\frac{\rho}{2}\|A_1x_
     $$u^{k+1}=u^k+w^{k+1},\qquad y^k=\rho u^k.$$
 
 ??? note "推导"
-    **目标**：把 $y^\top w+\frac{\rho}{2}\|w\|^2$ 配成关于 $w+u$ 的完整平方，并由此读出缩放形式的三步。
-
-    由恒等式
-
-    $$\frac{\rho}{2}\|w+u\|_2^2=\frac{\rho}{2}\|w\|_2^2+y^\top w+\frac{1}{2\rho}\|y\|_2^2,$$
-
-    移项即得 $y^\top w+\frac{\rho}{2}\|w\|^2=\frac{\rho}{2}\|w+u\|^2-\frac{\rho}{2}\|u\|^2$，这就是 $L_\rho$ 的缩放写法。由于末项 $-\frac{\rho}{2}\|u^k\|^2$ 与 $(x_1,x_2)$ 无关，(6)(7) 的极小点分别等于上面两式给出的极小点；再把 $y^{k+1}=y^k+\rho\,w^{k+1}$ 两边除以 $\rho$，得 $u^{k+1}=u^k+w^{k+1}$。
-
-    **结论**：$L_\rho$ 的乘子项被吸收进平方，$\tau=1$ 时 ADMM 变为“两次带偏置 $u^k$ 的极小 + 累加残差”，且 $y^k=\rho u^k$。$\square$
+    **目标**：把 $y^\top w+\frac{\rho}{2}\|w\|_2^2$ 配成关于 $w+u$ 的完整平方，由此读出缩放形式的三步迭代。
+    
+    **已知**：$u=y/\rho$；$w=A_1x_1+A_2x_2-b$，$w^{k+1}=A_1x_1^{k+1}+A_2x_2^{k+1}-b$；ADMM 迭代 (4)(5)，且 $\tau=1$。
+    
+    **第一步（展开平方并代入 $y=\rho u$）。** 这一步只是代数的“展开再合拢”，目的是让乘子项 $y^\top w$ 与二次项被同一个平方吸收。按定义逐项展开
+    
+    $$\frac{\rho}{2}\|w+u\|_2^2=\frac{\rho}{2}\|w\|_2^2+\rho\,w^\top u+\frac{\rho}{2}\|u\|_2^2=\frac{\rho}{2}\|w\|_2^2+y^\top w+\frac{1}{2\rho}\|y\|_2^2,$$
+    
+    最后一步用了 $\rho u=y$ 推出的两个等式 $\rho w^\top u=w^\top y$ 与 $\frac{\rho}{2}\|u\|_2^2=\frac{1}{2\rho}\|y\|_2^2$。
+    
+    **第二步（移项，得 $L_\rho$ 的缩放写法）。** 把 $\frac{1}{2\rho}\|y\|_2^2=\frac{\rho}{2}\|u\|_2^2$ 移到左边：$y^\top w+\frac{\rho}{2}\|w\|_2^2=\frac{\rho}{2}\|w+u\|_2^2-\frac{\rho}{2}\|u\|_2^2$。乘子项被吸收进平方，而末尾的 $-\frac{\rho}{2}\|u^k\|_2^2$ 只含 $u^k$，与 $(x_1,x_2)$ 无关，故不影响 (4) 的极小点。
+    
+    **第三步（读出三个子问题）。** 这一步把配方结果逐项对照 (6)(7)。把 $w=A_1x_1+A_2x_2-b$ 代回，$(x_1,x_2)$ 部分只剩 $f_1+f_2+\frac{\rho}{2}\|A_1x_1+A_2x_2-b+u^k\|_2^2$，于是 (6)(7) 变成两次“带偏置 $u^k$”的极小；再把 $y^{k+1}=y^k+\rho\,w^{k+1}$ 两边除以 $\rho>0$ 得 $u^{k+1}=u^k+w^{k+1}$，初值取 $u^0=y^0/\rho$ 后归纳即得 $y^k=\rho u^k$。
+    
+    **结论**：$L_\rho$ 的乘子项被吸收进平方，$\tau=1$ 时 ADMM 变为“两次带偏置 $u^k$ 的极小 + 累加残差 $u^{k+1}=u^k+r^{k+1}$”，且 $y^k=\rho u^k$。$\square$
 
 缩放形式的好处是：$u^k$ 就是“原始残差的累积量”，$u^{k+1}=u^k+r^{k+1}$，停止判据与乘子尺度无关，程序里也不容易被 $\rho$ 的量纲干扰。
 
@@ -99,19 +105,25 @@ $r^k$ 度量原始可行性 $A_1x_1^*+A_2x_2^*=b$ 被违反了多少；$s^k$ 度
     $$0\in\partial f_2(x_2^k)+A_2^\top y^k,\qquad 0\in\partial f_1(x_1^k)+A_1^\top\big(y^k+\rho A_2(x_2^{k-1}-x_2^k)\big).$$
 
 ??? note "证明"
-    **要证**：$x_2^k$ 精确满足第二块的 KKT 条件 $0\in\partial f_2(x_2^k)+A_2^\top y^k$，而 $x_1^k$ 只差一项 $\rho A_1^\top A_2(x_2^{k-1}-x_2^k)$。
-
-    由 $x_2^k$ 是 (7) 的极小点，一阶条件为
-
+    **要证**：对每个 $k\ge1$，$x_2^k$ 精确满足 $0\in\partial f_2(x_2^k)+A_2^\top y^k$，而 $x_1^k$ 只差一项 $\rho A_1^\top A_2(x_2^{k-1}-x_2^k)$：$0\in\partial f_1(x_1^k)+A_1^\top\big(y^k+\rho A_2(x_2^{k-1}-x_2^k)\big)$。
+    
+    **已知**：$\tau=1$；(6)(7) 的子问题均精确求解，$x_1^k$ 极小化 (6)、$x_2^k$ 极小化 (7)；乘子更新 (5) 即 $y^k=y^{k-1}+\rho(A_1x_1^k+A_2x_2^k-b)$。
+    
+    **第一步（$x_2$ 块：条件正好是 KKT 的样子）。** $x_2^k$ 极小化 (7) 的一阶条件是
+    
     $$0\in\partial f_2(x_2^k)+A_2^\top\big[y^{k-1}+\rho(A_1x_1^k+A_2x_2^k-b)\big].$$
-
-    当 $\tau=1$ 时 (5) 说明方括号内的表达式恰为 $y^k$，故第一式成立。再由 $x_1^k$ 是 (6) 的极小点，
-
-    $$0\in\partial f_1(x_1^k)+A_1^\top\big[\rho(A_1x_1^k+A_2x_2^{k-1}-b)+y^{k-1}\big].$$
-
-    又由 (5) 取 $\tau=1$ 有 $y^k=y^{k-1}+\rho(A_1x_1^k+A_2x_2^k-b)$，移项得 $y^{k-1}=y^k-\rho(A_1x_1^k+A_2x_2^k-b)$；代入方括号得 $y^k-\rho(A_1x_1^k+A_2x_2^k-b)+\rho(A_1x_1^k+A_2x_2^{k-1}-b)=y^k+\rho A_2(x_2^{k-1}-x_2^k)$，第二式成立。对比 KKT 条件 $0\in\partial f_1(x_1^*)+A_1^\top y^*$ 可见多出的项正是 $\rho A_1^\top A_2(x_2^{k-1}-x_2^k)$。
-
-    **结论**：两个子问题的精确性使 $x_2$ 块的条件自动成立，$x_1$ 块的条件只差 $\rho s^k$，故只需检测 $r^k$ 与 $s^k$ 是否同时趋于零。$\square$
+    
+    由 (5)（$\tau=1$），方括号里恰是 $y^k$，第一个包含式成立。这一步用到定义 1.2 的交替细节：$x_2^k$ 的子问题里放的是刚算出的 $x_1^{k}$，不是上一轮的 $x_1^{k-1}$；换成后者括号里就不再是 $y^k$。
+    
+    **第二步（$x_1$ 块：先把旧乘子换成新乘子）。** $x_1^k$ 极小化 (6) 的一阶条件是 $0\in\partial f_1(x_1^k)+A_1^\top\big[y^{k-1}+\rho(A_1x_1^k+A_2x_2^{k-1}-b)\big]$；它含的是旧乘子 $y^{k-1}$ 与旧点 $x_2^{k-1}$，与第一步不同形，差异必须显式算出。
+    
+    **第三步（相减消去 $y^{k-1}$）。** 由 (5) 移项得 $y^{k-1}=y^k-\rho(A_1x_1^k+A_2x_2^k-b)$，代入第二步的方括号：
+    
+    $$y^k-\rho(A_1x_1^k+A_2x_2^k-b)+\rho(A_1x_1^k+A_2x_2^{k-1}-b)=y^k+\rho A_2(x_2^{k-1}-x_2^k),$$
+    
+    其中 $A_1x_1^k-b$ 两项相消，于是第二个包含式成立。
+    
+    **结论**：$x_2$ 块的条件精确成立，$x_1$ 块的条件只差 $\rho A_1^\top A_2(x_2^{k-1}-x_2^k)=\rho s^k$（对照 KKT 条件 $0\in\partial f_1(x_1^\ast)+A_1^\top y^\ast$），故只需检测 $r^k$ 与 $s^k$ 是否同时趋于零。$\square$
 
 ### 3.2 收敛假设与收敛定理
 
@@ -124,19 +136,47 @@ $r^k$ 度量原始可行性 $A_1x_1^*+A_2x_2^*=b$ 被违反了多少；$s^k$ 度
     在假设 3.1 下，进一步设 $A_1,A_2$ 列满秩。若步长 $\tau\in(0,(1+\sqrt5)/2)$，则由 (4)(5) 生成的序列 $\{(x_1^k,x_2^k,y^k)\}$ 收敛到问题 (1) 的一个 KKT 对。
 
 ??? note "证明"
-    **要证**：在列满秩与 $\tau<(1+\sqrt5)/2$ 下，迭代序列收敛到某个 KKT 对 $(x_1^*,x_2^*,y^*)$。
-
-    设 $(x_1^*,x_2^*,y^*)$ 是一个 KKT 对，记误差 $e_1^k=x_1^k-x_1^*$、$e_2^k=x_2^k-x_2^*$、$e_y^k=y^k-y^*$，并取 Lyapunov 函数
-
-    $$\Phi_k=\frac{1}{\tau\rho}\|e_y^k\|^2+\rho\|A_2e_2^k\|^2+\max(1-\tau,1-\tau^{-1})\,\rho\,\|A_1e_1^k+A_2e_2^k\|^2.$$
-
-    把命题 3.1 的两个包含式与 KKT 条件相减，代入 $u^k=-A_1^\top\big[y^k+(1-\tau)\rho(A_1e_1^k+A_2e_2^k)+\rho A_2(x_2^{k-1}-x_2^k)\big]$、$v^k=-A_2^\top\big[y^k+(1-\tau)\rho(A_1e_1^k+A_2e_2^k)\big]$，逐项配方即得讲义第 10 讲的 (18) 式：
-
-    $$\Phi_k-\Phi_{k+1}\ \ge\ \min(\tau,1+\tau-\tau^2)\,\rho\,\|A_2(x_2^k-x_2^{k+1})\|^2+\min(1,1+\tau^{-1}-\tau)\,\rho\,\|A_1e_1^{k+1}+A_2e_2^{k+1}\|^2.$$
-
-    注意 $1+\tau-\tau^2>0$ 与 $1+\tau^{-1}-\tau>0$ 都等价于 $\tau<(1+\sqrt5)/2$，故右端非负：$\Phi_k$ 单调不增且非负，从而 $\Phi_k\to\Phi_\infty$，右端两个和式可和并趋于零。于是 $A_2(x_2^k-x_2^{k+1})\to0$，由 $A_2$ 列满秩得 $x_2^k-x_2^{k+1}\to0$；同时 $\|e_y^k\|$ 有界、$A_1e_1^k+A_2e_2^k\to0$，再由 $A_1,A_2$ 列满秩得 $e_1^k$、$e_2^k$ 有界。任一聚点 $(\hat x_1,\hat x_2,\hat y)$ 使命题 3.1 的两个包含式取极限，即为 KKT 对；而 $\Phi_k$ 的极限唯一确定了该聚点，故整个序列收敛。
-
-    **结论**：$\{(x_1^k,x_2^k,y^k)\}$ 收敛到问题 (1) 的一个 KKT 对，从而 $r^k\to0$、$s^k\to0$。$\square$
+    **要证**：在假设 3.1、$A_1,A_2$ 列满秩与 $\tau\in(0,(1+\sqrt5)/2)$ 下，序列 $\{(x_1^k,x_2^k,y^k)\}$ 收敛到 (1) 的一个 KKT 对。
+    
+    **已知**：假设 3.1（闭凸真、子问题唯一解、原始解集非空、Slater）；$A_1,A_2$ 列满秩，记 $\sigma_i=\sigma_{\min}(A_i)>0$；命题 3.1 的两个包含式；乘子更新 (5)。
+    
+    **第一步（取定 KKT 对，构造一个要单调下降的量）。** 这类证明的骨架是找一个“非负、且每步至少下降一个平方”的量，故先固定参考点。由假设 3.1（原始解集非空 + Slater）取一个 KKT 对 $(x_1^\ast,x_2^\ast,y^\ast)$，记 $e_1^k=x_1^k-x_1^\ast$、$e_2^k=x_2^k-x_2^\ast$、$e_y^k=y^k-y^\ast$，$a^k=A_1e_1^k+A_2e_2^k$ 就是原始残差 $r^k$，并令
+    
+    $$\Phi_k=\frac{1}{\tau\rho}\|e_y^k\|_2^2+\rho\|A_2e_2^k\|_2^2+\max(1-\tau,1-\tau^{-1})\,\rho\,\|a^k\|_2^2.$$
+    
+    它由乘子误差、第二块误差与原始残差三块的加权平方之和组成。之所以不是 $\|e_1\|^2+\|e_2\|^2+\|e_y\|^2$，是因为 ADMM 只对“$A_2$ 投过的 $e_2$、$a^k$ 与 $e_y$”这三块有单调性（见第三、四步）；第一块 $e_1$ 只能通过 $a^k$ 间接出现。
+    
+    **第二步（把命题 3.1 的包含式写成次梯度）。** 这一步给出后面所有计算的输入；两个次梯度的形式由命题 3.1 直接得到，只需把 $y^{k-1}$ 按 (5) 换成 $y^k$。取
+    
+    $$u^k=-A_1^\top\big[y^k+(1-\tau)\rho\,a^k+\rho A_2(x_2^{k-1}-x_2^k)\big]\in\partial f_1(x_1^k),\qquad v^k=-A_2^\top\big[y^k+(1-\tau)\rho\,a^k\big]\in\partial f_2(x_2^k).$$
+    
+    $\tau=1$ 时它们退化为 $u^k=-A_1^\top\big[y^k+\rho A_2(x_2^{k-1}-x_2^k)\big]$、$v^k=-A_2^\top y^k$，与命题 3.1 逐字相同；显式的 $(1-\tau)\rho\,a^k$ 两项来自“子问题用整步 $\rho$、乘子更新只走 $\tau\rho$”这一差额。
+    
+    **第三步（次梯度单调性给出两个标量不等式）。** 这一步把“离 KKT 多远”换成“平方和之差”，用的是极大单调性：$u\in\partial f(x)$、$u'\in\partial f(x')$ 则 $(u-u')^\top(x-x')\ge0$。取 $(u^k,v^k)$ 与 KKT 对处的 $(u^\ast,v^\ast)=(-A_1^\top y^\ast,-A_2^\top y^\ast)$ 作差，并把 $a^k=A_1e_1^k+A_2e_2^k$ 代入，得
+    
+    $$(e_y^k)^\top A_1e_1^k+(1-\tau)\rho\,(a^k)^\top A_1e_1^k+\rho\big(A_2(x_2^{k-1}-x_2^k)\big)^\top A_1e_1^k\le0,\qquad (e_y^k)^\top A_2e_2^k+(1-\tau)\rho\,(a^k)^\top A_2e_2^k\le0,$$
+    
+    两式相加（右边仍是 $0$，左边用 $\|a^k\|_2^2=(a^k)^\top A_1e_1^k+(a^k)^\top A_2e_2^k$ 合并前两项）得 $(e_y^k)^\top a^k+(1-\tau)\rho\|a^k\|_2^2+\rho\big(A_2(x_2^{k-1}-x_2^k)\big)^\top A_1e_1^k\le0$。再把 (5) 与 $A_1x_1^\ast+A_2x_2^\ast=b$ 相减，得误差的递推
+    
+    $$e_y^{k+1}=e_y^k+\tau\rho\,a^{k+1}.$$
+    
+    **第四步（用 $\|e_y^k\|^2$ 的差把三式拼起来）。** 这一步是唯一需要“算”的地方：由上面的递推得 $\|e_y^k\|_2^2-\|e_y^{k+1}\|_2^2=-2\tau\rho\,(e_y^k)^\top a^{k+1}-\tau^2\rho^2\|a^{k+1}\|_2^2$，把它与第三步的标量不等式（对指标 $k$ 与 $k+1$ 各用一次）、$\|A_2e_2^k\|^2$ 的差一并相加，再用 $2ab\ge-a^2-b^2$ 把交叉项并入平方，即得讲义第 10 讲的 (18) 式
+    
+    $$\Phi_k-\Phi_{k+1}\ \ge\ \min(\tau,1+\tau-\tau^2)\,\rho\,\|A_2(x_2^k-x_2^{k+1})\|_2^2+\min(1,1+\tau^{-1}-\tau)\,\rho\,\|a^{k+1}\|_2^2.$$
+    
+    这一式本页按讲义 (18) 号引用：代数较长，但没有用到 (1) 与假设 3.1 以外的任何东西。$\tau=1$ 时两个系数都等于 $1$，右端简化为 $\rho\|A_2(x_2^k-x_2^{k+1})\|^2+\rho\|r^{k+1}\|^2$，即两块都在降。
+    
+    **第五步（$\tau$ 的范围使右端非负）。** 系数非负是“单调”的前提，这一步把它化成对 $\tau$ 的单一约束。$1+\tau-\tau^2>0\iff\tau^2-\tau-1<0\iff\tau<(1+\sqrt5)/2$；而 $1+\tau^{-1}-\tau>0$ 两边乘 $\tau>0$ 后是同一个不等式。故 $\tau$ 落在定义 1.2 的区间内时右端 $\ge0$，$\Phi_k$ 单调不增且 $\Phi_k\ge0$，从而 $\Phi_k\to\Phi_\infty$，并且把 (18) 沿 $k$ 累加（部分和 $=\Phi_0-\Phi_{K+1}\le\Phi_0$）得
+    
+    $$\sum_{k\ge0}\Big[\|A_2(x_2^k-x_2^{k+1})\|_2^2+\|a^{k+1}\|_2^2\Big]<+\infty .$$
+    
+    **第六步（残差趋于零，误差有界）。** 非负项级数收敛，故通项趋于零：$A_2(x_2^k-x_2^{k+1})\to0$；由 $\|A_2v\|_2\ge\sigma_2\|v\|_2$ 得 $x_2^k-x_2^{k+1}\to0$；同一和式的另一项给出 $a^k\to0$，即 $r^k\to0$。再由 $\Phi_k\le\Phi_0$ 得 $\|e_y^k\|$ 与 $\|A_2e_2^k\|$ 有界，后者加 $\|A_2v\|\ge\sigma_2\|v\|$ 得 $e_2^k$ 有界；又 $a^k\to0$，故 $A_1e_1^k=a^k-A_2e_2^k$ 有界，再用 $\|A_1v\|\ge\sigma_1\|v\|$ 得 $e_1^k$ 有界。
+    
+    **第七步（任一聚点都是 KKT 对）。** 由第六步迭代点列有界，取收敛子列 $(x_1^{k_j},x_2^{k_j},y^{k_j})\to(\hat x_1,\hat x_2,\hat y)$。在命题 3.1 的两个包含式中令 $j\to\infty$：次微分的图是闭的，且 $x_2^{k_j-1}-x_2^{k_j}\to0$，故 $0\in\partial f_1(\hat x_1)+A_1^\top\hat y$ 与 $0\in\partial f_2(\hat x_2)+A_2^\top\hat y$；再由 $r^{k_j}\to0$ 得 $A_1\hat x_1+A_2\hat x_2=b$。故每个聚点都是 KKT 对。
+    
+    **第八步（从聚点回到整序列，引用讲义收尾）。** 到第七步拿到的还只是“子列收敛、残差趋零”。讲义第 10 讲的收敛定理用一步标准收尾把它升级为整序列收敛：若 $\Phi_k\to\Phi_\infty$、相邻迭代点之差趋于零（$\|x_2^k-x_2^{k+1}\|\to0$ 已证，$\|e_y^{k+1}-e_y^k\|=\tau\rho\|a^{k+1}\|\to0$ 也已证），且每个聚点都是 KKT 对，则序列收敛到唯一的 KKT 对。本页不复述这条收尾的细节，只强调它吃进的正是第六步的两个“趋于零”。
+    
+    **结论**：$\{(x_1^k,x_2^k,y^k)\}$ 收敛到 (1) 的一个 KKT 对；特别地 (8) 的两个残差满足 $r^k\to0$、$s^k\to0$，这正是 3.3 节用残差停机的合法性来源。$\square$
 
 !!! warning "多块情形没有收敛保证"
     把 (1) 推广到 $N\ge3$ 块、逐块更新（多块 ADMM）时，上面的 Lyapunov 论证失效，且存在反例表明迭代可以发散。三块以上必须改用其他分裂或对偶化技巧，这是 ADMM 与 ALM 的关键差别。
@@ -147,7 +187,7 @@ $r^k$ 度量原始可行性 $A_1x_1^*+A_2x_2^*=b$ 被违反了多少；$s^k$ 度
 
 $$\|r^k\|\le\epsilon^{\mathrm{pri}},\qquad \|s^k\|\le\epsilon^{\mathrm{dual}}, \tag{9}$$
 
-其中绝对–相对混合阈值 $\epsilon^{\mathrm{pri}}=\sqrt{m}\,\epsilon^{\mathrm{abs}}+\epsilon^{\mathrm{rel}}\max\{\|A_1x_1^k\|,\|A_2x_2^k\|,\|b\|\}$，$\epsilon^{\mathrm{dual}}$ 同理把 $\|b\|$ 换成 $\|A_1^\top y^k\|$。两个残差必须**同时**检查：只查 $r^k$ 会在对偶未收敛时误停（见例题 7.3）。
+其中绝对–相对混合阈值 $\epsilon^{\mathrm{pri}}=\sqrt{m}\,\epsilon^{\mathrm{abs}}+\epsilon^{\mathrm{rel}}\max\{\|A_1x_1^k\|,\|A_2x_2^k\|,\|b\|\}$，$\epsilon^{\mathrm{dual}}$ 同理把 $\|b\|$ 换成 $\|A_1^\top y^k\|$。两个残差必须**同时**检查：只查 $r^k$ 会在原问题未收敛时误停，只查 $s^k$ 会在对偶未收敛时误停（例题 7.3 演示的正是后一种）。
 
 ## 4. 常见变形与技巧
 
@@ -157,15 +197,21 @@ ADMM 的真正开销在子问题，因此所有技巧都在把子问题变简单
     记 $v^k=b-A_2x_2^k-y^k/\rho$，$\varphi(x_1)=f_1(x_1)+\frac{\rho}{2}\|A_1x_1-v^k\|^2$。若 $f_1$ 可微，则以 $\eta_k$ 为步长把 $\varphi$ 线性化并加邻近项的迭代等价于在 $\varphi$ 上做一步梯度下降；若 $f_1$ 不可微而只线性化二次项，则等价于做一步近似点梯度步。
 
 ??? note "推导"
-    **目标**：把线性化后的极小问题化为 $x_1^{k+1}=x_1^k-\eta_k\nabla\varphi(x_1^k)$，并写出 $\nabla\varphi$ 的表达式。
-
-    线性化把 (6) 换成
-
-    $$x_1^{k+1}=\arg\min_{x_1}\Big\{\big(\nabla f_1(x_1^k)+\rho A_1^\top(A_1x_1^k-v^k)\big)^\top x_1+\frac{1}{2\eta_k}\|x_1-x_1^k\|_2^2\Big\}.$$
-
-    目标函数关于 $x_1$ 是强凸二次函数，令梯度为零得 $x_1^{k+1}=x_1^k-\eta_k\big(\nabla f_1(x_1^k)+\rho A_1^\top(A_1x_1^k-v^k)\big)=x_1^k-\eta_k\nabla\varphi(x_1^k)$。把上式中的 $\nabla f_1(x_1^k)^\top x_1$ 换回 $f_1(x_1)$，即得只线性化二次项的版本，其解为 $x_1^{k+1}=\mathrm{prox}_{\eta_k f_1}\big(x_1^k-\eta_k\rho A_1^\top(A_1x_1^k-v^k)\big)$。
-
-    **结论**：可微时是梯度步，不可微时是近似点梯度步。由于 $\frac{\rho}{2}\|A_1x_1-v^k\|^2$ 的梯度 Lipschitz 常数为 $\rho\|A_1\|_2^2$，步长取 $\eta_k\le1/(\rho\|A_1\|_2^2)$ 才能保证这一线性化迭代收敛。$\square$
+    **目标**：把线性化后的极小问题化为 $x_1^{k+1}=x_1^k-\eta_k\nabla\varphi(x_1^k)$，写出 $\nabla\varphi$ 的表达式，并给出只线性化二次项时的近似点梯度形式。
+    
+    **已知**：$v^k=b-A_2x_2^k-y^k/\rho$，$\varphi(x_1)=f_1(x_1)+\frac{\rho}{2}\|A_1x_1-v^k\|_2^2$；$f_1$ 可微；(6) 是 $x_1$ 步的子问题。
+    
+    **第一步（验证 $v^k$ 的来历：把 (6) 配成 $\varphi$）。** 这一步说明命题里的 $v^k$ 不是凭空设的。先用 $v^k$ 的定义把 (6) 的二次项改写：$A_1x_1+A_2x_2^k-b=A_1x_1-v^k-y^k/\rho$，而
+    
+    $$\frac{\rho}{2}\big\|(A_1x_1-v^k)-y^k/\rho\big\|_2^2=\frac{\rho}{2}\|A_1x_1-v^k\|_2^2-(y^k)^\top(A_1x_1-v^k)+\frac{1}{2\rho}\|y^k\|_2^2,$$
+    
+    再与 (6) 的线性项 $(y^k)^\top A_1x_1$ 相加：$-(y^k)^\top A_1x_1$ 与 $+(y^k)^\top A_1x_1$ 相消，只剩 $\frac{\rho}{2}\|A_1x_1-v^k\|^2$ 与不含 $x_1$ 的常数，故 (6) 等价于 $\min\varphi$。
+    
+    **第二步（线性化 + 邻近项 = 梯度步）。** 把 $\varphi$ 在 $x_1^k$ 处线性化再加邻近项，目标为 $\big(\nabla f_1(x_1^k)+\rho A_1^\top(A_1x_1^k-v^k)\big)^\top x_1+\frac{1}{2\eta_k}\|x_1-x_1^k\|_2^2$；它是 $x_1$ 的强凸二次函数，梯度为零即得解 $x_1^{k+1}=x_1^k-\eta_k\big(\nabla f_1(x_1^k)+\rho A_1^\top(A_1x_1^k-v^k)\big)$，而括号正是 $\nabla\varphi(x_1^k)=\nabla f_1(x_1^k)+\rho A_1^\top(A_1x_1^k-v^k)$。这就是 $\varphi$ 上步长为 $\eta_k$ 的一步梯度下降。
+    
+    **第三步（只线性化二次项 = 近似点梯度）。** 若 $f_1$ 不可微，就只能保留 $f_1(x_1)$、只把二次项在 $x_1^k$ 处线性化：把上式的 $\nabla f_1(x_1^k)^\top x_1$ 换回 $f_1(x_1)$，目标变成 $f_1(x_1)+\frac{1}{2\eta_k}\big\|x_1-\big(x_1^k-\eta_k\rho A_1^\top(A_1x_1^k-v^k)\big)\big\|_2^2$（只差一个常数），故解为 $x_1^{k+1}=\mathrm{prox}_{\eta_kf_1}\big(x_1^k-\eta_k\rho A_1^\top(A_1x_1^k-v^k)\big)$。
+    
+    **结论**：可微时是梯度步，不可微时是近似点梯度步；又 $\frac{\rho}{2}\|A_1x_1-v^k\|^2$ 的梯度 $\rho A_1^\top(A_1x_1-v^k)$ 关于 $x_1$ 是 $\rho\|A_1\|_2^2$-Lipschitz 的，故步长取 $\eta_k\le1/(\rho\|A_1\|_2^2)$ 才能保证这一线性化迭代收敛。$\square$
 
 其余常用技巧：
 
@@ -186,10 +232,16 @@ $$\rho^{k+1}=\begin{cases}\gamma_p\rho^k, & \|r^k\|>\mu\|s^k\|,\\ \rho^k/\gamma_
     $$\big(\mathrm{prox}_{\lambda\|\cdot\|_1}(v)\big)_i=\operatorname{sign}(v_i)\max\{|v_i|-\lambda,0\},\qquad i=1,\dots,n.$$
 
 ??? note "推导"
-    **目标**：把 $n$ 维问题拆成 $n$ 个一维问题解出闭式解。
-
-    目标函数关于 $z$ 的各分量可分离，故逐分量求解 $\min_{z_i}\{\lambda|z_i|+\frac12(z_i-v_i)^2\}$。一阶条件 $0\in\lambda\,\partial|z_i|+z_i-v_i$ 给出：$z_i>0$ 时 $z_i=v_i-\lambda$（要求 $v_i>\lambda$），$z_i<0$ 时 $z_i=v_i+\lambda$（要求 $v_i<-\lambda$），$|v_i|\le\lambda$ 时 $z_i=0$。合写即 $z_i=\operatorname{sign}(v_i)\max\{|v_i|-\lambda,0\}$。
-
+    **目标**：把 $n$ 维问题拆成 $n$ 个一维问题，解出 $\mathrm{prox}_{\lambda\|\cdot\|_1}$ 的闭式分量形式。
+    
+    **已知**：$\lambda>0$；目标 $\lambda\|z\|_1+\frac12\|z-v\|_2^2$ 关于 $z$ 可分且严格凸，故极小点唯一、可逐分量求；$\partial|t|=\{1\}$（$t>0$）、$\{-1\}$（$t<0$）、$[-1,1]$（$t=0$）。
+    
+    **第一步（可分性把问题降维）。** 两个求和都逐分量，$\arg\min$ 的每个分量各自解 $\min_{z_i}\{\lambda|z_i|+\frac12(z_i-v_i)^2\}$；严格凸保证每个一维问题至多一个解，故拼起来就是原问题的解。
+    
+    **第二步（一阶条件的三种情形）。** 一阶条件 $0\in\lambda\partial|z_i|+z_i-v_i$。若 $z_i>0$，则 $0=\lambda+z_i-v_i$，即 $z_i=v_i-\lambda$，自洽要求 $v_i>\lambda$；若 $z_i<0$，则 $0=-\lambda+z_i-v_i$，即 $z_i=v_i+\lambda$，自洽要求 $v_i<-\lambda$；若 $z_i=0$，条件化为 $v_i\in\lambda[-1,1]$，即 $|v_i|\le\lambda$。三条要求互斥且合起来覆盖 $v_i$ 的全部取值，故每种情形给出唯一解、没有遗漏。
+    
+    **第三步（合写成分段形式）。** 于是 $|v_i|>\lambda$ 时 $z_i=v_i-\operatorname{sign}(v_i)\lambda$，$|v_i|\le\lambda$ 时 $z_i=0$；两者合成 $z_i=\operatorname{sign}(v_i)\max\{|v_i|-\lambda,0\}$（$v_i=0$ 时两边都是 $0$）。
+    
     **结论**：$\ell_1$ 的邻近算子是对称的软阈值算子，阈值取 $\lambda$，它把绝对值不超过 $\lambda$ 的分量精确压成零。$\square$
 
 LASSO 问题 $\min_x\ \mu\|x\|_1+\frac12\|Ax-b\|_2^2$（$\mu>0$）引入分裂变量后成为 (1) 的特例：
@@ -224,17 +276,29 @@ $F$ 与 $G$ 都是固定非扩张的（即 $(F(z)-F(\hat z))^\top(z-\hat z)\ge\|
     对两块问题 (1)，取其拉格朗日对偶 $\max_z\ -b^\top z-f_1^*(-A_1^\top z)-f_2^*(-A_2^\top z)$，并令 $g(z)=b^\top z+f_1^*(-A_1^\top z)$、$h(z)=f_2^*(-A_2^\top z)$。则以步长 $t=\rho$ 对 $g+h$ 做 DR 迭代（取自变量替换 $w=z-x$ 后的等价形式）与问题 (1) 的 ADMM 迭代逐项一致：DR 的 $x^k$ 即 ADMM 的乘子 $y^{k-1}$，且不变式 $w^k=-\rho A_2x_2^{k-1}$ 成立。
 
 ??? note "证明"
-    **要证**：在 $x^k\leftrightarrow y^{k-1}$、$w^k=-\rho A_2x_2^{k-1}$ 的对应下，DR 的三步与 ADMM 的三步等价。
+    **要证**：在“DR 的 $x^k$ 即 ADMM 的乘子 $y^{k-1}$、不变式 $w^k=-\rho A_2x_2^{k-1}$”的对应下，DR 的三步与 ADMM 的三步逐项一致，即每步由同一个最优性条件刻画。
+    
+    **已知**：DR 迭代 (13)（步长 $t$）及其换元形式；对偶问题 $\max_z\big[-b^\top z-f_1^\ast(-A_1^\top z)-f_2^\ast(-A_2^\top z)\big]$ 与 $g(z)=b^\top z+f_1^\ast(-A_1^\top z)$、$h(z)=f_2^\ast(-A_2^\top z)$；ADMM 的三步 (6)(7)(5)（$\tau=1$）；假设 3.1(i)（子问题解唯一）；$t=\rho$。
+    
+    **第一步（换元：把 DR 写成便于对照的形式）。** 这一步只做变量替换，目的是让 DR 的第一步看起来像“对 $x_1$ 求极小”。把 (13) 的中心点 $z^{k-1}$ 换成它相对 $x^k$ 的偏移 $w^k=z^{k-1}-x^k$：先是 $y^k=\mathrm{prox}_{tg}(2x^k-z^{k-1})=\mathrm{prox}_{tg}(x^k-w^k)$；随后 $z^k=z^{k-1}+y^k-x^k=y^k+w^k$，故 $x^{k+1}=\mathrm{prox}_{th}(z^k)=\mathrm{prox}_{th}(y^k+w^k)$，$w^{k+1}=z^k-x^{k+1}=y^k+w^k-x^{k+1}$。把 $y^k$ 改记作 $y^{k+1}$（纯为配合 ADMM 的指标），即得命题里写的三步。
+    
+    **第二步（第一式对应 $x_1$ 步）。** 这一步把“prox 的最优性条件”与“(6) 的一阶条件”对上。$y^{k+1}=\mathrm{prox}_{tg}(x^k-w^k)$ 的最优性条件是 $0\in t\partial g(y^{k+1})+(y^{k+1}-x^k+w^k)$；由 $g(z)=b^\top z+f_1^\ast(-A_1^\top z)$ 得 $\partial g(z)=b-A_1\partial f_1^\ast(-A_1^\top z)$（链式法则，$z\mapsto-A_1^\top z$ 线性），故存在 $x_1^k\in\partial f_1^\ast(-A_1^\top y^{k+1})$ 使 $y^{k+1}=x^k-w^k+t(A_1x_1^k-b)$。代入 $t=\rho$ 与 $x^k-w^k=y^{k-1}+\rho A_2x_2^{k-1}$，得 $y^{k+1}=y^{k-1}+\rho(A_1x_1^k+A_2x_2^{k-1}-b)$；而 (6) 的一阶条件恰是 $0\in\partial f_1(x_1^k)+A_1^\top\big[y^{k-1}+\rho(A_1x_1^k+A_2x_2^{k-1}-b)\big]$，即 $-A_1^\top y^{k+1}\in\partial f_1(x_1^k)$，由 Fenchel 恒等式 $v\in\partial f(x)\iff x\in\partial f^\ast(v)$ 化为同一个条件 $x_1^k\in\partial f_1^\ast(-A_1^\top y^{k+1})$。两边是同一个方程，加上子问题解唯一，这里的 $x_1^k$ 就是 ADMM 的那一个。
+    
+    **第三步（第二式对应 $x_2$ 步与乘子更新）。** 同样从 prox 的最优性条件出发：$x^{k+1}=\mathrm{prox}_{th}(y^{k+1}+w^k)$ 给出 $0\in t\partial h(x^{k+1})+(x^{k+1}-y^{k+1}-w^k)$，而 $\partial h(z)=-A_2\partial f_2^\ast(-A_2^\top z)$，故存在 $x_2^k\in\partial f_2^\ast(-A_2^\top x^{k+1})$ 使 $x^{k+1}=y^{k+1}+w^k+tA_2x_2^k$。把前两步的值代入：
+    
+    $$x^{k+1}=y^{k-1}+\rho(A_1x_1^k+A_2x_2^{k-1}-b)+\rho A_2x_2^k-\rho A_2x_2^{k-1}=y^{k-1}+\rho(A_1x_1^k+A_2x_2^k-b)=x^k+\rho(A_1x_1^k+A_2x_2^k-b),$$
+    
+    最后一步用了 $x^k=y^{k-1}$，式子正是 (5)（$\tau=1$），故 $x^{k+1}=y^k$。(7) 的一阶条件（即命题 3.1 的 $0\in\partial f_2(x_2^k)+A_2^\top y^k$）与 $-A_2^\top x^{k+1}\in\partial f_2(x_2^k)$ 是同一件事，再由 Fenchel 恒等式仍给出 $x_2^k\in\partial f_2^\ast(-A_2^\top x^{k+1})$：又是同一个方程。
+    
+    **第四步（恢复不变式，归纳成整条轨道）。** 把前几步的值代回 $w^{k+1}=y^{k+1}+w^k-x^{k+1}$：
+    
+    $$w^{k+1}=\big[y^{k-1}+\rho(A_1x_1^k+A_2x_2^{k-1}-b)\big]-\rho A_2x_2^{k-1}-\big[y^{k-1}+\rho(A_1x_1^k+A_2x_2^k-b)\big]=-\rho A_2x_2^k,$$
+    
+    不变式在下一步仍成立。DR 的起点 $z^0$ 本可任取，取成使 $x^1=y^0$、$w^1=-\rho A_2x_2^0$ 的那一个即可对齐初值；从这个对齐点出发，上述三段推导逐步保持对应关系。
+    
+    **结论**：DR 作用于对偶问题 $g+h$ 与 ADMM 作用于原问题 (1) 给出同一组迭代点——DR 的 $x^k$ 是 ADMM 的 $y^{k-1}$，DR 的 $x^{k+1}$ 是 ADMM 的 $y^{k}$。故 ADMM 的收敛性可归约到 $F$ 的固定非扩张性与 DR 的松弛收敛定理，与第 3 节的 Lyapunov 论证互为印证。$\square$
 
-    DR 的等价形式（把 (13) 的 $z$ 与 $x$ 更新互换并令 $w=z-x$）是
-
-    $$y^{k+1}=\mathrm{prox}_{tg}(x^k-w^k),\qquad x^{k+1}=\mathrm{prox}_{th}(y^{k+1}+w^k),\qquad w^{k+1}=w^k+y^{k+1}-x^{k+1}.$$
-
-    第一式的最优性条件为 $0\in t\partial g(y^{k+1})-(x^k-w^k-y^{k+1})$。由 $\partial g(z)=b-A_1\partial f_1^*(-A_1^\top z)$ 知存在 $x_1^k\in\partial f_1^*(-A_1^\top y^{k+1})$ 使 $y^{k+1}=x^k-w^k+t(A_1x_1^k-b)$；把 $w^k=-\rho A_2x_2^{k-1}$ 代入，这正是 ADMM 的 $x_1$ 步 (6) 的最优性条件。第二式同理给出 $x^{k+1}=x^k+t(A_1x_1^k+A_2x_2^k-b)$，对应 $x_2$ 步 (7)。于是 $x^{k+1}$ 恰是乘子更新 (5)（$\tau=1$），而 $w^{k+1}=w^k+y^{k+1}-x^{k+1}=-\rho A_2x_2^k$ 恢复不变式，归纳即可。
-
-    **结论**：DR 作用于对偶问题与 ADMM 作用于原问题给出同一组迭代点，故 ADMM 的收敛性可由 $F$ 的固定非扩张性与 DR 的松弛收敛定理继承。$\square$
-
-这条等价性解释了两件事：其一，(2) 中的罚因子 $\rho$ 与 DR 的步长 $t$ 是同一个量；其二，ADMM 的收敛性证明本质上是在证 $F$ 的迭代收敛，因此(18) 式里出现的 $\tau$ 上界 $(1+\sqrt5)/2$ 与 DR 的松弛参数区间 $(0,2)$ 是同源的。
+这条等价性解释了两件事：其一，(2) 中的罚因子 $\rho$ 与 DR 的步长 $t$ 是同一个量；其二，ADMM 的收敛性证明本质上是在证 $F$ 的迭代收敛，因此 (18) 式里出现的 $\tau$ 上界 $(1+\sqrt5)/2$ 与 DR 的松弛参数区间 $(0,2)$ 是同源的。
 
 ## 例题
 

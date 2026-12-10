@@ -17,15 +17,27 @@
     右端第一项称为**收缩项** $A$，第二项称为**方差项** $B$；梯度下降没有 $B$ 项，这是两种算法唯一的本质差别。
 
 ??? note "推导"
-    **目标**：把 $\mathbb{E}[\Delta_{k+1}^2]$ 化成收缩项 $A$ 与方差项 $B$，并定出 $B$ 前的系数。
+    **目标**：把 $\mathbb{E}[\Delta_{k+1}^2]$ 化成收缩项 $A$ 与方差项 $B$ 之和，并定出方差项前的系数。
     
-    展开平方并取期望，用 $\mathbb{E}[\nabla f_{s_k}(x_k)\mid x_k]=\nabla f(x_k)$ 把交叉项化为 $-2\alpha\mathbb{E}\langle\nabla f(x_k),x_k-x^*\rangle$，再由 $\mu$-强凸性 $\langle\nabla f(x),x-x^*\rangle\ge\mu\|x-x^*\|^2$ 得
+    **已知**：$f$ 是 $\mu$-强凸的，故 $\langle\nabla f(x),x-x^*\rangle\ge\mu\|x-x^*\|^2$（取 $y=x^*$ 并用 $\nabla f(x^*)=\mathbf{0}$）；$f$ 是 $L$-光滑的，故 $\|\nabla f(x)\|\le L\|x-x^*\|$；$s_k$ 均匀抽取且与历史独立，故 $\mathbb{E}[\nabla f_{s_k}(x_k)\mid x_k]=\nabla f(x_k)$（sgd.md 命题 1.1）；记 $A=(1-2\alpha\mu+\alpha^2L^2)\,\mathbb{E}[\Delta_k^2]$、$B=\mathbb{E}\|\nabla f_{s_k}(x_k)-\nabla f(x_k)\|^2$。
+    
+    **第一步：展开平方，把随机性集中到两处。** 由 $x_{k+1}-x^*=(x_k-x^*)-\alpha\nabla f_{s_k}(x_k)$ 展开；这一步之后只剩一个交叉项与一个梯度平方项需要处理：
+    
+    $$\Delta_{k+1}^{2}=\Delta_k^{2}-2\alpha\langle\nabla f_{s_k}(x_k),x_k-x^*\rangle+\alpha^{2}\|\nabla f_{s_k}(x_k)\|^{2}.$$
+    
+    **第二步：取条件期望，用无偏性把随机梯度换成全梯度。** 给定 $x_k$ 时只有 $\nabla f_{s_k}(x_k)$ 是随机的，故交叉项的条件期望是 $-2\alpha\langle\nabla f(x_k),x_k-x^*\rangle$；再用强凸性把这个内积以 $\mu\Delta_k^{2}$ 为下界，得到
     
     $$\mathbb{E}[\Delta_{k+1}^2]\le(1-2\alpha\mu)\,\mathbb{E}[\Delta_k^2]+\alpha^2\,\mathbb{E}\|\nabla f_{s_k}(x_k)\|^2.$$
     
-    最后一项写成 $\|\nabla f_{s_k}-\nabla f(x_k)+\nabla f(x_k)\|^2$，用 $\mathbb{E}\|\xi\|^2=\mathbb{E}\|\xi-\mathbb{E}\xi\|^2+\|\mathbb{E}\xi\|^2$ 与 $\|\nabla f(x_k)\|\le L\|x_k-x^*\|$（因为 $\nabla f(x^*)=\mathbf{0}$），得 $\mathbb{E}\|\nabla f_{s_k}(x_k)\|^2\le B+L^2\mathbb{E}[\Delta_k^2]$。
+    **第三步：把梯度平方拆成「方差 + 全梯度平方」。** 记 $Z=\nabla f_{s_k}(x_k)$、$\xi=Z-\mathbb{E}Z=\nabla f_{s_k}(x_k)-\nabla f(x_k)$，则 $\xi$ 零均值，由方差分解 $\mathbb{E}\|Z\|^{2}=\mathbb{E}\|Z-\mathbb{E}Z\|^{2}+\mathbb{E}\|\mathbb{E}Z\|^{2}$ 得 $\mathbb{E}\|\nabla f_{s_k}(x_k)\|^{2}=B+\mathbb{E}\|\nabla f(x_k)\|^{2}$；又 $L$-光滑给出 $\|\nabla f(x_k)\|=\|\nabla f(x_k)-\nabla f(x^*)\|\le L\|x_k-x^*\|$，故
     
-    **结论**：合并两项即得 $\mathbb{E}[\Delta_{k+1}^2]\le(1-2\alpha\mu+\alpha^2L^2)\mathbb{E}[\Delta_k^2]+\alpha^2B$，$B$ 前的系数是 $\alpha^2$ 且不随迭代衰减。$\square$
+    $$\mathbb{E}\|\nabla f_{s_k}(x_k)\|^{2}\le B+L^{2}\,\mathbb{E}[\Delta_k^{2}].$$
+    
+    **第四步：合并成一个递推。** 把第三步的界代回第二步，方差项 $\alpha^{2}B$ 与收缩项 $(1-2\alpha\mu+\alpha^{2}L^{2})\mathbb{E}[\Delta_k^{2}]$ 就分开了：
+    
+    $$\mathbb{E}[\Delta_{k+1}^{2}]\le(1-2\alpha\mu+\alpha^{2}L^{2})\,\mathbb{E}[\Delta_k^{2}]+\alpha^{2}B.$$
+    
+    **结论**：$\mathbb{E}[\Delta_{k+1}^{2}]\le(1-2\alpha\mu+\alpha^{2}L^{2})\mathbb{E}[\Delta_k^{2}]+\alpha^{2}B$，方差项 $B$ 前的系数是 $\alpha^{2}$ 且不随迭代衰减；它正是两种算法唯一的本质差别。$\square$
 
 取 $\alpha=\mu/L^2$ 时收缩因子为 $1-\mu^2/L^2<1$，梯度下降有线性收敛；而 $B$ 只与当前点有关，不随 $\Delta_k$ 变小，于是步长必须按 $\alpha_k\sim1/k$ 收缩，这正是随机梯度法只能到 $O(1/k)$ 的原因。许多机器学习任务前期 $B\ll A$，看上去像 Q-线性收敛，迭代久了方差占优便退回 $O(1/k)$。提高渐进速度的唯一出路是**减小方差项** $B$。
 
@@ -41,14 +53,28 @@
     
     $$\operatorname{Var}\theta_\gamma=\gamma^{2}\left[\operatorname{Var}X+\operatorname{Var}Y-2\operatorname{Cov}(X,Y)\right]=\gamma^{2}\operatorname{Var}(X-Y).$$
     
-    故 $\gamma$ 从 $0$ 增到 $1$ 时方差按 $\gamma^2$ 变大，偏差按 $(1-\gamma)(\mathbb{E}X-\mathbb{E}Y)$ 变小。
+    故 $\gamma$ 从 $0$ 增到 $1$ 时方差按 $\gamma^2$ 变大，而与「以 $X$ 为基准」的偏差 $\mathbb{E}\theta_\gamma-\mathbb{E}X=(1-\gamma)(\mathbb{E}Y-\mathbb{E}X)$ 按 $(1-\gamma)$ 线性缩小（符号取决于 $\mathbb{E}Y-\mathbb{E}X$，看绝对值）。
 
 ??? note "推导"
     **目标**：写出 $\mathbb{E}\theta_\gamma$ 与 $\operatorname{Var}\theta_\gamma$，并指出偏差项 $(1-\gamma)(\mathbb{E}X-\mathbb{E}Y)$ 的来历。
     
-    期望由线性性得到。$\mathbb{E}Y$ 是常数，由 $\operatorname{Var}(aX+bY)=a^2\operatorname{Var}X+b^2\operatorname{Var}Y+2ab\operatorname{Cov}(X,Y)$ 得 $\operatorname{Var}\theta_\gamma=\gamma^2\operatorname{Var}(X-Y)$。
+    **已知**：定义 1.1 中 $\theta_\gamma=\gamma(X-Y)+\mathbb{E}Y$；期望的线性性；$\operatorname{Var}(aX+bY)=a^{2}\operatorname{Var}X+b^{2}\operatorname{Var}Y+2ab\operatorname{Cov}(X,Y)$，取 $a=1$、$b=-1$ 得 $\operatorname{Var}(X-Y)=\operatorname{Var}X+\operatorname{Var}Y-2\operatorname{Cov}(X,Y)$。
     
-    **结论**：$\mathbb{E}\theta_\gamma-\mathbb{E}X=(1-\gamma)(\mathbb{E}Y-\mathbb{E}X)$，$\operatorname{Var}\theta_\gamma=\gamma^2\operatorname{Var}(X-Y)$。$\square$
+    **第一步：用线性性算期望。** 这是三项相加的直接代入：$\mathbb{E}Y$ 是常数，不被 $\gamma$ 缩放，故
+    
+    $$\mathbb{E}\theta_\gamma=\gamma(\mathbb{E}X-\mathbb{E}Y)+\mathbb{E}Y=\gamma\mathbb{E}X+(1-\gamma)\mathbb{E}Y.$$
+    
+    **第二步：算方差，常数列不贡献。** 加常数不改变方差，故只需算 $\gamma(X-Y)$ 的方差；再由 $\operatorname{Var}(cZ)=c^{2}\operatorname{Var}Z$ 与上面的展开式：
+    
+    $$\operatorname{Var}\theta_\gamma=\gamma^{2}\operatorname{Var}(X-Y)=\gamma^{2}\big[\operatorname{Var}X+\operatorname{Var}Y-2\operatorname{Cov}(X,Y)\big].$$
+    
+    这正是命题中两个方差表达式相等的原因：方括号里就是 $\operatorname{Var}(X-Y)$ 的展开。
+    
+    **第三步：与 $\mathbb{E}X$ 相减，读出偏差。** 偏差既取决于 $\gamma$，也取决于 $X$ 与 $Y$ 的均值之差；命题按绝对值叙述，故与下式的符号相反：
+    
+    $$\mathbb{E}\theta_\gamma-\mathbb{E}X=(1-\gamma)(\mathbb{E}Y-\mathbb{E}X).$$
+    
+    **结论**：$\mathbb{E}\theta_\gamma-\mathbb{E}X=(1-\gamma)(\mathbb{E}Y-\mathbb{E}X)$，$\operatorname{Var}\theta_\gamma=\gamma^2\operatorname{Var}(X-Y)$；即 $\gamma$ 从 $0$ 增到 $1$ 时方差按 $\gamma^{2}$ 变大、偏差按 $(1-\gamma)|\mathbb{E}X-\mathbb{E}Y|$ 变小。$\square$
 
 随机梯度法相当于取 $\gamma=1$：$X=\nabla f_{s_k}(x_k)$ 是 $\nabla f(x_k)$ 的无偏估计，方差大。若把 $X$ 与一个高度相关、均值已知的 $Y$ 相减再乘一个小 $\gamma$，方差按 $\gamma^2$ 缩，代价是留下 $1-\gamma$ 倍的偏差。下面三种算法就是在选不同的 $Y$ 与 $\gamma$。
 
@@ -67,15 +93,25 @@
     给定 $x_k$ 及之前的全部信息，$\mathbb{E}\big[\frac1N\sum_{i=1}^{N}g_i^k\big]=\frac1N\nabla f(x_k)+\left(1-\frac1N\right)\frac1N\sum_{i=1}^{N}g_i^{k-1}$。故 SAG 的方向一般**有偏**，偏差为 $-\left(1-\frac1N\right)\left[\nabla f(x_k)-\frac1N\sum_i g_i^{k-1}\right]$，只有整张表都等于当前梯度时才无偏。
 
 ??? note "推导"
-    **目标**：从 $\frac1N\sum_i g_i^k$ 的条件期望中分离出当前梯度 $\nabla f(x_k)$ 与历史均值 $\frac1N\sum_i g_i^{k-1}$，并读出偏差项。
+    **目标**：求 $\frac1N\sum_{i=1}^{N}g_i^k$ 对 $s_k$ 的条件期望，把它与当前梯度 $\nabla f(x_k)$ 和历史均值 $\frac1N\sum_i g_i^{k-1}$ 对上，并读出偏差。
     
-    把方向按 $s_k$ 是否为 $i$ 拆开，得
+    **已知**：定义 2.1 的更新规则 $g_{s_k}^k=\nabla f_{s_k}(x_k)$、$g_i^k=g_i^{k-1}$（$i\ne s_k$）；$s_k$ 在 $\{1,\dots,N\}$ 上均匀抽取且与 $x_k$、整张表独立；$\mathbb{E}[\nabla f_{s_k}(x_k)\mid x_k]=\nabla f(x_k)$（sgd.md 命题 1.1）。
     
-    $$\frac1N\sum_{i=1}^{N}g_i^k=\frac1N\left(\nabla f_{s_k}(x_k)-g_{s_k}^{k-1}\right)+\frac1N\sum_{i=1}^{N}g_i^{k-1}.$$
+    **第一步：按 $i=s_k$ 与 $i\ne s_k$ 拆开求和。** 这一步把「本轮的新信息」与「上一轮的旧表」分开：只有第 $s_k$ 行被改写，其余 $N-1$ 行原封不动，故
     
-    对 $s_k$ 取条件期望：$\mathbb{E}[\nabla f_{s_k}(x_k)\mid x_k]=\nabla f(x_k)$，$\mathbb{E}[g_{s_k}^{k-1}\mid x_k]=\frac1N\sum_i g_i^{k-1}$。
+    $$\frac1N\sum_{i=1}^{N}g_i^k=\frac1N\Big(\nabla f_{s_k}(x_k)-g_{s_k}^{k-1}\Big)+\frac1N\sum_{i=1}^{N}g_i^{k-1},$$
     
-    **结论**：$\mathbb{E}\big[\frac1N\sum_i g_i^k\big]=\frac1N\nabla f(x_k)+\left(1-\frac1N\right)\frac1N\sum_i g_i^{k-1}$，偏差为 $-\left(1-\frac1N\right)\left[\nabla f(x_k)-\frac1N\sum_i g_i^{k-1}\right]$，随表的更新趋于零。$\square$
+    即整张表的新均值等于旧均值加上一个差分项。
+    
+    **第二步：对 $s_k$ 取条件期望。** 给定 $x_k$ 与旧表时只有 $s_k$ 随机：新梯度一项由无偏性得 $\mathbb{E}[\nabla f_{s_k}(x_k)\mid x_k]=\nabla f(x_k)$；旧的 $g_{s_k}^{k-1}$ 一项因旧表与 $s_k$ 独立、$s_k$ 均匀，得 $\mathbb{E}[g_{s_k}^{k-1}\mid x_k]=\frac1N\sum_{i=1}^{N}g_i^{k-1}$。
+    
+    **第三步：整理成「当前梯度 + 旧均值」并相减读出偏差。** 把第二步的两个期望代回第一步：
+    
+    $$\mathbb{E}\Big[\frac1N\sum_{i=1}^{N}g_i^k\Big]=\frac1N\nabla f(x_k)+\Big(1-\frac1N\Big)\frac1N\sum_{i=1}^{N}g_i^{k-1},$$
+    
+    再减去 $\nabla f(x_k)$ 得偏差 $-\big(1-\frac1N\big)\big[\nabla f(x_k)-\frac1N\sum_i g_i^{k-1}\big]$：它与「当前梯度与旧表均值之差」成正比，表越旧偏差越大。
+    
+    **结论**：$\mathbb{E}\big[\frac1N\sum_i g_i^k\big]=\frac1N\nabla f(x_k)+\big(1-\frac1N\big)\frac1N\sum_i g_i^{k-1}$，故 SAG 的方向一般**有偏**，只有整张表都等于当前梯度时才无偏。$\square$
 
 !!! abstract "定理 2.1（SAG 的收敛性）"
     在强凸且 $L$-光滑的假设下，取固定步长 $\alpha_k=\frac{1}{16L}$、$g_i^0=\mathbf{0}$，则对任意 $k$ 有
@@ -99,7 +135,13 @@
 ??? note "证明"
     **要证**：SAGA 的方向对 $s_k$ 的条件期望恰等于 $\nabla f(x_k)$。
     
-    给定 $x_k$ 后表 $g_i^{k-1}$ 是确定的，故 $\mathbb{E}[g_{s_k}^{k-1}\mid x_k]=\frac1N\sum_i g_i^{k-1}$；又 $s_k$ 与 $x_k$ 独立且 $\mathbb{E}[\nabla f_{s_k}(x_k)\mid x_k]=\nabla f(x_k)$。两式相减，差分项的条件期望为零，只留下 $\nabla f(x_k)$，故结论成立。$\square$
+    **已知**：定义 2.2 的方向 $\nabla f_{s_k}(x_k)-g_{s_k}^{k-1}+\frac1N\sum_i g_i^{k-1}$；$s_k$ 均匀且与 $x_k$、旧表 $g_i^{k-1}$ 独立；$\mathbb{E}[\nabla f_{s_k}(x_k)\mid x_k]=\nabla f(x_k)$（sgd.md 命题 1.1）。
+    
+    **第一步：算三项各自的条件期望。** 给定 $x_k$ 后旧表是常数表、$s_k$ 仍均匀，故 $\mathbb{E}[g_{s_k}^{k-1}\mid x_k]=\frac1N\sum_{i=1}^{N}g_i^{k-1}$；第三项 $\frac1N\sum_i g_i^{k-1}$ 与 $s_k$ 无关，条件期望就是它自己；第一项由无偏性得 $\nabla f(x_k)$。
+    
+    **第二步：相减，确认差分项恰好消失。** 第二、第三项的条件期望是同一个数，在期望里相互抵消，只留下第一项；这一步是 SAGA 与 SAG 的关键差别——它先把旧表按 $s_k$ 的分布对齐、再扣除，故不产生 $(1-\frac1N)$ 的偏置。
+    
+    **结论**：$\mathbb{E}\big[\nabla f_{s_k}(x_k)-g_{s_k}^{k-1}+\frac1N\sum_i g_i^{k-1}\mid x_k\big]=\nabla f(x_k)$，SAGA 的方向对任意抽样都无偏。$\square$
 
 !!! abstract "定理 2.2（SAGA 的收敛性）"
     在强凸假设下取 $\alpha_k=\frac{1}{2(\mu N+L)}$，记 $\Delta_k=\|x_k-x^*\|$，则对任意 $k\ge1$ 有
@@ -127,7 +169,13 @@
 ??? note "证明"
     **要证**：给定前 $k-1$ 次抽样后，$v_k$ 对 $s_k$ 的条件期望等于 $\nabla f(x_k)$。
     
-    给定 $s_1,\dots,s_{k-1}$ 时 $x_k$ 与 $\tilde x_j$ 都是确定的常数，故 $\mathbb{E}[\nabla f_{s_k}(x_k)\mid x_k]=\nabla f(x_k)$，而 $\tilde x_j$ 固定时 $\mathbb{E}[\nabla f_{s_k}(\tilde x_j)-\nabla f(\tilde x_j)]=0$。于是条件期望为 $\nabla f(x_k)-0=\nabla f(x_k)$，结论成立。$\square$
+    **已知**：定义 3.1 的 $v_k=\nabla f_{s_k}(x_k)-\big(\nabla f_{s_k}(\tilde x_j)-\nabla f(\tilde x_j)\big)$；$s_k$ 均匀且与历史独立；$\mathbb{E}[\nabla f_{s_k}(x_k)\mid s_1,\dots,s_{k-1}]=\nabla f(x_k)$（sgd.md 命题 1.1）。
+    
+    **第一步：确认 $x_k$ 与 $\tilde x_j$ 在给定历史后是非随机的。** $x_k$ 由 $s_1,\dots,s_{k-1}$ 与步长完全决定，$\tilde x_j$ 是上一轮开始时的检查点，故两者在条件期望里都可当常数处理，只有 $s_k$ 随机。
+    
+    **第二步：对两项分别取条件期望。** 第一项得 $\nabla f(x_k)$；第二项里 $\tilde x_j$ 固定，$s_k$ 均匀给出 $\mathbb{E}[\nabla f_{s_k}(\tilde x_j)]=\frac1N\sum_i\nabla f_i(\tilde x_j)=\nabla f(\tilde x_j)$，故 $\mathbb{E}[\nabla f_{s_k}(\tilde x_j)-\nabla f(\tilde x_j)]=\mathbf{0}$——这正是控制变量要求的「$Y$ 的均值可以精确计算」。
+    
+    **结论**：条件期望为 $\nabla f(x_k)-\mathbf{0}=\nabla f(x_k)$，即 $v_k$ 是 $\nabla f(x_k)$ 的无偏估计。$\square$
 
 !!! abstract "命题 3.2（SVRG 的方差界）"
     设每个 $f_i$ 的梯度 $L$-利普希茨连续，即 $\|\nabla f_i(x)-\nabla f_i(y)\|\le L\|x-y\|$，记 $\Delta_k=\|x_k-x^*\|$、$y=\tilde x_j$，则
@@ -137,15 +185,23 @@
     即梯度估计的方差被“当前点到最优点”与“检查点到最优点”的距离同时控制。
 
 ??? note "推导"
-    **目标**：证明 $\mathbb{E}\|v_k\|^2\le2L^2\mathbb{E}[\Delta_k^2]+2L^2\mathbb{E}\|\tilde x_j-x^*\|^2$，即方差在最优点附近趋于零。
+    **目标**：证明 $\mathbb{E}\|v_k\|^2\le2L^2\mathbb{E}[\Delta_k^2]+2L^2\mathbb{E}\|y-x^*\|^2$，即梯度估计的方差在最优点附近趋于零。
     
-    加减 $\nabla f_{s_k}(x^*)$ 并用 $\|a+b\|^2\le2\|a\|^2+2\|b\|^2$，
+    **已知**：$v_k=\nabla f_{s_k}(x_k)-\big(\nabla f_{s_k}(y)-\nabla f(y)\big)$，其中 $y=\tilde x_j$；每个 $f_i$ 的梯度 $L$-利普希茨连续，即 $\|\nabla f_i(u)-\nabla f_i(w)\|\le L\|u-w\|$；$s_k$ 均匀抽取且与历史独立；$\Delta_k=\|x_k-x^*\|$、$\nabla f(x^*)=\mathbf{0}$。
     
-    $$\mathbb{E}\|v_k\|^2\le2\mathbb{E}\|\nabla f_{s_k}(x_k)-\nabla f_{s_k}(x^*)\|^2+2\mathbb{E}\|\nabla f_{s_k}(y)-\nabla f(y)-\nabla f_{s_k}(x^*)\|^2.$$
+    **第一步：把 $v_k$ 写成「两个到最优点的差」之和。** 这一步的目的是让每一项都只含形如 $\nabla f_s(\cdot)-\nabla f_s(x^*)$ 的差，这样才能用 $L$-利普希茨。在 $v_k$ 中加、减 $\nabla f_{s_k}(x^*)$ 并重新分组：
     
-    第一项由 $L$-光滑性不超过 $2L^2\mathbb{E}[\Delta_k^2]$。第二项记 $\xi=\nabla f_{s_k}(y)-\nabla f_{s_k}(x^*)$，用 $\mathbb{E}\|\xi-\mathbb{E}\xi\|^2\le\mathbb{E}\|\xi\|^2$ 去掉中心化后再用光滑性，不超过 $2L^2\mathbb{E}\|y-x^*\|^2$。
+    $$v_k=\underbrace{\nabla f_{s_k}(x_k)-\nabla f_{s_k}(x^*)}_{a}-\underbrace{\big(\nabla f_{s_k}(y)-\nabla f(y)-\nabla f_{s_k}(x^*)\big)}_{b},$$
     
-    **结论**：$\mathbb{E}\|v_k\|^2\le2L^2\mathbb{E}[\Delta_k^2]+2L^2\mathbb{E}\|\tilde x_j-x^*\|^2$，两项都随到最优点的距离平方衰减。$\square$
+    再用 $\|a-b\|^2\le2\|a\|^2+2\|b\|^2$ 把两项分开：
+    
+    $$\mathbb{E}\|v_k\|^2\le2\,\mathbb{E}\|\nabla f_{s_k}(x_k)-\nabla f_{s_k}(x^*)\|^2+2\,\mathbb{E}\|\nabla f_{s_k}(y)-\nabla f(y)-\nabla f_{s_k}(x^*)\|^2.$$
+    
+    **第二步：估第一项。** 对每个 $s_k$ 用利普希茨不等式，得 $\|\nabla f_{s_k}(x_k)-\nabla f_{s_k}(x^*)\|\le L\|x_k-x^*\|=L\Delta_k$，取期望即第一项 $\le2L^2\mathbb{E}[\Delta_k^2]$。
+    
+    **第三步：估第二项。** 记 $\xi=\nabla f_{s_k}(y)-\nabla f_{s_k}(x^*)$，则 $\mathbb{E}\xi=\nabla f(y)-\nabla f(x^*)=\nabla f(y)$，故 $b=-(\xi-\mathbb{E}\xi)$；由 $\mathbb{E}\|\xi-\mathbb{E}\xi\|^2\le\mathbb{E}\|\xi\|^2$ 去掉中心化，再用利普希茨 $\|\xi\|\le L\|y-x^*\|$，得第二项 $\le2L^2\mathbb{E}\|y-x^*\|^2$。
+    
+    **结论**：$\mathbb{E}\|v_k\|^2\le2L^2\mathbb{E}[\Delta_k^2]+2L^2\mathbb{E}\|\tilde x_j-x^*\|^2$，两项都随到最优点的距离平方衰减，故 $x_k\to x^*$ 且 $\tilde x_j\to x^*$ 时 $v_k$ 的方差趋于零。$\square$
 
 !!! abstract "定理 3.1（SVRG 的线性收敛）"
     设每个 $f_i$ 可微、梯度 $L$-利普希茨连续，$f$ 为 $\mu$-强凸。取步长 $\alpha\in(0,\frac{1}{2L}]$，并取 $m$ 充分大使得
@@ -175,13 +231,23 @@
     但 $\mathbb{E}[g_t]=\mathbb{E}[\nabla F(x_t)]$：$g_t$ 逐点**有偏**，对所有随机性取期望后无偏。
 
 ??? note "推导"
-    **目标**：说明 $g_t$ 不是 $\nabla F(x_t)$ 的无偏估计，但它的无条件期望等于 $\mathbb{E}[\nabla F(x_t)]$。
+    **目标**：说明 $g_t$ **逐点**不是 $\nabla F(x_t)$ 的无偏估计，但它的无条件期望等于 $\mathbb{E}[\nabla F(x_t)]$。
     
-    条件期望用 $\mathbb{E}[\nabla f_{i_t}(x_t)-\nabla f_{i_t}(x_{t-1})\mid\mathcal{F}_t]=\nabla F(x_t)-\nabla F(x_{t-1})$ 得到第一式，它与 $\nabla F(x_t)$ 相差偏差 $g_{t-1}-\nabla F(x_{t-1})$。再对 $t$ 归纳：$t=0$ 时 $g_0=\nabla F(x_0)$ 是确定量；若 $\mathbb{E}[g_{t-1}]=\mathbb{E}[\nabla F(x_{t-1})]$，则
+    **已知**：定义 4.1 的递推 $g_t=\nabla f_{i_t}(x_t)-\nabla f_{i_t}(x_{t-1})+g_{t-1}$ 与初值 $g_0=\nabla F(x_0)$；$\mathcal{F}_t$ 是到 $x_t$ 为止的全部信息（含 $g_{t-1}$、$x_{t-1}$、$i_1,\dots,i_{t-1}$）；$i_t$ 均匀抽取且与 $\mathcal{F}_t$ 独立，故 $\mathbb{E}[\nabla f_{i_t}(u)\mid\mathcal{F}_t]=\nabla F(u)$ 对 $\mathcal{F}_t$ 可测的 $u$ 成立。
     
-    $$\mathbb{E}[g_t]=\mathbb{E}[\nabla F(x_t)]-\mathbb{E}[\nabla F(x_{t-1})]+\mathbb{E}[g_{t-1}]=\mathbb{E}[\nabla F(x_t)].$$
+    **第一步：取条件期望，逐项用均匀性。** $x_t,x_{t-1}$ 与 $g_{t-1}$ 都是 $\mathcal{F}_t$ 可测的，只有 $i_t$ 随机，故两个随机梯度都可换成全梯度：
     
-    **结论**：$\mathbb{E}[g_t]=\mathbb{E}[\nabla F(x_t)]$，但逐点条件期望带偏差 $g_{t-1}-\nabla F(x_{t-1})$；偏差随迭代累积，故必须周期性重置。$\square$
+    $$\mathbb{E}[g_t\mid\mathcal{F}_t]=\nabla F(x_t)-\nabla F(x_{t-1})+g_{t-1}.$$
+    
+    **第二步：把上式与 $\nabla F(x_t)$ 相减，读出逐点偏差。** 偏差是 $g_{t-1}-\nabla F(x_{t-1})$：它没有被消掉，只是从第 $t$ 步「挪」到了第 $t-1$ 步，故 $g_t$ 逐点有偏。
+    
+    **第三步：对 $t$ 归纳，证明无条件下无偏。** $t=0$ 时 $g_0=\nabla F(x_0)$ 是确定量，成立；设 $\mathbb{E}[g_{t-1}]=\mathbb{E}[\nabla F(x_{t-1})]$，对第一步的式子取期望：
+    
+    $$\mathbb{E}[g_t]=\mathbb{E}[\nabla F(x_t)]-\mathbb{E}[\nabla F(x_{t-1})]+\mathbb{E}[g_{t-1}]=\mathbb{E}[\nabla F(x_t)],$$
+    
+    中间两项由归纳假设抵消。
+    
+    **结论**：$\mathbb{E}[g_t]=\mathbb{E}[\nabla F(x_t)]$，但逐点条件期望带偏差 $g_{t-1}-\nabla F(x_{t-1})$；偏差随迭代累积，故 $g_t$ 必须周期性重置。$\square$
 
 !!! abstract "定理 4.1（SARAH 的非凸收敛）"
     设每个 $f_i$ 是 $L$-光滑的。若 $\eta\le\frac{1}{L\sqrt{m}}$，则 SARAH 满足
@@ -207,11 +273,21 @@
     设 $\nabla f(x)\ne\mathbf{0}$，则 $\max_{\|\epsilon\|\le\rho}\epsilon^{\top}\nabla f(x)=\rho\|\nabla f(x)\|$，最大值在 $\hat\epsilon=\rho\frac{\nabla f(x)}{\|\nabla f(x)\|}$ 处取到。
 
 ??? note "推导"
-    **目标**：证明 $\max_{\|\epsilon\|\le\rho}\epsilon^{\top}\nabla f(x)=\rho\|\nabla f(x)\|$，并说明取到最大值的扰动方向是梯度方向。
+    **目标**：证明 $\max_{\|\epsilon\|\le\rho}\epsilon^{\top}\nabla f(x)=\rho\|\nabla f(x)\|$，并说明取到最大值的扰动方向正是梯度方向。
     
-    由 Cauchy–Schwarz 不等式，$\epsilon^{\top}\nabla f(x)\le\|\epsilon\|\,\|\nabla f(x)\|\le\rho\|\nabla f(x)\|$；取 $\epsilon=\hat\epsilon$ 时 $\|\hat\epsilon\|=\rho$ 且 $\hat\epsilon^{\top}\nabla f(x)=\rho\|\nabla f(x)\|$，等号可以取到。
+    **已知**：$\epsilon\in\mathbb{R}^{d}$，$\|\cdot\|$ 为欧氏范数；$\nabla f(x)\ne\mathbf{0}$；Cauchy–Schwarz 不等式 $u^{\top}w\le\|u\|\,\|w\|$，且等号成立当且仅当 $u$ 与 $w$ 同向。
     
-    **结论**：$f(x+\hat\epsilon)\approx f(x)+\rho\|\nabla f(x)\|$，故 SAM 可以先用一步沿梯度方向的扰动估计最坏点、再在该点求梯度做下降。$\square$
+    **第一步：给出上界。** 这一步说明任何可行扰动都给不出更大的内积：由 Cauchy–Schwarz 与约束 $\|\epsilon\|\le\rho$，
+    
+    $$\epsilon^{\top}\nabla f(x)\le\|\epsilon\|\,\|\nabla f(x)\|\le\rho\|\nabla f(x)\|.$$
+    
+    **第二步：验证上界可以被取到。** 取 $\hat\epsilon=\rho\frac{\nabla f(x)}{\|\nabla f(x)\|}$（分母非零故有意义），则 $\|\hat\epsilon\|=\rho$ 且与 $\nabla f(x)$ 同向，Cauchy–Schwarz 取等号：
+    
+    $$\hat\epsilon^{\top}\nabla f(x)=\rho\,\frac{\nabla f(x)^{\top}\nabla f(x)}{\|\nabla f(x)\|}=\rho\|\nabla f(x)\|.$$
+    
+    **第三步：把结论翻译成 SAM 的一阶近似。** 由上界与取到性，$\max_{\|\epsilon\|\le\rho}f(x+\epsilon)\approx f(x)+\rho\|\nabla f(x)\|$；注意这里的「$\approx$」来自 $f$ 的一阶展开，而不是上面那个恒等式。
+    
+    **结论**：最大值是 $\rho\|\nabla f(x)\|$，在 $\hat\epsilon=\rho\nabla f(x)/\|\nabla f(x)\|$ 处取到，故 SAM 的 ascent 步沿梯度方向走。$\square$
 
 讲义只给出“锐度高则泛化差”这一判断；把锐度写成上式、再用球约束下的一阶扰动估计最坏点，就得到 SAM 的两步更新：先算 $\hat\epsilon$、把参数推到 $x+\hat\epsilon$，在该点求随机梯度后回到原参数更新。它不改变每步的渐近代价（仍是常数个随机梯度），代价是显存里多存一份参数。
 
@@ -232,9 +308,15 @@
 ??? note "推导"
     **目标**：清点两种优化器每步必须跨迭代保存的张量，得到 $d$ 与 $2d$ 之比。
     
-    讲义只给出“主要跟踪动量，因此比 Adam 更省内存”的定性说法，下面把它清点成张量个数。Adam 的更新依赖 $m_k=\beta_1m_{k-1}+(1-\beta_1)g_k$ 与 $v_k=\beta_2v_{k-1}+(1-\beta_2)g_k^2$，两项都必须保存，共 $2d$ 个浮点数。LION 的更新只依赖 $m_k$，没有 $v_k$，只保存 $m_k$ 共 $d$ 个浮点数；$\operatorname{sgn}(m_k)$ 的每个分量只取 $\pm1$，即使显式存储也只占 $d$ 个比特。
+    **已知**：Adam 的状态（sgd.md 定义 4.2）$m_k=\beta_1m_{k-1}+(1-\beta_1)g_k$ 与 $v_k=\beta_2v_{k-1}+(1-\beta_2)g_k\odot g_k$；LION 的状态（定义 6.1）$m_k=\beta m_{k-1}+(1-\beta)g_k$ 与更新 $x_{k+1}=x_k-\alpha_k\operatorname{sgn}(m_k)$；参数维度为 $d$。
     
-    **结论**：状态内存之比为 $d:2d$，LION 每步的额外内存约为 Adam 的一半。$\square$
+    **第一步：数 Adam 的状态。** 第 $k+1$ 步的更新要用到 $m_k$ 与 $v_k$：前者给方向，后者给逐坐标缩放 $\hat m_k/\sqrt{\hat v_k}$，两者都由第 $k$ 步的值决定第 $k+1$ 步，所以都必须跨迭代保存，各 $d$ 个浮点数，合计 $2d$。
+    
+    **第二步：数 LION 的状态。** 更新式只依赖 $m_k$，没有二阶矩，故只需保存 $m_k$ 共 $d$ 个浮点数；$\operatorname{sgn}(m_k)$ 每步由 $m_k$ 即时算出、不必保存（即使显式存下，每个分量也只占一个符号位）。
+    
+    **第三步：作比。** 状态内存之比为 $d:2d=1:2$。
+    
+    **结论**：LION 每步的额外状态内存约为 Adam 的一半，代价是失去逐坐标的自适应步长。$\square$
 
 讲义给出的实验结论：LION 在图像分类、扩散模型与语言建模上表现更好，视觉任务（如 ImageNet 分类）准确率提高约 $2\%$，某些情形下训练计算量减少到原来的 $1/5$。只跟踪动量并用符号运算，使它在所有维度上给出一致的更新幅度，这是省内存与抗数值噪声的来源。
 

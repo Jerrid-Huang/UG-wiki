@@ -37,13 +37,25 @@
 ??? note "证明"
     **要证**：存在双射 $h:A\to B$，从而 $|A|=|B|$。
     
-    设 $f:A\to B$、$g:B\to A$ 都是单射。把 $A$ 的元素按“能否沿 $f$ 与 $g^{-1}$ 无限往返”分层：令 $A_0=A\setminus\mathrm{ran}(g)$，$A_{n+1}=g\bigl(f(A_n)\bigr)$，$A_*=\bigcup_{n\ge 0}A_n$。
+    **已知**：单射 $f:A\to B$ 与单射 $g:B\to A$（定理的假设）；单射、满射的定义 1.2，它保证 $g$ 在 $\mathrm{ran}(g)$ 上有反函数 $g^{-1}$，且 $g(f(c))=g(f(c'))$ 蕴含 $c=c'$。
     
-    定义 $h:A\to B$ 为：当 $a\in A_*$ 时 $h(a)=f(a)$；当 $a\notin A_*$ 时 $h(a)=g^{-1}(a)$（此时 $a\in\mathrm{ran}(g)$，故有意义）。
+    **第一步**（把 $A$ 分层）：这一步决定每个元素走哪条路去 $B$：$g$ 够不到的元素只能经 $f$ 送出，被送出的像再沿 $g$ 回来，如此往复。令 $A_0=A\setminus\mathrm{ran}(g)$、$A_{n+1}=g\bigl(f(A_n)\bigr)$、$A_*=\bigcup_{n\ge0}A_n$。这些层必须两两不交：若 $a\in A_m\cap A_n$ 且 $m<n$，取这样的 $n$ 最小；由 $n\ge1$ 得 $a\in\mathrm{ran}(g)$，故 $m\ge1$，且存在 $c\in A_{n-1}$、$c'\in A_{m-1}$ 使 $g(f(c))=g(f(c'))=a$，由单射性 $c=c'\in A_{m-1}\cap A_{n-1}$，与 $n$ 的最小性矛盾。又由分层式
     
-    $h$ 是单射。每一段内部都是单射，且两段的值域不交：若 $b\in f(A_*)\cap g^{-1}(A\setminus A_*)$，则 $b=f(a)$ 且 $g(b)\notin A_*$，其中 $a\in A_*$，即 $a\in A_n$ 对某 $n$ 成立；但 $g(b)=g(f(a))\in A_{n+1}\subseteq A_*$，矛盾。
+    $$A_*\setminus A_0=\bigcup_{n\ge1}A_n=\bigcup_{n\ge0}g\bigl(f(A_n)\bigr)=g\bigl(f(A_*)\bigr),$$
     
-    $h$ 是满射。任取 $b\in B$。若 $g(b)\in A_*$，注意 $g(b)\in\mathrm{ran}(g)$ 故 $g(b)\notin A_0$，于是存在 $n$ 与 $a\in A_n$ 使 $g(b)=g(f(a))$，由 $g$ 单射得 $b=f(a)$；若 $g(b)\notin A_*$，则 $h(g(b))=g^{-1}(g(b))=b$。因此 $h$ 是双射，$|A|=|B|$。$\square$
+    这条等式在第四步要用。
+    
+    **第二步**（拼接 $h$）：这一步把两条互不相交的路缝成一个映射。令
+    
+    $$h(a)=\begin{cases}f(a), & a\in A_*,\\ g^{-1}(a), & a\notin A_*.\end{cases}$$
+    
+    $h$ 良定义：$A_*$ 与 $A\setminus A_*$ 划分 $A$；而 $a\notin A_*$ 时 $a\notin A_0=A\setminus\mathrm{ran}(g)$，故 $a\in\mathrm{ran}(g)$，$g^{-1}(a)$ 存在。
+    
+    **第三步**（$h$ 单射）：这一步排除“两个不同元素被送到同一点”。在 $A_*$ 内部 $h$ 就是 $f$，在余集内部 $h$ 是 $g^{-1}$ 的限制，两者各自单射；关键在两片值域不交：若 $b=f(a)$，$a\in A_n$，同时 $b\in g^{-1}(A\setminus A_*)$，则 $g(b)=g\bigl(f(a)\bigr)\in A_{n+1}\subseteq A_*$，与 $g(b)\in A\setminus A_*$ 矛盾。故 $h$ 单射。
+    
+    **第四步**（$h$ 满射）：这一步说明 $B$ 中每点都有原像。任取 $b\in B$。若 $g(b)\in A_*$：由 $g(b)\in\mathrm{ran}(g)$ 得 $g(b)\notin A_0$，故 $g(b)\in A_*\setminus A_0=g\bigl(f(A_*)\bigr)$，取 $a\in A_*$ 使 $g(b)=g\bigl(f(a)\bigr)$，由 $g$ 单射得 $b=f(a)=h(a)$。若 $g(b)\notin A_*$：则 $g(b)\in A\setminus A_*$，故 $h\bigl(g(b)\bigr)=g^{-1}\bigl(g(b)\bigr)=b$。两类情形穷尽 $B$，故 $h$ 满射。
+    
+    **结论**：$h:A\to B$ 既单又满，从而是双射，故 $|A|=|B|$。$\square$
 
 ## 2. Peano 自然数公理
 
@@ -68,11 +80,23 @@
 ??? note "证明"
     **要证**：存在唯一的映射 $h:N\to X$ 使 $h(0)=x_0$ 且 $h\bigl(S(n)\bigr)=F\bigl(h(n)\bigr)$ 对一切 $n\in N$ 成立。
     
-    称 $m\in N$ **可定义**，若存在函数 $h_m$，定义在 $D_m=\{0,S(0),\dots,m\}$ 上、取值于 $X$，满足 $h_m(0)=x_0$，且对每个 $k\in D_m$，只要 $S(k)\in D_m$ 就有 $h_m(S(k))=F(h_m(k))$。对 $m$ 用归纳原理可证每个 $m$ 都可定义，并且不同的 $h_m$ 在公共定义域上相等：若两条候选在 $D$ 上一致，则它们在 $D\cup\{S(k)\}$ 上也一致。
+    **已知**：$(N,0,S)$ 是 Peano 系统，$x_0\in X$，$F:X\to X$（定理假设）；定义 2.1 的三条公理。先记两个预备事实：记 $D_m=\{0,S(0),\dots,S^m(0)\}$，则 $S(m)\notin D_m$（若 $S^i(0)=S^j(0)$ 而 $i<j$，对 $i$ 归纳：$i=0$ 与公理 1 矛盾，$i>0$ 时由 $S$ 单射化归到 $i-1$），且 $\bigcup_mD_m=N$（该并集含 $0$ 且对 $S$ 封闭，用公理 3）。
     
-    于是 $h=\bigcup_{m\in N}h_m$ 是以 $N$ 为定义域的函数：相容性保证良定义，可定义性保证每个 $n$ 都被覆盖。它在 $0$ 处取值 $x_0$，且 $h(S(m))=h_{S(m)}(S(m))=F(h_{S(m)}(m))=F(h(m))$。
+    **第一步**（局部定义）：这一步先只要求“在有限初始段上满足递归”。直接对 $N$ 定义 $h$ 是循环的，因为我们还不知道 $h$ 存在。称 $m$ **可定义**，若存在函数 $h_m:D_m\to X$ 满足 $h_m(0)=x_0$，且对每个 $k\in D_m$，只要 $S(k)\in D_m$ 就有 $h_m\bigl(S(k)\bigr)=F\bigl(h_m(k)\bigr)$。
     
-    唯一性：设 $h'$ 也满足两式，令 $M=\{n\in N:h(n)=h'(n)\}$。则 $0\in M$；若 $n\in M$，则 $h(S(n))=F(h(n))=F(h'(n))=h'(S(n))$，故 $S(n)\in M$。由归纳原理 $M=N$。$\square$
+    **第二步**（对 $m$ 归纳：每个 $m$ 可定义）：这一步是构造的主体，也给出 $h_m$ 的具体做法。$m=0$ 时取 $h_0(0)=x_0$：$D_0=\{0\}$，而 $S(0)\notin D_0$，没有递归条件要验证。设 $h_m$ 已给出，令 $h_{S(m)}$ 在 $D_m$ 上等于 $h_m$，并令 $h_{S(m)}\bigl(S(m)\bigr)=F\bigl(h_m(m)\bigr)$；由预备 $S(m)\notin D_m$，故这是 $D_{S(m)}=D_m\cup\{S(m)\}$ 上的函数。验证条件（$k=S(m)$ 时 $S(k)\notin D_{S(m)}$，没有条件要验）：若 $k\in D_m$、$S(k)\in D_{S(m)}$ 且 $S(k)\ne S(m)$，则 $S(k)\in D_m$，得 $h_{S(m)}\bigl(S(k)\bigr)=h_m\bigl(S(k)\bigr)=F\bigl(h_m(k)\bigr)=F\bigl(h_{S(m)}(k)\bigr)$；若 $S(k)=S(m)$，由 $S$ 单射 $k=m$，正是新设的那一条。故 $S(m)$ 可定义，由归纳原理每个 $m$ 可定义。
+    
+    **第三步**（局部解相容）：这一步保证拼接时不出现两个值。若 $h_m,h'_m$ 都满足第一步的条件，则 $h_m=h'_m$：对 $k\in D_m$ 按它到 $0$ 的步数归纳，$k=0$ 处两者都取 $x_0$，$k=S(j)$ 处两者都等于 $F\bigl(h_m(j)\bigr)=F\bigl(h'_m(j)\bigr)$。于是可令 $h=\bigcup_mh_m$：由相容性 $h$ 是函数，由 $\bigcup_mD_m=N$ 它的定义域是 $N$。
+    
+    **第四步**（$h$ 满足递归式）：这一步验证拼出来的 $h$ 正是所要的解。对每个 $m$，$m$ 与 $S(m)$ 都在 $D_{S(m)}$ 中，故
+    
+    $$h\bigl(S(m)\bigr)=h_{S(m)}\bigl(S(m)\bigr)=F\bigl(h_{S(m)}(m)\bigr)=F\bigl(h(m)\bigr),$$
+    
+    且 $h(0)=h_0(0)=x_0$。
+    
+    **第五步**（唯一性）：这一步只说明满足递归的映射由 $0$ 处的值与 $F$ 唯一决定。设 $h'$ 也满足两式，令 $M=\{n\in N:h(n)=h'(n)\}$。$0\in M$；若 $n\in M$，则 $h\bigl(S(n)\bigr)=F\bigl(h(n)\bigr)=F\bigl(h'(n)\bigr)=h'\bigl(S(n)\bigr)$，故 $S(n)\in M$。由归纳原理 $M=N$，即 $h'=h$。
+    
+    **结论**：存在唯一的 $h:N\to X$ 满足 $h(0)=x_0$ 与 $h\bigl(S(n)\bigr)=F\bigl(h(n)\bigr)$。$\square$
 
 两个 Peano 系统之间唯一的保结构双射称为**同构**（isomorphism）；下面的定理 2.2 说明这种双射一定存在，并且唯一。
 
@@ -82,13 +106,17 @@
 ??? note "证明（Peano 系统在同构意义下唯一）"
     **要证**：存在唯一的双射 $h:N\to N'$ 使 $h(0)=0'$ 且 $h\bigl(S(n)\bigr)=S'\bigl(h(n)\bigr)$ 对一切 $n\in N$ 成立。
     
-    设 $(N,0,S)$ 与 $(N',0',S')$ 都是 Peano 系统。在定理 2.1 中取 $X=N'$、$x_0=0'$、$F=S'$，得唯一的 $h:N\to N'$ 满足 $h(0)=0'$ 且 $h(S(n))=S'(h(n))$。
+    **已知**：$(N,0,S)$ 与 $(N',0',S')$ 都是 Peano 系统（定理假设）；定义 2.1 的三条公理对两者都成立；定理 2.1。还用到一条由公理导出的事实：**每个非零元都是后继**，即 $m\ne0$ 时 $m=S(k)$ 对某个 $k$ 成立——集合 $\{0\}\cup\mathrm{ran}(S)$ 含 $0$ 且对 $S$ 封闭，由公理 3 就是全体 $N$。
     
-    $h$ 是单射。令 $M=\{n\in N:\forall m\in N\,(h(n)=h(m)\to n=m)\}$。$0\in M$：若 $h(m)=h(0)=0'$ 而 $m\neq 0$，则 $m=S(k)$ 对某 $k$，于是 $h(m)=S'(h(k))\neq 0'$，矛盾。若 $n\in M$ 且 $h(S(n))=h(m)$，则 $m\neq 0$（否则 $S'(h(n))=0'$），写 $m=S(k)$，得 $S'(h(n))=S'(h(k))$，由 $S'$ 单射得 $h(n)=h(k)$，由归纳假设 $n=k$，故 $S(n)=S(k)=m$。所以 $S(n)\in M$，由归纳原理 $M=N$。
+    **第一步**（存在性）：这一步只是把定理 2.1 用在 $(N',0',S')$ 上。在定理 2.1 中取 $X=N'$、$x_0=0'$、$F=S'$，得唯一的 $h:N\to N'$ 满足 $h(0)=0'$ 且 $h\bigl(S(n)\bigr)=S'\bigl(h(n)\bigr)$。
     
-    $h$ 是满射。像集 $h(N)$ 含 $0'$，且 $n'\in h(N)$ 时 $S'(n')\in h(N)$，故 $h(N)$ 满足 Peano 公理第 3 条的前提，由 $N'$ 上的归纳原理 $h(N)=N'$。
+    **第二步**（$h$ 单射）：这一步要证 $h$ 不合并元素，对“像相同则原像相同”作归纳。令 $M=\{n\in N:\forall m\in N\,(h(n)=h(m)\to n=m)\}$。先证 $0\in M$：若 $h(m)=h(0)=0'$ 而 $m\ne0$，由预备写 $m=S(k)$，则 $h(m)=S'\bigl(h(k)\bigr)$，与公理 1（$0'\notin\mathrm{ran}(S')$）矛盾。再设 $n\in M$ 且 $h\bigl(S(n)\bigr)=h(m)$：若 $m=0$ 则 $S'\bigl(h(n)\bigr)=h\bigl(S(n)\bigr)=0'$ 同样与公理 1 矛盾，故 $m\ne0$，写 $m=S(k)$，得 $S'\bigl(h(n)\bigr)=S'\bigl(h(k)\bigr)$，由 $S'$ 单射得 $h(n)=h(k)$，由 $n\in M$ 得 $n=k$，于是 $S(n)=S(k)=m$。故 $S(n)\in M$，由归纳原理 $M=N$，$h$ 单射。
     
-    唯一性即定理 2.1 的唯一性部分。故 $h$ 是唯一的同构。$\square$
+    **第三步**（$h$ 满射）：这一步用归纳原理把像集补齐。$0'=h(0)\in h(N)$；若 $n'\in h(N)$，写 $n'=h(n)$，则 $S'(n')=S'\bigl(h(n)\bigr)=h\bigl(S(n)\bigr)\in h(N)$。于是 $h(N)$ 含 $0'$ 且对 $S'$ 封闭，由 $N'$ 上的归纳原理（公理 3）$h(N)=N'$。
+    
+    **第四步**（唯一性）：这一步补齐“同构”的资格。若有双射 $h'$ 也满足两式，则 $h'$ 满足定理 2.1 中 $h$ 的定义条件，由那里的唯一性 $h'=h$。
+    
+    **结论**：$h:N\to N'$ 是唯一的同时保持 $0$ 与后继的双射，即任意两个 Peano 系统同构。$\square$
 
 由递归定义定理，加法与乘法在 $\mathbb{N}$ 上唯一存在：加法由 $a+0=a$、$a+S(b)=S(a+b)$ 定义，乘法由 $a\cdot 0=0$、$a\cdot S(b)=a\cdot b+a$ 定义。归纳原理则用来证明它们满足结合律、交换律与分配律（见例 5.1）。这两件事合起来说明：**递归定义给出运算，归纳原理给出运算的性质**。
 
@@ -98,11 +126,17 @@
     设 $P$ 是 Peano 系统 $(N,0,S)$ 上的性质，$m<n$ 表示 $m\neq n$ 且存在 $k\in N$ 使 $m+k=n$。若对每个 $n\in N$，从“一切 $m<n$ 都满足 $P(m)$”能推出 $P(n)$，则一切 $n\in N$ 都满足 $P(n)$。
 
 ??? note "证明（强归纳法）"
-    **要证**：$\forall n\,P(n)$，即从“$\forall m\,(m<n\Rightarrow P(m))\Rightarrow P(n)$”推出全体自然数满足 $P$。
+    **要证**：$\forall n\,P(n)$，即从“$\forall m\,(m<n\Rightarrow P(m))\Rightarrow P(n)$”推出全体自然数都满足 $P$。
     
-    令 $Q(n)$ 表示“所有 $m<n$ 都满足 $P(m)$”。由假设，$Q(n)$ 成立时 $P(n)$ 成立。
+    **已知**：定理陈述中的假设；定义 2.1 的归纳原理；序关系的定义 $m<n\iff m\ne n\wedge\exists k\,(m+k=n)$。以下用 $m\le n$ 简记“$m<n$ 或 $m=n$”，用 $Q(n)$ 记“所有 $m<n$ 都满足 $P(m)$”。还要备用一条小事实：**$x+i\ne x$ 对一切 $i\ne0$**——对 $x$ 归纳可得：$x=0$ 时 $0+i=i\ne0$；$x=S(x')$ 时 $S(x')+i=S(x'+i)$，若它等于 $S(x')$，由 $S$ 单射得 $x'+i=x'$，与归纳假设矛盾。
     
-    对 $n$ 作普通归纳。$n=0$ 时 $Q(0)$ 是空条件，成立。设 $Q(n)$ 成立，则 $P(n)$ 成立，于是“所有 $m<n$ 满足 $P(m)$”与 $P(n)$ 合起来正是 $Q(S(n))$。由归纳原理 $\forall n\,Q(n)$，特别地 $Q(S(n))$ 蕴含 $P(n)$，故一切 $n$ 都满足 $P(n)$。$\square$
+    **第一步**（把结论改写成累积性质）：这一步的目的是把“逐个证 $P$”换成“逐个证 $Q$”，因为归纳原理只认从 $0$ 出发的链。由假设，$Q(n)$ 成立时 $P(n)$ 成立——$Q(n)$ 正是该假设的前提。
+    
+    **第二步**（两条序事实）：下一步要把 $Q(S(n))$ 翻译成“$Q(n)$ 且 $P(n)$”。(i) 若 $m<S(n)$ 则 $m\le n$：设 $m+k=S(n)$ 且 $k\ne0$，写 $k=S(j)$，则 $S(m+j)=m+S(j)=m+k=S(n)$，由 $S$ 单射得 $m+j=n$；若 $j=0$ 则 $m=n$，若 $j\ne0$ 则 $m\ne n$（否则 $n+j=n$，与上述小事实矛盾），此时 $m<n$。(ii) $n<S(n)$：$n+S(0)=S(n)$，且 $n\ne S(n)$（见本页习题 2 的答案）。
+    
+    **第三步**（对 $n$ 归纳）：这一步完成主体。$n=0$ 时不存在 $m<0$（设 $m+k=0$：$k=0$ 时 $m=0$，与 $m\ne0$ 矛盾；$k\ne0$ 时写 $k=S(j)$，得 $m+k=S(m+j)\ne0$，也矛盾），故 $Q(0)$ 是空条件，成立。设 $Q(n)$ 成立，则 $P(n)$ 成立，于是“所有 $m<n$ 满足 $P$”与 $P(n)$ 合起来正是“所有 $m<S(n)$ 满足 $P$”（用第二步 (i)），即 $Q(S(n))$ 成立。由归纳原理 $\forall n\,Q(n)$。
+    
+    **结论**：因 $n<S(n)$（第二步 (ii)），由 $Q(S(n))$ 得 $P(n)$；故一切 $n\in N$ 都满足 $P(n)$。$\square$
 
 ## 3. 可数集与不可数集
 
@@ -118,16 +152,24 @@
 可数集有两条基本封闭性：可数集的子集可数；可数个可数集之并可数（把第 $i$ 个集合的第 $j$ 个元素对应到有序对 $(i,j)$，再用例 5.2 的配对函数即可）。由此立即得到 $\mathbb{N}\times\mathbb{N}$、$\mathbb{Z}$、$\mathbb{Q}$ 都可数。
 
 !!! abstract "命题 3.1（可数个可数集之并可数）"
-    设 $A_0,A_1,A_2,\dots$ 是一列可数集，即每个 $A_i$ 都可排成 $a_{i,0},a_{i,1},\dots$（有限时允许重复），则并集 $A=\bigcup_{i\in\mathbb{N}}A_i$ 可数。
+    设 $A_0,A_1,A_2,\dots$ 是一列**非空**可数集，即每个 $A_i$ 都可排成 $a_{i,0},a_{i,1},\dots$（有限时允许重复），则并集 $A=\bigcup_{i\in\mathbb{N}}A_i$ 可数。
+    
+    空集的情形可先从族中删去（$arnothing$ 不影响并集），故上述「非空」限制不失一般性。
 
 ??? note "证明（可数个可数集之并可数）"
-    **要证**：$A=\bigcup_{i\in\mathbb{N}}A_i$ 可数，即存在双射 $\mathbb{N}\to A$。
+    **要证**：$A=\bigcup_{i\in\mathbb{N}}A_i$ 可数，即 $A$ 有限或存在双射 $\mathbb{N}\to A$。
     
-    设 $A_i=\{a_{i,0},a_{i,1},\dots\}$，有限时允许重复元素，令 $A=\bigcup_{i\in\mathbb{N}}A_i$。由例 5.2，$\mathbb{N}\times\mathbb{N}$ 与 $\mathbb{N}$ 等势，取其逆双射 $\pi^{-1}:\mathbb{N}\to\mathbb{N}\times\mathbb{N}$。定义 $g(n)=a_{\pi^{-1}(n)}$，则 $g$ 是 $\mathbb{N}\to A$ 的满射。
+    **已知**：每个 $A_i$ 可数，且如命题所述可排成 $a_{i,0},a_{i,1},\dots$（有限时允许重复）；定义 3.1；例 5.2 的配对函数 $\pi(m,n)=2^m(2n+1)-1$ 给出双射 $\mathbb{N}\times\mathbb{N}\to\mathbb{N}$；定理 2.3（强归纳法，用来取最小反例）。
     
-    满射只保证覆盖，还要去掉重复：递归地令 $h(0)=g(0)$，并在 $h(0),\dots,h(n)$ 已取定后，令 $h(n+1)=g(k)$，其中 $k$ 是使 $g(k)\notin\{h(0),\dots,h(n)\}$ 的最小下标（$\mathbb{N}$ 的良序性保证该最小元存在，只要 $g$ 的值域尚未取尽）。
+    **第一步**（化归）：这一步去掉退化情形，免得递归中途断掉。空集从族中删去不影响并，故设每个 $A_i$ 非空；若 $A$ 有限，按定义 3.1 它已经可数，故以下设 $A$ 无限。
     
-    这样得到的 $h$ 是单射，其值域恰为 $A$，故 $A$ 可数。$\square$
+    **第二步**（先造满射）：这一步只求覆盖 $A$，重复暂不管。令 $\sigma:\mathbb{N}\to\mathbb{N}\times\mathbb{N}$ 为 $\pi$ 的逆，记 $\sigma(n)=(i_n,j_n)$，定义 $g(n)=a_{i_n,j_n}\in A$。$g$ 是满射：任取 $a\in A$，则 $a\in A_i$，即 $a=a_{i,j}$ 对某个 $i,j$ 成立；由 $\pi$ 满射存在 $n$ 使 $\pi(i,j)=n$，即 $\sigma(n)=(i,j)$，于是 $g(n)=a$。
+    
+    **第三步**（去重）：这一步把满射修成单射而保持满射。递归地令 $h(0)=g(0)$；设 $h(0),\dots,h(n)$ 已取定，令 $h(n+1)=g(k)$，其中 $k$ 是使 $g(k)\notin\{h(0),\dots,h(n)\}$ 的最小下标。这样的 $k$ 存在：否则 $A=\mathrm{ran}(g)$ 至多 $n+1$ 个元素，与 $A$ 无限矛盾；$\mathbb{N}$ 的良序性给出最小者。故 $h$ 对一切 $n$ 有定义。
+    
+    **第四步**（$h$ 是双射）：单射由构造直接得来：新取的值 $g(k)$ 不在已取的值中。满射还需论证：若某 $a=g(k)$ 不在 $\mathrm{ran}(h)$ 中，取这样的最小 $k$（用定理 2.3）。因 $h(0)=g(0)$，有 $k\ge1$；由 $k$ 的最小性，$g(0),\dots,g(k-1)\in\mathrm{ran}(h)$，取 $N$ 使它们都在 $\{h(0),\dots,h(N)\}$ 中。第 $N+1$ 步选出的下标 $m$ 满足 $g(m)\notin\{h(0),\dots,h(N)\}$，故 $m\le k$；若 $m<k$，由 $k$ 的最小性 $g(m)\in\mathrm{ran}(h)$，与 $g(m)\notin\{h(0),\dots,h(N)\}\subseteq\mathrm{ran}(h)$ 矛盾；故 $m=k$，即 $a=g(k)=h(N+1)\in\mathrm{ran}(h)$，仍矛盾。因此 $\mathrm{ran}(h)=A$。
+    
+    **结论**：$h:\mathbb{N}\to A$ 是双射（或 $A$ 有限），故 $A$ 可数。$\square$
 
 !!! abstract "定理 3.1（Cantor 定理）"
     对任意集合 $A$，不存在从 $A$ 到其幂集 $\mathcal{P}(A)$ 的满射。特别地，$|A|<|\mathcal{P}(A)|$。
@@ -135,15 +177,19 @@
 ??? note "证明"
     **要证**：对任意 $g:A\to\mathcal{P}(A)$ 都存在 $D\subseteq A$ 使 $D\notin\mathrm{ran}(g)$，故 $g$ 不是满射。
     
-    设 $g:A\to\mathcal{P}(A)$ 是任意映射。令
-
+    **已知**：定义 1.1 的幂集、定义 1.2 的满射。记号约定（本页前面没有引入）：写 $|A|\le|B|$ 表示存在单射 $A\to B$，写 $|A|<|B|$ 表示 $|A|\le|B|$ 且 $A,B$ 不等势。
+    
+    **第一步**（造对角集）：这一步用 $g$ 自己造出一个“处处与它相反”的子集，这是把“不存在满射”变成具体反例的常用手法。设 $g:A\to\mathcal{P}(A)$ 是任意映射，令
+    
     $$D=\{a\in A: a\notin g(a)\}\subseteq A,$$
-
-    则 $D\in\mathcal{P}(A)$。假设 $D=g(a_0)$ 对某个 $a_0\in A$ 成立。
     
-    若 $a_0\in D$，由 $D$ 的定义得 $a_0\notin g(a_0)=D$，矛盾；若 $a_0\notin D=g(a_0)$，则由 $D$ 的定义又得 $a_0\in D$，同样矛盾。
+    则 $D\subseteq A$ 给出 $D\in\mathcal{P}(A)$，即 $D$ 是 $\mathcal{P}(A)$ 的元素。
     
-    两种情形穷尽一切可能，故 $D\notin\mathrm{ran}(g)$，$g$ 不是满射。另一方面 $a\mapsto\{a\}$ 是 $A\to\mathcal{P}(A)$ 的单射，故 $|A|\le|\mathcal{P}(A)|$ 而两者不等势，即 $|A|<|\mathcal{P}(A)|$。$\square$
+    **第二步**（反证）：这一步说明 $D$ 不可能是任何 $g(a_0)$。假设 $D=g(a_0)$ 对某个 $a_0\in A$ 成立。若 $a_0\in D$，由 $D$ 的定义得 $a_0\notin g(a_0)=D$，矛盾；若 $a_0\notin D=g(a_0)$，则 $a_0$ 满足 $D$ 的定义中的条件，得 $a_0\in D$，同样矛盾。$a_0\in D$ 与否穷尽一切可能，故 $D\notin\mathrm{ran}(g)$，$g$ 不是满射。
+    
+    **第三步**（换算成严格小于）：这一步把“不存在满射”翻译成 $|A|<|\mathcal{P}(A)|$。$a\mapsto\{a\}$ 是 $A\to\mathcal{P}(A)$ 的单射（$\{a\}=\{a'\}$ 蕴含 $a=a'$），故按上述约定 $|A|\le|\mathcal{P}(A)|$；而第二步说明不存在满射，特别地不存在双射，故 $A$ 与 $\mathcal{P}(A)$ 不等势。
+    
+    **结论**：不存在 $A$ 到 $\mathcal{P}(A)$ 的满射，且 $|A|<|\mathcal{P}(A)|$。$\square$
 
 实数集 $\mathbb{R}$ 与 $\mathcal{P}(\mathbb{N})$ 等势：一个实数可由整数部分加二进制小数 $\sum_{n\ge 0}b_n2^{-n}$ 表示，只要剔除可数个“二进制双重表示”（形如 $0.0111\cdots=0.1000\cdots$）的例外，即可建立双射。由 Cantor 定理，$\mathcal{P}(\mathbb{N})$ 不可数，故 $\mathbb{R}$ 不可数——无穷集合确实分大小。
 
@@ -162,11 +208,17 @@
 ??? note "证明（良序定理推出选择公理）"
     **要证**：$f(i)=\min_{\preceq_i}A_i$ 定义的 $f$ 满足 $f(i)\in A_i$ 对一切 $i\in I$ 成立，故它是所需的选择函数。
     
-    设每个非空集合 $A_i$（$i\in I$）都已被良序 $\preceq_i$ 排好。定义 $f:I\to\bigcup_{i\in I}A_i$ 为
-
+    **已知**：每个 $A_i$ 非空，且 $\preceq_i$ 是 $A_i$ 上的良序（定理假设）；定义 4.1 的良序（自反、反对称、传递，且每个非空子集有最小元）。
+    
+    **第一步**（写下候选）：这一步给出选择函数的具体形式，把“存在一个函数”变成“检查一个显式定义的函数”。定义 $f:I\to\bigcup_{i\in I}A_i$ 为
+    
     $$f(i)=\min_{\preceq_i}A_i .$$
-
-    因 $A_i$ 非空且 $\preceq_i$ 是良序，右端的最小元存在且唯一，故 $f(i)\in A_i$ 对一切 $i\in I$ 成立，$f$ 就是所需的选择函数。$\square$
+    
+    **第二步**（右端存在且唯一）：这一步说明第一步的写法确实定义一个函数。存在性：$A_i$ 是 $A_i$ 的非空子集，良序保证它有 $\preceq_i$-最小元。唯一性：若 $x,y$ 都是 $A_i$ 的最小元，则 $x\preceq_i y$ 与 $y\preceq_i x$ 同时成立，由反对称性 $x=y$。
+    
+    **第三步**（取值落在 $A_i$ 中）：最小元当然属于 $A_i$，故 $f(i)\in A_i$ 对一切 $i\in I$ 成立，$f$ 就是所需的选择函数。这里把各 $A_i$ 上的良序当作已知数据；若只以定义 4.1 的良序定理为前提，可先对 $\bigcup_{i\in I}A_i$ 取一个良序再限制到每个 $A_i$（良序的限制仍是良序），然后同样取最小元。
+    
+    **结论**：$f(i)=\min_{\preceq_i}A_i$ 是 $I$ 上的选择函数，故在“每个 $A_i$ 都有良序”的前提下选择公理成立。$\square$
 
 !!! abstract "定理 4.2（选择公理推出良序定理）"
     设 $A$ 是任意集合，则存在 $A$ 上的良序 $\preceq$，即 $A$ 的每个非空子集都有 $\preceq$-最小元。特别地，每个集合都可以被良序化。
@@ -174,15 +226,21 @@
 ??? note "证明（选择公理推出良序定理）"
     **要证**：存在 $A$ 上的良序 $\preceq$，使 $A$ 的每个非空子集都有 $\preceq$-最小元。
     
-    这里“序数”指按 $\in$ 良序的传递集合，可以理解为“可以一直数下去的长度”；论证只用到“全体序数不构成集合”这一事实（Hartogs 定理）。
+    **已知**：选择公理（定义 4.1）；关于序数的两条事实——全体序数按 $\in$ 良序，且全体序数不构成集合（Hartogs 定理：对任意集合 $A$ 存在不能单射进 $A$ 的序数）；超限递归定理（在良序集上按前驱递归地定义函数，形式与定理 2.1 相同，此处直接使用）。这里“序数”指按 $\in$ 良序的传递集合，可以理解为“可以一直数下去的长度”。
     
-    设 $A$ 是集合。由 AC 取选择函数 $c:\mathcal{P}(A)\setminus\{\varnothing\}\to A$，满足 $c(B)\in B$。沿序数做超限递归：
-
-    $$a_\xi=c\bigl(A\setminus\{a_\eta:\eta<\xi\}\bigr),$$
-
-    只要右端的集合非空就继续。这一过程不能在所有序数上持续：若能持续，则 $A$ 含有与全体序数等势的子类，而全体序数不构成集合，与 $A$ 是集合矛盾（这正是 Hartogs 定理的内容：存在无法单射进 $A$ 的序数）。
+    **第一步**（取选择函数）：这一步把“从非空集合里挑一个元素”变成函数，因为超限递归每一步都要挑。由 AC 取 $c:\mathcal{P}(A)\setminus\{\varnothing\}\to A$，满足 $c(B)\in B$。
     
-    故存在最小的序数 $\alpha$ 使 $A\setminus\{a_\eta:\eta<\alpha\}=\varnothing$，即 $\{a_\xi:\xi<\alpha\}=A$。令 $a_\xi\preceq a_\eta\iff\xi\le\eta$，则任一非空子集 $B\subseteq A$ 对应非空序数集 $\{\xi:a_\xi\in B\}$，取其中最小者即得 $B$ 的最小元，故 $\preceq$ 是 $A$ 上的良序。$\square$
+    **第二步**（沿序数递归）：这一步逐个挑出 $A$ 中尚未选过的元素。只要右端非空就继续，令
+    
+    $$a_\xi=c\bigl(A\setminus\{a_\eta:\eta<\xi\}\bigr).$$
+    
+    由构造，$a_\xi$ 不在 $\{a_\eta:\eta<\xi\}$ 中，故 $\xi\mapsto a_\xi$ 是单射。
+    
+    **第三步**（过程必然停止）：这一步把“一直挑下去”排除掉，是整个论证的关键。若对所有序数都继续，则 $\{a_\xi\}$ 是 $A$ 的与全体序数等势的子集；而全体序数不构成集合，与 $A$ 是集合矛盾（Hartogs 的说法是：存在不能单射进 $A$ 的序数 $\alpha$，挑到 $\alpha$ 时右端必空）。故存在最小的序数 $\alpha$ 使 $A\setminus\{a_\eta:\eta<\alpha\}=\varnothing$，即 $\{a_\xi:\xi<\alpha\}=A$。
+    
+    **第四步**（把序搬回 $A$）：这一步用双射 $\xi\mapsto a_\xi$ 把序数上的顺序搬到 $A$ 上。令 $a_\xi\preceq a_\eta\iff\xi\le\eta$：由该双射，$\preceq$ 良定义，自反、反对称、传递性由 $\le$ 直接继承。任取非空 $B\subseteq A$，序数集 $S_B=\{\xi<\alpha:a_\xi\in B\}$ 非空，取 $\xi_0=\min S_B$：则 $a_{\xi_0}\in B$，且对任意 $a_\eta\in B$ 有 $\xi_0\le\eta$，即 $a_{\xi_0}\preceq a_\eta$。故 $a_{\xi_0}$ 是 $B$ 的最小元，$\preceq$ 是 $A$ 上的良序。
+    
+    **结论**：每个集合都能被良序化，即选择公理推出良序定理。$\square$
 
 **Zorn 引理**（Zorn's lemma）是良序定理的另一种常用形式：若偏序集 $(P,\le)$ 的每条链都有上界，则 $P$ 有极大元。命题演算与谓词演算的完全性证明都需要“把一个相容公式集扩张为极大相容集”，用的正是这一形式。选择公理、良序定理、Zorn 引理三者在 ZF 中等价，因此可以按论证方便任选其一。
 

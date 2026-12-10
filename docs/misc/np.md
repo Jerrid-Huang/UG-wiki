@@ -64,11 +64,19 @@ $$\mathrm{P}\subseteq\mathrm{NP}\subseteq\mathrm{PSPACE},$$
     设 $L_1,L_2,L_3\subseteq\Sigma^*$。若存在多项式时间函数 $f$ 使 $w\in L_1\iff f(w)\in L_2$，且存在多项式时间函数 $g$ 使 $u\in L_2\iff g(u)\in L_3$，则 $L_1$ 多项式时间归约到 $L_3$。
 
 ??? note "证明"
-    **要证**：复合 $g\circ f$ 是 $L_1$ 到 $L_3$ 的多项式时间归约，即 $w\in L_1\iff g(f(w))\in L_3$ 且 $g\circ f$ 可在多项式时间内计算。
+    **要证**：复合 $g\circ f$ 是 $L_1$ 到 $L_3$ 的多项式时间归约，即 $w\in L_1\iff g(f(w))\in L_3$，且 $g\circ f$ 本身多项式时间可计算。
     
-    设 $f$ 的计算时间为 $O(n^a)$，$g$ 的计算时间为 $O(n^b)$。对输入 $w$（$|w|=n$），计算 $f(w)$ 需 $O(n^a)$ 时间，且 $|f(w)|\le c n^a$（多项式时间机器一次只能写常数个符号，输出长度受运行时间限制）。
+    **已知**：定义 3.1（归约函数须多项式时间可计算且双向保持答案）；命题 3.1 的假设——$f$ 把 $L_1$ 归约到 $L_2$、$g$ 把 $L_2$ 归约到 $L_3$，两者都多项式时间可计算。
     
-    于是计算 $g(f(w))$ 需 $O((c n^a)^b)=O(n^{ab})$ 时间，总时间为 $O(n^a+n^{ab})$，仍是多项式。并且 $w\in L_1\iff f(w)\in L_2\iff g(f(w))\in L_3$，故 $g\circ f$ 是 $L_1$ 到 $L_3$ 的多项式归约。$\square$
+    **第一步（把“多项式时间”写成显式界）**：否则“复合仍是多项式”无从谈起。设 $f$ 在长度为 $n$ 的输入上于 $O(n^{a})$ 步内停机，$g$ 在长度为 $m$ 的输入上于 $O(m^{b})$ 步内停机，$a,b$ 是与输入无关的常数。
+    
+    **第二步（控制中间串的长度）**：这是复合时唯一容易漏掉的地方。图灵机一步只写一个符号，故停机时写出的 $f(w)$ 长度不超过运行步数，即存在常数 $c$ 使 $|f(w)|\le c\,n^{a}$。不先控制 $|f(w)|$，就无法把 $g$ 的界 $O(m^{b})$ 换回 $n$ 的界。
+    
+    **第三步（代入第二步的界）**：以 $m=|f(w)|\le cn^{a}$ 调用 $g$，耗时 $O(m^{b})=O\bigl((cn^{a})^{b}\bigr)=O(n^{ab})$；两段串行，总时间 $O\bigl(n^{a}+n^{ab}\bigr)=O\bigl(n^{\max\{a,ab\}}\bigr)$，是 $n$ 的多项式，故 $g\circ f$ 多项式时间可计算。
+    
+    **第四步（核对答案保持）**：对任意 $w$，由 $f$ 是归约得 $w\in L_1\iff f(w)\in L_2$；再把 $u=f(w)$ 代入 $g$ 的归约条件得 $f(w)\in L_2\iff g(f(w))\in L_3$。两次等价传递，即 $w\in L_1\iff g(f(w))\in L_3$。
+    
+    **结论**：$g\circ f$ 多项式时间可计算且双向保持答案，按定义 3.1 它是 $L_1\le_{\mathrm{P}}L_3$ 的归约，故 $\le_{\mathrm{P}}$ 具有传递性。$\square$
 
 !!! abstract "定义 3.2（NP 难与 NP 完全）"
     若对每个 $L'\in\mathrm{NP}$ 都有 $L'\le_{\mathrm{P}}L$，称 $L$ 是 **NP 难**（NP-hard）的。若进一步 $L\in\mathrm{NP}$，称 $L$ 是 **NP 完全**（NP-complete）的。所有 NP 完全问题构成类 $\mathrm{NPC}$。
@@ -93,15 +101,28 @@ $$\mathrm{P}\subseteq\mathrm{NP}\subseteq\mathrm{PSPACE},$$
     因此，只要有一个 SAT 的多项式时间算法，就有 $\mathrm{P}=\mathrm{NP}$。
 
 ??? note "证明"
-    **要证**：$\mathrm{SAT}\in\mathrm{NP}$，且对每个 $L\in\mathrm{NP}$ 都有 $L\le_{\mathrm{P}}\mathrm{SAT}$，从而 SAT 是 NP 完全的。
+    **要证**：$\mathrm{SAT}\in\mathrm{NP}$，且对每个 $L\in\mathrm{NP}$ 都有 $L\le_{\mathrm{P}}\mathrm{SAT}$；两条合起来正是定义 3.2 所要求的 NP 完全。
     
-    先说明 $\mathrm{SAT}\in\mathrm{NP}$：证书取一组满足赋值，验证机代入公式逐子句求值，时间与公式长度成正比。
+    **已知**：定义 2.1（NP 的验证机刻画）、定义 3.1（归约）、定义 3.2（NP 完全 $=$ NP 难且属于 NP）；$L\in\mathrm{NP}$ 时存在非确定性图灵机 $M$ 与常数 $k$，使 $M$ 对每个长度为 $n$ 的输入都在 $n^{k}$ 步内停机并给出正确判定（§2 末所述的等价刻画，本页直接引用）。
     
-    再证 SAT 是 NP 难的。设 $L\in\mathrm{NP}$，由定义存在非确定性图灵机 $M$ 与常数 $k$，使 $M$ 在 $n^k$ 步内判定长度为 $n$ 的输入 $w$。把 $M$ 在 $w$ 上的计算过程写成 $(n^k+1)\times(n^k+1)$ 的**计算画面**（tableau）：第 $i$ 行是第 $i$ 步的纸带内容、读写头位置与当前状态。
+    **第一步（先证 $\mathrm{SAT}\in\mathrm{NP}$）**：只需给出一份长度多项式的证书。证书取一组满足赋值 $u$，公式的变元数不超过 $|\phi|$，故可令每个变元占一位而 $|u|\le|\phi|$；验证机按 $u$ 逐子句求值再取合取，时间 $O(|\phi|)$。这满足定义 2.1 的 $\exists u,|u|\le|w|^{c}$ 与 $O(|w|^{c})$ 两项要求。
     
-    为每个格子 $(i,j)$ 与每个纸带符号 $s$ 引入布尔变量 $x_{i,j,s}$，表示该格是否含 $s$，再用子句强制：每格恰含一个符号；第一行编码初始格局（$w$ 与起始状态）；相邻两行满足 $M$ 的转移关系；某行出现接受状态。每条形如“若局部格局如此，则下一步如彼”的约束只涉及常数个格子，可写成常数长度的子句。
+    **第二步（把计算铺成画面）**：下面证 SAT 是 NP 难的。因 $M$ 至多 $n^{k}$ 步停机，取 $(n^{k}+1)\times(n^{k}+1)$ 的表格，第 $i$ 行记录第 $i$ 步的格局：纸带符号、读写头所在列、当前状态；把状态写在读写头所在的格子里，符号表就是 $\Gamma\cup Q$。
     
-    画面共有 $O(n^{2k})$ 个格子，变量与子句数均为多项式；并且每个子句都是局部约束，故可在多项式时间内构造出公式 $\phi_{M,w}$。$M$ 接受 $w$ 当且仅当存在合法的接受计算画面，当且仅当 $\phi_{M,w}$ 可满足。于是 $L\le_{\mathrm{P}}\mathrm{SAT}$，SAT 是 NP 难的；结合 $\mathrm{SAT}\in\mathrm{NP}$ 得 SAT 是 NP 完全的。$\square$
+    **第三步（处理“提前接受”这个技术点）**：$M$ 可能远早于 $n^{k}$ 步就接受，此时后面几行没有定义，画面不唯一。约定 $M$ 一进入接受状态就原地自环（每步重写同一格、状态不变），于是“接受”恰好等价于“第 $n^{k}$ 行出现接受状态”，画面总是完整的；此改动只多一个状态与一条转移，不改变 $M$ 判定的语言。
+    
+    **第四步（为画面写 CNF 公式）**：对每格 $(i,j)$ 与每个符号 $s\in\Gamma\cup Q$ 引入变元 $x_{i,j,s}$，表示该格内容为 $s$；格子有 $(n^{k}+1)^{2}$ 个、符号有 $|\Gamma\cup Q|$ 个，后者与 $n$ 无关，故变元总数是 $O(n^{2k})$。逐条加子句：
+    
+    - 每格恰一符号：每格加一个大子句 $\bigvee_{s}x_{i,j,s}$（至少一个），并对每对 $s\ne s'$ 加 $\neg x_{i,j,s}\vee\neg x_{i,j,s'}$（至多一个），每格 $O(1)$ 条；
+    - 第一行是初始格局：首行的每个格子都已被指定，对必须为空白、必须为 $w$ 的第 $j$ 个字母、必须为起始状态且读写头在首格的格子各加一个单文字子句，共 $O(n^{k})$ 条；
+    - 相邻两行相容：一个格在第 $t+1$ 步的内容只由第 $t$ 步它自己与左右邻格决定（读写头每步至多移动一格，且状态就写在读写头那一格里），故“上下三格取值与下一步不符”的每种组合只涉及常数个格；转移表有限，这样的组合只有 $O(1)$ 种，每种加一个常数长的禁止子句，共 $O(n^{2k})$ 条；
+    - 末行出现接受状态：一条长子句 $\bigvee_{j}x_{n^{k},j,q_{\mathrm{acc}}}$，长度 $O(n^{k})$。
+    
+    **第五步（数规模）**：格子 $O(n^{2k})$ 个、每格 $O(1)$ 条常数长子句，再加 $O(n^{k})$ 条初值子句与一条长 $O(n^{k})$ 的末行子句，故 $|\phi_{M,w}|=O(n^{2k})$；构造时按转移表逐格抄写子句，时间也是 $O(n^{2k})$。定义 3.1 要求归约函数本身多项式可算，而不只是“公式不大”，这一步正是在核对这一点。
+    
+    **第六步（核对等可满足）**：若 $M$ 接受 $w$，把它实际计算的画面逐格填真值，四条约束逐一成立，故 $\phi_{M,w}$ 可满足。反之设赋值满足 $\phi_{M,w}$：每格恰一符号使画面被唯一读出；第一行是初始格局；相邻行相容使第 $i$ 行必是 $M$ 从初始格局走 $i$ 步唯一可能的格局（对 $i$ 归纳）；末行有接受状态，故 $M$ 接受 $w$。于是 $w\in L\iff\phi_{M,w}\in\mathrm{SAT}$。
+    
+    **结论**：$\mathrm{SAT}\in\mathrm{NP}$ 且对一切 $L\in\mathrm{NP}$ 有 $L\le_{\mathrm{P}}\mathrm{SAT}$，即 SAT 是 NP 难的；按定义 3.2，SAT 是 NP 完全的。于是 SAT 有多项式算法时，任取 $L\in\mathrm{NP}$ 先归约再判定，得 $L\in\mathrm{P}$，故 $\mathrm{P}=\mathrm{NP}$。$\square$
 
 由 Cook–Levin 定理出发，可以沿归约链传播 NP 完全性：
 
@@ -117,29 +138,37 @@ $$\mathrm{CIRCUIT\text{-}SAT}\le_{\mathrm{P}}\mathrm{SAT}\le_{\mathrm{P}}\mathrm
     团问题 $\mathrm{CLIQUE}=\{\langle G,k\rangle:G\text{ 含大小为 }k\text{ 的团}\}$ 是 NP 完全的。其中团是两两相邻的顶点集合。
 
 ??? note "证明"
-    **要证**：$\mathrm{CLIQUE}\in\mathrm{NP}$，且 $\mathrm{3\text{-}CNF\text{-}SAT}\le_{\mathrm{P}}\mathrm{CLIQUE}$，从而 CLIQUE 是 NP 完全的。
+    **要证**：$\mathrm{CLIQUE}\in\mathrm{NP}$，且 $\mathrm{3\text{-}CNF\text{-}SAT}\le_{\mathrm{P}}\mathrm{CLIQUE}$；由 3-CNF-SAT 的 NP 完全性与定义 3.2，CLIQUE 就是 NP 完全的。
     
-    先说明 $\mathrm{CLIQUE}\in\mathrm{NP}$：证书取 $k$ 个顶点，验证它们两两之间有边即可，时间 $O(k^2)$。
+    **已知**：定义 2.1、定义 3.1、定义 3.2；3-CNF-SAT 是 NP 完全的——定理 4.1 给出 SAT 的 NP 完全性，§4 的归约链用 Tseitin 变换把任意公式在多项式时间内化为等可满足的 3-CNF，故每个 $L\in\mathrm{NP}$ 都有 $L\le_{\mathrm{P}}\mathrm{3\text{-}CNF\text{-}SAT}$。
     
-    再证 3-CNF-SAT $\le_{\mathrm{P}}$ CLIQUE。设 $\phi=C_1\wedge\cdots\wedge C_k$ 有 $k$ 个子句。对每个子句 $C_r$ 中的每个文字 $l$ 建一个顶点 $v_{r,l}$；若 $r\neq s$ 且 $l$ 与 $l'$ 不互补，则在 $v_{r,l}$ 与 $v_{s,l'}$ 之间连边。同一子句内的顶点不连边。
+    **第一步（证 $\mathrm{CLIQUE}\in\mathrm{NP}$）**：证书取 $k$ 个顶点（若 $k>|V|$ 直接拒绝）。验证机逐对检查这 $k$ 个顶点是否相邻，共 $\binom{k}{2}=O(k^{2})$ 对，查邻接矩阵即可；证书长度 $O(k\log|V|)$ 也是多项式的。
     
-    若 $\phi$ 可满足，取一组满足赋值，在每个子句中选一个为真的文字，得到 $k$ 个顶点。不同子句选出的文字不会互补（否则不能同时为真），故两两相邻，构成 $k$ 团。
+    **第二步（给出归约的构造）**：设 $\phi=C_1\wedge\cdots\wedge C_k$ 共有 $k$ 个子句，每个子句含三个文字。对每个文字 $l$ 建一个顶点 $v_{r,l}$，下标 $r$ 是它所在子句的编号，共 $3k$ 个顶点；当 $r\ne s$ 且 $l$ 与 $l'$ 不互补时连边 $v_{r,l}v_{s,l'}$；同一子句的顶点之间不连边。顶点 $3k$ 个、边不超过 $O(k^{2})$ 条，而 $k\le|\phi|$，故写出图用 $O(k^{2})$ 时间，是输入规模的多项式；参数取子句数 $k$。
     
-    反之若存在 $k$ 团，因同一子句内无边，团中恰含每个子句的一个顶点。把这些顶点的文字同时赋为真；不同子句的文字不互补保证赋值无矛盾。于是每个子句都被满足，$\phi$ 可满足。这给出多项式时间的归约，故 CLIQUE 是 NP 难的，从而是 NP 完全的。$\square$
+    **第三步（可满足 $\Rightarrow$ 有 $k$ 团）**：取一组满足赋值。每个子句至少有一个真文字，逐子句各挑一个（子句有限，可逐个指定），得 $k$ 个顶点，且每个子句恰贡献一个。若挑出的两个文字 $l,l'$ 来自不同子句却互补，则在同一赋值下二者皆真，矛盾；故它们不互补，按第二步的规则相连。于是这 $k$ 个顶点两两相邻，构成 $k$ 团。
+    
+    **第四步（有 $k$ 团 $\Rightarrow$ 可满足）**：设 $S$ 是 $k$ 团。同一子句内的顶点互不相邻，故 $S$ 在每个子句中至多取一个顶点；而子句恰有 $k$ 个、$|S|=k$，故 $S$ 恰在每个子句中取一个。把这 $k$ 个顶点的文字全赋为真：若有两个被选文字互补，它们的顶点分属不同子句却不带边，与 $S$ 是团矛盾，故赋值无矛盾（其余变元任取）。于是每个子句至少有一个真文字，$\phi$ 被满足。
+    
+    **结论**：$\phi$ 可满足当且仅当所构造的图有 $k$ 团，归约多项式时间可算，故 $\mathrm{3\text{-}CNF\text{-}SAT}\le_{\mathrm{P}}\mathrm{CLIQUE}$，CLIQUE 是 NP 难的；又 $\mathrm{CLIQUE}\in\mathrm{NP}$，按定义 3.2 它是 NP 完全的。$\square$
 
 !!! abstract "定理 5.2（VERTEX-COVER 是 NP 完全的）"
     顶点覆盖问题 $\mathrm{VERTEX\text{-}COVER}=\{\langle G,k\rangle:G\text{ 有大小不超过 }k\text{ 的顶点覆盖}\}$ 是 NP 完全的。顶点覆盖是使每条边至少有一个端点被选中的顶点集合。
 
 ??? note "证明"
-    **要证**：$\mathrm{VERTEX\text{-}COVER}\in\mathrm{NP}$，且 $\mathrm{CLIQUE}\le_{\mathrm{P}}\mathrm{VERTEX\text{-}COVER}$，从而它是 NP 完全的。
+    **要证**：$\mathrm{VERTEX\text{-}COVER}\in\mathrm{NP}$，且 $\mathrm{CLIQUE}\le_{\mathrm{P}}\mathrm{VERTEX\text{-}COVER}$；由定理 5.1 与定义 3.2，它就是 NP 完全的。
     
-    $\mathrm{VERTEX\text{-}COVER}\in\mathrm{NP}$：证书取覆盖集合 $S$，验证 $|S|\le k$ 且每条边至少有一个端点在 $S$ 中，时间 $O(|V|+|E|)$。
+    **已知**：定义 2.1、定义 3.1、定义 3.2；定理 5.1（CLIQUE 是 NP 完全的）；补图的定义——对 $u\ne v$ 有 $uv\in E(\overline{G})\iff uv\notin E$。
     
-    证 $\mathrm{CLIQUE}\le_{\mathrm{P}}\mathrm{VERTEX\text{-}COVER}$。给定 $\langle G,k\rangle$，令 $\overline{G}$ 为补图，$n=|V|$，输出 $\langle\overline{G},n-k\rangle$。只需证明：$G$ 有大小 $k$ 的团，当且仅当 $\overline{G}$ 有大小 $n-k$ 的顶点覆盖。
+    **第一步（证 $\mathrm{VERTEX\text{-}COVER}\in\mathrm{NP}$）**：证书取集合 $S$。验证机检查 $|S|\le k$，再扫描每条边确认至少一端在 $S$ 中；把 $S$ 存成位数组后这一步是 $O(|V|+|E|)$，证书长度 $O(|V|)$ 也是多项式的。
     
-    设 $S$ 是 $G$ 的 $k$ 团，则 $S$ 中任意两点在 $G$ 中相邻，故在 $\overline{G}$ 中不相邻，即 $S$ 是 $\overline{G}$ 的独立集（两两不相邻的顶点集合）。独立集的补集是顶点覆盖：若 $\overline{G}$ 有一条边的两端都在 $S$ 内，就与 $S$ 是独立集矛盾。故 $V\setminus S$ 是大小 $n-k$ 的顶点覆盖。
+    **第二步（给出归约）**：给定 $\langle G,k\rangle$，取 $\overline{G}$ 为补图、$n=|V|$，输出 $\langle\overline{G},n-k\rangle$。补图有 $\binom{n}{2}$ 条候选边，逐对检查是否属于 $E$ 即可在 $O(n^{2})$ 时间内写出，参数 $n-k$ 只是一次减法，故归约多项式时间可算。下面只需证：$G$ 有大小 $k$ 的团，当且仅当 $\overline{G}$ 有大小 $n-k$ 的顶点覆盖。
     
-    反之设 $C$ 是 $\overline{G}$ 的大小 $n-k$ 顶点覆盖，则 $V\setminus C$ 在 $\overline{G}$ 中无边，即在 $G$ 中两两相邻，构成大小 $k$ 的团。归约只改变图与参数，显然多项式时间可算，故 VERTEX-COVER 是 NP 完全的。$\square$
+    **第三步（团 $\Rightarrow$ 顶点覆盖）**：设 $S$ 是 $G$ 的 $k$ 团，即 $S$ 中任意两点在 $G$ 中相邻。于是对任意 $u,v\in S$ 有 $uv\in E$，从而 $uv\notin E(\overline{G})$，即 $S$ 是 $\overline{G}$ 的独立集（两两不相邻的顶点集合）。再看 $V\setminus S$：若 $\overline{G}$ 有一条边的两端都在 $S$ 内，就与“$S$ 中任意两点在 $\overline{G}$ 中不相邻”矛盾；故 $\overline{G}$ 的每条边至少有一端落在 $V\setminus S$ 中，$V\setminus S$ 是顶点覆盖，大小为 $n-k$。
+    
+    **第四步（顶点覆盖 $\Rightarrow$ 团）**：反之设 $C$ 是 $\overline{G}$ 的大小 $n-k$ 的顶点覆盖。则 $\overline{G}$ 的每条边至少有一端在 $C$ 中，即对任意 $u,v\in V\setminus C$ 都有 $uv\notin E(\overline{G})$；由补图关系得 $uv\in E$，故这 $n-(n-k)=k$ 个点在 $G$ 中两两相邻，构成 $k$ 团。
+    
+    **结论**：两个方向合起来，$G$ 有 $k$ 团当且仅当 $\overline{G}$ 有 $n-k$ 顶点覆盖，归约多项式时间可算，故 $\mathrm{CLIQUE}\le_{\mathrm{P}}\mathrm{VERTEX\text{-}COVER}$，它因而是 NP 难的；又它属于 NP，按定义 3.2 是 NP 完全的。$\square$
 
 !!! abstract "定理 5.3（TSP 是 NP 完全的）"
     旅行商判定问题 $\mathrm{TSP}=\{\langle G,c,k\rangle:G\text{ 为完全图，存在总权重不超过 }k\text{ 的哈密顿回路}\}$ 是 NP 完全的。
@@ -147,13 +176,19 @@ $$\mathrm{CIRCUIT\text{-}SAT}\le_{\mathrm{P}}\mathrm{SAT}\le_{\mathrm{P}}\mathrm
     其中哈密顿回路指经过每个顶点恰好一次的闭路，$c$ 为边权函数，总权重指回路上各边权重之和。
 
 ??? note "证明"
-    **要证**：$\mathrm{TSP}\in\mathrm{NP}$，且 $\mathrm{HAM\text{-}CYCLE}\le_{\mathrm{P}}\mathrm{TSP}$，从而 TSP 是 NP 完全的。
+    **要证**：$\mathrm{TSP}\in\mathrm{NP}$，且 $\mathrm{HAM\text{-}CYCLE}\le_{\mathrm{P}}\mathrm{TSP}$；由 HAM-CYCLE 的 NP 完全性与定义 3.2，TSP 就是 NP 完全的。
     
-    $\mathrm{TSP}\in\mathrm{NP}$：证书取一个顶点排列，验证它构成哈密顿回路并计算总权重，时间为 $O(n)$。
+    **已知**：定义 2.1、定义 3.1、定义 3.2；$\mathrm{HAM\text{-}CYCLE}$ 是 NP 完全的，它是 §4 归约链的一环（$\mathrm{VERTEX\text{-}COVER}\le_{\mathrm{P}}\mathrm{HAM\text{-}CYCLE}$），本页不重证该归约而只引用其结论；哈密顿回路的定义见 [Euler 图与 Hamilton 图](../graph/euler-hamilton.md) 的定义 3.1。
     
-    证 $\mathrm{HAM\text{-}CYCLE}\le_{\mathrm{P}}\mathrm{TSP}$。给定图 $G=(V,E)$，$|V|=n$。构造完全图 $G'$：若 $uv\in E$ 令权重 $c(u,v)=1$，否则令 $c(u,v)=2$；取 $k=n$。构造显然在多项式时间内完成。
+    **第一步（证 $\mathrm{TSP}\in\mathrm{NP}$）**：证书取一个顶点排列 $\pi$，长度 $O(n\log n)$。验证机检查每个顶点在 $\pi$ 中恰出现一次——这保证 $\pi$ 是一条经过所有顶点的闭路，完全图保证相邻两顶点之间都有边——再累加这 $n$ 条边的权重与 $k$ 比较，时间 $O(n)$。
     
-    若 $G$ 有哈密顿回路，则该回路的 $n$ 条边在 $G'$ 中权重均为 $1$，总权重 $n\le k$。反之若 $G'$ 有总权重不超过 $n$ 的哈密顿回路，因每条边权重至少为 $1$、回路恰有 $n$ 条边，总权重只能是 $n$，故每条边权重均为 $1$，对应 $G$ 中的一条哈密顿回路。于是 TSP 是 NP 难的，从而是 NP 完全的。$\square$
+    **第二步（给出归约）**：给定 $G=(V,E)$，$|V|=n$。构造完全图 $G'$：$uv\in E$ 时令 $c(u,v)=1$，否则令 $c(u,v)=2$；取 $k=n$。$G'$ 有 $\binom{n}{2}$ 条边，逐对判断是否在 $E$ 中即可写出，时间 $O(n^{2})$，故归约多项式时间可算。
+    
+    **第三步（哈密顿回路 $\Rightarrow$ 答案“是”）**：$G$ 的哈密顿回路只走 $G$ 的边，在 $G'$ 中这 $n$ 条边的权重都是 $1$，故总权重恰为 $n\le k$，它就是 $G'$ 中权重不超过 $n$ 的哈密顿回路。
+    
+    **第四步（答案“是”$\Rightarrow$ 哈密顿回路）**：设 $G'$ 的哈密顿回路总权重不超过 $n$。它恰含 $n$ 条边，而每条边权重至少为 $1$，若其中一条权重为 $2$ 则总和至少 $n+1>n$；故全部 $n$ 条边权重都是 $1$，即都是 $G$ 的边，这条回路就是 $G$ 的哈密顿回路。
+    
+    **结论**：$G$ 有哈密顿回路当且仅当所构造的 TSP 实例答案为“是”，归约多项式时间可算，故 $\mathrm{HAM\text{-}CYCLE}\le_{\mathrm{P}}\mathrm{TSP}$，TSP 是 NP 难的；又它属于 NP，按定义 3.2 是 NP 完全的。$\square$
 
 上述 NP 完全性对一般权重成立；即使把权重限制为满足三角不等式，度量 TSP 仍是 NP 难的，但它有 $2$-近似与 Christofides 的 $3/2$-近似算法（见 [近似算法与随机算法](approximation.md)）。对一般 TSP，除非 $\mathrm{P}=\mathrm{NP}$，否则不存在任何常数因子的多项式近似。
 

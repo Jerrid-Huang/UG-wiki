@@ -32,16 +32,28 @@
     
     $$g(\mu)=\inf_{\boldsymbol{x}\in\mathbb{R}^n}\big[f(\boldsymbol{x})+\mu P(\boldsymbol{x})\big],$$
     
-    则 $g(\mu)\le f^*$ 对一切 $\mu>0$ 成立，且 $g$ 关于 $\mu$ 单调不减。
+    则 $g(\mu)\le f^*$ 对一切 $\mu>0$ 成立，且 $g$ 关于 $\mu$ 单调不减（$f^*=\pm\infty$ 时按扩展实数的不等式理解，两侧同号无穷时结论显然）。
     
 ??? note "证明"
-    **要证**：罚问题的最优值不超过原问题最优值 $f^*$，并且 $\mu$ 变大时 $g(\mu)$ 不会变小。
+    **要证**：$g(\mu)\le f^*$ 对一切 $\mu>0$ 成立，且 $g$ 关于 $\mu$ 单调不减。
     
-    先证下界性质。取任一可行点 $\boldsymbol{x}\in\mathcal{X}$，由 $P(\boldsymbol{x})=0$ 得 $f(\boldsymbol{x})+\mu P(\boldsymbol{x})=f(\boldsymbol{x})$，故 $g(\mu)$ 作为全体 $\boldsymbol{x}\in\mathbb{R}^n$ 上的下确界不超过 $f(\boldsymbol{x})$；对 $\boldsymbol{x}\in\mathcal{X}$ 取下确界即得 $g(\mu)\le\inf_{\boldsymbol{x}\in\mathcal{X}}f(\boldsymbol{x})=f^*$。
+    **已知**：$P(\boldsymbol{x})\ge0$ 且 $P(\boldsymbol{x})=0$ 当且仅当 $\boldsymbol{x}\in\mathcal{X}$（命题 1.1 的假设）；$f^*=\inf_{\boldsymbol{x}\in\mathcal{X}}f(\boldsymbol{x})$（定义 1.2）；下确界的定义——$\inf$ 是最大的下界，故任何下界都不超过它，且下确界保序：$u(\boldsymbol{x})\le v(\boldsymbol{x})$ 处处成立时 $\inf u\le\inf v$。
     
-    再证单调性。设 $0<\mu_1\le\mu_2$，由 $P\ge 0$ 得逐点不等式 $f(\boldsymbol{x})+\mu_1P(\boldsymbol{x})\le f(\boldsymbol{x})+\mu_2P(\boldsymbol{x})$，两边取下确界保序，故 $g(\mu_1)\le g(\mu_2)$。
+    **第一步（让罚项在可行点上消失）**：先把罚问题的目标值在可行点上退回 $f$，否则无由把 $g(\mu)$ 与 $f^*$ 联系起来。取任一 $\boldsymbol{x}\in\mathcal{X}$，由 $P(\boldsymbol{x})=0$ 得
     
-    于是 $g$ 是 $f^*$ 的一串下界，$\mu\to\infty$ 时它单调上升逼近 $f^*$（一定条件下相等），这就是二次罚函数法与增广拉格朗日法的出发点。$\square$
+    $$f(\boldsymbol{x})+\mu P(\boldsymbol{x})=f(\boldsymbol{x}).$$
+    
+    **第二步（把全空间的下确界压到可行域上）**：$g(\mu)$ 是全体 $\boldsymbol{x}\in\mathbb{R}^n$ 上的下确界，而 $\mathcal{X}\subseteq\mathbb{R}^n$ 只是其中一部分，故第一步的等式给出 $g(\mu)\le f(\boldsymbol{x})$ 对每个 $\boldsymbol{x}\in\mathcal{X}$ 成立；对这个不等式在 $\mathcal{X}$ 上取下确界（$g(\mu)$ 是集合 $\{f(\boldsymbol{x})\mid\boldsymbol{x}\in\mathcal{X}\}$ 的一个下界，而 $\inf$ 是最大的下界），得
+    
+    $$g(\mu)\le\inf_{\boldsymbol{x}\in\mathcal{X}}f(\boldsymbol{x})=f^*.$$
+    
+    **第三步（单调性）**：这一步不需要 $P$ 在可行域上为零，只用 $P\ge0$。设 $0<\mu_1\le\mu_2$，对每个 $\boldsymbol{x}\in\mathbb{R}^n$ 有 $\mu_1P(\boldsymbol{x})\le\mu_2P(\boldsymbol{x})$，于是
+    
+    $$f(\boldsymbol{x})+\mu_1P(\boldsymbol{x})\le f(\boldsymbol{x})+\mu_2P(\boldsymbol{x}),$$
+    
+    两边同取下确界，由「已知」第三条的保序性得 $g(\mu_1)\le g(\mu_2)$。
+    
+    **结论**：$g(\mu)\le f^*$ 恒成立且 $g$ 单调不减，即 $\{g(\mu)\}_{\mu>0}$ 是 $f^*$ 的一串下界，$\mu\to\infty$ 时单调上升逼近 $f^*$（一定条件下相等）——这正是二次罚函数法与增广拉格朗日法的出发点。$\square$
     
 ## 2. 问题的分类
 
@@ -59,41 +71,66 @@
 其中最要紧的一刀是凸性。凸优化问题指目标函数与可行域同时为凸的情形，此时局部与全局之间的鸿沟消失。
 
 !!! abstract "定义 2.1（凸优化问题）"
-    若标准形式中的目标函数 $f$ 是凸函数、可行域 $\mathcal{X}$ 是凸集（即所有 $c_i$（$i\le m$）为凸函数、$c_i$（$i>m$）为仿射函数），则称该问题为**凸优化问题**，否则为**非凸优化问题**。
+    若标准形式中的目标函数 $f$ 是凸函数、可行域 $\mathcal{X}$ 是凸集，则称该问题为**凸优化问题**，否则为**非凸优化问题**。
+
+    定义只要求 $\mathcal{X}$ 凸。教材与讲义常用的写法「$c_i$（$i\le m$）凸、$c_i$（$i>m$）仿射」是判定 $\mathcal{X}$ 凸的一种**充分条件**——凸函数的下水平集之交仍凸、仿射等式约束给出超平面之交——而不是定义的一部分，也不是必要条件：同一个凸集可以有无数种写法，其中不少既不凸也不仿射，却仍刻画出凸集（见下方注）。
+
+!!! note "注（约束形式与凸性）"
+    约束函数凸/仿射只是**给出**凸可行域的一种方式，不是凸性的必要条件。$\mathcal{X}=\{(x_1,x_2):x_1^2+x_2^2\le 1\}$ 是凸集，除了写成「凸函数 $\le 0$」之外，也等于无穷多条仿射不等式的交：
+    
+    $$\mathcal{X}=\{(x_1,x_2):\boldsymbol{a}^{\top}\boldsymbol{x}\le 1\ \text{对一切}\ \|\boldsymbol{a}\|_2\le 1\},$$
+    
+    反方向要小心：若某组 $c_i$ 让 $\mathcal{X}$ 非凸，问题一定非凸（定义要求 $\mathcal{X}$ 凸）；但这不说明凸约束的写法唯一，也不说明非凸写法不能描述凸集。
+    
+    判断建模是否为凸，正确顺序是：先看 $\mathcal{X}$ 是否凸（直接验证，或由[保凸运算](convex-sets.md)推出），再看 $f$ 是否凸；只有当 $\mathcal{X}$ 由 $c_i$ 显式给出时，才用「$c_i$ 凸 / 仿射」这条充分条件去验证。
 
 !!! abstract "定理 2.1（凸问题的局部极小点即全局极小点）"
     设问题为凸优化问题、可行域 $\mathcal{X}\neq\varnothing$，若 $\boldsymbol{x}^*\in\mathcal{X}$ 是局部极小点，则 $\boldsymbol{x}^*$ 是全局极小点。
     
 ??? note "证明"
-    **要证**：凸问题的任一局部极小点 $\boldsymbol{x}^*$ 满足 $f(\boldsymbol{x}^*)\le f(\boldsymbol{y})$ 对一切 $\boldsymbol{y}\in\mathcal{X}$ 成立。
+    **要证**：设 $\mathcal{X}$ 凸、$f$ 凸，若 $\boldsymbol{x}^*\in\mathcal{X}$ 是局部极小点，则 $f(\boldsymbol{x}^*)\le f(\boldsymbol{y})$ 对一切 $\boldsymbol{y}\in\mathcal{X}$ 成立。
     
-    用反证法。设存在 $\boldsymbol{y}\in\mathcal{X}$ 使 $f(\boldsymbol{y})<f(\boldsymbol{x}^*)$。由 $\mathcal{X}$ 凸，对 $\lambda\in(0,1)$ 有点 $\boldsymbol{x}_\lambda=(1-\lambda)\boldsymbol{x}^*+\lambda\boldsymbol{y}\in\mathcal{X}$；由 $f$ 凸，
+    **已知**：定义 2.1（凸优化问题：$f$ 凸、$\mathcal{X}$ 凸）；定义 1.2（$\boldsymbol{x}^*$ 局部极小，即存在 $\delta>0$ 使 $f(\boldsymbol{x}^*)\le f(\boldsymbol{x})$ 对一切 $\boldsymbol{x}\in\mathcal{X}\cap B(\boldsymbol{x}^*,\delta)$ 成立）；$f$ 凸即 $f\big((1-\lambda)\boldsymbol{u}+\lambda\boldsymbol{v}\big)\le(1-\lambda)f(\boldsymbol{u})+\lambda f(\boldsymbol{v})$（$\lambda\in[0,1]$）；$\mathcal{X}$ 凸即对连接两点的线段封闭。
     
-    $$f(\boldsymbol{x}_\lambda)\le(1-\lambda)f(\boldsymbol{x}^*)+\lambda f(\boldsymbol{y})<f(\boldsymbol{x}^*).$$
+    **第一步（反设并造出连接点）**：直接比较所有可行点的函数值与 $f(\boldsymbol{x}^*)$ 无从下手，于是反设存在更低的点，再用凸性把整条线段压到更低。设存在 $\boldsymbol{y}\in\mathcal{X}$ 使 $f(\boldsymbol{y})<f(\boldsymbol{x}^*)$。由 $\mathcal{X}$ 凸，对 $\lambda\in(0,1)$ 有点 $\boldsymbol{x}_\lambda=(1-\lambda)\boldsymbol{x}^*+\lambda\boldsymbol{y}\in\mathcal{X}$。
     
-    当 $\lambda$ 充分小时 $\boldsymbol{x}_\lambda\in B(\boldsymbol{x}^*,\delta)\cap\mathcal{X}$，这与 $\boldsymbol{x}^*$ 是局部极小点矛盾。故反设不成立，$\boldsymbol{x}^*$ 是全局极小点。$\square$
+    **第二步（用凸性把函数值压到 $f(\boldsymbol{x}^*)$ 以下）**：这一步只需把 Jensen 型不等式右侧的 $f(\boldsymbol{x}^*)$ 提出来，严格不等号来自 $f(\boldsymbol{y})<f(\boldsymbol{x}^*)$ 与 $\lambda>0$：
+    
+    $$f(\boldsymbol{x}_\lambda)\le(1-\lambda)f(\boldsymbol{x}^*)+\lambda f(\boldsymbol{y})=f(\boldsymbol{x}^*)+\lambda\big(f(\boldsymbol{y})-f(\boldsymbol{x}^*)\big)<f(\boldsymbol{x}^*).$$
+    
+    **第三步（取足够小的 $\lambda$ 进入邻域）**：要撞上局部极小点的定义，还得让 $\boldsymbol{x}_\lambda$ 落在 $B(\boldsymbol{x}^*,\delta)$ 内。注意 $\|\boldsymbol{x}_\lambda-\boldsymbol{x}^*\|=\lambda\|\boldsymbol{y}-\boldsymbol{x}^*\|$，而 $f(\boldsymbol{y})<f(\boldsymbol{x}^*)$ 说明 $\boldsymbol{y}\neq\boldsymbol{x}^*$、$\|\boldsymbol{y}-\boldsymbol{x}^*\|>0$，故取 $0<\lambda<\min\{1,\ \delta/\|\boldsymbol{y}-\boldsymbol{x}^*\|\}$ 时 $\|\boldsymbol{x}_\lambda-\boldsymbol{x}^*\|<\delta$ 与 $\boldsymbol{x}_\lambda\in\mathcal{X}$ 同时成立，于是 $\boldsymbol{x}_\lambda\in B(\boldsymbol{x}^*,\delta)\cap\mathcal{X}$，从而 $f(\boldsymbol{x}^*)\le f(\boldsymbol{x}_\lambda)$，与第二步的严格不等式矛盾。
+    
+    **结论**：反设不成立，凸问题的局部极小点 $\boldsymbol{x}^*$ 满足 $f(\boldsymbol{x}^*)\le f(\boldsymbol{y})$ 对一切 $\boldsymbol{y}\in\mathcal{X}$，即它是全局极小点。$\square$
     
 凸性的第二个好处是 KKT 条件从必要条件升级为充分条件：只要找到一个满足 KKT 的点，就已经解决了问题，不必再比较函数值。
 
 !!! abstract "命题 2.1（凸问题的 KKT 点即全局最优）"
-    设 $f$ 与 $c_i$（$i\le m$）为凸函数、$c_i$（$i>m$）为仿射函数，$\boldsymbol{x}^*\in\mathcal{X}$。若存在乘子 $\lambda_i\ge 0$（$i\le m$）使
+    设 $f$ 与 $c_i$（$i\le m$）为凸函数、$c_i$（$i>m$）为仿射函数（这一组条件保证 $\mathcal{X}$ 凸），$\boldsymbol{x}^*\in\mathcal{X}$。若存在乘子 $\lambda_i\ge 0$（$i\le m$）使
     
     $$\nabla f(\boldsymbol{x}^*)+\sum_{i=1}^{m+l}\lambda_i\nabla c_i(\boldsymbol{x}^*)=\boldsymbol{0},\qquad \lambda_i c_i(\boldsymbol{x}^*)=0,\ i\le m,$$
     
     则 $\boldsymbol{x}^*$ 是全局极小点。
     
 ??? note "证明"
-    **要证**：满足上述 KKT 条件的可行点 $\boldsymbol{x}^*$ 对所有 $\boldsymbol{y}\in\mathcal{X}$ 都有 $f(\boldsymbol{x}^*)\le f(\boldsymbol{y})$。
+    **要证**：若 $\boldsymbol{x}^*\in\mathcal{X}$ 且存在乘子 $\lambda_i$ 使 KKT 条件成立，则 $f(\boldsymbol{x}^*)\le f(\boldsymbol{y})$ 对一切 $\boldsymbol{y}\in\mathcal{X}$ 成立。
     
-    任取 $\boldsymbol{y}\in\mathcal{X}$。由 $f$ 凸的一阶下界 $f(\boldsymbol{y})\ge f(\boldsymbol{x}^*)+\nabla f(\boldsymbol{x}^*)^{\top}(\boldsymbol{y}-\boldsymbol{x}^*)$，故只需证 $\nabla f(\boldsymbol{x}^*)^{\top}(\boldsymbol{y}-\boldsymbol{x}^*)\ge 0$。
+    **已知**：$f$ 凸、$c_i$（$i\le m$）凸、$c_i$（$i>m$）仿射，故约束的公共解集 $\mathcal{X}$ 凸（命题 2.1 的假设与定义 2.1 下的注）；凸函数的一阶下界 $f(\boldsymbol{y})\ge f(\boldsymbol{x}^*)+\nabla f(\boldsymbol{x}^*)^{\top}(\boldsymbol{y}-\boldsymbol{x}^*)$，对每个 $c_i$ 同样适用（[凸函数](convex-functions.md) 中的一阶条件）；乘子条件 $\nabla f(\boldsymbol{x}^*)+\sum_{i=1}^{m+l}\lambda_i\nabla c_i(\boldsymbol{x}^*)=\boldsymbol{0}$、$\lambda_i c_i(\boldsymbol{x}^*)=0$ 与 $\lambda_i\ge0$（$i\le m$）；$\boldsymbol{y}\in\mathcal{X}$ 即 $c_i(\boldsymbol{y})\le0$（$i\le m$）、$c_i(\boldsymbol{y})=0$（$i>m$）。
     
-    对不等式约束，由 $c_i$ 凸得 $c_i(\boldsymbol{y})\ge c_i(\boldsymbol{x}^*)+\nabla c_i(\boldsymbol{x}^*)^{\top}(\boldsymbol{y}-\boldsymbol{x}^*)$；又 $c_i(\boldsymbol{y})\le 0$，故 $\nabla c_i(\boldsymbol{x}^*)^{\top}(\boldsymbol{y}-\boldsymbol{x}^*)\le -c_i(\boldsymbol{x}^*)$。若该约束在 $\boldsymbol{x}^*$ 处不起作用，则 $\lambda_i=0$（互补松弛），该项消失；若起作用，则 $c_i(\boldsymbol{x}^*)=0$，该内积 $\le 0$，乘 $\lambda_i\ge 0$ 后仍 $\le 0$。对等式约束，由 $c_i$ 仿射得 $\nabla c_i(\boldsymbol{x}^*)^{\top}(\boldsymbol{y}-\boldsymbol{x}^*)=c_i(\boldsymbol{y})-c_i(\boldsymbol{x}^*)=0$。
+    **第一步（把函数值比较化归为一个内积的符号）**：一阶下界把 $f(\boldsymbol{y})-f(\boldsymbol{x}^*)$ 压到一个线性项上，所以只要证明这个线性项非负就够了。对任意 $\boldsymbol{y}\in\mathcal{X}$，由 $f$ 凸的一阶下界，只需证
     
-    把这些式子代入乘子条件：
+    $$\nabla f(\boldsymbol{x}^*)^{\top}(\boldsymbol{y}-\boldsymbol{x}^*)\ge0.$$
     
-    $$\nabla f(\boldsymbol{x}^*)^{\top}(\boldsymbol{y}-\boldsymbol{x}^*)=-\sum_{i=1}^{m+l}\lambda_i\nabla c_i(\boldsymbol{x}^*)^{\top}(\boldsymbol{y}-\boldsymbol{x}^*)\ge 0,$$
+    **第二步（逐类估计约束的内积）**：乘子等式把梯度写成 $\nabla c_i$ 的组合，故逐个估计 $\nabla c_i(\boldsymbol{x}^*)^{\top}(\boldsymbol{y}-\boldsymbol{x}^*)$ 的符号。对 $i\le m$：由 $c_i$ 凸的一阶下界、$c_i(\boldsymbol{y})\le0$ 得 $\nabla c_i(\boldsymbol{x}^*)^{\top}(\boldsymbol{y}-\boldsymbol{x}^*)\le c_i(\boldsymbol{y})-c_i(\boldsymbol{x}^*)\le -c_i(\boldsymbol{x}^*)$。若 $\lambda_i=0$，该项在求和里直接消失，无需估计；若 $\lambda_i>0$，互补松弛 $\lambda_i c_i(\boldsymbol{x}^*)=0$ 给出 $c_i(\boldsymbol{x}^*)=0$，于是该内积 $\le0$，而求和式前有负号、乘上 $\lambda_i\ge0$ 后该项 $\ge0$——互补松弛在这里恰好补上了「$c_i(\boldsymbol{x}^*)<0$ 时内积可能为正」这个缺口。对 $i>m$：$c_i$ 仿射给出中值等式，
     
-    与一阶下界合并即得 $f(\boldsymbol{y})\ge f(\boldsymbol{x}^*)$，故 $\boldsymbol{x}^*$ 全局最优。$\square$
+    $$\nabla c_i(\boldsymbol{x}^*)^{\top}(\boldsymbol{y}-\boldsymbol{x}^*)=c_i(\boldsymbol{y})-c_i(\boldsymbol{x}^*)=0-0=0.$$
+    
+    **第三步（合并）**：把乘子等式移项，代入第二步的符号结论：
+    
+    $$\nabla f(\boldsymbol{x}^*)^{\top}(\boldsymbol{y}-\boldsymbol{x}^*)=-\sum_{i=1}^{m+l}\lambda_i\nabla c_i(\boldsymbol{x}^*)^{\top}(\boldsymbol{y}-\boldsymbol{x}^*)\ge0.$$
+    
+    把上式代入第一步的一阶下界：$f(\boldsymbol{y})\ge f(\boldsymbol{x}^*)+\nabla f(\boldsymbol{x}^*)^{\top}(\boldsymbol{y}-\boldsymbol{x}^*)\ge f(\boldsymbol{x}^*)$。
+    
+    **结论**：满足 KKT 条件的可行点 $\boldsymbol{x}^*$ 是全局极小点，即凸问题的 KKT 条件是充分的——找到这样的点就不必再比较函数值。$\square$
     
 非凸情形没有这两个礼物：稳定点可能是局部极小点、全局极小点，也可能是鞍点，只能指望算法停在 $\|\nabla f\|\le\varepsilon$ 的稳定点。深度学习正落在最难的交点上——非凸、非光滑、随机三样都占。
 
@@ -113,22 +150,30 @@
 线性回归取平方损失。若噪声是独立同分布的高斯白噪声，最小二乘不是随手挑的损失，而是最大似然估计的必然结果。
 
 !!! abstract "命题 3.1（高斯噪声下最小二乘即最大似然）"
-    设 $\boldsymbol{b}=A\boldsymbol{x}+\boldsymbol{\varepsilon}$，$\varepsilon_i\sim N(0,\sigma^2)$ 相互独立。则对数似然函数极大化与最小二乘问题
+    设 $A\in\mathbb{R}^{m\times n}$、$\boldsymbol{x}\in\mathbb{R}^n$，观测 $\boldsymbol{b}=A\boldsymbol{x}+\boldsymbol{\varepsilon}\in\mathbb{R}^m$，其中 $\varepsilon_i\sim N(0,\sigma^2)$ 相互独立。则对数似然函数极大化与最小二乘问题
     
     $$\min_{\boldsymbol{x}\in\mathbb{R}^n}\ \frac{1}{2}\|A\boldsymbol{x}-\boldsymbol{b}\|_2^2$$
     
     的解相同，且求解时不需要知道 $\sigma^2$。
     
 ??? note "推导"
-    **目标**：证明极大化对数似然等价于极小化 $\frac{1}{2}\|A\boldsymbol{x}-\boldsymbol{b}\|_2^2$。
+    **要证**：极大化对数似然 $\ell(\boldsymbol{x})$ 与极小化 $\frac{1}{2}\|A\boldsymbol{x}-\boldsymbol{b}\|_2^2$ 有相同的解集，且求解不必知道 $\sigma^2$。
     
-    由 $\varepsilon_i\sim N(0,\sigma^2)$ 得单个样本的密度
+    **已知**：$\varepsilon_i=b_i-\boldsymbol{a}_i^{\top}\boldsymbol{x}\sim N(0,\sigma^2)$ 相互独立（$i=1,\dots,m$，$A$ 的第 $i$ 行为 $\boldsymbol{a}_i^{\top}$）；相互独立时联合密度等于各自密度之积；$\ln$ 在 $(0,\infty)$ 上严格增，故不改变极大点的位置；$\sigma^2>0$。
     
-    $$p(b_i\mid\boldsymbol{a}_i;\boldsymbol{x})=\frac{1}{\sqrt{2\pi\sigma^2}}\exp\Big(-\frac{(b_i-\boldsymbol{a}_i^{\top}\boldsymbol{x})^2}{2\sigma^2}\Big),$$
+    **第一步（写单个样本的密度）**：把 $b_i$ 的分布中心从 $0$ 平移到 $\boldsymbol{a}_i^{\top}\boldsymbol{x}$，即把 $\varepsilon_i=b_i-\boldsymbol{a}_i^{\top}\boldsymbol{x}$ 代入 $N(0,\sigma^2)$ 的密度：
     
-    故对数似然为 $\ell(\boldsymbol{x})=-\frac{m}{2}\ln(2\pi)-m\ln\sigma-\frac{1}{2\sigma^2}\|A\boldsymbol{x}-\boldsymbol{b}\|_2^2$。其中前两项与 $\boldsymbol{x}$ 无关，$\sigma>0$ 时系数 $\frac{1}{2\sigma^2}>0$ 也是正常数，所以极大化 $\ell$ 等价于极小化残差平方和 $\|A\boldsymbol{x}-\boldsymbol{b}\|_2^2$。
+    $$p(b_i\mid\boldsymbol{a}_i;\boldsymbol{x})=\frac{1}{\sqrt{2\pi\sigma^2}}\exp\Big(-\frac{(b_i-\boldsymbol{a}_i^{\top}\boldsymbol{x})^2}{2\sigma^2}\Big).$$
     
-    **结论**：最小二乘解就是高斯噪声假设下的最大似然解，$\sigma^2$ 只影响似然的常数项。$\square$
+    **第二步（连乘、取对数，化为平方和）**：独立性给出似然是 $m$ 个因子之积，取对数把积变成和：
+    
+    $$\ell(\boldsymbol{x})=\ln\prod_{i=1}^{m}p(b_i\mid\boldsymbol{a}_i;\boldsymbol{x})=-\frac{m}{2}\ln(2\pi)-m\ln\sigma-\frac{1}{2\sigma^2}\sum_{i=1}^{m}(b_i-\boldsymbol{a}_i^{\top}\boldsymbol{x})^2,$$
+    
+    其中 $\sum_{i=1}^{m}(b_i-\boldsymbol{a}_i^{\top}\boldsymbol{x})^2=\|A\boldsymbol{x}-\boldsymbol{b}\|_2^2$。
+    
+    **第三步（丢掉与 $\boldsymbol{x}$ 无关的项）**：前两项只含 $m$ 与 $\sigma$，第三项的系数 $\frac{1}{2\sigma^2}>0$，故对任意 $\boldsymbol{x}_1,\boldsymbol{x}_2$ 有 $\ell(\boldsymbol{x}_1)\ge\ell(\boldsymbol{x}_2)$ 当且仅当 $\|A\boldsymbol{x}_1-\boldsymbol{b}\|_2^2\le\|A\boldsymbol{x}_2-\boldsymbol{b}\|_2^2$（不等式两边同乘一个正数、同加一个常数，方向不变），两种准则的 argmax 与 argmin 因此重合；$\sigma^2$ 只出现在系数里，不参与 $\boldsymbol{x}$ 的比较。
+    
+    **结论**：高斯噪声假设下最小二乘解就是最大似然解，$\sigma^2$ 只影响似然的常数项。$\square$
     
 噪声不是高斯时两者不再等价：重尾噪声下应换成最小一乘 $\min\|A\boldsymbol{x}-\boldsymbol{b}\|_1$，一般形式写成 $\min\rho(A\boldsymbol{x}-\boldsymbol{b})$，$\rho$ 取 Laplace、Tukey 或 Student-$t$ 对应不同的稳健性。
 
@@ -154,9 +199,23 @@
     记 0–1 损失 $\ell_{01}(z)=\mathbf{1}\{z<0\}$。则对一切 $z$ 有 $\ell_{01}(z)\le\ell_{\mathrm{hinge}}(z)$，且 $\ell_{\mathrm{hinge}}$ 是凸函数。
     
 ??? note "证明"
-    **要证**：$\mathbf{1}\{z<0\}\le\max\{0,1-z\}$ 对一切 $z$ 成立，且 $\max\{0,1-z\}$ 为凸。
+    **要证**：$\ell_{01}(z)\le\ell_{\mathrm{hinge}}(z)$ 对一切 $z\in\mathbb{R}$ 成立，且 $\ell_{\mathrm{hinge}}$ 是凸函数。
     
-    分三段。$z\ge1$ 时 $\ell_{01}(z)=0$、$\ell_{\mathrm{hinge}}(z)=0$，等号成立；$0\le z<1$ 时 $\ell_{01}(z)=0$ 而 $\ell_{\mathrm{hinge}}(z)=1-z>0$；$z<0$ 时 $\ell_{01}(z)=1$ 而 $\ell_{\mathrm{hinge}}(z)=1-z>1$。三种情形都有 $\ell_{01}\le\ell_{\mathrm{hinge}}$。凸性方面，$\ell_{\mathrm{hinge}}$ 是仿射函数 $0$ 与 $1-z$ 的逐点最大值，两个仿射函数的逐点最大仍凸。$\square$
+    **已知**：$\ell_{01}(z)=\mathbf{1}\{z<0\}$ 只取 $0,1$ 两个值；$\ell_{\mathrm{hinge}}(z)=\max\{0,1-z\}$；仿射函数是凸函数，且有限个凸函数的逐点最大值仍是凸函数（[凸函数](convex-functions.md) 保凸运算中的两条）。
+    
+    **第一步（按 $z$ 的三段逐一比较）**：两个函数都是分段仿射的，分段点分别是 $\ell_{01}$ 的跳变点 $z=0$ 与 $\ell_{\mathrm{hinge}}$ 的折点 $z=1$，故把实轴切成三段，段内直接代入。$z\ge1$：$\ell_{01}(z)=0$，$\ell_{\mathrm{hinge}}(z)=0$，等号成立；$0\le z<1$：$\ell_{01}(z)=0$，而 $\ell_{\mathrm{hinge}}(z)=1-z>0$；$z<0$：$\ell_{01}(z)=1$，而 $\ell_{\mathrm{hinge}}(z)=1-z>1$。三种情形覆盖 $\mathbb{R}$，且都有 $\ell_{01}\le\ell_{\mathrm{hinge}}$。
+    
+    **第二步（凸性的准备：两个仿射函数保持凸组合）**：凸性不能靠「取最大值看起来像凸」断言，要落到定义上。记 $g_1(z)=0$、$g_2(z)=1-z$，二者都是仿射函数，故对 $\theta\in[0,1]$ 与任意 $z_1,z_2$ 有
+    
+    $$g_j\big(\theta z_1+(1-\theta)z_2\big)=\theta g_j(z_1)+(1-\theta)g_j(z_2)\qquad(j=1,2).$$
+    
+    **第三步（取 $\max$ 得凸性）**：把上面的等式代入 $\ell_{\mathrm{hinge}}=\max_{j}g_j$ 的定义，得到待验证的链式不等式：
+    
+    $$\ell_{\mathrm{hinge}}\big(\theta z_1+(1-\theta)z_2\big)=\max_{j=1,2}\big[\theta g_j(z_1)+(1-\theta)g_j(z_2)\big]\le\theta\max_{j=1,2}g_j(z_1)+(1-\theta)\max_{j=1,2}g_j(z_2),$$
+    
+    最后一步是因为 $\theta g_j(z_1)\le\theta\max_{k}g_k(z_1)$ 与 $(1-\theta)g_j(z_2)\le(1-\theta)\max_{k}g_k(z_2)$ 对 $j=1,2$ 都成立，再在最外层取 $\max$。
+    
+    **结论**：0–1 损失被 hinge 损失逐点控制，且 hinge 是凸函数，所以最小化 hinge 是 0–1 损失的一个凸代理（surrogate）；0–1 损失本身既不凸也不连续（在 $z=0$ 处跳变），无法直接最小化。$\square$
     
 这一条给出了「用 hinge 代替 0–1」的合法理由：0–1 损失既不凸也不连续，最小化它无从下手；hinge 是它的凸上界，于是最小化 hinge 相当于最小化 0–1 损失的一个凸代理（surrogate）。
 
@@ -188,13 +247,21 @@
     时有 $e_k\le\varepsilon$；即迭代复杂度为 $\mathcal{O}(\log(1/\varepsilon))$。
     
 ??? note "推导"
-    **目标**：由 $e_{k+1}\le ce_k$ 导出使 $e_k\le\varepsilon$ 成立的迭代步数估计。
+    **要证**：在 $e_{k+1}\le ce_k$、$0<c<1$ 下，对任意 $\varepsilon\in(0,e_0)$，只要 $k\ge\dfrac{\ln(e_0/\varepsilon)}{\ln(1/c)}$ 就有 $e_k\le\varepsilon$，即迭代复杂度为 $\mathcal{O}(\log(1/\varepsilon))$。
     
-    递推 $k$ 次得 $e_k\le c^ke_0$。要求 $c^ke_0\le\varepsilon$，两边取对数（$\ln c<0$，不等号反向）得
+    **已知**：$e_{k+1}\le ce_k$ 与 $0<c<1$，故 $\ln c<0$、$\ln(1/c)=-\ln c>0$；$0<\varepsilon<e_0$，故 $\ln(e_0/\varepsilon)>0$；$\ln$ 严格增，故 $c^ke_0\le\varepsilon$ 等价于 $k\ln c+\ln e_0\le\ln\varepsilon$。
     
-    $$k\ge\frac{\ln(e_0/\varepsilon)}{-\ln c}=\frac{\ln(e_0/\varepsilon)}{\ln(1/c)}.$$
+    **第一步（把递推展开成闭式）**：要求 $e_k$ 的界，先把 $k$ 步递推叠起来。对 $k$ 归纳：$k=0$ 时 $e_0=c^0e_0$；若 $e_k\le c^ke_0$，则 $e_{k+1}\le ce_k\le c^{k+1}e_0$。故
     
-    **结论**：达到 $\varepsilon$ 精度只需 $k=\mathcal{O}(\log(1/\varepsilon))$ 步；对照之下，$\mathcal{O}(1/k)$ 的次线性速率需要 $\mathcal{O}(1/\varepsilon)$ 步，$\mathcal{O}(1/\sqrt{k})$ 的次梯度法需要 $\mathcal{O}(1/\varepsilon^2)$ 步。$\square$
+    $$e_k\le c^{k}e_0.$$
+    
+    **第二步（解出 $k$）**：取对数时要注意 $\ln c<0$，除以它必须把不等号反向。由 $c^ke_0\le\varepsilon$ 得 $k\ln c\le\ln(\varepsilon/e_0)$，两边除以负数 $\ln c$ 得
+    
+    $$k\ge\frac{\ln(\varepsilon/e_0)}{\ln c}=\frac{\ln(e_0/\varepsilon)}{-\ln c}=\frac{\ln(e_0/\varepsilon)}{\ln(1/c)}.$$
+    
+    **第三步（读成 $\mathcal{O}$ 记号）**：$\ln(1/c)$ 是与 $\varepsilon$ 无关的常数（只由收敛率决定），故右端关于 $\varepsilon$ 的阶就是 $\ln(1/\varepsilon)$，即 $k=\mathcal{O}(\log(1/\varepsilon))$；再与第一步的界合起来：$k$ 满足上式时 $e_k\le c^{k}e_0\le\varepsilon$。
+    
+    **结论**：达到 $e_k\le\varepsilon$ 只需 $k=\mathcal{O}(\log(1/\varepsilon))$ 步；对照之下，$e_k=\mathcal{O}(1/k)$ 的次线性速率需要 $k=\mathcal{O}(1/\varepsilon)$ 步，$e_k=\mathcal{O}(1/\sqrt{k})$ 的次梯度法需要 $\mathcal{O}(1/\varepsilon^2)$ 步。$\square$
     
 **每步代价**必须与迭代次数一起看。梯度法每步 $\mathcal{O}(n)$，拟牛顿法 $\mathcal{O}(n^2)$ 并另需 $\mathcal{O}(n^2)$ 内存，牛顿法解一个线性方程组要 $\mathcal{O}(n^3)$；这正是「牛顿法步数少、梯度法每步便宜」这句老话的量化版本，也是大规模问题上二阶方法退居次席的原因。
 

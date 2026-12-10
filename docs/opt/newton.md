@@ -17,15 +17,23 @@
     当取 $\alpha=2/(\lambda_1+\lambda_n)$ 时，最坏收缩率 $\max_i|1-\alpha\lambda_i|$ 取到最小值 $(\kappa-1)/(\kappa+1)$。
 
 ??? note "推导"
-    **目标**：说明梯度下降的误差沿 $Q$ 的特征方向独立衰减，并求出使最坏收缩率最小的固定步长及对应的收缩率。
+    **目标**：说明梯度下降的误差沿 $Q$ 的特征方向独立衰减，并求出使最坏收缩率最小的固定步长 $\alpha$ 与对应的收缩率。
     
-    由 $\nabla f(\boldsymbol{x})=Q\boldsymbol{x}+\boldsymbol{b}=Q(\boldsymbol{x}-\boldsymbol{x}^*)$，迭代即 $\boldsymbol{e}_{k+1}=\boldsymbol{e}_k-\alpha Q\boldsymbol{e}_k=(I-\alpha Q)\boldsymbol{e}_k$。设 $\boldsymbol{v}_1,\dots,\boldsymbol{v}_n$ 为 $Q$ 的单位正交特征向量，把 $\boldsymbol{e}_0=\sum_ic_i\boldsymbol{v}_i$ 代入得 $\boldsymbol{e}_k=\sum_i(1-\alpha\lambda_i)^kc_i\boldsymbol{v}_i$，故
+    **已知**：$Q$ 对称正定、特征值 $0<\lambda_1\le\cdots\le\lambda_n$、$\boldsymbol{x}^*=-Q^{-1}\boldsymbol{b}$、$\kappa=\lambda_n/\lambda_1$；实对称矩阵的谱定理（存在单位正交特征向量组）；$\alpha\in(0,2/\lambda_n)$；命题 1.1 的迭代 $\boldsymbol{x}_{k+1}=\boldsymbol{x}_k-\alpha\nabla f(\boldsymbol{x}_k)$。
     
-    $$\|\boldsymbol{e}_k\|_2^2=\sum_{i=1}^n(1-\alpha\lambda_i)^{2k}c_i^2\le\Big(\max_i|1-\alpha\lambda_i|\Big)^{2k}\|\boldsymbol{e}_0\|_2^2 .$$
+    **第一步（把梯度写成 $Q$ 乘误差，迭代就变成线性映射）**：$\nabla f(\boldsymbol{x})=Q\boldsymbol{x}+\boldsymbol{b}=Q\boldsymbol{x}-Q\boldsymbol{x}^*=Q(\boldsymbol{x}-\boldsymbol{x}^*)$（把 $\boldsymbol{b}=-Q\boldsymbol{x}^*$ 代入算出），故 $\boldsymbol{e}_{k+1}=\boldsymbol{e}_k-\alpha Q\boldsymbol{e}_k=(I-\alpha Q)\boldsymbol{e}_k$：误差被一个与 $k$ 无关的矩阵反复作用。
     
-    $|1-\alpha\lambda_i|<1$ 对一切 $i$ 成立当且仅当 $0<\alpha<2/\lambda_n$。又 $|1-\alpha\lambda|$ 关于 $\lambda$ 是凸函数，最大值只能在 $\lambda$ 的端点取到，即 $\max_i|1-\alpha\lambda_i|=\max\{|1-\alpha\lambda_1|,|1-\alpha\lambda_n|\}$；两端相等时该最大值最小，由 $1-\alpha\lambda_1=-(1-\alpha\lambda_n)$ 解得 $\alpha=2/(\lambda_1+\lambda_n)$，此时 $|1-\alpha\lambda_1|=|1-\alpha\lambda_n|=(\kappa-1)/(\kappa+1)$。
+    **第二步（沿特征方向展开：每个方向按自己的速率衰减）**：写 $\boldsymbol{e}_0=\sum_ic_i\boldsymbol{v}_i$（$c_i=\boldsymbol{v}_i^T\boldsymbol{e}_0$），由 $(I-\alpha Q)\boldsymbol{v}_i=(1-\alpha\lambda_i)\boldsymbol{v}_i$ 反复代入得 $\boldsymbol{e}_k=\sum_i(1-\alpha\lambda_i)^kc_i\boldsymbol{v}_i$；再用 $\{\boldsymbol{v}_i\}$ 单位正交把范数平方拆成各方向之和：
     
-    **结论**：$\|\boldsymbol{e}_k\|_2\le\big((\kappa-1)/(\kappa+1)\big)^k\|\boldsymbol{e}_0\|_2$。$\kappa=1$ 时一步收敛；$\kappa\gg1$ 时收缩率接近 $1$，要把误差压到 $\varepsilon$ 需要 $\mathcal{O}\big(\kappa\log(1/\varepsilon)\big)$ 步。
+    $$\|\boldsymbol{e}_k\|_2^2=\sum_{i=1}^n(1-\alpha\lambda_i)^{2k}c_i^2\le\Big(\max_{1\le i\le n}|1-\alpha\lambda_i|\Big)^{2k}\sum_{i=1}^nc_i^2=\Big(\max_i|1-\alpha\lambda_i|\Big)^{2k}\|\boldsymbol{e}_0\|_2^2 .$$
+    
+    **第三步（收敛条件与最坏收缩率只由两个端点特征值决定）**：$|1-\alpha\lambda_i|<1$ 对一切 $i$ 成立 $\iff$ $-1<1-\alpha\lambda_i<1$ $\iff$ $0<\alpha\lambda_i<2$ 对一切 $i$；由 $\lambda_i\in[\lambda_1,\lambda_n]$，这等价于 $\alpha<2/\lambda_n$（$\alpha>0$ 已设，而 $\alpha\lambda_n<2$ 是最紧的上界）。又 $|1-\alpha\lambda|$ 关于 $\lambda$ 是凸函数，凸函数在区间上的最大值必在端点取到，故最坏收缩率为 $\rho(\alpha)=\max\{|1-\alpha\lambda_1|,\ |1-\alpha\lambda_n|\}$。
+    
+    **第四步（求最优 $\alpha$：两端点一降一升，交点即最小值）**：在 $\alpha\in\big(0,\frac{2}{\lambda_1+\lambda_n}\big]$ 上 $1-\alpha\lambda_1\ge0$、$1-\alpha\lambda_n\le0$，故 $|1-\alpha\lambda_1|=1-\alpha\lambda_1$ 关于 $\alpha$ 递减、$|1-\alpha\lambda_n|=\alpha\lambda_n-1$ 递增，$\rho$ 在两者相等处取极小，由 $1-\alpha\lambda_1=\alpha\lambda_n-1$ 解得 $\alpha=2/(\lambda_1+\lambda_n)$。若 $\alpha$ 更大，则 $\alpha\lambda_n-1>\frac{2\lambda_n}{\lambda_1+\lambda_n}-1=\frac{\lambda_n-\lambda_1}{\lambda_1+\lambda_n}$ 已超过该点的值。故 $\alpha^*=2/(\lambda_1+\lambda_n)$ 最优，此时
+    
+    $$\rho(\alpha^*)=1-\frac{2\lambda_1}{\lambda_1+\lambda_n}=\frac{\lambda_n-\lambda_1}{\lambda_1+\lambda_n}=\frac{\kappa-1}{\kappa+1}.$$
+    
+    **结论**：$\|\boldsymbol{e}_k\|_2\le\big(\frac{\kappa-1}{\kappa+1}\big)^k\|\boldsymbol{e}_0\|_2$；$\kappa=1$ 时一步收敛，$\kappa\gg1$ 时收缩率接近 $1$，要把误差压到 $\varepsilon$ 需要 $\mathcal{O}\big(\kappa\log(1/\varepsilon)\big)$ 步。$\square$
 
 要摆脱条件数的影响，就得让迭代方向自带尺度：在 $\boldsymbol{x}_k$ 处用二次函数近似 $f$，把该二次函数的最小点当作下一步。这个二次模型对二次函数是精确的（故一步到位），对一般光滑函数是最好的局部二阶近似，这正是牛顿法不依赖坐标、迭代次数几乎与条件数无关的原因。
 
@@ -52,23 +60,33 @@
 ??? note "推导"
     **目标**：证明 $\boldsymbol{x}_1=\boldsymbol{x}^*$，即二次函数上牛顿方向直指极小点。
     
-    本例中 $\nabla^2f(\boldsymbol{x})=Q$ 处处相同，$\nabla f(\boldsymbol{x}_k)=Q\boldsymbol{x}_k+\boldsymbol{b}$，故牛顿方程为 $Q\boldsymbol{d}_k=-(Q\boldsymbol{x}_k+\boldsymbol{b})$，由 $Q$ 可逆得唯一解 $\boldsymbol{d}_k=-(\boldsymbol{x}_k+Q^{-1}\boldsymbol{b})$。于是
+    **已知**：$f(\boldsymbol{x})=\frac12\boldsymbol{x}^TQ\boldsymbol{x}+\boldsymbol{b}^T\boldsymbol{x}$、$Q$ 对称正定（故可逆）、$\boldsymbol{x}^*=-Q^{-1}\boldsymbol{b}$；定义 2.1 的牛顿方程 $\nabla^2f(\boldsymbol{x}_k)\boldsymbol{d}_k=-\nabla f(\boldsymbol{x}_k)$ 与经典牛顿法 $\boldsymbol{x}_{k+1}=\boldsymbol{x}_k+\boldsymbol{d}_k$（即 $\alpha_k=1$）。
     
-    $$\boldsymbol{x}_1=\boldsymbol{x}_0+\boldsymbol{d}_0=\boldsymbol{x}_0-\boldsymbol{x}_0-Q^{-1}\boldsymbol{b}=-Q^{-1}\boldsymbol{b}=\boldsymbol{x}^*.$$
+    **第一步（二次函数的梯度与海瑟都是常数）**：$\nabla f(\boldsymbol{x})=Q\boldsymbol{x}+\boldsymbol{b}$、$\nabla^2f(\boldsymbol{x})=Q$ 都与 $\boldsymbol{x}$ 无关；又 $Q\boldsymbol{x}^*+\boldsymbol{b}=\boldsymbol{0}$，即 $\boldsymbol{x}^*$ 是驻点，而 $Q\succ0$ 使它成为唯一极小点（定理 1.1 的最优性条件）。
     
-    **结论**：二次模型无需近似，故牛顿方向恰为 $\boldsymbol{x}^*-\boldsymbol{x}_0$，一步到达最优点。$\square$
+    **第二步（解牛顿方程）**：第一步给出 $Q\boldsymbol{d}_0=-(Q\boldsymbol{x}_0+\boldsymbol{b})$，$Q$ 可逆故解唯一：
+    
+    $$\boldsymbol{d}_0=-\boldsymbol{x}_0-Q^{-1}\boldsymbol{b}=\boldsymbol{x}^*-\boldsymbol{x}_0 .$$
+    
+    **第三步（一步迭代：$\boldsymbol{x}_0$ 被完全消掉）**：$\boldsymbol{x}_1=\boldsymbol{x}_0+\boldsymbol{d}_0=\boldsymbol{x}^*$，与初值 $\boldsymbol{x}_0$ 的取法无关。
+    
+    **结论**：正定二次函数上经典牛顿法第一步即到达唯一极小点。$\square$
 
 !!! abstract "命题 2.2（仿射不变性，讲义 p.9）"
-    设 $A\in\mathbb{R}^{n\times n}$ 可逆，$\varphi(\boldsymbol{y})=f(A\boldsymbol{y})$。若 $\{\boldsymbol{x}_k\}$ 是 $f$ 的经典牛顿法点列，$\{\boldsymbol{y}_k\}$ 是 $\varphi$ 的经典牛顿法点列，且 $\boldsymbol{y}_0=A^{-1}\boldsymbol{x}_0$，则对一切 $k\ge0$ 有 $\boldsymbol{y}_k=A^{-1}\boldsymbol{x}_k$。
+    设 $A\in\mathbb{R}^{n\times n}$ 可逆，$\varphi(\boldsymbol{y})=f(A\boldsymbol{y})$，并设两个点列沿途的海瑟矩阵都非奇异（否则牛顿方向无定义）。若 $\{\boldsymbol{x}_k\}$ 是 $f$ 的经典牛顿法点列，$\{\boldsymbol{y}_k\}$ 是 $\varphi$ 的经典牛顿法点列，且 $\boldsymbol{y}_0=A^{-1}\boldsymbol{x}_0$，则对一切 $k\ge0$ 有 $\boldsymbol{y}_k=A^{-1}\boldsymbol{x}_k$。
 
 ??? note "证明"
-    **要证**：对一切 $k\ge0$ 成立 $\boldsymbol{y}_k=A^{-1}\boldsymbol{x}_k$，即换基后牛顿点列只是被同一个 $A^{-1}$ 拉回去。
+    **要证**：对一切 $k\ge0$ 有 $\boldsymbol{y}_k=A^{-1}\boldsymbol{x}_k$，即换基后牛顿点列只是被同一个 $A^{-1}$ 拉回去。
     
-    由链式法则，$\nabla\varphi(\boldsymbol{y})=A^T\nabla f(A\boldsymbol{y})$，$\nabla^2\varphi(\boldsymbol{y})=A^T\nabla^2f(A\boldsymbol{y})A$。设 $\boldsymbol{y}_k=A^{-1}\boldsymbol{x}_k$，记 $\boldsymbol{x}_k=A\boldsymbol{y}_k$，则 $\varphi$ 的牛顿方程为 $A^T\nabla^2f(\boldsymbol{x}_k)A\boldsymbol{d}=-A^T\nabla f(\boldsymbol{x}_k)$；左乘可逆矩阵 $A^{-T}$ 得 $\nabla^2f(\boldsymbol{x}_k)(A\boldsymbol{d})=-\nabla f(\boldsymbol{x}_k)$，即 $A\boldsymbol{d}=-\nabla^2f(\boldsymbol{x}_k)^{-1}\nabla f(\boldsymbol{x}_k)=\boldsymbol{x}_{k+1}-\boldsymbol{x}_k$，故 $\boldsymbol{d}=A^{-1}(\boldsymbol{x}_{k+1}-\boldsymbol{x}_k)$，从而
+    **已知**：$A$ 可逆、$\varphi(\boldsymbol{y})=f(A\boldsymbol{y})$、$\boldsymbol{y}_0=A^{-1}\boldsymbol{x}_0$；两个点列都由经典牛顿法（定义 2.1，$\alpha_k\equiv1$）产生，故各自的牛顿方向都存在（即默认 $\nabla^2f(\boldsymbol{x}_k)$ 与 $\nabla^2\varphi(\boldsymbol{y}_k)$ 非奇异，否则该步无定义）。
     
-    $$\boldsymbol{y}_{k+1}=\boldsymbol{y}_k+\boldsymbol{d}=A^{-1}\boldsymbol{x}_k+A^{-1}(\boldsymbol{x}_{k+1}-\boldsymbol{x}_k)=A^{-1}\boldsymbol{x}_{k+1}.$$
+    **第一步（链式法则：$\varphi$ 的梯度与海瑟只是在 $f$ 的两边各夹一个 $A^T$ 与 $A$）**：$\nabla\varphi(\boldsymbol{y})=A^T\nabla f(A\boldsymbol{y})$、$\nabla^2\varphi(\boldsymbol{y})=A^T\nabla^2f(A\boldsymbol{y})A$；因 $A$ 可逆，$A^T\nabla^2f(A\boldsymbol{y})A$ 的非奇异性与 $\nabla^2f(A\boldsymbol{y})$ 的非奇异性等价，两步的可解性一致。
     
-    结合 $\boldsymbol{y}_0=A^{-1}\boldsymbol{x}_0$，归纳即得结论。$\square$
+    **第二步（$\varphi$ 的牛顿方程左乘 $A^{-T}$ 就是 $f$ 的牛顿方程）**：设 $\boldsymbol{y}_k=A^{-1}\boldsymbol{x}_k$，记 $\varphi$ 的牛顿方向为 $\boldsymbol{d}$，则 $A^T\nabla^2f(\boldsymbol{x}_k)A\boldsymbol{d}=-A^T\nabla f(\boldsymbol{x}_k)$；左乘可逆矩阵 $A^{-T}$ 得 $\nabla^2f(\boldsymbol{x}_k)(A\boldsymbol{d})=-\nabla f(\boldsymbol{x}_k)$，与 $f$ 的牛顿方程比较即知 $A\boldsymbol{d}$ 就是 $f$ 的牛顿方向，即 $A\boldsymbol{d}=\boldsymbol{x}_{k+1}-\boldsymbol{x}_k$，故 $\boldsymbol{d}=A^{-1}(\boldsymbol{x}_{k+1}-\boldsymbol{x}_k)$。
+    
+    **第三步（归纳：一步保持「拉回」关系）**：$\boldsymbol{y}_{k+1}=\boldsymbol{y}_k+\boldsymbol{d}=A^{-1}\boldsymbol{x}_k+A^{-1}(\boldsymbol{x}_{k+1}-\boldsymbol{x}_k)=A^{-1}\boldsymbol{x}_{k+1}$；结合初值 $\boldsymbol{y}_0=A^{-1}\boldsymbol{x}_0$，归纳得对一切 $k\ge0$ 成立。
+    
+    **结论**：$\boldsymbol{y}_k=A^{-1}\boldsymbol{x}_k$ 对一切 $k\ge0$ 成立，故牛顿法的迭代次数与收敛速度不随坐标变换而变。$\square$
 
 仿射不变性的含义是：把变量换一组基，牛顿法的点列只是被同一个 $A^{-1}$ 拉回去，迭代次数与收敛速度都不变；梯度法没有这个性质，它的快慢依赖坐标系的选择（命题 1.1 中的 $\kappa$ 就是这种依赖的度量）。不过牛顿法只是**局部**方法：初始点离最优解太远时可能不收敛，讲义 p.6 的例子（见例 1）中迭代点在 $0$ 与 $1$ 之间无限循环。
 
@@ -83,23 +101,25 @@
     2. $\{\|\nabla f(\boldsymbol{x}_k)\|\}$ Q-二次收敛到 $0$，具体地 $\|\nabla f(\boldsymbol{x}_{k+1})\|\le 2L\|\nabla^2f(\boldsymbol{x}^*)^{-1}\|^2\,\|\nabla f(\boldsymbol{x}_k)\|^2$。
 
 ??? note "证明"
-    **要证**：存在 $\delta_0>0$，使 $\|\boldsymbol{x}_0-\boldsymbol{x}^*\|\le\delta_0$ 时迭代点列始终留在 $N_\delta(\boldsymbol{x}^*)$ 内、收敛到 $\boldsymbol{x}^*$，并给出上述两条二次型误差估计。
+    **要证**：存在 $\delta_0>0$，使 $\|\boldsymbol{x}_0-\boldsymbol{x}^*\|\le\delta_0$ 时迭代点列留在 $N_\delta(\boldsymbol{x}^*)$ 内、收敛到 $\boldsymbol{x}^*$，并给出两条二次型误差估计。
     
-    记 $\boldsymbol{e}_k=\boldsymbol{x}_k-\boldsymbol{x}^*$。由 $\nabla f(\boldsymbol{x}^*)=\boldsymbol{0}$ 与经典牛顿法，
+    **已知**：$\nabla f(\boldsymbol{x}^*)=\boldsymbol{0}$、$\nabla^2f(\boldsymbol{x}^*)\succ0$、$\|\nabla^2f(\boldsymbol{x})-\nabla^2f(\boldsymbol{y})\|\le L\|\boldsymbol{x}-\boldsymbol{y}\|_2$ 在 $N_\delta(\boldsymbol{x}^*)$ 上成立；牛顿方向 $\boldsymbol{d}_k=\boldsymbol{x}_{k+1}-\boldsymbol{x}_k$ 满足 $\nabla^2f(\boldsymbol{x}_k)\boldsymbol{d}_k=-\nabla f(\boldsymbol{x}_k)$（定义 2.1）；Newton–Leibniz 公式 $\nabla f(\boldsymbol{x}_k)-\nabla f(\boldsymbol{x}^*)=\int_0^1\nabla^2f(\boldsymbol{x}_k+t(\boldsymbol{x}^*-\boldsymbol{x}_k))\boldsymbol{e}_k\,dt$。
     
-    $$\boldsymbol{e}_{k+1}=\nabla^2f(\boldsymbol{x}_k)^{-1}\Big[\nabla^2f(\boldsymbol{x}_k)\boldsymbol{e}_k-\big(\nabla f(\boldsymbol{x}_k)-\nabla f(\boldsymbol{x}^*)\big)\Big].$$
+    **第一步（把误差递推写成「海瑟乘误差减梯度差」）**：记 $\boldsymbol{e}_k=\boldsymbol{x}_k-\boldsymbol{x}^*$。牛顿步减去 $\boldsymbol{x}^*$ 得 $\boldsymbol{e}_{k+1}=\boldsymbol{e}_k-\nabla^2f(\boldsymbol{x}_k)^{-1}\nabla f(\boldsymbol{x}_k)=\nabla^2f(\boldsymbol{x}_k)^{-1}\big[\nabla^2f(\boldsymbol{x}_k)\boldsymbol{e}_k-(\nabla f(\boldsymbol{x}_k)-\nabla f(\boldsymbol{x}^*))\big]$（末步用了 $\nabla f(\boldsymbol{x}^*)=\boldsymbol{0}$）：牛顿步把梯度的一阶部分精确消掉，剩下的方括号正是第二步要估的量。
     
-    由 Newton–Leibniz 公式 $\nabla f(\boldsymbol{x}_k)-\nabla f(\boldsymbol{x}^*)=\int_0^1\nabla^2f(\boldsymbol{x}_k+t(\boldsymbol{x}^*-\boldsymbol{x}_k))\boldsymbol{e}_k\,dt$，方括号内可写成 $\int_0^1\big[\nabla^2f(\boldsymbol{x}_k)-\nabla^2f(\boldsymbol{x}_k+t(\boldsymbol{x}^*-\boldsymbol{x}_k))\big]\boldsymbol{e}_k\,dt$，取范数并用 Lipschitz 条件得
+    **第二步（用 Lipschitz 条件把方括号估成 $\frac L2\|\boldsymbol{e}_k\|_2^2$）**：把积分形式的梯度差代入方括号得 $\int_0^1\big[\nabla^2f(\boldsymbol{x}_k)-\nabla^2f(\boldsymbol{x}_k+t(\boldsymbol{x}^*-\boldsymbol{x}_k))\big]\boldsymbol{e}_k\,dt$，两个海瑟矩阵对应的点相距 $t\|\boldsymbol{e}_k\|_2$（$t\in[0,1]$ 时积分路径留在 $N_\delta$ 内）；取范数并用 Lipschitz 条件：
     
-    $$\Big\|\nabla^2f(\boldsymbol{x}_k)\boldsymbol{e}_k-\big(\nabla f(\boldsymbol{x}_k)-\nabla f(\boldsymbol{x}^*)\big)\Big\|\le\int_0^1Lt\,\|\boldsymbol{e}_k\|^2dt=\frac L2\|\boldsymbol{e}_k\|^2 .$$
+    $$\Big\|\nabla^2f(\boldsymbol{x}_k)\boldsymbol{e}_k-\big(\nabla f(\boldsymbol{x}_k)-\nabla f(\boldsymbol{x}^*)\big)\Big\|_2\le\int_0^1Lt\|\boldsymbol{e}_k\|_2^2\,dt=\frac L2\|\boldsymbol{e}_k\|_2^2 .$$
     
-    另一方面，$\nabla^2f$ 在 $\boldsymbol{x}^*$ 连续且 $\nabla^2f(\boldsymbol{x}^*)$ 非奇异，故存在 $r>0$ 使 $\|\boldsymbol{x}-\boldsymbol{x}^*\|\le r$ 时 $\|\nabla^2f(\boldsymbol{x})^{-1}\|\le2\|\nabla^2f(\boldsymbol{x}^*)^{-1}\|$（$\boldsymbol{x}\to\boldsymbol{x}^*$ 时逆矩阵的范数收敛到 $\|\nabla^2f(\boldsymbol{x}^*)^{-1}\|$）。记 $c=L\|\nabla^2f(\boldsymbol{x}^*)^{-1}\|$，取 $\delta_0=\min\{\delta,r,(2c)^{-1}\}$，则 $\|\boldsymbol{e}_{k+1}\|\le c\|\boldsymbol{e}_k\|^2$。令 $t_k=c\|\boldsymbol{e}_k\|$，则 $t_{k+1}\le t_k^2$ 且 $t_0\le\frac12$，归纳得 $t_k\le 2^{-2^k}\to0$：点列留在邻域内并收敛，第一条估计成立。
+    **第三步（逆矩阵在 $\boldsymbol{x}^*$ 附近一致有界，于是得到 $\|\boldsymbol{e}_{k+1}\|_2\le c\|\boldsymbol{e}_k\|_2^2$）**：写 $B=\nabla^2f(\boldsymbol{x}^*)$、$M=\|B^{-1}\|$。由 $\nabla^2f$ 在 $\boldsymbol{x}^*$ 连续，取 $r\le\delta$ 使 $\|\boldsymbol{x}-\boldsymbol{x}^*\|\le r$ 时 $\|\nabla^2f(\boldsymbol{x})-B\|\le\frac{1}{2M}$，记 $E=\nabla^2f(\boldsymbol{x})-B$；则 $\nabla^2f(\boldsymbol{x})^{-1}=(B+E)^{-1}=(I+B^{-1}E)^{-1}B^{-1}$，而 $\|B^{-1}E\|\le M\cdot\frac{1}{2M}=\frac12<1$ 给出 $\|(I+B^{-1}E)^{-1}\|\le\frac{1}{1-\|B^{-1}E\|}\le2$，即 $\|\nabla^2f(\boldsymbol{x})^{-1}\|\le2M$。取 $c=LM$、$\delta_0=\min\{\delta/3,\ r,\ (2c)^{-1}\}$，由前两步得 $\|\boldsymbol{e}_{k+1}\|_2\le2M\cdot\frac L2\|\boldsymbol{e}_k\|_2^2=c\|\boldsymbol{e}_k\|_2^2$。
     
-    再证第二条。由牛顿方程 $\nabla^2f(\boldsymbol{x}_k)\boldsymbol{d}_k=-\nabla f(\boldsymbol{x}_k)$（$\boldsymbol{d}_k=\boldsymbol{x}_{k+1}-\boldsymbol{x}_k$）与 $\nabla f(\boldsymbol{x}^*)=\boldsymbol{0}$，
+    **第四步（归纳：$t_k=c\|\boldsymbol{e}_k\|_2$ 满足 $t_{k+1}\le t_k^2$，故 $t_k\le2^{-2^k}\to0$）**：由第三步 $t_{k+1}\le t_k^2$，且 $t_0=c\|\boldsymbol{e}_0\|_2\le c\delta_0\le\frac12$；于是归纳得 $t_k\le\frac12$（从而 $\|\boldsymbol{e}_k\|_2=t_k/c\le\delta_0$，点列留在 $N_\delta$ 内）与 $t_k\le(1/2)^{2^k}=2^{-2^k}$，点列收敛到 $\boldsymbol{x}^*$，第一条估计 $\|\boldsymbol{e}_{k+1}\|_2\le c\|\boldsymbol{e}_k\|_2^2$ 成立。
     
-    $$\nabla f(\boldsymbol{x}_{k+1})=\int_0^1\big[\nabla^2f(\boldsymbol{x}_k+t\boldsymbol{d}_k)-\nabla^2f(\boldsymbol{x}_k)\big]\boldsymbol{d}_k\,dt,$$
+    **第五步（第二条：对 $\nabla f$ 本身做同样的积分估计）**：由牛顿方程与 $\nabla f(\boldsymbol{x}^*)=\boldsymbol{0}$ 得 $\nabla f(\boldsymbol{x}_{k+1})=\nabla f(\boldsymbol{x}_k)+\int_0^1\nabla^2f(\boldsymbol{x}_k+t\boldsymbol{d}_k)\boldsymbol{d}_k\,dt-\nabla^2f(\boldsymbol{x}_k)\boldsymbol{d}_k=\int_0^1\big[\nabla^2f(\boldsymbol{x}_k+t\boldsymbol{d}_k)-\nabla^2f(\boldsymbol{x}_k)\big]\boldsymbol{d}_k\,dt$，故 $\|\nabla f(\boldsymbol{x}_{k+1})\|\le\frac L2\|\boldsymbol{d}_k\|_2^2$；又 $\|\boldsymbol{d}_k\|_2=\|\nabla^2f(\boldsymbol{x}_k)^{-1}\nabla f(\boldsymbol{x}_k)\|_2\le2M\|\nabla f(\boldsymbol{x}_k)\|_2$（$\delta_0\le\delta/3$ 保证积分路径也在 $N_\delta$ 内），代入得
     
-    故 $\|\nabla f(\boldsymbol{x}_{k+1})\|\le\int_0^1Lt\,\|\boldsymbol{d}_k\|^2dt=\frac L2\|\boldsymbol{d}_k\|^2\le2L\|\nabla^2f(\boldsymbol{x}^*)^{-1}\|^2\|\nabla f(\boldsymbol{x}_k)\|^2$，末步用了 $\|\boldsymbol{d}_k\|=\|\nabla^2f(\boldsymbol{x}_k)^{-1}\nabla f(\boldsymbol{x}_k)\|\le2\|\nabla^2f(\boldsymbol{x}^*)^{-1}\|\,\|\nabla f(\boldsymbol{x}_k)\|$。$\square$
+    $$\|\nabla f(\boldsymbol{x}_{k+1})\|_2\le\frac L2\cdot4M^2\|\nabla f(\boldsymbol{x}_k)\|_2^2=2L\|\nabla^2f(\boldsymbol{x}^*)^{-1}\|^2\,\|\nabla f(\boldsymbol{x}_k)\|_2^2 .$$
+    
+    **结论**：$\boldsymbol{x}_k\to\boldsymbol{x}^*$ 且两种误差都按平方缩小（Q-二次收敛）；常数中的 $L$ 与 $\|\nabla^2f(\boldsymbol{x}^*)^{-1}\|$ 决定允许的初值邻域大小。$\square$
 
 两个结论出自同一个机制：牛顿步把 $\nabla f$ 的一阶偏差精确消掉，剩下的只是海瑟矩阵的变化率乘上二次小量，故误差每步「平方」。常数中的 $\|\nabla^2f(\boldsymbol{x}^*)^{-1}\|$ 与 $L$ 决定了初值邻域的大小：条件数越大，允许的初值范围越小，这正是讲义 p.11 第三条限制的定量形式。
 
@@ -111,13 +131,19 @@
     设 $\nabla^2f(\boldsymbol{x}_k)$ 非奇异，$\boldsymbol{g}=\nabla f(\boldsymbol{x}_k)\ne\boldsymbol{0}$，$\boldsymbol{d}_k$ 为牛顿方向，则 $\boldsymbol{g}^T\boldsymbol{d}_k=-\boldsymbol{g}^T\nabla^2f(\boldsymbol{x}_k)^{-1}\boldsymbol{g}$。特别地，$\nabla^2f(\boldsymbol{x}_k)$ 正定时 $\boldsymbol{d}_k$ 必为下降方向；若 $\nabla^2f(\boldsymbol{x}_k)$ 有负特征值且 $\boldsymbol{g}$ 落在该负特征子空间内，则 $\boldsymbol{g}^T\boldsymbol{d}_k>0$，牛顿方向成为上升方向。
 
 ??? note "证明"
-    **要证**：$\boldsymbol{g}^T\boldsymbol{d}_k=-\boldsymbol{g}^T\nabla^2f(\boldsymbol{x}_k)^{-1}\boldsymbol{g}$，并由其符号判断 $\boldsymbol{d}_k$ 是下降方向还是上升方向。
+    **要证**：$\boldsymbol{g}^T\boldsymbol{d}_k=-\boldsymbol{g}^T\nabla^2f(\boldsymbol{x}_k)^{-1}\boldsymbol{g}$，并由此判断 $\boldsymbol{d}_k$ 何时是下降方向、何时是上升方向。
     
-    设 $Q=\nabla^2f(\boldsymbol{x}_k)=Q^T$ 的谱分解为 $Q=\sum_i\lambda_i\boldsymbol{v}_i\boldsymbol{v}_i^T$，则 $Q^{-1}=\sum_i\lambda_i^{-1}\boldsymbol{v}_i\boldsymbol{v}_i^T$。把 $\boldsymbol{g}=\sum_ig_i\boldsymbol{v}_i$ 与牛顿方程 $\boldsymbol{d}_k=-Q^{-1}\boldsymbol{g}$ 代入，得
+    **已知**：$\boldsymbol{g}=\nabla f(\boldsymbol{x}_k)\ne\boldsymbol{0}$、$Q:=\nabla^2f(\boldsymbol{x}_k)$ 非奇异且对称、牛顿方向 $\boldsymbol{d}_k=-Q^{-1}\boldsymbol{g}$（定义 2.1）；实对称矩阵有正交特征分解 $Q=\sum_i\lambda_i\boldsymbol{v}_i\boldsymbol{v}_i^T$，故 $Q^{-1}=\sum_i\lambda_i^{-1}\boldsymbol{v}_i\boldsymbol{v}_i^T$。
+    
+    **第一步（沿特征基展开内积）**：写 $\boldsymbol{g}=\sum_ig_i\boldsymbol{v}_i$（$g_i=\boldsymbol{v}_i^T\boldsymbol{g}$），由 $\{\boldsymbol{v}_i\}$ 单位正交得 $\boldsymbol{g}^TQ^{-1}\boldsymbol{g}=\sum_i\lambda_i^{-1}g_i^2$；又 $\boldsymbol{d}_k=-Q^{-1}\boldsymbol{g}$，故
     
     $$\boldsymbol{g}^T\boldsymbol{d}_k=-\sum_{i=1}^n\frac{g_i^2}{\lambda_i}.$$
     
-    若一切 $\lambda_i>0$，右端在 $\boldsymbol{g}\ne\boldsymbol{0}$ 时严格为负，$\boldsymbol{d}_k$ 是下降方向。若 $\boldsymbol{g}$ 只落在某个 $\lambda_j<0$ 的特征子空间内，即 $g_i=0$（$i\ne j$），则上式等于 $-g_j^2/\lambda_j>0$，沿牛顿方向目标函数上升，故不能配线搜索使用。$\square$
+    **第二步（正定时每一项都非正，且至少一项严格为负 $\Rightarrow$ 下降）**：若一切 $\lambda_i>0$，则 $-\frac{g_i^2}{\lambda_i}\le0$；又 $\boldsymbol{g}\ne\boldsymbol{0}$ 保证某个 $g_i\ne0$，那一项严格为负，故 $\boldsymbol{g}^T\boldsymbol{d}_k<0$，即 $\boldsymbol{d}_k$ 是下降方向。
+    
+    **第三步（梯度落在负特征子空间时该项反号 $\Rightarrow$ 上升）**：若 $g_i=0$（$i\ne j$）而 $\lambda_j<0$，则求和式只剩 $-\frac{g_j^2}{\lambda_j}>0$，沿 $\boldsymbol{d}_k$ 走一小步目标函数上升，故此时牛顿方向不能配线搜索使用（须改用正定矩阵，见第 4 节末）。
+    
+    **结论**：$\boldsymbol{g}^T\boldsymbol{d}_k=-\sum_ig_i^2/\lambda_i$：海瑟矩阵正定时牛顿方向下降，存在负特征值且梯度落在对应特征子空间时牛顿方向上升。$\square$
 
 !!! abstract "定义 4.1（阻尼牛顿法）"
     设 $\nabla^2f(\boldsymbol{x}_k)$ 正定。取 $\boldsymbol{d}_k=-\nabla^2f(\boldsymbol{x}_k)^{-1}\nabla f(\boldsymbol{x}_k)$，由线搜索（如 Armijo 或 Wolfe 准则）确定 $\alpha_k\in(0,1]$，令
@@ -158,15 +184,19 @@ $\eta_k$ 是一步线性求解允许的相对误差：它越小，牛顿方程�
     等价地，其逆近似 $\boldsymbol{H}_{k+1}=\boldsymbol{B}_{k+1}^{-1}$ 满足 $\boldsymbol{H}_{k+1}\boldsymbol{y}_k=\boldsymbol{s}_k$。这两个方程都称为**割线方程**（secant equation）。
 
 ??? note "推导"
-    **目标**：从 $\nabla f$ 在 $\boldsymbol{x}_{k+1}$ 处的一阶 Taylor 近似推出 $\boldsymbol{B}_{k+1}\boldsymbol{s}_k=\boldsymbol{y}_k$ 与 $\boldsymbol{H}_{k+1}\boldsymbol{y}_k=\boldsymbol{s}_k$。
+    **目标**：从 $\nabla f$ 的一阶 Taylor 近似推出割线方程 $\boldsymbol{B}_{k+1}\boldsymbol{s}_k=\boldsymbol{y}_k$ 及其逆形式 $\boldsymbol{H}_{k+1}\boldsymbol{y}_k=\boldsymbol{s}_k$。
     
-    Taylor 展开给出 $\nabla f(\boldsymbol{x})=\nabla f(\boldsymbol{x}_{k+1})+\nabla^2f(\boldsymbol{x}_{k+1})(\boldsymbol{x}-\boldsymbol{x}_{k+1})+\mathcal{O}(\|\boldsymbol{x}-\boldsymbol{x}_{k+1}\|^2)$。令 $\boldsymbol{x}=\boldsymbol{x}_k$，注意 $\boldsymbol{x}_k-\boldsymbol{x}_{k+1}=-\boldsymbol{s}_k$，整理得
+    **已知**：$f$ 二阶连续可微；$\boldsymbol{s}_k=\boldsymbol{x}_{k+1}-\boldsymbol{x}_k$ 为点差、$\boldsymbol{y}_k=\nabla f(\boldsymbol{x}_{k+1})-\nabla f(\boldsymbol{x}_k)$ 为梯度差；$\boldsymbol{B}_{k+1}$ 要求在 $\boldsymbol{s}_k$ 上与 $\nabla^2f$ 的一阶行为一致（略去 $\mathcal{O}(\|\boldsymbol{s}_k\|_2^2)$ 的余项）。
     
-    $$\nabla^2f(\boldsymbol{x}_{k+1})\boldsymbol{s}_k+\mathcal{O}(\|\boldsymbol{s}_k\|^2)=\boldsymbol{y}_k .$$
+    **第一步（在 $\boldsymbol{x}_{k+1}$ 处展开 $\nabla f$）**：这一步把「近似海瑟该满足什么」翻译成 $\nabla f$ 的差商：$\nabla f(\boldsymbol{x})=\nabla f(\boldsymbol{x}_{k+1})+\nabla^2f(\boldsymbol{x}_{k+1})(\boldsymbol{x}-\boldsymbol{x}_{k+1})+\mathcal{O}(\|\boldsymbol{x}-\boldsymbol{x}_{k+1}\|_2^2)$。
     
-    略去 $\mathcal{O}(\|\boldsymbol{s}_k\|^2)$，并要求 $\boldsymbol{B}_{k+1}$ 沿 $\boldsymbol{s}_k$ 与海瑟矩阵作用相同，即得 $\boldsymbol{B}_{k+1}\boldsymbol{s}_k=\boldsymbol{y}_k$；若 $\boldsymbol{B}_{k+1}$ 可逆，两端左乘 $\boldsymbol{H}_{k+1}=\boldsymbol{B}_{k+1}^{-1}$ 即得 $\boldsymbol{H}_{k+1}\boldsymbol{y}_k=\boldsymbol{s}_k$。
+    **第二步（取 $\boldsymbol{x}=\boldsymbol{x}_k$，注意 $\boldsymbol{x}_k-\boldsymbol{x}_{k+1}=-\boldsymbol{s}_k$）**：代入上式、移项并把 $\boldsymbol{s}_k$ 提到前面：
     
-    **结论**：割线方程是所有拟牛顿法共同的约束，不同公式的区别只在于「在满足割线方程的矩阵中如何挑选」。
+    $$\nabla^2f(\boldsymbol{x}_{k+1})\boldsymbol{s}_k+\mathcal{O}(\|\boldsymbol{s}_k\|_2^2)=\boldsymbol{y}_k .$$
+    
+    **第三步（略去余项：要求 $\boldsymbol{B}_{k+1}$ 沿 $\boldsymbol{s}_k$ 的作用与海瑟矩阵相同）**：略去 $\mathcal{O}(\|\boldsymbol{s}_k\|_2^2)$ 得 $\boldsymbol{B}_{k+1}\boldsymbol{s}_k=\boldsymbol{y}_k$；若 $\boldsymbol{B}_{k+1}$ 可逆，两端左乘 $\boldsymbol{H}_{k+1}=\boldsymbol{B}_{k+1}^{-1}$ 得 $\boldsymbol{H}_{k+1}\boldsymbol{y}_k=\boldsymbol{B}_{k+1}^{-1}\boldsymbol{B}_{k+1}\boldsymbol{s}_k=\boldsymbol{s}_k$。
+    
+    **结论**：割线方程 $\boldsymbol{B}_{k+1}\boldsymbol{s}_k=\boldsymbol{y}_k$（等价地 $\boldsymbol{H}_{k+1}\boldsymbol{y}_k=\boldsymbol{s}_k$）是所有拟牛顿法共同的约束，不同公式的区别只在于「在满足割线方程的矩阵中如何挑选」。$\square$
 
 !!! abstract "定义 5.1（曲率条件）"
     若拟牛顿法的点差与梯度差满足 $\boldsymbol{s}_k^T\boldsymbol{y}_k>0$ 对一切 $k$ 成立，则称迭代满足**曲率条件**（curvature condition）。它是 $\boldsymbol{B}_{k+1}$ 正定的必要条件：由割线方程 $\boldsymbol{s}_k^T\boldsymbol{y}_k=\boldsymbol{s}_k^T\boldsymbol{B}_{k+1}\boldsymbol{s}_k$，$\boldsymbol{B}_{k+1}$ 正定时该式自动成立（讲义 p.30）。
@@ -175,15 +205,19 @@ $\eta_k$ 是一步线性求解允许的相对误差：它越小，牛顿方程�
     设步长 $\alpha_k$ 满足 Wolfe 准则 $\nabla f(\boldsymbol{x}_k+\alpha_k\boldsymbol{d}_k)^T\boldsymbol{d}_k\ge c_2\nabla f(\boldsymbol{x}_k)^T\boldsymbol{d}_k$，其中 $c_2\in(0,1)$，且 $\boldsymbol{d}_k$ 是下降方向。则 $\boldsymbol{s}_k^T\boldsymbol{y}_k>0$。
 
 ??? note "推导"
-    **目标**：由 Wolfe 不等式推出 $\boldsymbol{s}_k^T\boldsymbol{y}_k>0$，即线搜索自动提供曲率条件。
+    **目标**：由 Wolfe 准则推出 $\boldsymbol{s}_k^T\boldsymbol{y}_k>0$，即线搜索自动提供曲率条件。
     
-    注意 $\boldsymbol{x}_k+\alpha_k\boldsymbol{d}_k=\boldsymbol{x}_{k+1}$ 且 $\boldsymbol{s}_k=\alpha_k\boldsymbol{d}_k$，把 Wolfe 不等式两端同乘 $\alpha_k>0$ 得 $\nabla f(\boldsymbol{x}_{k+1})^T\boldsymbol{s}_k\ge c_2\nabla f(\boldsymbol{x}_k)^T\boldsymbol{s}_k$。两端同时减去 $\nabla f(\boldsymbol{x}_k)^T\boldsymbol{s}_k$，左端即 $\boldsymbol{y}_k^T\boldsymbol{s}_k$：
+    **已知**：$\boldsymbol{s}_k=\boldsymbol{x}_{k+1}-\boldsymbol{x}_k=\alpha_k\boldsymbol{d}_k$（$\alpha_k>0$）、$\boldsymbol{y}_k=\nabla f(\boldsymbol{x}_{k+1})-\nabla f(\boldsymbol{x}_k)$；Wolfe 准则 $\nabla f(\boldsymbol{x}_k+\alpha_k\boldsymbol{d}_k)^T\boldsymbol{d}_k\ge c_2\nabla f(\boldsymbol{x}_k)^T\boldsymbol{d}_k$（$c_2\in(0,1)$）；$\boldsymbol{d}_k$ 是下降方向，即 $\nabla f(\boldsymbol{x}_k)^T\boldsymbol{d}_k<0$。
+    
+    **第一步（把 Wolfe 不等式两端乘 $\alpha_k>0$，再把 $\boldsymbol{d}_k$ 换成 $\boldsymbol{s}_k$）**：乘正数不改变不等号方向；由 $\boldsymbol{x}_k+\alpha_k\boldsymbol{d}_k=\boldsymbol{x}_{k+1}$ 与 $\alpha_k\boldsymbol{d}_k=\boldsymbol{s}_k$，每个 $\boldsymbol{d}_k$ 都换成 $\boldsymbol{s}_k$，得 $\nabla f(\boldsymbol{x}_{k+1})^T\boldsymbol{s}_k\ge c_2\nabla f(\boldsymbol{x}_k)^T\boldsymbol{s}_k$。
+    
+    **第二步（两端同减 $\nabla f(\boldsymbol{x}_k)^T\boldsymbol{s}_k$，左端就是 $\boldsymbol{y}_k^T\boldsymbol{s}_k$）**：$\nabla f(\boldsymbol{x}_{k+1})^T\boldsymbol{s}_k-\nabla f(\boldsymbol{x}_k)^T\boldsymbol{s}_k=\big(\nabla f(\boldsymbol{x}_{k+1})-\nabla f(\boldsymbol{x}_k)\big)^T\boldsymbol{s}_k=\boldsymbol{y}_k^T\boldsymbol{s}_k$，故
     
     $$\boldsymbol{y}_k^T\boldsymbol{s}_k\ge(c_2-1)\nabla f(\boldsymbol{x}_k)^T\boldsymbol{s}_k .$$
     
-    因 $c_2-1<0$ 而 $\boldsymbol{d}_k$ 下降，$\nabla f(\boldsymbol{x}_k)^T\boldsymbol{s}_k=\alpha_k\nabla f(\boldsymbol{x}_k)^T\boldsymbol{d}_k<0$，故右端为两个负数之积，严格大于零。
+    **第三步（右端是两个负数之积）**：$c_2-1<0$，而 $\nabla f(\boldsymbol{x}_k)^T\boldsymbol{s}_k=\alpha_k\nabla f(\boldsymbol{x}_k)^T\boldsymbol{d}_k<0$（下降方向乘正数），故右端严格大于 $0$，即 $\boldsymbol{s}_k^T\boldsymbol{y}_k>0$。
     
-    **结论**：$\boldsymbol{s}_k^T\boldsymbol{y}_k\ge(c_2-1)\nabla f(\boldsymbol{x}_k)^T\boldsymbol{s}_k>0$，配合正定的初始矩阵即可望保持拟牛顿矩阵正定。
+    **结论**：$\boldsymbol{s}_k^T\boldsymbol{y}_k\ge(c_2-1)\nabla f(\boldsymbol{x}_k)^T\boldsymbol{s}_k>0$，配合正定的初始矩阵即可望保持拟牛顿矩阵正定。$\square$
 
 最朴素的更新是秩一修正（SR1 公式）$\boldsymbol{B}_{k+1}=\boldsymbol{B}_k+a\boldsymbol{u}\boldsymbol{u}^T$：代入割线方程得 $a(\boldsymbol{u}^T\boldsymbol{s}_k)\boldsymbol{u}=\boldsymbol{y}_k-\boldsymbol{B}_k\boldsymbol{s}_k$，取 $\boldsymbol{u}=\boldsymbol{y}_k-\boldsymbol{B}_k\boldsymbol{s}_k$、$a=1/(\boldsymbol{u}^T\boldsymbol{s}_k)$ 即可。但 $\boldsymbol{u}^T\boldsymbol{s}_k$ 的符号无法控制，即使 $\boldsymbol{B}_k$ 正定、曲率条件成立，更新后的 $\boldsymbol{B}_{k+1}$ 仍可能不正定，故实际算法很少单独使用 SR1（讲义 p.32–35），主流做法是秩二修正。
 
@@ -202,13 +236,19 @@ $\eta_k$ 是一步线性求解允许的相对误差：它越小，牛顿方程�
     设 $\boldsymbol{B}_k$（等价地 $\boldsymbol{H}_k$）正定，且曲率条件 $\boldsymbol{s}_k^T\boldsymbol{y}_k>0$ 成立，则按 BFGS 公式更新得到的 $\boldsymbol{B}_{k+1}$ 与 $\boldsymbol{H}_{k+1}$ 都正定。
 
 ??? note "证明"
-    **要证**：$\boldsymbol{H}_{k+1}=\boldsymbol{V}_k\boldsymbol{H}_k\boldsymbol{V}_k^T+\rho_k\boldsymbol{s}_k\boldsymbol{s}_k^T$ 正定，从而其逆 $\boldsymbol{B}_{k+1}$ 也正定。
+    **要证**：$\boldsymbol{H}_{k+1}=\boldsymbol{V}_k\boldsymbol{H}_k\boldsymbol{V}_k^T+\rho_k\boldsymbol{s}_k\boldsymbol{s}_k^T$ 正定，从而 $\boldsymbol{B}_{k+1}$ 也正定。
     
-    由曲率条件 $\rho_k=1/(\boldsymbol{y}_k^T\boldsymbol{s}_k)>0$。对任意 $\boldsymbol{w}\ne\boldsymbol{0}$，展开二次型
+    **已知**：$\boldsymbol{B}_k$（等价地 $\boldsymbol{H}_k$）正定、曲率条件 $\boldsymbol{s}_k^T\boldsymbol{y}_k>0$、定义 5.2 的 $\rho_k=1/(\boldsymbol{y}_k^T\boldsymbol{s}_k)$ 与 $\boldsymbol{V}_k=\boldsymbol{I}-\rho_k\boldsymbol{s}_k\boldsymbol{y}_k^T$，以及 Sherman–Morrison–Woodbury 给出的 $\boldsymbol{H}_{k+1}=\boldsymbol{B}_{k+1}^{-1}$。
+    
+    **第一步（$\rho_k>0$：曲率条件保证第二个二次型非负）**：由 $\boldsymbol{y}_k^T\boldsymbol{s}_k=\boldsymbol{s}_k^T\boldsymbol{y}_k>0$ 得 $\rho_k>0$，故 $\rho_k(\boldsymbol{s}_k^T\boldsymbol{w})^2\ge0$ 对任意 $\boldsymbol{w}$ 成立，这是第三步「两项都为零」推理的基础。
+    
+    **第二步（把二次型拆开，说明它非负）**：注意 $\boldsymbol{w}^T\boldsymbol{V}_k\boldsymbol{H}_k\boldsymbol{V}_k^T\boldsymbol{w}=(\boldsymbol{V}_k^T\boldsymbol{w})^T\boldsymbol{H}_k(\boldsymbol{V}_k^T\boldsymbol{w})$，故
     
     $$\boldsymbol{w}^T\boldsymbol{H}_{k+1}\boldsymbol{w}=(\boldsymbol{V}_k^T\boldsymbol{w})^T\boldsymbol{H}_k(\boldsymbol{V}_k^T\boldsymbol{w})+\rho_k(\boldsymbol{s}_k^T\boldsymbol{w})^2\ge0 .$$
     
-    若它等于零，则两项都为零。$\rho_k(\boldsymbol{s}_k^T\boldsymbol{w})^2=0$ 给出 $\boldsymbol{s}_k^T\boldsymbol{w}=0$，于是 $\boldsymbol{V}_k^T\boldsymbol{w}=\boldsymbol{w}-\rho_k\boldsymbol{y}_k(\boldsymbol{s}_k^T\boldsymbol{w})=\boldsymbol{w}$，代回第一项得 $\boldsymbol{w}^T\boldsymbol{H}_k\boldsymbol{w}=0$；而 $\boldsymbol{H}_k$ 正定且 $\boldsymbol{w}\ne\boldsymbol{0}$，矛盾。故二次型严格为正，$\boldsymbol{H}_{k+1}$ 正定，$\boldsymbol{B}_{k+1}=\boldsymbol{H}_{k+1}^{-1}$ 亦然。$\square$
+    **第三步（若为零则两项为零，导出 $\boldsymbol{w}=\boldsymbol{0}$ 的矛盾）**：第二项为零给出 $\boldsymbol{s}_k^T\boldsymbol{w}=0$，于是 $\boldsymbol{V}_k^T\boldsymbol{w}=\boldsymbol{w}-\rho_k\boldsymbol{y}_k(\boldsymbol{s}_k^T\boldsymbol{w})=\boldsymbol{w}$，代回第一项得 $\boldsymbol{w}^T\boldsymbol{H}_k\boldsymbol{w}=0$；而 $\boldsymbol{H}_k$ 正定、$\boldsymbol{w}\ne\boldsymbol{0}$，矛盾。故 $\boldsymbol{H}_{k+1}\succ0$，其逆 $\boldsymbol{B}_{k+1}=\boldsymbol{H}_{k+1}^{-1}$ 亦正定。
+    
+    **结论**：BFGS 更新在曲率条件下保持 $\boldsymbol{B}$ 与 $\boldsymbol{H}$ 正定，故配 Wolfe 线搜索时每步方向都是下降方向。$\square$
 
 由命题 5.2 与命题 5.3，BFGS 配 Wolfe 线搜索能始终保持拟牛顿矩阵正定，因而方向总是下降的——这正是它实用的原因。BFGS 还有一个变分解释：$\boldsymbol{H}_{k+1}$ 是问题 $\min_{\boldsymbol{H}}\|\boldsymbol{H}-\boldsymbol{H}_k\|_W$（约束 $\boldsymbol{H}=\boldsymbol{H}^T$、$\boldsymbol{H}\boldsymbol{y}_k=\boldsymbol{s}_k$）的解，其中 $\|\boldsymbol{H}\|_W=\|W^{1/2}HW^{1/2}\|_F$ 且 $W$ 满足 $W\boldsymbol{s}_k=\boldsymbol{y}_k$（讲义 p.40）：在所有满足割线方程的对称矩阵中取离 $\boldsymbol{H}_k$ 最近的一个，加权范数的选择使该公式同样具有仿射不变性。
 

@@ -19,10 +19,20 @@
     则最小值点集 $\{x\in X:f(x)\le f(y),\ \forall y\in X\}$ 非空且紧。
 
 ??? note "证明"
-    **要证**：以上任一条件下 $t=\inf_{x\in X}f(x)$ 有限，且最小值点集 $C_t$ 非空且紧。先把条件 1、3 归结为条件 2，再在条件 2 下证明结论。
-    若条件 1 成立，由 $f$ 适当取 $x_0$ 使 $f(x_0)<+\infty$，则 $C_{f(x_0)}\subseteq\operatorname{dom}f$ 非空有界。若条件 2 不成立，即某个下水平集无界，取 $x_k\in C_{\bar\gamma}$ 使 $\|x_k\|\to+\infty$，强制性给 $f(x_k)\to+\infty$，与 $f(x_k)\le\bar\gamma$ 矛盾，故条件 3 也推条件 2。
-    设条件 2 成立。若 $t=-\infty$，由下确界定义可取 $x_k\in C_{\bar\gamma}$ 使 $f(x_k)\to-\infty$；$C_{\bar\gamma}$ 有界故有子列 $x_k\to x^*$，而 $f$ 闭即 $\operatorname{epi}f$ 闭，极限点落在 $\operatorname{epi}f$ 内，得 $f(x^*)\le-\infty$，与 $f$ 适当矛盾，故 $t$ 有限。
-    $f$ 闭又使 $C_{\bar\gamma}$ 闭，配合有界性得 $C_{\bar\gamma}$ 紧。因 $t\le\bar\gamma$，可取 $x_k\in C_{\bar\gamma}$ 使 $f(x_k)\to t$，紧性给子列 $x_k\to x^*\in C_{\bar\gamma}$，再由闭性 $f(x^*)\le\liminf_kf(x_k)=t$，于是 $f(x^*)=t$，$C_t\ne\varnothing$。最后 $C_t=C_{\bar\gamma}\cap\{f\le t\}$ 是紧集的闭子集，故非空且紧。$\square$
+    **要证**：三个条件任一成立时 $t=\inf_{x\in X}f(x)$ 有限，且最小值点集 $C_t=\{x\in X:f(x)\le t\}$ 非空且紧。
+    **已知**：$f:X\to(-\infty,+\infty]$ 适当（$f>-\infty$ 且 $\operatorname{dom}f\ne\varnothing$）且闭；闭性在本证明中只用到两条等价形式：每个下水平集 $C_\gamma=\{x\in X:f(x)\le\gamma\}$ 是闭集，以及 $x_k\to x^*$ 时 $f(x^*)\le\liminf_kf(x_k)$（下半连续）；条件 1、2、3 之一成立。
+
+    **第一步**（把条件 1 归到条件 2：后面的论证只对条件 2 进行）。由 $f$ 适当取 $x_0$ 使 $f(x_0)<+\infty$。则 $x_0\in C_{f(x_0)}$，故 $C_{f(x_0)}$ 非空；又 $C_{f(x_0)}\subseteq\operatorname{dom}f$ 而后者有界，故 $C_{f(x_0)}$ 有界，即条件 2 成立。
+
+    **第二步**（把条件 3 也归到条件 2，用反证）。设条件 2 不成立，即每个非空下水平集都无界。由第一步 $C_{f(x_0)}$ 非空，于是在其中可取 $x_k$ 使 $\|x_k\|\to+\infty$。一方面强制性给 $f(x_k)\to+\infty$，另一方面 $x_k\in C_{f(x_0)}$ 给 $f(x_k)\le f(x_0)$，矛盾。故条件 3 蕴含条件 2。这里 $x_k$ 必须取自同一个下水平集，否则拿不到 $f(x_k)\le f(x_0)$，也就没有矛盾。
+
+    **第三步**（条件 2 下先证 $t>-\infty$，反证）。设 $t=-\infty$。由下确界定义，对每个 $k$ 取 $x_k\in X$ 使 $f(x_k)\le-k$；当 $k\ge-\bar\gamma$ 时 $-k\le\bar\gamma$，故这些 $x_k\in C_{\bar\gamma}$。$C_{\bar\gamma}$ 有界，故有子列 $x_{k_j}\to x^*$，闭性（下半连续）给 $f(x^*)\le\liminf_jf(x_{k_j})=-\infty$，即 $f(x^*)=-\infty$，与 $f>-\infty$ 矛盾。又 $C_{\bar\gamma}\ne\varnothing$ 给 $t\le\bar\gamma<+\infty$，故 $t$ 有限。
+
+    **第四步**（证 $C_t\ne\varnothing$：必须把下确界列取在紧集 $C_{\bar\gamma}$ 里，才抽得出收敛子列）。$f$ 闭故 $C_{\bar\gamma}$ 是闭集，配合有界性得 $C_{\bar\gamma}$ 紧。取 $x_k\in C_{\bar\gamma}$ 使 $f(x_k)\to t$ 是合法的：对任一 $\varepsilon\le\bar\gamma-t$，由下确界定义存在 $y\in X$ 使 $f(y)<t+\varepsilon\le\bar\gamma$，即 $y\in C_{\bar\gamma}$。紧性给子列 $x_k\to x^*\in C_{\bar\gamma}$，闭性给 $f(x^*)\le\liminf_kf(x_k)=t$，而 $x^*\in X$ 与 $t$ 的定义给 $f(x^*)\ge t$，故 $f(x^*)=t$，即 $C_t\ne\varnothing$。
+
+    **第五步**（证 $C_t$ 紧）。$t\le\bar\gamma$ 故 $C_t\subseteq C_{\bar\gamma}$，因此 $C_t$ 是紧集 $C_{\bar\gamma}$ 的闭子集，紧。
+
+    **结论**：$t$ 有限，最小值点集 $C_t$ 非空且紧。$\square$
 
 三个条件本质上都在保证最小值不会在无穷远处取到，定理也不要求 $f$ 连续，因此比数学分析的版本适用面更宽。$f(x)=x^2$ 在 $X=\mathbb R$ 上强制，全局极小点必存在；$f(x)=e^{-x}$ 在 $X=\mathbb R$ 上适当且闭，三个条件一个都不满足，而它的全局极小点确实不存在。
 
@@ -39,8 +49,14 @@
     设 $X$ 非空、紧且凸，$f:X\to(-\infty,+\infty]$ 适当、闭且强拟凸，则存在唯一 $x^*$ 使 $f(x^*)<f(x)$ 对一切 $x\in X\setminus\{x^*\}$ 成立。
 
 ??? note "证明"
-    **要证**：最小值点集恰有一个点。
-    由定理 1.1（$X$ 紧即有界，取条件 2）至少存在一个极小点 $x^*$。若 $x^*,y^*$ 都是极小点且 $x^*\ne y^*$，由 $X$ 凸知 $\lambda x^*+(1-\lambda)y^*\in X$，强拟凸性给 $f(\lambda x^*+(1-\lambda)y^*)<\max\{f(x^*),f(y^*)\}=f(x^*)$，与 $x^*$ 的极小性矛盾。$\square$
+    **要证**：最小值点集恰含一个点，即存在 $x^*\in X$ 使 $f(x^*)<f(x)$ 对一切 $x\ne x^*$ 成立。
+    **已知**：$X$ 非空、紧且凸；$f$ 适当、闭且强拟凸，即 $x\ne y$、$\lambda\in(0,1)$ 时 $f(\lambda x+(1-\lambda)y)<\max\{f(x),f(y)\}$（定义 1.1）；定理 1.1（条件 2 下最小值点集非空）。
+
+    **第一步**（存在性：没有点就谈不上唯一）。取任意 $x_0\in X$（$X$ 非空），由适当性 $f(x_0)<+\infty$，故 $C_{f(x_0)}$ 非空；又 $C_{f(x_0)}\subseteq X$ 而 $X$ 紧故有界，于是定理 1.1 的条件 2 成立，最小值点集非空，取其一记为 $x^*$。
+
+    **第二步**（唯一性，反证）。设 $x^*,y^*$ 都是最小值点且 $x^*\ne y^*$。由 $X$ 凸，$z=\tfrac12x^*+\tfrac12y^*\in X$（这就是取 $\lambda=1/2$）。强拟凸性给 $f(z)<\max\{f(x^*),f(y^*)\}$；而两个最小值点的目标值都等于 $\min_Xf$，故右端 $=f(x^*)$，于是 $f(z)<f(x^*)$，与 $x^*$ 最小（即对一切 $x\in X$ 有 $f(x^*)\le f(x)$）矛盾。故最小值点只有一个。
+
+    **结论**：最小值点集是单点集 $\{x^*\}$；对 $x\ne x^*$ 有 $f(x)\ge f(x^*)$ 且 $f(x)\ne f(x^*)$（否则 $x$ 也是最小值点），故 $f(x^*)<f(x)$。$\square$
 
 ## 2. 无约束问题的一阶条件
 
@@ -53,8 +69,14 @@
     设 $f$ 在 $\mathbb R^n$ 上可微。若 $x^*$ 是 $f$ 的局部极小点，则 $\nabla f(x^*)=0$。
 
 ??? note "证明"
-    **要证**：局部极小点处的梯度必为零向量。
-    任取 $v\in\mathbb R^n$。$|t|$ 充分小时 $x^*+tv$ 落在极小邻域内，故 $f(x^*+tv)-f(x^*)\ge0$，除以 $t$ 后取单侧极限得 $v^\top\nabla f(x^*)\ge0\ (t\to0^+)$ 与 $v^\top\nabla f(x^*)\le0\ (t\to0^-)$，即 $v^\top\nabla f(x^*)=0$。由 $v$ 的任意性（逐坐标取 $v$）得 $\nabla f(x^*)=0$。$\square$
+    **要证**：$x^*$ 是局部极小点时 $\nabla f(x^*)=0$。
+    **已知**：$f$ 在 $\mathbb R^n$ 上可微，即 $f(x+tv)=f(x)+t\nabla f(x)^\top v+o(t)$（$t\to0$，$v$ 固定）；$x^*$ 局部极小，即存在 $\delta>0$ 使 $\|x-x^*\|<\delta$ 时 $f(x)\ge f(x^*)$。
+
+    **第一步**（任取方向 $v$，看单侧差商：两个单侧极限来自同一个可微性，符号相反是因为除以负的 $t$ 时不等号翻转）。固定 $v\ne0$。当 $0<|t|<\delta/\|v\|$ 时 $|x^*+tv-x^*|=|t|\,|v\|<\delta$，故 $f(x^*+tv)-f(x^*)\ge0$。除以 $t>0$ 得 $\dfrac{f(x^*+tv)-f(x^*)}{t}\ge0$，令 $t\to0^+$ 得 $\nabla f(x^*)^\top v\ge0$；除以 $t<0$ 得 $\dfrac{f(x^*+tv)-f(x^*)}{t}\le0$，令 $t\to0^-$ 得 $\nabla f(x^*)^\top v\le0$。两式合起来即 $\nabla f(x^*)^\top v=0$。
+
+    **第二步**（$v$ 任意就逼出零梯度：把代入写出来，而不是只说“由任意性”）。对 $j=1,\dots,n$ 分别取 $v=e_j$（第 $j$ 个标准基向量），第一步给 $\nabla f(x^*)^\top e_j=[\nabla f(x^*)]_j=0$，逐个 $j$ 即得 $\nabla f(x^*)=0$。也可以直接取 $v=\nabla f(x^*)$，得到 $\|\nabla f(x^*)\|^2=0$。$v=0$ 的情形不必单独讨论：此时 $x^*+tv=x^*$，差商恒为零，结论平凡。
+
+    **结论**：局部极小点必是一阶稳定点。$\square$
 
 一阶条件反过来不成立：$f(x)=x^3$ 在 $0$ 处梯度为零，而 $0$ 既非局部极小点也非局部极大点。但目标函数凸时零梯度就够了。
 
@@ -62,8 +84,14 @@
     设 $f$ 可微且凸，则 $x^*$ 是 $f$ 的全局极小点当且仅当 $\nabla f(x^*)=0$。
 
 ??? note "证明"
-    **要证**：可微凸函数的全局极小点与一阶稳定点（零梯度点）是同一批点。
-    必要性由定理 2.1（全局极小当然是局部极小）。反之设 $\nabla f(x^*)=0$，用凸函数的一阶判据，对任意 $y$ 有 $f(y)\ge f(x^*)+\nabla f(x^*)^\top(y-x^*)=f(x^*)$，故 $x^*$ 是全局极小点。$\square$
+    **要证**：可微凸函数的全局极小点集与零梯度点集（一阶稳定点）是同一批点。
+    **已知**：$f$ 可微且凸，即对一切 $x,y$ 有 $f(y)\ge f(x)+\nabla f(x)^\top(y-x)$（凸函数的一阶判据）；定理 2.1（局部极小 $\Rightarrow$ 零梯度）。
+
+    **第一步**（必要性）。全局极小点当然是局部极小点：任取 $\delta>0$，$\|x-x^*\|<\delta$ 的点都满足 $f(x)\ge f(x^*)$（这正是全局最优的含义），于是局部极小的定义成立，由定理 2.1 得 $\nabla f(x^*)=0$。
+
+    **第二步**（充分性：把 $\nabla f(x^*)=0$ 代进一阶判据，而不是泛泛引用凸性）。设 $\nabla f(x^*)=0$。在一阶判据中取 $x=x^*$，则对任意 $y\in\mathbb R^n$ 有 $f(y)\ge f(x^*)+\nabla f(x^*)^\top(y-x^*)=f(x^*)+0\cdot(y-x^*)=f(x^*)$。右端只剩 $f(x^*)$，正是代入了梯度的实际取值 $0$；这一步对非稳定点不成立。故 $x^*$ 是全局极小点。
+
+    **结论**：$\nabla f(x^*)=0$ 是全局最优的充要条件。$\square$
 
 ## 3. 无约束问题的二阶条件
 
@@ -78,9 +106,20 @@ $$f(x^*+d)=f(x^*)+\tfrac12d^\top\nabla^2f(x^*)d+o(\|d\|^2).$$
     2. （充分）若 $\nabla f(x^*)=0$ 且 $\nabla^2f(x^*)\succ0$，则 $x^*$ 是严格局部极小点。
 
 ??? note "证明"
-    **要证**：局部极小点处的海瑟矩阵半正定；零梯度加上正定海瑟矩阵则给出严格局部极小点。
-    必要性：零梯度由定理 2.1 得到。反设 $\nabla^2f(x^*)$ 有负特征值 $\lambda_-<0$，对应单位特征向量 $u$（海瑟矩阵对称，特征值均为实）。沿 $d=tu$ 用二阶展开并除以 $t^2$，得 $\lambda_-+o(1)<0$，即 $f(x^*+d)<f(x^*)$，与极小性矛盾，故无负特征值。
-    充分性：记 $\lambda_{\min}>0$ 为最小特征值，则对一切充分小的 $d\ne0$ 有 $\dfrac{f(x^*+d)-f(x^*)}{\|d\|^2}\ge\tfrac12\lambda_{\min}+o(1)>0$，即 $f(x^*+d)>f(x^*)$。$\square$
+    **要证**：(1) $x^*$ 局部极小时 $\nabla f(x^*)=0$ 且 $\nabla^2f(x^*)\succeq0$；(2) $\nabla f(x^*)=0$ 且 $\nabla^2f(x^*)\succ0$ 时 $x^*$ 是严格局部极小点。
+    **已知**：$f$ 二阶连续可微，故在 $\nabla f(x^*)=0$ 处 $f(x^*+d)=f(x^*)+\tfrac12d^\top\nabla^2f(x^*)d+o(\|d\|^2)$（本节展开式，一阶项已因零梯度消失）；定理 2.1；$\nabla^2f(x^*)$ 对称，故特征值全为实数，且可取一组单位正交特征向量。
+
+    **第一步**（必要性的前半：零梯度）。由定理 2.1 直接得到，不涉及二阶信息。
+
+    **第二步**（必要性的后半：设 $H=\nabla^2f(x^*)$ 有负特征值 $\lambda_-<0$，沿对应方向函数会下降，与极小性矛盾）。取对应的单位特征向量 $u$（$\|u\|=1$），令 $d=tu$。则 $d^\top Hd=t^2u^\top Hu=t^2\lambda_-$ 且 $\|d\|^2=t^2$，代入展开式得 $f(x^*+tu)-f(x^*)=\tfrac12t^2\lambda_-+o(t^2)$。除以 $t^2>0$ 得 $\tfrac12\lambda_-+o(1)$，它当 $t\to0$ 时趋于 $\tfrac12\lambda_-<0$，故存在 $T>0$ 使 $0<|t|<T$ 时 $f(x^*+tu)<f(x^*)$，与极小性矛盾。于是 $H$ 没有负特征值，$\nabla^2f(x^*)\succeq0$。
+
+    **第三步**（充分性：把正定性写成二次型下界，再除以 $\|d\|^2$ 看比值）。设 $H=\nabla^2f(x^*)$ 的最小特征值 $\lambda_{\min}>0$。对任意 $d\ne0$，由单位正交特征向量展开得 $d^\top Hd\ge\lambda_{\min}\|d\|^2$，代入展开式并除以 $\|d\|^2$：
+
+    $$\frac{f(x^*+d)-f(x^*)}{\|d\|^2}\ge\tfrac12\lambda_{\min}+\frac{o(\|d\|^2)}{\|d\|^2}=\tfrac12\lambda_{\min}+o(1),$$
+
+    右端当 $d\to0$ 时趋于 $\tfrac12\lambda_{\min}>0$，故存在 $\rho>0$ 使 $0<\|d\|<\rho$ 时上述比值 $>0$，即 $f(x^*+d)>f(x^*)$。
+
+    **结论**：半正定是局部极小的必要条件，正定是严格局部极小的充分条件；半正定不充分，反例见例题 1。$\square$
 
 满足一阶条件的点称为**一阶稳定点**；若海瑟矩阵在稳定点处既有正特征值又有负特征值，则该点是**鞍点**：取对应的单位特征向量 $d_1,d_2$，充分小的 $t>0$ 使 $f(\bar x+td_1)>f(\bar x)>f(\bar x+td_2)$。二阶必要条件并不充分，反例见例题 1。凸问题则不需要二阶条件：由定理 2.2，零梯度已经是全局最优的充要条件；二阶条件真正发挥作用的地方是非凸问题，以及下节约束问题中沿临界锥的判定。
 
@@ -103,8 +142,22 @@ $$f(x^*+d)=f(x^*)+\tfrac12d^\top\nabla^2f(x^*)d+o(\|d\|^2).$$
     设 $c_i\ (i\in I\cup E)$ 一阶连续可微，则对任意可行点 $x$ 有 $T_X(x)\subseteq F(x)$。
 
 ??? note "证明"
-    **要证**：任一方向的切向量都满足线性化约束。
-    设 $d\in T_X(x)$，即存在 $z_k\in X$、$t_k\downarrow0$ 使 $z_k=x+t_kd+e_k$，其中 $\|e_k\|=o(t_k)$。对 $i\in E$，由 $c_i(z_k)=0$ 与泰勒展开得 $0=\frac1{t_k}c_i(z_k)=\nabla c_i(x)^\top d+\nabla c_i(x)^\top\frac{e_k}{t_k}+o(1)$，令 $k\to\infty$ 得 $\nabla c_i(x)^\top d=0$。对 $i\in A(x)\cap I$ 同理，由 $c_i(z_k)\le0$ 得 $\nabla c_i(x)^\top d\le0$。$\square$
+    **要证**：$T_X(x)$ 的每个方向都满足 $F(x)$ 的线性化条件，即 $T_X(x)\subseteq F(x)$。
+    **已知**：$c_i\ (i\in I\cup E)$ 一阶连续可微，故 $\nabla c_i$ 在 $x$ 处连续；$x$ 可行，即 $c_i(x)=0\ (i\in E)$ 且 $c_i(x)\le0\ (i\in I)$；切锥与线性化可行锥的定义（定义 4.1）；一阶泰勒展开 $c_i(z_k)=c_i(x)+\nabla c_i(x)^\top(z_k-x)+o(\|z_k-x\|)$。
+
+    **第一步**（把切锥的定义式改写成好算的形状）。设 $d\in T_X(x)$，即存在 $z_k\in X$、$t_k\downarrow0$ 使 $(z_k-x)/t_k\to d$。记 $e_k=z_k-x-t_kd$，则 $z_k-x=t_kd+e_k$ 且 $\|e_k\|=o(t_k)$；特别地 $z_k\to x$，故 $\|z_k-x\|=O(t_k)$，展开式余项除以 $t_k$ 后是 $o(1)$。
+
+    **第二步**（等式约束：差商恒为零，取极限就逼出 $\nabla c_i(x)$ 与 $d$ 正交）。对 $i\in E$ 有 $c_i(z_k)=0=c_i(x)$，把第一步的展开式除以 $t_k$：
+
+    $$0=\frac{c_i(z_k)-c_i(x)}{t_k}=\nabla c_i(x)^\top\frac{z_k-x}{t_k}+o(1)=\nabla c_i(x)^\top d+\nabla c_i(x)^\top\frac{e_k}{t_k}+o(1).$$
+
+    其中 $|\nabla c_i(x)^\top e_k/t_k|\le\|\nabla c_i(x)\|\cdot\|e_k\|/t_k\to0$（$\|\nabla c_i(x)\|$ 是常数），令 $k\to\infty$ 得 $\nabla c_i(x)^\top d=0$。
+
+    **第三步**（积极的不等式约束：差商非正，取极限后不等号保留）。对 $i\in A(x)\cap I$ 有 $c_i(x)=0$ 与 $c_i(z_k)\le0$，故差商 $(c_i(z_k)-c_i(x))/t_k\le0$；与第二步同一个展开，令 $k\to\infty$（极限保序）得 $\nabla c_i(x)^\top d\le0$。
+
+    **第四步**（合起来就是 $F(x)$ 的定义式）。第二、三步分别给出定义 4.1 中 $F(x)$ 的两个条件，故 $d\in F(x)$。
+
+    **结论**：$T_X(x)\subseteq F(x)$，线性化可行锥总包含切锥。$\square$
 
 !!! abstract "定义 4.2（线性无关约束品性）"
     给定可行点 $x$ 及其积极集 $A(x)$。若梯度向量组 $\{\nabla c_i(x):i\in A(x)\}$ 线性无关，则称**线性无关约束品性**（LICQ）在 $x$ 处成立。
@@ -125,10 +178,18 @@ LICQ 有两个常用的替代：**Mangasarian–Fromovitz 约束品性**（MFCQ�
     设 $x^*$ 是一般约束问题的局部极小点，各函数在 $x^*$ 处连续可微，且 $T_X(x^*)=F(x^*)$（例如 LICQ 成立）。则存在乘子 $\lambda^*$ 使五组条件同时成立：稳定性 $\nabla f(x^*)+\sum_{i\in I\cup E}\lambda_i^*\nabla c_i(x^*)=0$；原始可行性 $c_i(x^*)=0\ (i\in E)$ 与 $c_i(x^*)\le0\ (i\in I)$；对偶可行性 $\lambda_i^*\ge0\ (i\in I)$；互补松弛 $\lambda_i^*c_i(x^*)=0\ (i\in I)$。
 
 ??? note "证明"
-    **要证**：存在满足稳定性、原始可行、对偶可行与互补松弛的 $\lambda^*$。
-    若 $d\in T_X(x^*)$ 而 $\nabla f(x^*)^\top d<0$，沿方向 $d$ 的可行点列使 $f$ 严格下降，与局部极小性矛盾，故 $F(x^*)\cap\{d:\nabla f(x^*)^\top d<0\}=\varnothing$。
+    **要证**：存在乘子 $\lambda^*$ 使稳定性、原始可行性、对偶可行性与互补松弛同时成立。
+    **已知**：$x^*$ 是一般约束问题的局部极小点，各函数在 $x^*$ 处连续可微；$T_X(x^*)=F(x^*)$（LICQ 下由定理 4.1 给出）；命题 4.2（Farkas 引理）；$F(x)$ 与积极集 $A(x)$ 的定义 4.1。
 
-    在命题 4.2 中取 $a_i=\nabla c_i(x^*)\ (i\in E)$、$b_i=\nabla c_i(x^*)\ (i\in A(x^*)\cap I)$、$c=-\nabla f(x^*)$，该不等式组无解，于是存在 $\lambda_i^*\in\mathbb R\ (i\in E)$ 与 $\lambda_i^*\ge0\ (i\in A(x^*)\cap I)$ 使 $-\nabla f(x^*)=\sum_{i\in E}\lambda_i^*\nabla c_i(x^*)~+\sum_{i\in A(x^*)\cap I}\lambda_i^*\nabla c_i(x^*)$。再令 $\lambda_i^*=0\ (i\in I\setminus A(x^*))$，即得稳定性条件。$x^*$ 可行给原始可行性；不等式乘子非负给对偶可行性；$\lambda_i^*>0$ 时必有 $i\in A(x^*)\cap I$，即 $c_i(x^*)=0$，故 $\lambda_i^*c_i(x^*)=0$。$\square$
+    **第一步**（先把几何条件写死：因 $T_X(x^*)=F(x^*)$，$F(x^*)$ 内也没有下降方向）。设 $d\in T_X(x^*)$ 且 $\nabla f(x^*)^\top d<0$。取切锥定义中的 $z_k\in X$、$t_k\downarrow0$，则 $(z_k-x^*)/t_k\to d$，且 $f(z_k)=f(x^*)+t_k\nabla f(x^*)^\top\frac{z_k-x^*}{t_k}+o(t_k)$。因 $\nabla f(x^*)^\top(z_k-x^*)/t_k\to\nabla f(x^*)^\top d<0$，$k$ 充分大时 $f(z_k)<f(x^*)$，而 $z_k\in X$ 且 $z_k\to x^*$，与局部极小矛盾。故 $F(x^*)\cap\{d:\nabla f(x^*)^\top d<0\}=\varnothing$。
+
+    **第二步**（与 Farkas 引理的不等式组逐条对号；$b_i$ 取负号是为了让 $d^\top b_i\ge0$ 变成 $F(x^*)$ 要求的 $d^\top\nabla c_i\le0$）。命题 4.2 的形式是：$d^\top a_i=0\ (i\le p)$、$d^\top b_i\ge0\ (i\le q)$、$d^\top c<0$ 无解，当且仅当 $c=\sum_i\lambda_ia_i+\sum_i\mu_ib_i$ 且 $\mu_i\ge0$。取 $p$ 为等式约束的个数、$q$ 为积极不等式约束的个数，令 $a_i=\nabla c_i(x^*)\ (i\in E)$、$b_i=-\nabla c_i(x^*)\ (i\in A(x^*)\cap I)$、$c=\nabla f(x^*)$：三条恰是 $d\in F(x^*)$ 与 $\nabla f(x^*)^\top d<0$，由第一步确实无解。
+
+    **第三步**（读出乘子，并把符号对回去）。Farkas 给出 $\nabla f(x^*)=\sum_{i\in E}\lambda_i\nabla c_i(x^*)-\sum_{i\in A(x^*)\cap I}\mu_i\nabla c_i(x^*)$，其中 $\mu_i\ge0$。移项得 $-\nabla f(x^*)=\sum_{i\in E}(-\lambda_i)\nabla c_i(x^*)+\sum_{i\in A(x^*)\cap I}\mu_i\nabla c_i(x^*)$。令 $\lambda_i^*=-\lambda_i\ (i\in E)$、$\lambda_i^*=\mu_i\ (i\in A(x^*)\cap I)$、$\lambda_i^*=0\ (i\in I\setminus A(x^*))$，即得稳定性条件。
+
+    **第四步**（其余三组条件逐条点明依据）。原始可行由题设“$x^*$ 可行”给出，与乘子无关；对偶可行指 $\lambda_i^*\ge0\ (i\in I)$，其中积极集上取值为 $\mu_i\ge0$、非积极集上为 $0$；互补松弛：$\lambda_i^*>0$ 只能在 $i\in A(x^*)\cap I$ 上发生，而那里 $c_i(x^*)=0$，故 $\lambda_i^*c_i(x^*)=0$。
+
+    **结论**：在 $T_X(x^*)=F(x^*)$ 之下，局部极小点满足 KKT 条件。$\square$
 
 满足 KKT 条件的 $(x^*,\lambda^*)$ 称为 **KKT 对**，$x^*$ 称为 KKT 点。若对每个 $i\in I$，$\lambda_i^*>0$ 与 $c_i(x^*)=0$ 恰有一个成立，则称**严格互补松弛**成立。KKT 只是必要条件，KKT 点不一定是局部极小点；而且没有约束品性时最优点本身也可能不是 KKT 点（例题 3）。但凸问题里 KKT 条件反过来是充分的。
 
@@ -136,8 +197,18 @@ LICQ 有两个常用的替代：**Mangasarian–Fromovitz 约束品性**（MFCQ�
     设 $f$ 与 $c_i\ (i\in I)$ 凸、$c_i\ (i\in E)$ 仿射，且 $\bar x$ 可行、$\bar\lambda$ 使 $(\bar x,\bar\lambda)$ 满足 KKT 条件，则 $\bar x$ 是该问题的全局最优解。
 
 ??? note "证明"
-    **要证**：任何可行点 $y$ 的目标值都不低于 $f(\bar x)$。
-    固定 $\lambda=\bar\lambda$。由 $\bar\lambda_i\ge0$、$c_i\ (i\in I)$ 凸与等式约束仿射知 $L(x,\bar\lambda)$ 关于 $x$ 凸，而稳定性条件正是 $\nabla_xL(\bar x,\bar\lambda)=0$，由定理 2.2，$\bar x$ 是 $L(\cdot,\bar\lambda)$ 在 $D$ 上的全局极小点。对任意可行 $y$，有 $c_i(y)\le0$、$\bar\lambda_i\ge0\ (i\in I)$ 与 $a_i^\top y=b_i\ (i\in E)$，故 $f(y)\ge f(y)+\sum_{i\in I}\bar\lambda_ic_i(y)=L(y,\bar\lambda)\ge L(\bar x,\bar\lambda)=f(\bar x)$，最后一步用了互补松弛。$\square$
+    **要证**：任一可行点 $y$ 都满足 $f(y)\ge f(\bar x)$。
+    **已知**：$f$ 与 $c_i\ (i\in I)$ 凸，$c_i\ (i\in E)$ 仿射（记作 $a_i^\top x-b_i$）；$(\bar x,\bar\lambda)$ 满足 KKT 条件，其中 $\bar\lambda_i\ge0\ (i\in I)$；对可行 $y$ 有 $c_i(y)\le0\ (i\in I)$ 与 $a_i^\top y=b_i\ (i\in E)$；定理 2.2（可微凸函数在零梯度处取全局极小）。
+
+    **第一步**（说明 $L(\cdot,\bar\lambda)$ 凸、且 $\bar x$ 是它的零梯度点，这样定理 2.2 才能用）。$L(x,\bar\lambda)=f(x)+\sum_{i\in I}\bar\lambda_ic_i(x)+\sum_{i\in E}\bar\lambda_i(a_i^\top x-b_i)$：$f$ 与各 $c_i$ 凸，乘上 $\bar\lambda_i\ge0$ 后仍凸，非负系数之和仍凸；等式项是仿射函数，也凸。稳定性条件就是 $\nabla f(\bar x)+\sum_{i\in I}\bar\lambda_i\nabla c_i(\bar x)+\sum_{i\in E}\bar\lambda_ia_i=0$，即 $\nabla_xL(\bar x,\bar\lambda)=0$，故由定理 2.2，$\bar x$ 是 $L(\cdot,\bar\lambda)$ 的全局极小点，即 $L(y,\bar\lambda)\ge L(\bar x,\bar\lambda)$ 对一切 $y$ 成立。
+
+    **第二步**（把 $f(y)$ 换成 $L(y,\bar\lambda)$、把 $L(\bar x,\bar\lambda)$ 换回 $f(\bar x)$，每一步都交代方向）。对可行 $y$：$c_i(y)\le0$ 且 $\bar\lambda_i\ge0$，故 $\bar\lambda_ic_i(y)\le0$；等式约束上 $a_i^\top y-b_i=0$，整项为零。于是
+
+    $$f(y)\ge f(y)+\sum_{i\in I}\bar\lambda_ic_i(y)+\sum_{i\in E}\bar\lambda_i(a_i^\top y-b_i)=L(y,\bar\lambda)\ge L(\bar x,\bar\lambda).$$
+
+    再在 $x=\bar x$ 处算 $L$：两个和式分别因互补松弛 $\bar\lambda_ic_i(\bar x)=0$ 与 $a_i^\top\bar x=b_i$ 消失，故 $L(\bar x,\bar\lambda)=f(\bar x)$。代入上式即 $f(y)\ge f(\bar x)$。
+
+    **结论**：凸问题的每个 KKT 点都是全局最优解。$\square$
 
 ## 5. 带约束凸问题的最优性
 
@@ -153,16 +224,37 @@ LICQ 有两个常用的替代：**Mangasarian–Fromovitz 约束品性**（MFCQ�
     设凸问题满足 Slater 条件，则强对偶成立：$p^*=q^*$；且当 $q^*>-\infty$ 时对偶最优值可以取到，即存在对偶可行 $(\lambda^*,\nu^*)$ 使 $g(\lambda^*,\nu^*)=q^*=p^*$。
 
 ??? note "证明"
-    **要证**：$p^*=q^*$ 且对偶最优值可达。不妨设 $D$ 的内部非空（于是 $\operatorname{relint}D=\operatorname{int}D$）、$A$ 行满秩且 $p^*$ 有限，否则先删去多余的线性等式约束。
-    令 $\mathcal A=\{(u,v,t):\exists x\in D,\ c_i(x)\le u_i,\ Ax-b=v,\ f(x)\le t\}$、$\mathcal B=\{(0,0,s):s<p^*\}$，两者都是凸集且不相交（否则存在可行点使 $f(x)<p^*$）。由超平面分离定理，存在 $(\lambda,\nu,\mu)\ne0$ 与 $\alpha$ 使 $\lambda^\top u+\nu^\top v+\mu t\ge\alpha$ 在 $\mathcal A$ 上成立、$\le\alpha$ 在 $\mathcal B$ 上成立。$\mathcal B$ 是无界射线，故 $\lambda\ge0$、$\mu\ge0$ 且 $\mu p^*\le\alpha$。
-    取 $(u,v,t)=(c(x),Ax-b,f(x))\in\mathcal A$，得 $\sum_i\lambda_ic_i(x)+\nu^\top(Ax-b)+\mu f(x)\ge\mu p^*$ 对一切 $x\in D$ 成立。若 $\mu>0$，除以 $\mu$ 得 $L(x,\lambda/\mu,\nu/\mu)\ge p^*$，即 $g(\lambda/\mu,\nu/\mu)\ge p^*$，配合弱对偶 $g\le p^*$ 得等号成立。若 $\mu=0$，在 Slater 点 $\bar x$ 处得 $\lambda=0$，进而 $\nu^\top(Ax-b)\ge0$ 对一切 $x\in D$；但 $\bar x$ 是 $D$ 的内点，取充分小的 $e$ 使 $\nu^\top Ae<0$，则 $\bar x+e\in D$ 违反该不等式，矛盾。故 $\mu>0$，强对偶成立。$\square$
+    **要证**：强对偶 $p^*=q^*$；且 $q^*>-\infty$ 时存在对偶可行 $(\lambda^*,\nu^*)$ 使 $g(\lambda^*,\nu^*)=p^*$。
+    **已知**：$f$ 与 $c_i$ 凸且 $\operatorname{dom}c_i=\mathbb R^n$，$A\in\mathbb R^{p\times n}$，$D=\operatorname{dom}f$；Slater 条件给出 $\bar x\in\operatorname{relint}D$ 使 $c_i(\bar x)<0$、$A\bar x=b$；$g(\lambda,\nu)=\inf_{x\in D}L(x,\lambda,\nu)$；弱对偶 $g(\lambda,\nu)\le p^*$（在可行 $x$ 上 $c_i(x)\le0$、$Ax=b$，故 $L(x,\lambda,\nu)\le f(x)$，对 $x$ 取下确界即得）。
+
+    **第一步**（三处“不妨设”各自为什么合法）。若 $p^*=-\infty$，弱对偶给 $q^*\le p^*=-\infty$，于是 $p^*=q^*$ 已成立，且 $q^*>-\infty$ 的前提不满足、无需再证可达性，故可设 $p^*$ 有限。再把 $\operatorname{affine}D$ 经仿射变换化为过原点的子空间、变量只在其上取，则 $\operatorname{relint}D=\operatorname{int}D$，Slater 点成为内点。最后，$A$ 的行若线性相关就删去多余的行，可行集与 $p^*$ 都不变，故可设 $A$ 行满秩。
+
+    **第二步**（造两个凸集，把“没有比 $p^*$ 更好的可行值”翻译成两个集不相交）。令 $\mathcal A=\{(u,v,t):\exists x\in D,\ c_i(x)\le u_i,\ Ax-b=v,\ f(x)\le t\}$，它是凸集 $\{(x,u,v,t):x\in D,\ c_i(x)\le u_i,\ Ax-b=v,\ f(x)\le t\}$ 在投影下的像，故凸；$\mathcal B=\{(0,0,s):s<p^*\}$ 是射线，故凸。若二者有公共点，则有可行 $x$ 与 $t<p^*$ 使 $f(x)\le t$，与 $p^*=\inf f$ 矛盾，故 $\mathcal A\cap\mathcal B=\varnothing$。
+
+    **第三步**（分离超平面，并补出“为什么 $\lambda\ge0$、$\mu\ge0$”——这一步最常被跳过）。由凸集分离定理，存在 $(\lambda,\nu,\mu)\ne0$ 与 $\alpha$ 使 $\lambda^\top u+\nu^\top v+\mu t\ge\alpha$ 在 $\mathcal A$ 上成立、$\mu s\le\alpha$ 在 $\mathcal B$ 上成立。$\mathcal A$ 沿 $u$ 方向可任意增大：$(u,v,t)\in\mathcal A$ 与逐分量 $w\ge u$ 给出 $(w,v,t)\in\mathcal A$（放宽约束仍是可行点）；若某个 $\lambda_i<0$，沿 $w_i\to+\infty$ 左端趋于 $-\infty$，与 $\ge\alpha$ 矛盾，故 $\lambda\ge0$。若 $\mu<0$，沿 $s\to-\infty$ 有 $\mu s\to+\infty$，矛盾，故 $\mu\ge0$；再令 $s\uparrow p^*$ 得 $\mu p^*\le\alpha$。
+
+    **第四步**（取 $x$ 的像点得一条不等式，再分 $\mu>0$ 与 $\mu=0$ 两种情形）。取 $(u,v,t)=(c(x),Ax-b,f(x))\in\mathcal A$，得 $\sum_i\lambda_ic_i(x)+\nu^\top(Ax-b)+\mu f(x)\ge\alpha\ge\mu p^*$ 对一切 $x\in D$ 成立。若 $\mu>0$，除以 $\mu$ 即 $L(x,\lambda/\mu,\nu/\mu)\ge p^*$，对 $x$ 取下确界得 $g(\lambda/\mu,\nu/\mu)\ge p^*$，与弱对偶合起来取等，故 $(\lambda^*,\nu^*)=(\lambda/\mu,\nu/\mu)$ 对偶可行且取到最优值。若 $\mu=0$，在 $\bar x$ 处得 $\lambda^\top c(\bar x)\ge\alpha\ge0$，而 $\lambda\ge0$ 与 $c_i(\bar x)<0$ 给 $\lambda^\top c(\bar x)\le0$，故 $\lambda=0$、$\alpha=0$，不等式退化为 $\nu^\top(Ax-b)\ge0$ 对一切 $x\in D$ 成立。若 $\nu\ne0$，由 $A$ 行满秩知 $A^\top\nu\ne0$，取 $e=-\varepsilon A^\top\nu$ 使 $\nu^\top Ae=-\varepsilon\|A^\top\nu\|^2<0$，再取 $\varepsilon$ 充分小使 $\bar x+e\in D$（$\bar x$ 是内点），代入即矛盾；故 $\nu=0$。于是 $(\lambda,\nu,\mu)=(0,0,0)$，与分离向量非零矛盾。所以 $\mu>0$。
+
+    **结论**：$p^*=q^*$，且对偶最优值在 $(\lambda^*,\nu^*)$ 处取到。$\square$
 
 !!! abstract "定理 5.2（凸问题的一阶充要条件与零对偶间隙）"
     设凸问题满足 Slater 条件且 $p^*$ 有限，则 $x^*$ 是全局最优解当且仅当存在 $\lambda^*,\nu^*$ 使 $(x^*,\lambda^*,\nu^*)$ 满足 KKT 条件；并且此时 $p^*=q^*=g(\lambda^*,\nu^*)$，即对偶间隙为 $0$。
 
 ??? note "证明"
-    **要证**：最优性与 KKT 条件互为充要，且取等时对偶间隙为零。
-    充分性即定理 4.3（凸问题中 KKT 条件给出全局最优）。反之设 $x^*$ 最优，由定理 5.1 存在对偶最优 $(\lambda^*,\nu^*)$，即 $g(\lambda^*,\nu^*)=\inf_{x\in D}L(x,\lambda^*,\nu^*)=p^*=f(x^*)$。对可行点 $x^*$ 有 $f(x^*)\ge L(x^*,\lambda^*,\nu^*)\ge\inf_{x\in D}L=f(x^*)$，两处都取等，故 $x^*$ 是 $L(\cdot,\lambda^*,\nu^*)$ 的极小点、且 $\sum_{i\in I}\lambda_i^*c_i(x^*)=0$；后者逐项非正求和为零，给互补松弛 $\lambda_i^*c_i(x^*)=0$。$L$ 关于 $x$ 可微，由定理 2.1 得 $\nabla_xL(x^*,\lambda^*,\nu^*)=0$，即稳定性条件，其余四组条件由可行性与乘子非负性直接成立。$\square$
+    **要证**：(i) $x^*$ 全局最优当且仅当存在 $\lambda^*,\nu^*$ 使其满足 KKT 条件；(ii) 此时 $p^*=q^*=g(\lambda^*,\nu^*)$，对偶间隙为零。
+    **已知**：Slater 条件成立且 $p^*$ 有限；定理 4.3（凸问题中 KKT 条件 $\Rightarrow$ 全局最优）；定理 5.1（强对偶成立且对偶最优可达）；$\operatorname{dom}c_i=\mathbb R^n$，$D=\operatorname{dom}f$；$g(\lambda,\nu)=\inf_{x\in D}L(x,\lambda,\nu)$。
+
+    **第一步**（充分性：交代它不依赖 Slater，只靠定理 4.3）。定理 4.3 的前提只是 $f$ 与 $c_i\ (i\in I)$ 凸、$c_i\ (i\in E)$ 仿射，与 Slater 条件无关，故本题设下直接适用。
+
+    **第二步**（必要性：先用定理 5.1 拿到对偶最优，再看 $x^*$ 处的双重不等式）。设 $x^*$ 全局最优。定理 5.1 的前提齐备（$p^*$ 有限故 $q^*=p^*>-\infty$，可达性成立），故存在对偶可行 $(\lambda^*,\nu^*)$ 使 $g(\lambda^*,\nu^*)=p^*$。对可行 $x^*$：$\lambda_i^*\ge0$ 与 $c_i(x^*)\le0$ 给 $\sum_{i\in I}\lambda_i^*c_i(x^*)\le0$，而 $Ax^*=b$ 使等式项为零，故
+
+    $$f(x^*)\ge L(x^*,\lambda^*,\nu^*)\ge\inf_{x\in D}L(x,\lambda^*,\nu^*)=g(\lambda^*,\nu^*)=f(x^*).$$
+
+    首尾相等，故两个不等号都取等号。
+
+    **第三步**（把两个等号分别翻译成条件）。由第二步首尾相等得 $\sum_{i\in I}\lambda_i^*c_i(x^*)=0$（等式项已为零）；每项都 $\le0$，和为 $0$ 故每项为 $0$，即互补松弛 $\lambda_i^*c_i(x^*)=0$。又 $L(x^*,\lambda^*,\nu^*)=\inf_{x\in D}L$，故 $x^*$ 是 $L(\cdot,\lambda^*,\nu^*)$ 的极小点；因 $f$ 在 $D$ 外取 $+\infty$、各 $c_i$ 在全空间有限，$L$ 可看作全空间上的函数，它在 $x^*$ 处可微，由定理 2.1 得 $\nabla_xL(x^*,\lambda^*,\nu^*)=0$，即稳定性条件。原始可行由 $x^*$ 可行给出，对偶可行由 $\lambda^*\ge0$ 给出。
+
+    **结论**：凸问题里 KKT 条件既必要又充分，取等时对偶间隙为零。$\square$
 
 ## 例题
 
