@@ -48,6 +48,32 @@ nav:
   - "阅读指南": guide.md
   - "数学":
       - math/index.md
+      - "形式逻辑":
+          - math/logic-formal/index.md
+          - math/logic-formal/fol.md
+          - math/logic-formal/tfl.md
+      - "线性代数":
+          - math/linear-algebra/index.md
+          - math/linear-algebra/axler-determinant.md
+          - math/linear-algebra/axler-eigenvalues.md
+          - math/linear-algebra/axler-inner-product.md
+          - math/linear-algebra/axler-linear-maps.md
+          - math/linear-algebra/axler-vector-spaces.md
+          - math/linear-algebra/roman-modules.md
+          - math/linear-algebra/roman-tensor.md
+      - "实分析":
+          - math/real-analysis/index.md
+          - math/real-analysis/hunter-topology.md
+          - math/real-analysis/lebl-continuity-derivative.md
+          - math/real-analysis/lebl-function-sequences.md
+          - math/real-analysis/lebl-integral.md
+          - math/real-analysis/lebl-reals-sequences.md
+      - "常微分方程":
+          - math/ode/index.md
+          - math/ode/ode-first-order.md
+          - math/ode/ode-fourier-pde.md
+          - math/ode/ode-higher-order.md
+          - math/ode/ode-systems.md
       - "数理逻辑":
           - math/logic/index.md
           - math/logic/formal-arithmetic.md
@@ -118,6 +144,10 @@ nav:
           - "随机方法与前沿":
               - opt/sgd.md
               - opt/variance-reduction.md
+          - "凸优化经典（Boyd）":
+              - opt/boyd-modeling.md
+              - opt/boyd-interior-point.md
+              - opt/boyd-gp-relaxation.md
       - "图论":
           - graph/index.md
           - "图与树":
@@ -154,6 +184,13 @@ nav:
           - physics/quantum/schrodinger.md
           - physics/quantum/spin.md
           - physics/quantum/wave-particle.md
+      - "量子力学":
+          - physics/qm/index.md
+          - physics/qm/angular-momentum.md
+          - physics/qm/cohen-spin.md
+          - physics/qm/cohen-states.md
+          - physics/qm/formalism.md
+          - physics/qm/perturbation-scattering.md
       - "电子电路":
           - electronics/index.md
           - "数字电路":
@@ -189,6 +226,8 @@ nav:
           - ds/elementary-ds.md
           - ds/hash.md
           - ds/heap-ds.md
+          - ds/morin-integer-external.md
+          - ds/morin-skiplist.md
           - ds/red-black.md
       - "算法":
           - algo/index.md
@@ -207,6 +246,9 @@ nav:
               - algo/divide-conquer.md
               - algo/dp.md
               - algo/greedy.md
+          - "Erickson 专题":
+              - algo/erickson-backtracking.md
+              - algo/erickson-flow-app.md
       - "专题":
           - misc/index.md
           - misc/approximation.md
@@ -254,6 +296,21 @@ nav:
               - systems/network/tcp.md
               - systems/network/transport.md
               - systems/network/wireless.md
+          - "数据库系统":
+              - systems/db/index.md
+              - systems/db/relational-model.md
+              - systems/db/storage-index.md
+              - systems/db/transactions-architectures.md
+      - "机器学习":
+          - ml/index.md
+          - ml/bishop-deep.md
+          - ml/bishop-generative.md
+          - ml/bishop-probabilistic.md
+          - ml/d2l-cnn.md
+          - ml/d2l-linear-mlp.md
+          - ml/d2l-rnn-attention.md
+          - ml/prince-generative.md
+          - ml/prince-neural.md
       - "编译原理":
           - compiler/index.md
           - compiler/grammar.md

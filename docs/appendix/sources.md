@@ -1,6 +1,6 @@
 # 教材索引与页码对照
 
-本站内容整理自下列 18 部教材与 1 套课程讲义（教材目录中共 20 个 PDF，其中《计算机网络》两册、《数字电路》与《电子技术基础》为同一文件的重复副本；另加中国科学技术大学《优化理论基础》的 11 讲课件）。每部教材的章号与 PDF 页码是页面末尾“教材出处”的依据。
+本站内容整理自下列 33 部教材与 1 套课程讲义（第一批 18 部教材来自 `/home/uker/my/textbooks`，第二批 15 部来自 `tmp/textbooks`；另有中国科学技术大学《优化理论基础》的 11 讲课件）。每部教材的章号与 PDF 页码是页面末尾“教材出处”的依据。
 
 !!! tip "前置与后续"
     本页是书目与页码的查询页，无前置知识。后续：[学习路线图](roadmap.md)按这些教材安排阅读顺序；各页页尾“教材出处”的章号与页码都依据本表核对。
@@ -28,6 +28,21 @@
 | 17 | *模拟电子技术基础* | 陈大钦主编 | 536 | 电子电路（模拟电路） |
 | 18 | *量子物理（讲义）* | 2025 修订版 | 231 | 量子物理 |
 | 19 | *优化理论基础（讲义）* | 陈景润，中国科学技术大学，2025 年秋季学期，11 讲 | 590 | 最优化 |
+| 20 | *Linear Algebra Done Right*（4e） | Sheldon Axler（Springer Open Access，CC-BY） | 408 | 数学（线性代数） |
+| 21 | *Advanced Linear Algebra*（3e） | Steven Roman（Springer GTM 135） | 528 | 数学（线性代数） |
+| 22 | *Basic Analysis I* | Jiří Lebl（v6.3，CC BY-NC-SA） | 312 | 数学（实分析） |
+| 23 | *An Introduction to Real Analysis* | John K. Hunter（UC Davis 讲义） | 307 | 数学（实分析） |
+| 24 | *Notes on Diffy Qs* | Jiří Lebl（v6.11，CC BY-NC-SA） | 466 | 数学（常微分方程） |
+| 25 | *forallx: An Introduction to Formal Logic* | Magnus, Button, Trueman, Zach 等（CC BY 4.0） | 437 | 数学（形式逻辑） |
+| 26 | *Convex Optimization* | Boyd & Vandenberghe（作者版） | 714 | 最优化 |
+| 27 | *Algorithms* | Jeff Erickson（作者免费版） | 472 | 算法 |
+| 28 | *Open Data Structures* | Pat Morin（CC） | 326 | 数据结构 |
+| 29 | *Readings in Database Systems*（5e） | Bailis, Hellerstein, Stonebraker（红皮书，免费） | 54 | 计算机系统（数据库） |
+| 30 | *Deep Learning: Foundations and Concepts* | Christopher M. Bishop & Hugh Bishop（Springer 2024） | 656 | 机器学习 |
+| 31 | *Understanding Deep Learning* | Simon J.D. Prince（MIT Press，作者版） | 541 | 机器学习 |
+| 32 | *Dive into Deep Learning*（中文版） | Aston Zhang, Zachary C. Lipton, Mu Li, Alexander J. Smola（CC BY-SA） | 2425 | 机器学习 |
+| 33 | *Quantum Mechanics: Fundamentals*（2e） | Kurt Gottfried & Tung-Mow Yan（Springer） | 631 | 物理（量子力学） |
+| 34 | *Quantum Mechanics, Vol. 1* | Cohen-Tannoudji, Diu, Laloë（Wiley） | 2425 | 物理（量子力学） |
 
 !!! note "关于“PDF 页码”"
     页码指 PDF 文件的物理页序，从 1 开始计数，与书印刷页码通常相差若干页（封面、前言、目录）。每页正文都保留了 `===== PAGE n =====` 标记，便于回查。
@@ -36,10 +51,10 @@
 
 | 模块 | 子模块与页面数 | 合计 |
 | :--- | :--- | ---: |
-| **数学** | [数理逻辑](../math/logic/index.md) 5 · [数值线性代数](../math/numerical-linear-algebra/index.md) 8 · [数值分析](../math/numerical-analysis/index.md) 7 · [概率与随机过程](../math/probability/index.md) 7 · [数学物理方法](../math/math-physics/index.md) 11 · [最优化](../opt/index.md) 13 · [图论](../graph/index.md) 16 | 67 |
-| **物理** | [量子物理](../physics/quantum/index.md) 10 · [电子电路](../electronics/index.md) 19（[数字电路](../electronics/digital/index.md) 9 + [模拟电路](../electronics/analog/index.md) 10） | 29 |
-| **计算机** | [数据结构](../ds/index.md) 7 · [算法](../algo/index.md) 12 · [专题](../misc/index.md) 6 · [计算系统](../systems/index.md) 31（[计算机组成](../systems/ics/index.md) 9 / [操作系统](../systems/os/index.md) 12 / [计算机网络](../systems/network/index.md) 10）· [编译原理](../compiler/index.md) 8 | 64 |
-| **合计** | 3 大模块、11 个子模块 | **160** |
+| **数学** | [数理逻辑](../math/logic/index.md) 5 · [形式逻辑](../math/logic-formal/index.md) 2 · [线性代数](../math/linear-algebra/index.md) 7 · [实分析](../math/real-analysis/index.md) 5 · [常微分方程](../math/ode/index.md) 4 · [数值线性代数](../math/numerical-linear-algebra/index.md) 8 · [数值分析](../math/numerical-analysis/index.md) 7 · [概率与随机过程](../math/probability/index.md) 7 · [数学物理方法](../math/math-physics/index.md) 11 · [最优化](../opt/index.md) 16 · [图论](../graph/index.md) 16 | 88 |
+| **物理** | [量子物理](../physics/quantum/index.md) 10 · [量子力学](../physics/qm/index.md) 5 · [电子电路](../electronics/index.md) 19 | 34 |
+| **计算机** | [数据结构](../ds/index.md) 9 · [算法](../algo/index.md) 14 · [专题](../misc/index.md) 6 · [计算系统](../systems/index.md) 34 · [编译原理](../compiler/index.md) 8 · [机器学习](../ml/index.md) 8 | 79 |
+| **合计** | 3 大模块、22 个子模块 | **201** |
 
 ## 3. 章节结构与页面映射
 

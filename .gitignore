@@ -21,3 +21,6 @@ build/
 
 # 与本仓库无关的个人资料（课程教材清单，来自另一项工作）
 ustc-course-textbooks.md
+
+# 新书原始 PDF（956 MB，不入库）
+tmp/
