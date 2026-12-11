@@ -57,10 +57,11 @@ tree=[
  ]),
  ("物理",[
    "physics/index.md",
-   ("量子物理",["physics/quantum/index.md"]+files_of("physics/quantum")),
-   ("量子力学",["physics/qm/index.md"]+files_of("physics/qm")),
-   ("经典力学",["physics/mechanics/index.md"]+files_of("physics/mechanics")),
-   ("电磁学",["physics/electromagnetism/index.md"]+files_of("physics/electromagnetism")),
+   ("量子物理",["physics/quantum/index.md"]+["physics/quantum/light.md","physics/quantum/wave-particle.md","physics/quantum/origins.md","physics/quantum/schrodinger.md","physics/quantum/measurement.md","physics/quantum/hydrogen.md","physics/quantum/spin.md","physics/quantum/many-electron.md","physics/quantum/qubit.md","physics/quantum/quantum-tech.md"]),
+   ("量子力学",["physics/qm/index.md"]+["physics/qm/formalism.md","physics/qm/pictures.md","physics/qm/cohen-states.md","physics/qm/angular-momentum.md","physics/qm/cohen-spin.md","physics/qm/symmetry-conservation.md","physics/qm/approximation-methods.md","physics/qm/perturbation-scattering.md","physics/qm/dirac-equation.md"]),
+   ("经典力学",["physics/mechanics/index.md"]+["physics/mechanics/central-force.md","physics/mechanics/oscillations.md","physics/mechanics/rigid-body.md","physics/mechanics/analytical-mechanics.md"]),
+   ("电磁学",["physics/electromagnetism/index.md"]+["physics/electromagnetism/electrostatics.md","physics/electromagnetism/magnetostatics.md","physics/electromagnetism/boundary-value.md","physics/electromagnetism/multipoles-dielectrics.md","physics/electromagnetism/maxwell-waves.md","physics/electromagnetism/radiation.md","physics/electromagnetism/relativistic-ed.md","physics/electromagnetism/waveguides.md"]),
+   ("电路理论",["physics/circuits/index.md"]+["physics/circuits/ac-phasors.md","physics/circuits/s-domain.md","physics/circuits/frequency-resonance.md","physics/circuits/two-port.md","physics/circuits/distributed.md"]),
    ("电子电路",[
       "electronics/index.md",
       ("数字电路",["electronics/digital/index.md"]+files_of("electronics/digital")),
@@ -74,7 +75,8 @@ tree=[
       ("复杂度与分析方法",["algo/asymptotics.md","algo/recurrences.md","algo/probabilistic.md","algo/amortized.md"]),
       ("排序与选择",["algo/elementary-sorting.md","algo/quicksort.md","algo/heapsort.md","algo/linear-sorting.md","algo/order-statistics.md"]),
       ("算法设计",["algo/divide-conquer.md","algo/dp.md","algo/greedy.md"]),
-      ("Erickson 专题",["algo/erickson-backtracking.md","algo/erickson-flow-app.md"])]),
+      ("Erickson 专题",["algo/erickson-backtracking.md","algo/erickson-flow-app.md"]),
+      ("算法技巧",["algo/fft.md","algo/online-algorithms.md"])]),
    ("专题",["misc/index.md"]+files_of("misc")),
    ("计算系统",[
       "systems/index.md",

@@ -1,21 +1,24 @@
 # 物理
 
-本模块收录 3 个方向、34 个知识点页面：量子物理从实验事实走到形式体系与量子信息，电子电路从半导体器件走到数字与模拟系统。
-
-两者共享同一套物理直觉——能级与跃迁、载流子与势垒——只是一个回答「物质为什么这样」，一个回答「电路怎么搭」。
+本模块 6 个方向、55 个知识点页面：从经典力学与电磁场，到电路、量子力学与量子技术，再到数字/模拟电子电路。
 
 | 方向 | 页面数 | 主要内容 |
 | :--- | ---: | :--- |
-| [经典力学](mechanics/index.md) | 2 | 刚体运动学与转动惯量、欧拉方程与陀螺、拉格朗日与哈密顿形式、泊松括号与诺特定理 |
-| [电磁学](electromagnetism/index.md) | 3 | 静电场与导体电介质、稳恒磁场与电磁感应、麦克斯韦方程与电磁波 |
-| [量子物理](quantum/index.md) | 10 | 光的本性、波粒二象性、旧量子论、薛定谔方程、算符与测量、氢原子、自旋、多电子原子、量子比特、量子技术 |
-| [量子力学](qm/index.md) | 5 | 形式体系、角动量与对称性、微扰与散射、态与表象、自旋（Gottfried / Cohen-Tannoudji） |
-| [电子电路](../electronics/index.md) | 19 | 数字电路 9 页（数制、化简、组合、触发器、时序、计数器、存储器、ADC/DAC、HDL）＋ 模拟电路 10 页（半导体、二极管、BJT、FET、放大、频响、反馈、运放、电源、振荡） |
+| [经典力学](mechanics/index.md) | 4 | 中心力场与开普勒问题、小振动与简正模、刚体动力学、分析力学 |
+| [电磁学](electromagnetism/index.md) | 8 | 静电场、稳恒磁场、边值问题与镜像法、多极展开与介质、麦克斯韦方程与电磁波、辐射、相对论电动力学、波导与谐振腔 |
+| [电路理论](circuits/index.md) | 5 | 正弦稳态与相量法、s 域分析、频率响应与谐振、二端口网络、分布参数传输线 |
+| [量子物理](quantum/index.md) | 10 | 光的本性、波粒二象性、旧量子论、薛定谔方程、测量与算符、氢原子、自旋、多电子原子、量子比特、量子技术 |
+| [量子力学](qm/index.md) | 9 | 形式体系、表象与绘景、态与测量、角动量、自旋、对称性与守恒律、近似方法、微扰与散射、相对论性电子方程 |
+| [电子电路](../electronics/index.md) | 19 | 数字电路 9 页（数制、化简、组合、时序、计数器、存储器、ADC/DAC、HDL）＋ 模拟电路 10 页（半导体、二极管、BJT、FET、放大、频响、反馈、运放、电源、振荡） |
 
 ## 阅读顺序
 
-**量子线**：[光的本性](quantum/light.md) → [波粒二象性](quantum/wave-particle.md) → [旧量子论与氢原子](quantum/origins.md) → [薛定谔方程](quantum/schrodinger.md) → [物理量的测量与算符](quantum/measurement.md) → [氢原子与角动量](quantum/hydrogen.md) → [自旋](quantum/spin.md) → [多电子原子](quantum/many-electron.md) → [量子比特](quantum/qubit.md) → [量子技术](quantum/quantum-tech.md)
+**力学线**：[中心力场与开普勒问题](mechanics/central-force.md) → [小振动与简正模](mechanics/oscillations.md) → [刚体动力学](mechanics/rigid-body.md) → [分析力学](mechanics/analytical-mechanics.md)
 
-**电路线**：数字侧从[数制与逻辑代数](../electronics/digital/number-systems.md)到[HDL 与系统设计](../electronics/digital/hdl.md)；模拟侧从[半导体与 PN 结](../electronics/analog/semiconductor.md)到[信号产生](../electronics/analog/oscillators.md)。两条线都遵循「器件 → 单元电路 → 系统」。
+**场与波线**：[静电场](electromagnetism/electrostatics.md) → [稳恒磁场](electromagnetism/magnetostatics.md) → [边值问题](electromagnetism/boundary-value.md) → [多极展开与介质](electromagnetism/multipoles-dielectrics.md) → [麦克斯韦方程与电磁波](electromagnetism/maxwell-waves.md) → [辐射](electromagnetism/radiation.md) → [相对论电动力学](electromagnetism/relativistic-ed.md) → [波导与谐振腔](electromagnetism/waveguides.md)
 
-量子物理需要的数学工具（线性代数、微分方程、复变函数）见[数学](../math/index.md)模块；数字电路与[计算机组成](../systems/ics/index.md)直接衔接。
+**电路线**：[正弦稳态与相量法](circuits/ac-phasors.md) → [s 域分析](circuits/s-domain.md) → [频率响应与谐振](circuits/frequency-resonance.md) → [二端口网络](circuits/two-port.md) → [分布参数电路](circuits/distributed.md)
+
+**量子线**：[光的本性](quantum/light.md) → [波粒二象性](quantum/wave-particle.md) → [薛定谔方程](quantum/schrodinger.md) → [形式体系](qm/formalism.md) → [表象与绘景](qm/pictures.md) → [角动量](qm/angular-momentum.md) → [微扰与散射](qm/perturbation-scattering.md) → [相对论性电子方程](qm/dirac-equation.md)
+
+电路与电子电路是「网络」与「器件」两种视角：先看[电路理论](circuits/index.md)如何列方程、看频响，再看[模拟电路](../electronics/analog/index.md)里器件怎么工作。量子部分所需的线性代数与复变函数见[数学](../math/index.md)模块。

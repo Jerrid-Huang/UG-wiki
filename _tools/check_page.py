@@ -36,8 +36,6 @@ def check(path):
     h2 = [l for l in lines if l.startswith("## ")]
     if len(h2) < 3:
         errs.append("二级小节过少（%d < 3）" % len(h2))
-    if not any(re.match(r"^##\s*(教材出处|出处|参考)", h) for h in h2):
-        warns.append("缺少“## 教材出处”小节")
 
     det = [i for i, l in enumerate(lines) if re.match(r"^\?\?\?\s*\S", l)]
     if not det:

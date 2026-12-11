@@ -1,0 +1,24 @@
+# 电路理论
+
+这一组 5 页讲**电路分析**本身——不是器件怎么工作（那是[模拟电路](../../electronics/analog/index.md)），而是给定网络之后如何列方程、如何求解、如何看它的频域与端口特性。
+
+| 页面 | 主要内容 |
+| :--- | :--- |
+| [正弦稳态与相量法](ac-phasors.md) | 相量与阻抗、交流功率、三相电路、互感与理想变压器 |
+| [动态电路的 s 域分析](s-domain.md) | Laplace 变换与 s 域模型、网络函数、零极点、稳定性 |
+| [频率响应与谐振](frequency-resonance.md) | Bode 图、串并联谐振、Q 值与通频带、四类二阶响应 |
+| [二端口网络](two-port.md) | Z/Y/H/ABCD 参数、互易与对称、级联与端接 |
+| [分布参数电路与传输线](distributed.md) | 电报方程、特性阻抗、反射与驻波、阻抗匹配 |
+
+## 阅读顺序
+
+[正弦稳态与相量法](ac-phasors.md) → [动态电路的 s 域分析](s-domain.md) → [频率响应与谐振](frequency-resonance.md) → [二端口网络](two-port.md) → [分布参数电路与传输线](distributed.md)
+
+前两页是基本功（稳态与暂态），中间两页把电路当作「网络」来看，最后一页在频率高到不能忽略导线长度时接管——它与[电磁学](../electromagnetism/index.md)中的波导、传输线理论是同一件事的两种语言。
+
+## 与相邻模块的关系
+
+- 器件物理与放大电路：[模拟电路](../../electronics/analog/index.md)；
+- 数字系统里的时序与逻辑门：[数字电路](../../electronics/digital/index.md)；
+- 数学工具：[Laplace 变换](../../math/math-physics/laplace-transform.md)、[复变函数](../../math/math-physics/complex.md)；
+- 场与波：[麦克斯韦方程组与电磁波](../electromagnetism/maxwell-waves.md)、[波导与谐振腔](../electromagnetism/waveguides.md)。

@@ -108,28 +108,42 @@
 
 | 页面 | 主要内容 | 小节 |
 | :--- | :--- | :--- |
-| [氢原子与角动量](../physics/quantum/hydrogen.md) | 球坐标下的定态方程 | 量子物理 |
 | [光的特性：几何光学、干涉、衍射与偏振](../physics/quantum/light.md) | 粒子说与波动说 | 量子物理 |
-| [交换对称性与多电子原子](../physics/quantum/many-electron.md) | 全同粒子与交换对称性 | 量子物理 |
-| [物理量的测量与算符](../physics/quantum/measurement.md) | — | 量子物理 |
-| [量子论的起源：黑体辐射、光电效应与原子模型](../physics/quantum/origins.md) | 黑体辐射与 Planck 假设 | 量子物理 |
-| [量子技术：通信、计算与测量](../physics/quantum/quantum-tech.md) | 量子密钥分发（BB84） | 量子物理 |
-| [二能级体系与量子信息](../physics/quantum/qubit.md) | 二能级体系 | 量子物理 |
-| [薛定谔方程与一维定态问题](../physics/quantum/schrodinger.md) | 薛定谔方程的建立 | 量子物理 |
-| [自旋与泡利矩阵](../physics/quantum/spin.md) | Stern–Gerlach 实验 | 量子物理 |
 | [波粒二象性与不确定关系](../physics/quantum/wave-particle.md) | 德布罗意物质波 | 量子物理 |
-| [角动量与对称性](../physics/qm/angular-momentum.md) | — | 量子力学 |
-| [近似方法：变分法、WKB 与绝热近似](../physics/qm/approximation-methods.md) | — | 量子力学 |
-| [角动量与自旋](../physics/qm/cohen-spin.md) | — | 量子力学 |
-| [态、表象与测量](../physics/qm/cohen-states.md) | — | 量子力学 |
+| [量子论的起源：黑体辐射、光电效应与原子模型](../physics/quantum/origins.md) | 黑体辐射与 Planck 假设 | 量子物理 |
+| [薛定谔方程与一维定态问题](../physics/quantum/schrodinger.md) | 薛定谔方程的建立 | 量子物理 |
+| [物理量的测量与算符](../physics/quantum/measurement.md) | — | 量子物理 |
+| [氢原子与角动量](../physics/quantum/hydrogen.md) | 球坐标下的定态方程 | 量子物理 |
+| [自旋与泡利矩阵](../physics/quantum/spin.md) | Stern–Gerlach 实验 | 量子物理 |
+| [交换对称性与多电子原子](../physics/quantum/many-electron.md) | 全同粒子与交换对称性 | 量子物理 |
+| [二能级体系与量子信息](../physics/quantum/qubit.md) | 二能级体系 | 量子物理 |
+| [量子技术：通信、计算与测量](../physics/quantum/quantum-tech.md) | 量子密钥分发（BB84） | 量子物理 |
 | [形式体系与态矢量](../physics/qm/formalism.md) | — | 量子力学 |
-| [定态微扰与散射](../physics/qm/perturbation-scattering.md) | — | 量子力学 |
+| [表象、绘景与矩阵力学](../physics/qm/pictures.md) | — | 量子力学 |
+| [态、表象与测量](../physics/qm/cohen-states.md) | — | 量子力学 |
+| [角动量与对称性](../physics/qm/angular-momentum.md) | — | 量子力学 |
+| [角动量与自旋](../physics/qm/cohen-spin.md) | — | 量子力学 |
 | [对称性与守恒律](../physics/qm/symmetry-conservation.md) | — | 量子力学 |
-| [拉格朗日力学与哈密顿正则形式](../physics/mechanics/analytical-mechanics.md) | — | 经典力学 |
+| [近似方法：变分法、WKB 与绝热近似](../physics/qm/approximation-methods.md) | — | 量子力学 |
+| [定态微扰与散射](../physics/qm/perturbation-scattering.md) | — | 量子力学 |
+| [相对论性电子方程与自旋](../physics/qm/dirac-equation.md) | — | 量子力学 |
+| [中心力场与开普勒问题](../physics/mechanics/central-force.md) | — | 经典力学 |
+| [小振动与简正模](../physics/mechanics/oscillations.md) | — | 经典力学 |
 | [刚体运动学与定点转动](../physics/mechanics/rigid-body.md) | — | 经典力学 |
+| [拉格朗日力学与哈密顿正则形式](../physics/mechanics/analytical-mechanics.md) | — | 经典力学 |
 | [静电场：库仑定律、高斯定理与电势](../physics/electromagnetism/electrostatics.md) | — | 电磁学 |
 | [稳恒电流与磁场：毕奥-萨伐尔定律、安培环路定理与电磁感应](../physics/electromagnetism/magnetostatics.md) | — | 电磁学 |
+| [静电场的边值问题：唯一性与镜像法](../physics/electromagnetism/boundary-value.md) | — | 电磁学 |
+| [多极展开、电介质与宏观电磁场](../physics/electromagnetism/multipoles-dielectrics.md) | — | 电磁学 |
 | [麦克斯韦方程组与电磁波：位移电流、平面波与能量输运](../physics/electromagnetism/maxwell-waves.md) | — | 电磁学 |
+| [电磁辐射：推迟势、多极辐射与辐射反作用](../physics/electromagnetism/radiation.md) | — | 电磁学 |
+| [狭义相对论电动力学](../physics/electromagnetism/relativistic-ed.md) | — | 电磁学 |
+| [波导与谐振腔](../physics/electromagnetism/waveguides.md) | — | 电磁学 |
+| [正弦稳态与相量法](../physics/circuits/ac-phasors.md) | — | 电路理论 |
+| [动态电路的 s 域分析](../physics/circuits/s-domain.md) | — | 电路理论 |
+| [频率响应与谐振](../physics/circuits/frequency-resonance.md) | — | 电路理论 |
+| [二端口网络](../physics/circuits/two-port.md) | — | 电路理论 |
+| [分布参数电路与传输线](../physics/circuits/distributed.md) | — | 电路理论 |
 | [数模与模数转换](../electronics/digital/adc-dac.md) | DAC（权电阻、倒 T 形网络） | 数字电路 |
 | [逻辑函数化简](../electronics/digital/boolean-simplification.md) | 公式化简法 | 数字电路 |
 | [组合逻辑电路](../electronics/digital/combinational.md) | 分析与设计方法 | 数字电路 |
@@ -177,6 +191,8 @@
 | [贪心算法](../algo/greedy.md) | 贪心选择性质 | 算法设计 |
 | [回溯法](../algo/erickson-backtracking.md) | — | Erickson 专题 |
 | [最大流与最小割的应用](../algo/erickson-flow-app.md) | — | Erickson 专题 |
+| [多项式与快速傅里叶变换](../algo/fft.md) | — | 算法技巧 |
+| [在线算法与竞争比](../algo/online-algorithms.md) | — | 算法技巧 |
 | [近似算法与随机算法](../misc/approximation.md) | 近似比与 PTAS | 专题 |
 | [位运算技巧](../misc/bit-tricks.md) | 位运算恒等式 | 专题 |
 | [计算几何](../misc/geometry.md) | 线段相交与叉积定向 | 专题 |
@@ -243,4 +259,4 @@
 | [符号表](notation.md) | 数学、算法、系统、电路、物理各领域常用符号及其含义对照 | — |
 | [学习路线图](roadmap.md) | 按先修关系的依赖图与三条推荐路线（数学/系统/电路） | — |
 
-共 216 个页面。
+共 232 个页面。

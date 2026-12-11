@@ -1,20 +1,20 @@
 # 知识库
 
-数学、物理、计算机三大模块共 **201** 个知识点，按**知识主题**组织、按认知顺序排列，**所有证明默认折叠**，适合快速查阅与系统复习。
+数学、物理、计算机三大模块共 **232** 个知识点，按**知识主题**组织、按认知顺序排列，**所有证明默认折叠**，适合快速查阅与系统复习。
 
 <div class="grid cards" markdown>
 
 -   :material-calculus: __[数学](math/index.md)__
 
-    数理逻辑、数值线性代数、数值分析、概率与随机过程、数学物理方法、最优化、图论（67 页）。
+    数理逻辑、数值线性代数、数值分析、概率与随机过程、数学物理方法、最优化、图论、线性代数、实分析、常微分方程、形式逻辑（60 页）。
 
 -   :material-atom: __[物理](physics/index.md)__
 
-    量子物理 10 页；电子电路 19 页（数字电路 9 + 模拟电路 10）（29 页）。
+    量子物理、量子力学、经典力学、电磁学、电路理论、电子电路（55 页）。
 
 -   :material-laptop: __[计算机](cs/index.md)__
 
-    数据结构、算法、专题、计算系统（组成 / 操作系统 / 网络）、编译原理（64 页）。
+    数据结构、算法、专题、计算系统（组成 / 操作系统 / 网络 / 数据库）、编译原理、机器学习（82 页）。
 
 </div>
 
@@ -22,9 +22,9 @@
 
 | 模块 | 子模块 | 页面数 |
 | :--- | :--- | ---: |
-| **数学**（67） | [数理逻辑](math/logic/index.md) 5 · [数值线性代数](math/numerical-linear-algebra/index.md) 8 · [数值分析](math/numerical-analysis/index.md) 7 · [概率与随机过程](math/probability/index.md) 7 · [数学物理方法](math/math-physics/index.md) 11 · [最优化](opt/index.md) 13 · [图论](graph/index.md) 16 | 67 |
-| **物理**（29） | [量子物理](physics/quantum/index.md) 10 · [电子电路](electronics/index.md) 19（[数字](electronics/digital/index.md) 9 + [模拟](electronics/analog/index.md) 10） | 29 |
-| **计算机**（64） | [数据结构](ds/index.md) 7 · [算法](algo/index.md) 12 · [专题](misc/index.md) 6 · [计算系统](systems/index.md) 31（[组成](systems/ics/index.md) 9 / [OS](systems/os/index.md) 12 / [网络](systems/network/index.md) 10）· [编译原理](compiler/index.md) 8 | 64 |
+| **数学**（60） | [数理逻辑](math/logic/index.md) 5 · [线性代数](math/linear-algebra/index.md) 7 · [数值线性代数](math/numerical-linear-algebra/index.md) 8 · [数值分析](math/numerical-analysis/index.md) 7 · [实分析](math/real-analysis/index.md) 5 · [常微分方程](math/ode/index.md) 4 · [概率与随机过程](math/probability/index.md) 9 · [数学物理方法](math/math-physics/index.md) 11 · [最优化](opt/index.md) 16 · [图论](graph/index.md) 16 · [形式逻辑](math/logic-formal/index.md) 2 | 60 |
+| **物理**（55） | [量子物理](physics/quantum/index.md) 10 · [量子力学](physics/qm/index.md) 9 · [经典力学](physics/mechanics/index.md) 4 · [电磁学](physics/electromagnetism/index.md) 8 · [电路理论](physics/circuits/index.md) 5 · [电子电路](electronics/index.md) 19 | 55 |
+| **计算机**（82） | [数据结构](ds/index.md) 9 · [算法](algo/index.md) 16 · [专题](misc/index.md) 6 · [计算系统](systems/index.md) 34（[组成](systems/ics/index.md) 9 / [OS](systems/os/index.md) 12 / [网络](systems/network/index.md) 10 / [数据库](systems/db/index.md) 3）· [编译原理](compiler/index.md) 8 · [机器学习](ml/index.md) 9 | 82 |
 
 另有[阅读指南](guide.md)、[附录](appendix/index.md)（全站索引、符号表、术语表、学习路线图）与[关于本站](about.md)。
 
@@ -51,7 +51,7 @@
 ## 站点规模
 
 - 覆盖数理逻辑、数值分析、数值线性代数、概率与随机过程、数学物理方法、最优化、图论、量子物理、数字与模拟电路、数据结构、算法、计算系统、编译原理、机器学习等方向；
-- **201** 个知识点页面 + **5** 个参考页，分属 **3** 大模块、**22** 个子模块；
+- **232** 个知识点页面，分属 **3** 大模块、**23** 个子模块；
 - 全部公式使用 MathJax 渲染，全部证明可折叠，全部交叉链接可点击。
 
 !!! note "关于本站"
