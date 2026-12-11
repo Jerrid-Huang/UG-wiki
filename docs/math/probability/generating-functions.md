@@ -18,7 +18,7 @@
 母函数之所以好用，是因为「独立随机变量相加」在它这里变成「函数相乘」，而卷积在计算上是出名的麻烦。
 
 !!! abstract "定理 1.1（唯一性、矩与卷积）"
-    设 $G=G_X$、$\mathbb{E}X<\infty$。则 (i) $p_k=G^{(k)}(0)/k!$，故 $G$ 与分布一一对应；(ii) $G(1)=1$、$\lim_{s\uparrow1}G'(s)=\mathbb{E}X$、$\lim_{s\uparrow1}G''(s)=\mathbb{E}[X(X-1)]$，故 $\operatorname{Var}X=G''(1)+G'(1)-[G'(1)]^2$；(iii) 若 $X,Y$ 独立，则 $G_{X+Y}=G_XG_Y$。
+    设 $G=G_X$、$\mathbb{E}X^2<\infty$。则 (i) $p_k=G^{(k)}(0)/k!$，故 $G$ 与分布一一对应；(ii) $G(1)=1$、$\lim_{s\uparrow1}G'(s)=\mathbb{E}X$、$\lim_{s\uparrow1}G''(s)=\mathbb{E}[X(X-1)]$，故 $\operatorname{Var}X=G''(1)+G'(1)-[G'(1)]^2$；(iii) 若 $X,Y$ 独立，则 $G_{X+Y}=G_XG_Y$。
 
 ??? note "证明"
     **要证**：(i)(ii)(iii) 三条。
@@ -38,7 +38,7 @@
     
     $$\varphi_X(t)=\mathbb{E}\mathrm{e}^{itX}=\mathbb{E}\cos(tX)+i\,\mathbb{E}\sin(tX),\qquad t\in\mathbb{R}$$
     
-    为 $X$ 的**特征函数**（characteristic function）。它是分布的 Fourier 变换：把 $s=\mathrm{e}^{it}$ 代入母函数即得，故对一切随机变量都有定义，且 $|\varphi_X(t)|\le1$。
+    为 $X$ 的**特征函数**（characteristic function）。它是分布的 Fourier 变换：对非负整值变量，它就是母函数在 $s=\mathrm{e}^{it}$ 处的取值；对一般变量它仍然有定义，且 $|\varphi_X(t)|\le1$。
 
 !!! abstract "定理 2.1（特征函数的性质）"
     (i) $\varphi(0)=1$，且 $\varphi$ 在 $\mathbb{R}$ 上一致连续；(ii) 若 $X,Y$ 独立，则 $\varphi_{X+Y}=\varphi_X\varphi_Y$；(iii) 若 $\mathbb{E}X^2<\infty$，则当 $t\to0$ 时
@@ -86,9 +86,9 @@
     
     **已知**：定理 2.2（唯一性）；不等式 $\Pr\{|X|\ge2/u\}\le\frac1u\int_{-u}^{u}\bigl(1-\operatorname{Re}\varphi_X(t)\bigr)\mathrm{d}t$，其证明为：当 $|X|\ge2/u$ 时 $\frac1u\int_{-u}^{u}(1-\cos tX)\mathrm{d}t=2-\frac{2\sin(uX)}{uX}\ge1$，取期望即得；分布函数列有弱收敛子列（Helly 选择定理）。
     
-    **第一步（(a)）**：把 $\mathrm{e}^{itx}$ 按 $|x|\le M$ 与 $|x|>M$ 分段。$M$ 取为 $F$ 的连续点，则第一段由 $F_n\Rightarrow F$ 给出 $\varphi_n\to\varphi$ 中的主项，第二段被 $2\Pr\{|X_n|>M\}+2\Pr\{|X|>M\}$ 控制，由弱收敛它随 $M\to\infty$ 一致趋于 $0$。故 $\varphi_n(t)\to\varphi(t)$。
+    **第一步（(a)）**：把 $\mathrm{e}^{itx}$ 按 $|x|\le M$ 与 $|x|>M$ 分段，取 $\pm M$ 为 $F$ 的连续点。则第一段由 $F_n\Rightarrow F$ 给出 $\varphi_n\to\varphi$ 中的主项，第二段被 $2\Pr\{|X_n|>M\}+2\Pr\{|X|>M\}$ 控制，由弱收敛它随 $M\to\infty$ 一致趋于 $0$。故 $\varphi_n(t)\to\varphi(t)$。
     
-    **第二步（紧性）**：由 (b) 的假设，$u$ 足够小时 $\sup_n\frac1u\int_{-u}^{u}(1-\operatorname{Re}\varphi_n)\to0$，由已知不等式得 $\sup_n\Pr\{|X_n|\ge2/u\}\to0$：$\{F_n\}$ 是紧的。
+    **第二步（紧性）**：先固定 $u$，由 $\varphi_n\to\varphi$ 逐点与控制收敛定理得 $\frac1u\int_{-u}^{u}(1-\operatorname{Re}\varphi_n)\to\frac1u\int_{-u}^{u}(1-\operatorname{Re}\varphi)$；再缩小 $u$（对有限个剩余的 $n$ 用同样办法）。由 $\varphi$ 在 $0$ 连续得 $u$ 足够小时 $\sup_n\frac1u\int_{-u}^{u}(1-\operatorname{Re}\varphi_n)\to0$，于是由已知不等式得 $\sup_n\Pr\{|X_n|\ge2/u\}\to0$：$\{F_n\}$ 是紧的。
     
     **第三步（子列极限唯一）**：任取子列，由 Helly 选择定理有进一步子列 $F_{n_k}\Rightarrow G$；由第一步 $\varphi_{n_k}\to\varphi_G$，而假设给出 $\varphi_{n_k}\to\varphi$，故 $\varphi_G=\varphi$；由定理 2.2 的唯一性，$G$ 与子列的选取无关。
     
@@ -148,9 +148,9 @@
     
     对固定的 $y$，取 $g(u)=1-F(u+y)$，它单调不增且 $\int_0^\infty g<\infty$，由引理 3.1 第二项趋于 $\frac1\mu\int_y^\infty[1-F(u)]\mathrm{d}u$，第一项趋于 $0$；再用 $\int_0^\infty[1-F]=\mu$ 即得。
     
-    **第三步（(iii) 的均值与 (ii)）**：取 $g(u)=\int_u^\infty[1-F(v)]\mathrm{d}v$（单调不增，$\int_0^\infty g=\mathbb{E}X_1^2/2$），同样由引理 3.1 得 $\mathbb{E}E(t)\to\mathbb{E}X_1^2/(2\mu)$。另一方面 Wald 等式与 $T_{N(t)+1}=t+E(t)$ 给出 $\mu[m(t)+1]=t+\mathbb{E}E(t)$，两边除以 $t$ 得 $m(t)/t\to1/\mu$。$\square$
+    **第三步（(iii) 的均值与 (ii)）**：对 $\mathbb{E}E(t)=\int_0^\infty\Pr\{E(t)>y\}\mathrm{d}y$ 用第二步的公式并交换积分次序，得 $\mathbb{E}E(t)=\int_t^\infty[1-F(u)]\,\mathrm{d}u+\int_0^tg(t-x)\,\mathrm{d}m(x)$，其中 $g(u)=\int_u^\infty[1-F(v)]\mathrm{d}v$ 单调不增、$\int_0^\infty g=\mathbb{E}X_1^2/2$。由引理 3.1 第二项收敛，第一项趋于 $0$，故 $\mathbb{E}E(t)\to\mathbb{E}X_1^2/(2\mu)$。另一方面 Wald 等式与 $T_{N(t)+1}=t+E(t)$ 给出 $\mu[m(t)+1]=t+\mathbb{E}E(t)$，两边除以 $t$ 得 $m(t)/t\to1/\mu$。$\square$
 
-(iii) 的极限分布称为**平衡分布**，其均值 $\frac{\mathbb{E}X_1^2}{2\mu}=\frac\mu2\bigl(1+\frac{\sigma^2}{\mu^2}\bigr)$ 严格大于 $\mu/2$（除非间隔非随机）。这就是**检验悖论**（inspection paradox）：随机到访一个时刻，更容易落在长间隔内部，于是「等下一班车」的平均时间比平均间隔的一半更长。
+(iii) 的极限分布称为**平衡分布**，其均值 $\frac{\mathbb{E}X_1^2}{2\mu}=\frac\mu2\bigl(1+\frac{\sigma^2}{\mu^2}\bigr)$ 严格大于 $\mu/2$（除非间隔非随机）。这就是**检验悖论**（inspection paradox）：随机到访一个时刻，更可能落在长间隔内部，于是「等下一班车」的平均时间比平均间隔的一半更长。
 
 ## 4. 大数律
 
@@ -223,7 +223,7 @@
     
     **第三步（转回分布）**：$\mathrm{e}^{-t^2/2}$ 在 $0$ 处连续，由定理 2.3(b) 得 $U_n\Rightarrow N(0,1)$。$\square$
 
-大数律与中心极限定理给出不同量级的结论：前者说 $S_n$ 的主项是 $n\mu$，相对误差 $o(1)$；后者说涨落恰是 $\sqrt n\sigma$ 量级，形状与分布无关，只有前两阶矩进入极限。方差不存在时结论可以完全失效——Cauchy 分布的 $S_n/n$ 仍服从 Cauchy 分布，不退化（例 6.2）。对格点分布，证明加一步反转公式还得局部极限定理 $\Pr\{S_n=k\}\sim\frac{1}{\sigma\sqrt{2\pi n}}\mathrm{e}^{-(k-n\mu)^2/(2n\sigma^2)}$，它要求额外的光滑性，说明「依分布收敛」并不自动给出密度的逐点收敛。
+大数律与中心极限定理给出不同量级的结论：前者说 $S_n$ 的主项是 $n\mu$，相对误差 $o(1)$；后者说涨落恰是 $\sqrt n\sigma$ 量级，形状与分布无关，只有前两阶矩进入极限。方差不存在时结论可以完全失效——Cauchy 分布的 $S_n/n$ 仍服从 Cauchy 分布，不退化（例 6.2）。对格点分布，把反转公式再用一次还能得到局部极限定理 $\Pr\{S_n=k\}\sim\frac{1}{\sigma\sqrt{2\pi n}}\mathrm{e}^{-(k-n\mu)^2/(2n\sigma^2)}$，但它要求额外的光滑性，可见「依分布收敛」并不自动给出概率质量的逐点收敛。
 
 ## 例题
 
@@ -245,7 +245,7 @@
     
     $$f(x)=\frac{1}{2\pi}\int_{\mathbb{R}}\mathrm{e}^{-itx}\mathrm{e}^{-|t|}\mathrm{d}t=\frac1\pi\int_0^\infty\cos(tx)\,\mathrm{e}^{-t}\mathrm{d}t=\frac{1}{\pi(1+x^2)},$$
     
-    其中用到偶函数的实部与 $\int_0^\infty\mathrm{e}^{-t}\cos(tx)\mathrm{d}t=\frac{1}{1+x^2}$。故 $\varphi$ 确实是该密度的特征函数。Cauchy 分布的均值不存在（$\int|x|f=\infty$），这正是第 5 节中「需要有限方差」不可省的原因。$\square$
+    其中用到余弦为偶函数，以及 $\int_0^\infty\mathrm{e}^{-t}\cos(tx)\mathrm{d}t=\frac{1}{1+x^2}$。故 $\varphi$ 确实是该密度的特征函数。Cauchy 分布的均值不存在（$\int|x|f=\infty$），这正是定理 5.1 中 $\sigma^2<\infty$ 不可省的原因。$\square$
 
 !!! example "例 6.3（二项分布的正态近似）"
     掷 $100$ 次均匀硬币，近似计算正面次数 $S$ 落在 $40$ 到 $60$ 之间的概率。

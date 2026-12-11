@@ -1,12 +1,14 @@
 # 概率与随机过程
 
-本区共 7 个知识点页面，按认知顺序排列。
+本区共 9 个知识点页面，按认知顺序排列。
 
 ## 阅读顺序
 
 先建立随机过程的语言（引论），再沿 Poisson → Markov → 连续时间 Markov 的离散—连续对照学习；平稳过程、Brown 运动、鞅是三条相对独立的进阶线。
 
 [随机过程引论](basics.md) → [Poisson 过程](poisson.md) → [Markov 链](markov-chain.md) → [连续时间 Markov 链与生灭过程](continuous-markov.md) → [平稳过程](stationary.md) → [Brown 运动](brownian.md) → [鞅过程](martingale.md)
+
+[母函数、特征函数与极限定理](generating-functions.md) 与 [随机游走与分支过程](random-walk.md) 是贯穿全区的两条计算线：前者给出母函数、特征函数、更新定理与极限定理，后者把路径计数与分支繁衍化为函数方程。
 
 ## 本区页面
 
@@ -19,3 +21,5 @@
 | [平稳过程](stationary.md) | 宽平稳与严平稳；相关函数与功率谱密度；遍历性；线性滤波与谱分解；各态历经定理 |
 | [Brown 运动](brownian.md) | Brown 运动的定义与性质；样本轨道；反射原理与首次击中时间；马氏性与鞅性；随机积分初步 |
 | [鞅过程](martingale.md) | 鞅、下鞅、上鞅；停时与可选抽样定理；鞅收敛定理；应用（Wald 方程、分支过程） |
+| [母函数、特征函数与极限定理](generating-functions.md) | 概率母函数与卷积；特征函数、反转公式与连续性定理；更新过程与更新定理、检验悖论；大数律的四种收敛；中心极限定理 |
+| [随机游走与分支过程](random-walk.md) | 路径计数与反射原理；首达时间与投票定理；一维与二维的常返性；Galton–Watson 过程的母函数与灭绝概率 |
