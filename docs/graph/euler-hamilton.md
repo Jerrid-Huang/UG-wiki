@@ -11,27 +11,27 @@ Euler 图回答“能否一笔画遍所有边”的问题，Hamilton 图回答�
 
 !!! abstract "定义 1.1（Euler 迹与 Euler 图）"
     经过图 $G$ 每条边恰好一次的**行迹**（trail）称为 **Euler 迹**（Euler trail）；经过每条边恰好一次的**闭行迹**称为 **Euler 回路**（Euler circuit）。含有 Euler 回路的图称为 **Euler 图**（Eulerian graph）。
-    
+
     这里“恰好一次”是关键：若只要求每条边至少经过一次，问题就变成中国邮递员问题，答案不再是简单的度数条件。
 
 Euler 图的原型是 Königsberg 七桥问题：四块陆地抽象为四个顶点，七座桥抽象为七条边，问能否走遍七座桥后回到出发点。Euler 发现，答案取决于各顶点的度数，而不是桥的具体布局。
 
 !!! abstract "定理 1.1（Euler 图判定）"
     设 $G$ 是连通图，则下列三个命题等价：
-    
+
     (1) $G$ 是 Euler 图；
-    
+
     (2) $G$ 的每个顶点度数都是偶数；
-    
+
     (3) $G$ 可以表示成若干条边互不相同的圈之并。
 
 ??? note "证明"
     **要证**：对连通图 $G$，下列三件事等价：(1) $G$ 是 Euler 图、(2) $G$ 的每个顶点度数都是偶数、(3) $G$ 是若干条边互不相同的圈之并；按 (1)$\Rightarrow$(2)$\Rightarrow$(3)$\Rightarrow$(1) 循环证明即可。
-    
+
     (1)$\Rightarrow$(2)：设 $W$ 是 Euler 回路。顶点 $v$ 每在 $W$ 中出现一次，就有两条与 $v$ 关联的边被经过；$W$ 经过全部边，所以 $\deg(v)$ 等于 $v$ 在 $W$ 中出现次数的两倍，为偶数。
-    
+
     (2)$\Rightarrow$(3)：若连通图 $G$ 的顶点全为偶度，则 $G$ 不是树（树必有 1 度顶点），故含圈 $C_1$。删去 $C_1$ 的边后，各连通片仍全为偶度；对含边连通片重复取圈并删除，有限步后删完全部边，得到边不交的圈之并。
-    
+
     (3)$\Rightarrow$(1)：设 $G=\bigcup_{i=1}^{n}C_i$ 且各圈边不交。由连通性，可从 $C_1$ 出发，每次选一个与当前闭迹有公共顶点的圈插入，逐步得到经过所有边的闭迹，即 Euler 回路。$\square$
 
 !!! abstract "推论 1.2（一笔画判定）"
@@ -43,11 +43,11 @@ Euler 图的原型是 Königsberg 七桥问题：四块陆地抽象为四个顶�
     **目标**：证明“连通图 $G$ 有 Euler 迹 $\iff$ $G$ 的奇度顶点个数为 $0$ 或 $2$”：偶度情形归约到 Euler 回路，恰有两个奇度顶点的情形则通过添加边 $uv$ 归约到 Euler 回路。
 
     若没有奇度顶点，由定理 1.1，$G$ 有 Euler 回路，当然有 Euler 迹。
-    
+
     若恰有两个奇度顶点 $u,v$，在 $G$ 上添加边 $uv$ 得到 $G+uv$，其全部顶点为偶度，故有 Euler 回路 $C$；从 $C$ 中删去边 $uv$，剩下的是 $G$ 的 Euler 迹。
-    
+
     反之，设 $G$ 有 Euler 迹。若该迹是闭的（即 Euler 回路），由定理 1.1 的 (1)$\Rightarrow$(2)，各顶点度数全为偶，故奇度顶点个数为 $0$；若该迹非闭，把它的起点与终点用一条新边相连，所得图各顶点度数为偶，故原图中只有起点、终点为奇度顶点，奇度顶点个数为 $2$。
-    
+
     **结论**：连通图 $G$ 有 Euler 迹当且仅当奇度顶点个数为 $0$（存在 Euler 回路）或 $2$（存在非闭 Euler 迹）。$\square$
 
 ## 2. 求 Euler 回路的算法
@@ -72,9 +72,9 @@ Fleury 算法从任一顶点出发，每一步沿一条尚未走过的边前进�
     **要证**：$G$ 是无向 Euler 图时，Fleury 算法终止所得的行迹 $P_m=v_0e_1v_1\cdots e_mv_m$ 是 Euler 回路，即 $v_m=v_0$ 且 $P_m$ 经过 $G$ 的全部边。
 
     设算法终止时得到 $P_m=v_0e_1v_1\cdots e_mv_m$，它显然是行迹。
-    
+
     先证 $P_m$ 是回路。算法终止说明剩余图 $G_m$ 中没有边与 $v_m$ 关联，即 $\deg_{G_m}(v_m)=0$。Euler 图各点原为偶度，删去一条行迹只可能使起点 $v_0$ 与终点 $v_m$ 的度数变为奇数，其余点仍为偶数；若 $v_m\neq v_0$，则 $v_m$ 应为奇度，矛盾。故 $v_m=v_0$，$P_m$ 是回路。
-    
+
     再证它经过所有边。若不然，令 $S$ 为 $P_m$ 上在 $G_m$ 中度数大于 $0$ 的顶点集，则 $S\neq\varnothing$ 且 $v_0\notin S$。取最大的 $r$ 使 $v_r\in S$、$v_{r+1}\notin S$，则 $e_{r+1}$ 是 $G_r$ 中连接 $S$ 与其补集的唯一边，从而是 $G_r$ 的桥。由于 $\deg_{G_r}(v_r)$ 为正偶数，$v_r$ 还有另一条关联边 $e$；算法选了 $e_{r+1}$，说明 $e$ 也是 $G_r$ 的桥，从而是 $G_r[S]$ 的桥。但 $G_r[S]=G_m[S]$ 各点度数为偶，偶度图不含桥，矛盾。故 $P_m$ 经过全部边。$\square$
 
 ### 2.2 逐步插入回路法（Hierholzer 算法）
@@ -90,34 +90,34 @@ Fleury 算法从任一顶点出发，每一步沿一条尚未走过的边前进�
 
 ??? note "证明"
     **要证**：若 $G$ 是连通 Euler 图，则逐步插入回路法终止时输出 $G$ 的一条 Euler 回路。对未使用边数 $m$ 归纳。$m=0$ 时显然。设 $C$ 是当前找到的简单回路。删去 $C$ 的边后，每个顶点的度数减少偶数（在 $C$ 上每个顶点贡献 2 条边），故各连通片仍全为偶度。
-    
+
     若剩余图非空，取一个含边连通片 $H$，由定理 1.1 知 $H$ 有 Euler 回路 $C_H$。因为 $G$ 连通，$C_H$ 与 $C$ 必有公共顶点 $x$（否则 $C$ 与 $H$ 之间无边，$G$ 不连通）。
-    
+
     把 $C_H$ 从 $x$ 处插入 $C$，得到一条更长的闭迹，它经过 $C$ 与 $C_H$ 的全部边。对剩余的未使用边反复操作，最终闭迹包含所有边，即为 Euler 回路。$\square$
 
 ## 3. Hamilton 图
 
 !!! abstract "定义 3.1（Hamilton 轨道与 Hamilton 图）"
     经过图 $G$ 每个顶点恰好一次的**轨道**称为 **Hamilton 轨道**（Hamilton path）；经过每个顶点恰好一次的**圈**称为 **Hamilton 圈**（Hamilton cycle）。含有 Hamilton 圈的图称为 **Hamilton 图**（Hamiltonian graph）。
-    
+
     规定平凡图（只有一个顶点）是 Hamilton 图。Hamilton 圈不要求经过所有边，这与 Euler 回路恰好相反。
 
 判断 Hamilton 图比判断 Euler 图困难得多：目前既没有多项式时间的充要判定算法，也没有证明这样的算法不存在。下面先给出一个常用的必要条件。
 
 !!! abstract "定理 3.1（Hamilton 图的必要条件）"
     设 $G$ 是 Hamilton 图，则对 $V(G)$ 的任意非空真子集 $S$，都有
-    
+
     $$\omega(G-S)\leqslant |S|,$$
-    
+
     其中 $\omega(\cdot)$ 表示图的连通片个数。
 
 ??? note "证明"
     **要证**：$G$ 是 Hamilton 图时，对 $V(G)$ 的任意非空真子集 $S$ 都有 $\omega(G-S)\leqslant|S|$。
 
     设 $H$ 是 $G$ 的一条 Hamilton 圈。在圈 $H$ 上删去 $|S|$ 个顶点，每删一个顶点至多把一段弧分成两段，故 $\omega(H-S)\leqslant |S|$。
-    
+
     另一方面，$H-S$ 是 $G-S$ 的生成子图，而生成子图不会比原图更连通，因此 $\omega(G-S)\leqslant\omega(H-S)$。
-    
+
     两式合并即得 $\omega(G-S)\leqslant|S|$。$\square$
 
 !!! example "例 3.1（风车图不是 Hamilton 图）"
@@ -125,7 +125,7 @@ Fleury 算法从任一顶点出发，每一步沿一条尚未走过的边前进�
 
 ??? note "解答"
     取 $S=\{x\}$。删去 $x$ 后，4 个三角形各自剩下一个不连通的顶点，故 $\omega(G-S)=4>1=|S|$，不满足定理 3.1 的必要条件。
-    
+
     因此该图不是 Hamilton 图。直观上，Hamilton 圈经过 $x$ 时只能进入并离开一次，无法兼顾 4 个彼此独立的三角形。
 
 ## 4. Hamilton 图的充分条件
@@ -139,38 +139,38 @@ Fleury 算法从任一顶点出发，每一步沿一条尚未走过的边前进�
     **要证**：$\nu\geqslant 3$ 阶简单图 $G$ 若满足 $\delta(G)\geqslant\nu/2$，则 $G$ 含 Hamilton 圈。
 
     用反证法。设 $G$ 满足条件但不是 Hamilton 图，不断添加边直到得到极大的非 Hamilton 图 $G'$（即再添加任何一条边都会变成 Hamilton 图）。由于 $G'$ 非完全图，存在不相邻的顶点 $u,v$。
-    
+
     由极大性，$G'+uv$ 有 Hamilton 圈，且该圈必经过新边 $uv$。删去 $uv$ 得到 $G'$ 中的 Hamilton 轨道 $P=u=v_1,v_2,\ldots,v_\nu=v$。令
-    
+
     $$S=\{v_i\mid uv_{i+1}\in E(G')\},\qquad T=\{v_i\mid v_iv\in E(G')\}.$$
-    
+
     若 $S\cap T\neq\varnothing$，设 $v_i\in S\cap T$，则 $uv_2\cdots v_ivv_{\nu-1}\cdots v_{i+1}u$ 构成 Hamilton 圈，矛盾。故 $S\cap T=\varnothing$。又 $S,T\subseteq\{v_1,\ldots,v_{\nu-1}\}$，所以 $\deg_{G'}(u)+\deg_{G'}(v)=|S|+|T|\leqslant\nu-1$。
-    
+
     但 $\delta(G')\geqslant\delta(G)\geqslant\nu/2$，故 $\deg_{G'}(u)+\deg_{G'}(v)\geqslant\nu$，矛盾。所以 $G$ 是 Hamilton 图。$\square$
 
 ### 4.2 Ore 定理
 
 !!! abstract "定理 4.2（Ore 1960）"
     设 $G$ 是 $\nu\geqslant 3$ 阶简单图，若对每一对不相邻顶点 $u,v$，都有
-    
+
     $$\deg(u)+\deg(v)\geqslant\nu,$$
-    
+
     则 $G$ 是 Hamilton 图。
 
 ??? note "证明"
     **要证**：$\nu\geqslant 3$ 阶简单图中，若每一对不相邻顶点 $u,v$ 都满足 $\deg(u)+\deg(v)\geqslant\nu$，则 $G$ 是 Hamilton 图。
 
     仍用反证法。设 $G$ 非 Hamilton，添加边得到极大非 Hamilton 图 $G'$，取 $G'$ 中一对不相邻顶点 $u,v$。与定理 4.1 的证明完全相同，可得 $\deg_{G'}(u)+\deg_{G'}(v)\leqslant\nu-1$。
-    
+
     另一方面，$G'$ 是在 $G$ 上添加边得到的，度数只增不减，所以 $\deg_{G'}(u)+\deg_{G'}(v)\geqslant\deg_G(u)+\deg_G(v)\geqslant\nu$，矛盾。故 $G$ 是 Hamilton 图。$\square$
 
 Dirac 定理是 Ore 定理的特例：若 $\delta(G)\geqslant\nu/2$，则任意两点度数之和不小于 $\nu$。
 
 ??? note "推导"
     **目标**：证明 Dirac 条件 $\delta(G)\geqslant\nu/2$ 蕴含 Ore 条件，即对 $G$ 中每一对不相邻顶点 $u,v$ 都有 $\deg(u)+\deg(v)\geqslant\nu$。
-    
+
     任取一对不相邻顶点 $u,v$。由 $\delta(G)\geqslant\nu/2$ 得 $\deg(u)\geqslant\nu/2$、$\deg(v)\geqslant\nu/2$，两式相加得 $\deg(u)+\deg(v)\geqslant\nu$，这正是 Ore 条件。
-    
+
     **结论**：$\delta(G)\geqslant\nu/2\Rightarrow\deg(u)+\deg(v)\geqslant\nu$ 对一切不相邻的 $u,v$ 成立，故 Dirac 定理是 Ore 定理的特例。$\square$
 
 这两个条件都是充分不必要的。例如 $\nu$ 个顶点的圈 $C_\nu$ 是 Hamilton 图，但每个顶点度数都是 $2$，当 $\nu>4$ 时不满足 $\delta\geqslant\nu/2$，也不满足 Ore 条件。
@@ -188,7 +188,7 @@ Dirac 定理是 Ore 定理的特例：若 $\delta(G)\geqslant\nu/2$，则任意�
 
 ??? note "解答"
     从 $a$ 出发，最近的是 $b$（距离 1）；从 $b$ 出发，未访问点中 $c$ 最近（距离 1）；从 $c$ 出发只能去 $d$（距离 1）；最后 $d$ 回到 $a$（距离 10）。得到圈 $abcda$，总权为 $1+1+1+10=13$。
-    
+
     而圈 $acdba$ 的权为 $2+1+2+1=6$，更优。可见最近邻法会被早期局部最优的边“锁死”，导致最后一条回边极贵。
 
 ### 5.2 最小生成树法
@@ -202,9 +202,9 @@ Dirac 定理是 Ore 定理的特例：若 $\delta(G)\geqslant\nu/2$，则任意�
     **要证**：设 $d_0$ 为最短 Hamilton 圈的权、$d$ 为最小生成树法所得 Hamilton 圈的权，则 $d<2d_0$。
 
     设 $T$ 为最小生成树，$G^*$ 为 $T$ 各边复制一条后的 Euler 图，$C$ 为 $G^*$ 的 Euler 回路。则 $w(C)=2w(T)$。
-    
+
     沿 $C$ 抄近路得到 Hamilton 圈 $H$ 时，每次用一条直边替代一段轨道，由三角不等式，替代后的权不增，故 $w(H)=d\leqslant w(C)=2w(T)$。
-    
+
     设 $H_0$ 为最短 Hamilton 圈，删去 $H_0$ 的任意一条边得到一棵生成树 $T'$，于是 $w(T)\leqslant w(T')<w(H_0)=d_0$。合并得 $d\leqslant 2w(T)<2d_0$。$\square$
 
 最小权匹配法把“复制所有树边”改为“只给 $T$ 的奇度顶点补一个最小权完美匹配”，近似比可改进到 $3/2$，代价是复杂度升到 $O(\nu^3)$。
@@ -216,7 +216,7 @@ Dirac 定理是 Ore 定理的特例：若 $\delta(G)\geqslant\nu/2$，则任意�
 
 ??? note "解答"
     以 $0,1,\ldots,6$ 为顶点，每张牌 $\{i,j\}$ 看作边 $ij$，得到完全图 $K_7$。$K_7$ 每个顶点度数为 6，是 Euler 图。
-    
+
     不同的牌共有 $\binom{7}{2}=21$ 张，即 $K_7$ 的 21 条边。$K_7$ 的一条 Euler 回路恰好给出 21 张牌的一个环链，故最多为 21 张。
 
 !!! example "例 6.2（一笔画判断）"
@@ -224,7 +224,7 @@ Dirac 定理是 Ore 定理的特例：若 $\delta(G)\geqslant\nu/2$，则任意�
 
 ??? note "解答"
     由推论 1.2，存在 Euler 迹当且仅当奇度顶点不超过 2 个，故不能一笔画出。
-    
+
     每多一笔最多消去两个奇度端点，4 个奇度顶点至少需要 $4/2=2$ 笔。把 4 个奇度顶点两两配对，在每对之间补一条虚拟边，所得图全为偶度，有 Euler 回路；删去虚拟边后即分成 2 条 Euler 迹。
 
 ## 习题
@@ -236,11 +236,11 @@ Dirac 定理是 Ore 定理的特例：若 $\delta(G)\geqslant\nu/2$，则任意�
 
 ??? note "习题答案"
     **1.** 充分性：无奇度点时由定理 1.1 有 Euler 回路；恰有两个奇度点 $u,v$ 时，$G+uv$ 全为偶度，其 Euler 回路删去 $uv$ 即为 Euler 迹。必要性：非闭 Euler 迹的起点、终点为仅有的两个奇度点；闭 Euler 迹无奇度点。
-    
+
     **2.** 把 $2k$ 个奇度顶点两两配对，在每一对之间添加一条虚拟边，得到全为偶度的连通图，故有 Euler 回路。沿回路走，每遇到一条虚拟边就断开，得到 $k$ 条边不重的行迹，覆盖原图全部边。
-    
+
     **3.** Hamilton 圈经过每个顶点，每个顶点在圈上有两个邻居，故度数至少为 2。逆命题不成立：两个三角形共用一个顶点所得的图，每个顶点度数至少为 2，但由定理 3.1（取 $S$ 为公共顶点）它不是 Hamilton 图。
-    
+
     **4.** 逐一检查：$ab+bc=2\geqslant ac$，$ab+bd=3\geqslant ad$，$ac+cd=3\geqslant ad$，$bc+cd=2\geqslant bd$，其余由对称性成立，故满足三角不等式。最小生成树可取 $ab=1$、$bc=1$、$cd=1$，复制边得 Euler 图，一条 Euler 回路为 $a\,b\,c\,d\,c\,b\,a$，抄近路得到 $a\,b\,c\,d\,a$，权为 $1+1+1+3=6$。
 
 ## 相关页面

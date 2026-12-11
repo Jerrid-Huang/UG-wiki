@@ -169,5 +169,4 @@
 ## 相关页面
 
 - [符号表](notation.md)
-- [出处索引](sources.md)
 - [学习路线图](roadmap.md)

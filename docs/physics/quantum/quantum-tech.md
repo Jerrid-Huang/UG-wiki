@@ -13,7 +13,7 @@
 
 !!! abstract "定义 1.1（BB84 协议）"
     发送方 Alice 与接收方 Bob 约定两组**共轭基**：$\{|H\rangle,|V\rangle\}$ 与 $\{|+\rangle,|-\rangle\}$，其中 $|\pm\rangle=(|H\rangle\pm|V\rangle)/\sqrt{2}$。约定 $|H\rangle,|+\rangle$ 代表比特 $0$，$|V\rangle,|-\rangle$ 代表比特 $1$。协议分四步：
-    
+
     1. Alice 对每个比特以 $1/2$ 概率随机选一组基，制备对应偏振态并发送；
     2. Bob 对每个光子以 $1/2$ 概率随机选一组基测量；
     3. 双方通过公开信道公布各自所用的基（不公布结果），保留基相同的比特，约一半被丢弃，得到**筛选密钥**；
@@ -28,13 +28,13 @@
 
 ??? note "证明"
     **要证**：Eve 选对基（概率 $1/2$）时不出错，选错基（概率 $1/2$）时 Bob 以 $1/2$ 概率测错，故单比特误码率 $P_{\text{err}}=1/4$，$N$ 比特全未出错的概率为 $(3/4)^{N}$。
-    
+
     Eve 选对基的概率为 $1/2$，此时她的测量不改变态，Bob 收到正确态、不会出错；选错基的概率为 $1/2$，此时她测得的结果随机，重发的态在 Alice 所用基下以 $1/2$ 概率与原态不同，从而被 Bob 测错。
-    
+
     因此单个比特出现误码的概率为
-    
+
     $$P_{\text{err}}=\frac{1}{2}\times0+\frac{1}{2}\times\frac{1}{2}=\frac{1}{4},$$
-    
+
     不出错的概率为 $3/4$。$N$ 个比特全部未出错（即 Eve 完全未被察觉）的概率为 $(3/4)^{N}$，当 $N\to\infty$ 时趋于零。因此只要比对足够多的比特，窃听必然暴露。$\square$
 
 实际系统还要处理信道损耗与探测器暗计数，因此采用**诱骗态**（decoy state）方案估计单光子比例，并用保密放大压缩 Eve 可能获得的部分信息。B92 方案只用两个非正交态，实现简单但效率上限为 $50\%$；E91 方案基于纠缠，安全性由 Bell 不等式保证。工程上地面光纤传输用不等臂干涉仪把 $0,1$ 编码在两条路径上；2020 年“墨子号”卫星实现了千公里级的星地量子密钥分发。
@@ -48,11 +48,11 @@
 
 ??? note "推导"
     **目标**：把三粒子初态按粒子 $1,2$ 的 Bell 基展开成四项，说明 Alice 的每种测量结果都对应 Bob 粒子上的一个确定态与一个幺正修正。
-    
+
     把三粒子初态按粒子 $1,2$ 的 Bell 基展开：
-    
+
     $$|\psi\rangle_1|\Phi^{+}\rangle_{23}=\frac{1}{2}\Big[|\Phi^{+}\rangle_{12}(a|0\rangle+b|1\rangle)_3+|\Phi^{-}\rangle_{12}(a|0\rangle-b|1\rangle)_3+|\Psi^{+}\rangle_{12}(b|0\rangle+a|1\rangle)_3+|\Psi^{-}\rangle_{12}(a|1\rangle-b|0\rangle)_3\Big].$$
-    
+
     四种测量结果等概率出现。若 Alice 测得 $|\Phi^{+}\rangle$，Bob 的粒子已是 $a|0\rangle+b|1\rangle$，施加 $I$；测得 $|\Phi^{-}\rangle$ 需施加 $Z$；测得 $|\Psi^{+}\rangle$ 需施加 $X$；测得 $|\Psi^{-}\rangle$ 时粒子 $3$ 处于 $a|1\rangle-b|0\rangle$，施加 $Y=-i\sigma_y$ 后变为 $i(a|0\rangle+b|1\rangle)$，即待传态（整体相位不计）。$\square$
 
 传送完成后，Alice 手中的原态已被测量破坏，信息只存在于 Bob 处，因此不构成复制；Bob 必须等 Alice 的经典信息到达才能恢复，故不能超光速传递信息。实现隐形传态的关键是异地纠缠的建立与 Bell 基测量，前者需要纠缠纯化与量子中继（quantum repeater）。
@@ -83,11 +83,11 @@ $$H^{\otimes n}|0\rangle^{\otimes n}=\frac{1}{\sqrt{2^{n}}}\sum_{i=0}^{2^{n}-1}|
 
 ??? note "推导"
     **目标**：写出 $H$ 与 $U_f$ 依次作用后的态，说明 $f(0)\oplus f(1)$ 被写入第一个比特的相对相位（相位回传），故一次测量即可区分常数函数与平衡函数。
-    
+
     制备 $|0\rangle|1\rangle$，两个比特都过 $H$，得 $\frac{1}{2}(|0\rangle+|1\rangle)(|0\rangle-|1\rangle)$。作用 $U_f:|x\rangle|y\rangle\to|x\rangle|y\oplus f(x)\rangle$，利用 $|0\oplus f\rangle-|1\oplus f\rangle=(-1)^{f}(|0\rangle-|1\rangle)$ 得
-    
+
     $$\frac{1}{2}\left[|0\rangle(-1)^{f(0)}+|1\rangle(-1)^{f(1)}\right](|0\rangle-|1\rangle)=\frac{1}{\sqrt{2}}(-1)^{f(0)}\left[|0\rangle+(-1)^{f(0)\oplus f(1)}|1\rangle\right]\frac{|0\rangle-|1\rangle}{\sqrt{2}}.$$
-    
+
     $f$ 的信息被写入第一个比特的相对相位，这一机制称为**相位回传**（phase kickback）。再对第一个比特作用 $H$：若 $f(0)=f(1)$，相位因子为 $+1$，态变为 $\pm|0\rangle$；若 $f(0)\neq f(1)$，相位因子为 $-1$，态变为 $\pm|1\rangle$。故一次测量即可判定。$\square$
 
 ### 3.3 量子模拟
@@ -105,11 +105,11 @@ Feynman 在 1982 年提出这一设想，1996 年 Lloyd 证明只要演化是局
 
 ??? note "证明"
     **要证**：$U_x$ 与 $U_S$ 两次反射的复合在 $|x\rangle,|x^{\perp}\rangle$ 张成的二维平面内是转角 $2\theta$ 的转动，故 $k$ 次迭代后目标振幅为 $\sin(2k+1)\theta$；取 $(2k+1)\theta\approx\pi/2$ 得 $k\approx\frac{\pi}{4}\sqrt{N}$。
-    
+
     记目标态 $|x\rangle$，初态为等权叠加 $|S\rangle=\frac{1}{\sqrt{N}}\sum_i|i\rangle$。定义两个反射：$U_x=I-2|x\rangle\langle x|$ 把 $|x\rangle$ 分量变号；$U_S=2|S\rangle\langle S|-I$ 把 $|S\rangle$ 分量变号。
-    
+
     在由 $|x\rangle$ 与 $|x^{\perp}\rangle$ 张成的二维平面内，$|S\rangle=\sin\theta|x\rangle+\cos\theta|x^{\perp}\rangle$，$\sin\theta=1/\sqrt{N}$。两次反射的复合是转角 $2\theta$ 的转动，故 $k$ 次迭代后 $|S_k\rangle=\sin(2k+1)\theta\,|x\rangle+\cos(2k+1)\theta\,|x^{\perp}\rangle$。
-    
+
     令 $(2k+1)\theta\approx\pi/2$ 得 $k\approx\frac{\pi}{4\theta}-\frac{1}{2}\approx\frac{\pi}{4}\sqrt{N}$，此时测得 $|x\rangle$ 的概率接近 $1$。$\square$
 
 这一过程又叫**振幅放大**（amplitude amplification）：每次迭代把目标态的振幅由 $\sin\theta$ 增至 $\sin(2k+1)\theta$，而非目标分量被同步压低。由于测量仍在末端进行，算法是概率性的，但成功概率可以做到接近 $1$。
@@ -127,13 +127,13 @@ Grover 算法的最优性已被证明：任何量子算法都需要 $\Omega(\sqr
 
 ??? note "推导"
     **目标**：由最小正周期 $r$ 与 $x=Y^{r/2}$ 得出 $\gcd(x-1,N)$、$\gcd(x+1,N)$ 给出 $N$ 的非平凡因子，再说明量子傅里叶变换如何从第一寄存器的叠加中读出 $r$。
-    
+
     设 $Y$ 与 $N$ 互质，$r$ 为 $F(a)=Y^{a}\bmod N$ 的最小正周期，则 $Y^{r}\equiv1\pmod N$。若 $r$ 为偶数，令 $x=Y^{r/2}$，则
-    
+
     $$Y^{r}-1=(x-1)(x+1)\equiv0\pmod N.$$
-    
+
     于是 $\gcd(x-1,N)$ 与 $\gcd(x+1,N)$ 给出 $N$ 的非平凡因子（除非 $x\equiv\pm1$，此时换一个 $Y$ 重来）。
-    
+
     求周期的量子部分：制备 $\frac{1}{\sqrt{q}}\sum_{a=0}^{q-1}|a\rangle|0\rangle$，用 $U_f$ 算出 $F(a)$ 存入第二寄存器并测量，第一寄存器塌缩为间隔 $r$ 的等距叠加 $\frac{1}{\sqrt{m}}\sum_j|a_0+jr\rangle$；对它做量子傅里叶变换，振幅集中在 $k\frac{q}{r}$ 附近，测量后即可解出 $r$。$\square$
 
 ### 5.2 实例与代价
@@ -151,11 +151,11 @@ Grover 算法的最优性已被证明：任何量子算法都需要 $\Omega(\sqr
 
 ??? note "推导"
     **目标**：对 $N$ 个独立测量取平均，算出 $\mathrm{Var}(\bar{X})=\sigma^{2}/N$，即 $\delta\varphi\sim1/\sqrt{N}$（标准量子极限）；再说明用 $\mathrm{NOON}$ 态把相位累积放大 $N$ 倍而涨落不放大，得到 $\delta\varphi\sim1/N$（Heisenberg 极限）。
-    
+
     设单次测量得到随机变量 $X_i$，独立同分布且方差为 $\sigma^{2}$。$N$ 次平均 $\bar{X}=\frac{1}{N}\sum_iX_i$ 的方差为
-    
+
     $$\mathrm{Var}(\bar{X})=\frac{1}{N^{2}}\sum_{i=1}^{N}\mathrm{Var}(X_i)=\frac{\sigma^{2}}{N},$$
-    
+
     故标准差（即估计的不确定度）为 $\sigma/\sqrt{N}$，这就是 SQL 的来源。要把 $1/\sqrt{N}$ 改进为 $1/N$，必须打破独立性：令 $N$ 个粒子处于 $\mathrm{NOON}$ 态 $\frac{1}{\sqrt{2}}(|N,0\rangle+|0,N\rangle)$，相位在集体变量上累积 $N$ 倍，涨落却只按一次测量的标准差增长，于是 $\delta\varphi\sim1/N$。$\square$
 
 ### 6.2 应用
@@ -171,7 +171,7 @@ Grover 算法的最优性已被证明：任何量子算法都需要 $\Omega(\sqr
 
 ??? note "解答"
     逐位比较基：第 $1,2,3,5,7,8$ 位两者相同，第 $4,6$ 位不同应予丢弃。保留的比特为第 $1$ 位 $0$、第 $2$ 位 $1$、第 $3$ 位 $0$、第 $5$ 位 $0$、第 $7$ 位 $1$、第 $8$ 位 $0$，筛选密钥为 $010010$（共 $6$ 比特）。
-    
+
     第 $5$ 位 Alice 发的是 $|H\rangle$（比特 $0$），双方基同为 $+$，正常应测得 $|H\rangle$。若 Bob 读到 $|V\rangle$，则该比特误码。由定理 1.1，截获–重发在单比特上的误码率为 $1/4$，因此只要统计足够多比特、误码率显著高于信道噪声本底，就可判定存在窃听并放弃该批密钥。$\square$
 
 !!! example "例 2（隐形传态的恢复操作）"
@@ -179,9 +179,9 @@ Grover 算法的最优性已被证明：任何量子算法都需要 $\Omega(\sqr
 
 ??? note "解答"
     由定理 2.1 的展开式，测得 $|\Psi^{+}\rangle_{12}$ 时粒子 $3$ 处于 $b|0\rangle+a|1\rangle$，即两个系数互换。施加 $X=\sigma_x$，利用 $X|0\rangle=|1\rangle$、$X|1\rangle=|0\rangle$ 得
-    
+
     $$X\left(b|0\rangle+a|1\rangle\right)=b|1\rangle+a|0\rangle=a|0\rangle+b|1\rangle,$$
-    
+
     正是待传态。若测得的是 $|\Psi^{-}\rangle$，则粒子 $3$ 处于 $b|0\rangle-a|1\rangle$，施加 $Y=-i\sigma_y$ 即可恢复。$\square$
 
 !!! example "例 3（Grover 的迭代次数）"
@@ -195,7 +195,7 @@ Grover 算法的最优性已被证明：任何量子算法都需要 $\Omega(\sqr
 
 ??? note "解答"
     逐次计算：$11^{1}\equiv11$，$11^{2}\equiv121\equiv16$，$11^{3}\equiv16\times11=176\equiv8$，$11^{4}\equiv8\times11=88\equiv4$，$11^{5}\equiv4\times11=44\equiv2$，$11^{6}\equiv2\times11=22\equiv1$，故周期 $r=6$。
-    
+
     $r$ 为偶数，$x=11^{3}\bmod21=8$，$x-1=7$，$x+1=9$，$\gcd(7,21)=7$，$\gcd(9,21)=3$，故 $21=3\times7$。$\square$
 
 ## 习题
@@ -207,11 +207,11 @@ Grover 算法的最优性已被证明：任何量子算法都需要 $\Omega(\sqr
 
 ??? note "习题答案"
     **1.** 光子被截留后 Bob 收不到任何光子，计数率下降，双方判定信道异常并放弃密钥。截留等价于“读出并销毁”，而重建原态需要克隆未知量子态，违反不可克隆定理，因此 Eve 无法既获得信息又不留下痕迹。
-    
+
     **2.** 消耗 $1$ 个 ebit（共享的 Bell 态）与 $2$ 个经典比特（Alice 的测量结果）。Bob 必须收到经典信息后才能选择正确的幺正变换，而经典信息速度不超过光速，故不能超光速传递信息；同时原态被测量破坏，也不构成克隆。
-    
+
     **3.** 由 $H|0\rangle=\frac{1}{\sqrt{2}}(|0\rangle+|1\rangle)$ 逐比特做张量积即得。该态是 $2^{n}$ 个 $|i\rangle$ 的等权叠加，但测量只能随机得到一个 $i$，其余 $2^{n}-1$ 个结果不可得，因此必须把目标性质编码到可测的少数比特上（如 Deutsch 算法的相位回传）。
-    
+
     **4.** $\sin\theta=1/\sqrt{4}=1/2$，$\theta=30^{\circ}$；由 $k\approx\frac{\pi}{4}\sqrt{4}=\pi/2$ 取 $k=1$。此时 $(2k+1)\theta=90^{\circ}$，成功概率 $\sin^{2}90^{\circ}=1$，一次迭代即可确定找到目标。
 
 ## 相关页面

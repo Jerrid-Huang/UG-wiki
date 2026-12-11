@@ -11,9 +11,9 @@
 
 !!! abstract "定义 1.1（二能级体系与量子比特）"
     只有两个线性无关定态 $|0\rangle,|1\rangle$ 的量子体系称为**二能级体系**（two-level system）。任意态可写成
-    
+
     $$|\psi\rangle=\alpha|0\rangle+\beta|1\rangle,\qquad |\alpha|^{2}+|\beta|^{2}=1,$$
-    
+
     它称为**量子比特**（qubit）。在 $\{|0\rangle,|1\rangle\}$ 基上测量，得 $0$ 与 $1$ 的概率分别为 $|\alpha|^{2}$ 与 $|\beta|^{2}$。
 
 与只能取 $0$ 或 $1$ 的经典比特不同，量子比特由两个连续复参数刻画，可以处于叠加态。任何 $2\times2$ 厄密矩阵都可展开为 $H=AI+B\sigma_x+C\sigma_y+D\sigma_z$，去掉常数项后写作 $E\,\boldsymbol{\sigma}\cdot\boldsymbol{m}$，其中 $E=\sqrt{B^{2}+C^{2}+D^{2}}$、$\boldsymbol{m}=(B,C,D)/E$ 为单位矢量。因此所有二能级体系的哈密顿量在数学上都等价于一个自旋 $1/2$ 在有效磁场中的能量，演化算符就是绕 $\boldsymbol{m}$ 的转动。
@@ -26,18 +26,18 @@
 
 !!! abstract "定义 1.2（Bloch 球）"
     忽略整体相位后，任意量子比特态可以写成
-    
+
     $$|\psi\rangle=\cos\frac{\theta}{2}|0\rangle+\sin\frac{\theta}{2}e^{i\phi}|1\rangle,\qquad 0\le\theta\le\pi,\ 0\le\phi<2\pi,$$
-    
+
     它以球坐标 $(\theta,\phi)$ 对应单位球面上的点，该球称为 **Bloch 球**（Bloch sphere）。**Bloch 矢量**定义为 $\boldsymbol{n}=(\langle\sigma_x\rangle,\langle\sigma_y\rangle,\langle\sigma_z\rangle)$，满足 $|\boldsymbol{n}|\le1$：纯态位于球面，混合态位于球内，球心 $\boldsymbol{n}=0$ 对应最大混合态。
 
 ??? note "推导"
     **目标**：把 $|\psi\rangle=\cos\frac\theta2|0\rangle+\sin\frac\theta2e^{i\phi}|1\rangle$ 代入 $|\psi\rangle\langle\psi|$，算出 $\frac{1}{2}(I+\boldsymbol{\sigma}\cdot\boldsymbol{n})$，从而得到 $\langle\sigma_i\rangle=n_i$ 与 $|\boldsymbol{n}|=1$。
-    
+
     把 $|\psi\rangle$ 的分量代入 $|\psi\rangle\langle\psi|$，利用半角公式 $\cos^{2}\frac{\theta}{2}=\frac{1+\cos\theta}{2}$、$2\sin\frac{\theta}{2}\cos\frac{\theta}{2}=\sin\theta$，得
-    
+
     $$|\psi\rangle\langle\psi|=\frac{1}{2}\begin{pmatrix}1+\cos\theta&\sin\theta\,e^{-i\phi}\\ \sin\theta\,e^{i\phi}&1-\cos\theta\end{pmatrix}=\frac{1}{2}\left(I+\boldsymbol{\sigma}\cdot\boldsymbol{n}\right),$$
-    
+
     其中 $\boldsymbol{n}=(\sin\theta\cos\phi,\sin\theta\sin\phi,\cos\theta)$。由此 $\langle\sigma_x\rangle=n_x$ 等，故 $|\boldsymbol{n}|=1$；$|\psi\rangle\langle\psi|$ 的行列式为零又给出 $|\boldsymbol{n}|^{2}=1$，两种算法一致。$\square$
 
 Bloch 球把幺正操作变成旋转：任意单比特门 $\exp\left(-\frac{i\alpha}{2}\boldsymbol{\sigma}\cdot\boldsymbol{m}\right)$ 都是绕轴 $\boldsymbol{m}$ 转角度 $\alpha$ 的旋转。例如绕 $x$ 轴转 $\alpha$，初态 $|0\rangle$ 变为 $\cos\frac{\alpha}{2}|0\rangle-i\sin\frac{\alpha}{2}|1\rangle$，当 $\alpha=\pi$ 时两分量交换并附加相位。
@@ -52,22 +52,22 @@ $$X=\sigma_x,\qquad Y=\sigma_y,\qquad Z=\sigma_z,\qquad H=\frac{1}{\sqrt{2}}(\si
 
 !!! abstract "定理 2.1（量子不可克隆定理）"
     不存在一个与待克隆态无关的幺正演化 $U$，使得对任意未知的归一化态 $|\psi\rangle$ 都有
-    
+
     $$U\left(|\psi\rangle_A|0\rangle_B\right)=|\psi\rangle_A|\psi\rangle_B.$$
-    
+
     即任意未知的单量子态不能被精确复制。
 
 ??? note "证明"
     **要证**：若 $U$ 能克隆两个线性无关的态，则幺正性保持内积会导出 $|\langle e|f\rangle|=1/|\langle\psi|\phi\rangle|>1$ 的矛盾，故只能克隆正交态或同一态，叠加态不可克隆。
-    
+
     设 $U$ 能克隆两个线性无关的态 $|\psi\rangle$ 与 $|\phi\rangle$，并带有辅助态 $|e\rangle,|f\rangle$：
-    
+
     $$U|\psi\rangle|0\rangle|0\rangle=|\psi\rangle|\psi\rangle|e\rangle,\qquad U|\phi\rangle|0\rangle|0\rangle=|\phi\rangle|\phi\rangle|f\rangle.$$
-    
+
     幺正变换保持内积。对两式取内积，左端为 $\langle\psi|\phi\rangle$，右端为 $\langle\psi|\phi\rangle^{2}\langle e|f\rangle$，故
-    
+
     $$\langle\psi|\phi\rangle=\langle\psi|\phi\rangle^{2}\langle e|f\rangle.$$
-    
+
     若 $0<|\langle\psi|\phi\rangle|<1$，则要求 $|\langle e|f\rangle|=1/|\langle\psi|\phi\rangle|>1$，与内积模长不超过 $1$ 矛盾。故只能 $\langle\psi|\phi\rangle=0$（正交）或 $|\langle\psi|\phi\rangle|=1$（同一态）。也就是说，能克隆的只是某一组正交态，而它们的叠加态无法被克隆。$\square$
 
 由此立即得到**推论**：未知的非正交量子态不能被准确识别。例如 Alice 发送的光子可能处于 $|H\rangle$，也可能处于 $|+\rangle=(|H\rangle+|V\rangle)/\sqrt{2}$，Bob 无论选哪组正交基测量，总有一个态会以各半的概率投影到两个基矢上，因而无法确定收到的是哪一个。不可克隆定理正是不正交态不可识别、以及量子密钥分发安全性的根源。
@@ -92,9 +92,9 @@ $$X=\sigma_x,\qquad Y=\sigma_y,\qquad Z=\sigma_z,\qquad H=\frac{1}{\sqrt{2}}(\si
 
 !!! abstract "定义 3.1（密度算符）"
     对以概率 $p_i$ 处于 $|\psi_i\rangle$ 的系综，定义**密度算符**（density operator）
-    
+
     $$\hat{\rho}=\sum_i p_i|\psi_i\rangle\langle\psi_i|,\qquad \sum_i p_i=1,$$
-    
+
     它同时包含经典概率 $p_i$ 与量子态 $|\psi_i\rangle$ 的信息。纯态对应 $\hat{\rho}=|\psi\rangle\langle\psi|$，即秩为 $1$ 的投影算符。
 
 !!! abstract "定理 3.1（密度算符的性质）"
@@ -102,29 +102,29 @@ $$X=\sigma_x,\qquad Y=\sigma_y,\qquad Z=\sigma_z,\qquad H=\frac{1}{\sqrt{2}}(\si
 
 ??? note "证明"
     **要证**：逐条验证定理 3.1 的五条性质，关键是插入完备性关系得到 $\langle\hat{A}\rangle=\mathrm{Tr}(\hat{\rho}\hat{A})$，并证明 $\mathrm{Tr}\,\hat{\rho}^{2}=1$ 当且仅当纯态。
-    
+
     前三条由定义直接得到，例如 $\langle\chi|\hat{\rho}|\chi\rangle=\sum_ip_i|\langle\chi|\psi_i\rangle|^{2}\ge0$，$\mathrm{Tr}\,\hat{\rho}=\sum_ip_i\mathrm{Tr}|\psi_i\rangle\langle\psi_i|=\sum_ip_i=1$。
-    
+
     对第 (4) 条，插入完备性关系 $I=\sum_n|n\rangle\langle n|$：
-    
+
     $$\langle\hat{A}\rangle=\sum_ip_i\langle\psi_i|\hat{A}|\psi_i\rangle=\sum_{i,n}p_i\langle\psi_i|n\rangle\langle n|\hat{A}|\psi_i\rangle=\sum_n\langle n|\hat{\rho}\hat{A}|n\rangle=\mathrm{Tr}(\hat{\rho}\hat{A}).$$
-    
+
     对第 (5) 条，纯态时 $\hat{\rho}^{2}=\hat{\rho}$，故 $\mathrm{Tr}\,\hat{\rho}^{2}=1$；混合态可对角化为 $\hat{\rho}=\sum_k\lambda_k|k\rangle\langle k|$，至少有两个非零本征值 $\lambda_k\ge0$，由 $\sum_k\lambda_k=1$ 得 $\mathrm{Tr}\,\hat{\rho}^{2}=\sum_k\lambda_k^{2}<1$。$\square$
 
 !!! abstract "命题 3.1（密度算符的运动方程）"
     若 $|\psi\rangle$ 满足薛定谔方程 $i\hbar\partial_t|\psi\rangle=\hat{H}|\psi\rangle$，则系综的密度算符（定义 3.1）满足 **von Neumann 方程**
-    
+
     $$i\hbar\frac{\partial\hat{\rho}}{\partial t}=[\hat{H},\hat{\rho}],$$
-    
+
     其中 $\hat{H}$ 为系统的哈密顿算符，$[\hat{H},\hat{\rho}]=\hat{H}\hat{\rho}-\hat{\rho}\hat{H}$。
 
 ??? note "推导"
     **目标**：对纯态 $\hat{\rho}=|\psi\rangle\langle\psi|$ 用薛定谔方程求 $\partial_t\hat{\rho}$，得到 $i\hbar\partial_t\hat{\rho}=[\hat{H},\hat{\rho}]$，再由线性性推广到混合态。
-    
+
     对纯态 $\hat{\rho}=|\psi\rangle\langle\psi|$ 求导，利用薛定谔方程 $i\hbar\partial_t|\psi\rangle=\hat{H}|\psi\rangle$ 及其共轭 $-i\hbar\partial_t\langle\psi|=\langle\psi|\hat{H}$，得
-    
+
     $$i\hbar\frac{\partial\hat{\rho}}{\partial t}=i\hbar\left(\partial_t|\psi\rangle\right)\langle\psi|+i\hbar|\psi\rangle\left(\partial_t\langle\psi|\right)=\hat{H}|\psi\rangle\langle\psi|-|\psi\rangle\langle\psi|\hat{H}=[\hat{H},\hat{\rho}].$$
-    
+
     对混合态 $\hat{\rho}=\sum_ip_i|\psi_i\rangle\langle\psi_i|$ 逐项求和，因方程对 $\hat{\rho}$ 线性，结论同样成立。$\square$
 
 由命题 3.1，密度算符按 **von Neumann 方程** 演化，这在处理耗散与子系统演化时比波函数方便。对二能级体系，$\hat{\rho}=\frac{1}{2}\left(I+\boldsymbol{n}\cdot\boldsymbol{\sigma}\right)$，其中 $|\boldsymbol{n}|\le1$：纯态在 Bloch 球面，最大混合态 $\hat{\rho}=\frac{1}{2}I$ 在球心。
@@ -137,9 +137,9 @@ $$X=\sigma_x,\qquad Y=\sigma_y,\qquad Z=\sigma_z,\qquad H=\frac{1}{\sqrt{2}}(\si
 
 !!! abstract "定义 4.1（纠缠态与 Bell 基）"
     复合系统的纯态若不能写成子系统态的直积 $|\psi\rangle=|\phi\rangle_A\otimes|\varphi\rangle_B$，则称为**纠缠态**（entangled state）。对混合态，不能写成 $\hat{\rho}=\sum_ip_i\,\hat{\rho}_i^{A}\otimes\hat{\rho}_i^{B}$ 的态为纠缠态，能写成的称为**可分态**（separable state）。两比特的四个最大纠缠态
-    
+
     $$|\Phi^{\pm}\rangle=\frac{|00\rangle\pm|11\rangle}{\sqrt{2}},\qquad |\Psi^{\pm}\rangle=\frac{|01\rangle\pm|10\rangle}{\sqrt{2}}$$
-    
+
     称为 **Bell 基**（Bell basis），构成两比特空间的一组正交完备基。
 
 对复合系统的一个子系统求偏迹可得到**约化密度算符** $\hat{\rho}_A=\mathrm{Tr}_B\,\hat{\rho}_{AB}$。对最大纠缠态 $|\Phi^{+}\rangle$，$\hat{\rho}_A=\frac{1}{2}I$，即单看任何一方都是最大混合态，尽管整体是纯态。这种“整体纯、局部混”的现象是纠缠的判据之一，也说明纠缠不能用任何一方的局域性质描述。
@@ -158,25 +158,25 @@ $$|\mathrm{GHZ}\rangle=\frac{1}{\sqrt{2}}\left(|000\rangle+|111\rangle\right)$$
 
 !!! abstract "定理 4.1（CHSH 不等式）"
     设 Alice 与 Bob 各自独立选择测量方向并得到结果 $a,a',b,b'\in\{+1,-1\}$。若存在局域隐变量，使得每个测量结果在测量前就已确定，则
-    
+
     $$S=(a+a')b-(a-a')b',\qquad |\langle S\rangle|\le2.$$
-    
+
     而量子力学中，对 $|\Phi^{+}\rangle$ 选取适当方向可使 $\langle S\rangle=2\sqrt{2}>2$。这一违背已在实验上被证实，称为**非局域关联**（nonlocal correlation）。
 
 ??? note "证明（经典界）"
     **要证**：对任意隐变量赋值 $a,a'\in\{\pm1\}$ 都有 $S=\pm2$，故对任意分布平均后 $|\langle S\rangle|\le2$。
-    
+
     由于 $a,a'\in\{\pm1\}$：若 $a=a'$，则 $a+a'=\pm2$、$a-a'=0$，于是 $S=\pm2b=\pm2$；若 $a=-a'$，则 $a+a'=0$、$a-a'=\pm2$，于是 $S=\mp2b'=\pm2$。两种情况都有 $S=\pm2$，故对任何隐变量分布平均后 $|\langle S\rangle|\le2$。$\square$
 
 ??? note "推导（量子值）"
     **目标**：取 $|\Phi^{+}\rangle$ 与题设方向的测量算符，算出 $\langle S\rangle=\frac{1}{\sqrt{2}}+\frac{1}{\sqrt{2}}-\left(-\frac{1}{\sqrt{2}}\right)+\frac{1}{\sqrt{2}}=2\sqrt{2}>2$，即量子力学违背 CHSH 不等式。
-    
+
     取 $|\Phi^{+}\rangle$，测量算符为 $\hat{A}=\sigma_x$、$\hat{A}'=\sigma_z$、$\hat{B}=(\sigma_x+\sigma_z)/\sqrt{2}$、$\hat{B}'=(\sigma_z-\sigma_x)/\sqrt{2}$。对 $|\Phi^{+}\rangle$ 有 $\langle\sigma_x\otimes\sigma_x\rangle=\langle\sigma_z\otimes\sigma_z\rangle=1$，而 $\langle\sigma_x\otimes\sigma_z\rangle=\langle\sigma_z\otimes\sigma_x\rangle=0$。
-    
+
     于是 $\langle\hat{A}\otimes\hat{B}\rangle=\langle\hat{A}'\otimes\hat{B}\rangle=\langle\hat{A}'\otimes\hat{B}'\rangle=1/\sqrt{2}$，$\langle\hat{A}\otimes\hat{B}'\rangle=-1/\sqrt{2}$，代入得
-    
+
     $$\langle S\rangle=\frac{1}{\sqrt{2}}+\frac{1}{\sqrt{2}}-\left(-\frac{1}{\sqrt{2}}\right)+\frac{1}{\sqrt{2}}=2\sqrt{2}\approx2.83>2.$$
-    
+
     量子力学因此违背 CHSH 不等式。$\square$
 
 Bell 1964 年的原始版本更简单：让双方在 $xz$ 平面内取三个相隔 $120^{\circ}$ 的方向测量，对单态有 $P_{\text{same}}(1,2)+P_{\text{same}}(1,3)+P_{\text{same}}(2,3)\ge1$ 的隐变量界，而量子力学给出 $3/4<1$，同样被违背。CHSH 形式便于实验实现，因此成为检验的标准形式。
@@ -198,7 +198,7 @@ Bell 1964 年的原始版本更简单：让双方在 $xz$ 平面内取三个相�
 
 ??? note "解答"
     在 $\{|+\rangle,|-\rangle\}$ 基下 $\hat{\rho}_2=\frac{1}{2}\begin{pmatrix}1&0\\0&1\end{pmatrix}=\frac{1}{2}I$。对任意正交基 $\{|u\rangle,|v\rangle\}$，等概率混合都得 $\frac{1}{2}I$，故分解方式不唯一，也说明该态不含任何偏振方向的信息。
-    
+
     由定理 3.1 的判据 $\mathrm{Tr}\,\hat{\rho}^{2}=\frac{1}{2}<1$，它是混合态；Bloch 矢量 $\boldsymbol{n}=0$ 位于球心。自然光正是这种最大混合态，而 45° 线偏振的纯态 $|+\rangle$ 的密度算符为 $\frac{1}{2}(I+\sigma_x)$，两者在测量统计上可被半波片实验区分。$\square$
 
 !!! example "例 3（$|\Psi^{-}\rangle$ 上的自旋关联）"
@@ -206,7 +206,7 @@ Bell 1964 年的原始版本更简单：让双方在 $xz$ 平面内取三个相�
 
 ??? note "解答"
     直接用 $\sigma_z|0\rangle=|0\rangle$、$\sigma_z|1\rangle=-|1\rangle$：$\sigma_z\otimes\sigma_z|01\rangle=-|01\rangle$，$\sigma_z\otimes\sigma_z|10\rangle=-|10\rangle$，故 $\langle\sigma_z\otimes\sigma_z\rangle=-1$。
-    
+
     对 $\sigma_x$：$\sigma_x|0\rangle=|1\rangle$、$\sigma_x|1\rangle=|0\rangle$，故 $\sigma_x\otimes\sigma_x|01\rangle=|10\rangle$、$\sigma_x\otimes\sigma_x|10\rangle=|01\rangle$，交叉项给出 $\langle\sigma_x\otimes\sigma_x\rangle=-1$。同理由 $\sigma_y|0\rangle=i|1\rangle$、$\sigma_y|1\rangle=-i|0\rangle$ 得 $\sigma_y\otimes\sigma_y|01\rangle=|10\rangle$、$\sigma_y\otimes\sigma_y|10\rangle=|01\rangle$，于是 $\sigma_y\otimes\sigma_y|\Psi^{-}\rangle=-|\Psi^{-}\rangle$，同样得 $\langle\sigma_y\otimes\sigma_y\rangle=-1$。三个关联都等于 $-1$，这是单态在各方向上都反关联的体现。$\square$
 
 ## 习题
@@ -218,11 +218,11 @@ Bell 1964 年的原始版本更简单：让双方在 $xz$ 平面内取三个相�
 
 ??? note "习题答案"
     **1.** 由定义 1.2 的推导，$|\psi\rangle\langle\psi|=\frac{1}{2}(I+\boldsymbol{n}\cdot\boldsymbol{\sigma})$ 且行列式为零，故 $|\boldsymbol{n}|^{2}=1$。混合态写成 $\hat{\rho}=\sum_ip_i|\psi_i\rangle\langle\psi_i|$ 后 $\mathrm{Tr}\,\hat{\rho}^{2}=\sum_{ij}p_ip_j|\langle\psi_i|\psi_j\rangle|^{2}\le\sum_{ij}p_ip_j=1$，等号仅当只有一个 $p_i$ 非零时成立，故混合态 $|\boldsymbol{n}|<1$。
-    
+
     **2.** 若存在确定性区分方案，则对每个态都能给出唯一标签，等价于把两个非正交态分别克隆到正交的标签态上，与定理 2.1 矛盾。实际测量只能以一定概率成功，失败时无法判断。
-    
+
     **3.** $\hat{\rho}$ 在 $\{|0\rangle,|1\rangle\}$ 基下对角，$\mathrm{Tr}\,\hat{\rho}^{2}=p^{2}+(1-p)^{2}=1-2p(1-p)$。当 $p=1/2$ 时取最小值 $1/2$，即最大混合态 $\frac{1}{2}I$。
-    
+
     **4.** $|\Phi^{+}\rangle$ 中 $\sigma_z$ 完全关联，Alice 得 $+1$ 则 Bob 必得 $+1$。若 Bob 改测 $\sigma_x$，由于 $\langle\sigma_z\otimes\sigma_x\rangle=0$，Bob 的结果完全随机，两个结果各占一半。
 
 ## 相关页面

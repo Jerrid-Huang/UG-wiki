@@ -9,9 +9,9 @@
 
 !!! abstract "定义 1.1（正交矩阵）"
     设 $Q\in\mathbb{R}^{n\times n}$。若
-    
+
     $$Q^TQ=QQ^T=I,$$
-    
+
     则称 $Q$ 为**正交矩阵**（orthogonal matrix）。正交矩阵的列（或行）构成 $\mathbb{R}^n$ 的一组标准正交基。
 
 正交矩阵满足 $Q^{-1}=Q^T$，因此求逆不需要任何运算。若 $Q$ 还是对称的，则 $Q^2=I$，这种正交变换称为**对合**（involution），Householder 变换就是典型例子。正交矩阵的行列式只能为 $\pm 1$，因为 $\det(Q)^2=\det(Q^TQ)=1$。行列式为 $1$ 的正交矩阵对应旋转，为 $-1$ 的对应反射；Givens 变换是旋转，Householder 变换是反射，两者可以组合生成任意正交矩阵。
@@ -20,18 +20,18 @@
 
 !!! abstract "定理 1.1（正交变换保持内积与范数）"
     设 $Q$ 是正交矩阵，则对任意 $\boldsymbol{x},\boldsymbol{y}\in\mathbb{R}^n$ 有
-    
+
     $$(Q\boldsymbol{x})^T(Q\boldsymbol{y})=\boldsymbol{x}^T\boldsymbol{y},\qquad \|Q\boldsymbol{x}\|_2=\|\boldsymbol{x}\|_2.$$
-    
+
     从而 $\|Q\|_2=1$，$\operatorname{cond}_2(Q)=1$。
 
 ??? note "证明"
     **要证**：对任意 $\boldsymbol{x},\boldsymbol{y}$ 有 $(Q\boldsymbol{x})^T(Q\boldsymbol{y})=\boldsymbol{x}^T\boldsymbol{y}$ 与 $\|Q\boldsymbol{x}\|_2=\|\boldsymbol{x}\|_2$，并由此得出 $\|Q\|_2=1$、$\operatorname{cond}_2(Q)=1$。
 
     由正交性 $Q^TQ=I$，直接计算
-    
+
     $$(Q\boldsymbol{x})^T(Q\boldsymbol{y})=\boldsymbol{x}^TQ^TQ\boldsymbol{y}=\boldsymbol{x}^T\boldsymbol{y}.$$
-    
+
     取 $\boldsymbol{y}=\boldsymbol{x}$ 得 $\|Q\boldsymbol{x}\|_2^2=\|\boldsymbol{x}\|_2^2$，即 $\|Q\boldsymbol{x}\|_2=\|\boldsymbol{x}\|_2$。由定义 $\|Q\|_2=\max_{\|\boldsymbol{x}\|_2=1}\|Q\boldsymbol{x}\|_2=1$，又 $Q^{-1}=Q^T$ 也是正交矩阵，故 $\operatorname{cond}_2(Q)=\|Q\|_2\|Q^{-1}\|_2=1$。$\square$
 
 !!! example "例 1.1"
@@ -39,9 +39,9 @@
 
 ??? note "解答"
     直接计算
-    
+
     $$Q^TQ=\frac{1}{2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}\begin{pmatrix}1&1\\1&-1\end{pmatrix}=\begin{pmatrix}1&0\\0&1\end{pmatrix}.$$
-    
+
     故 $Q$ 正交。由定理 1.1，$\|Q\|_2=\|Q^{-1}\|_2=1$，所以 $\operatorname{cond}_2(Q)=1$。
 
 ## 2. Householder 变换
@@ -50,33 +50,33 @@
 
 !!! abstract "定义 2.1（Householder 变换）"
     设 $\boldsymbol{v}\in\mathbb{R}^n$ 非零，定义
-    
+
     $$H=I-2\frac{\boldsymbol{v}\boldsymbol{v}^T}{\boldsymbol{v}^T\boldsymbol{v}}.$$
-    
+
     称 $H$ 为 **Householder 变换**（Householder transformation），$\boldsymbol{v}$ 为**反射向量**。
 
 几何上，$H$ 把向量关于与 $\boldsymbol{v}$ 垂直的超平面作镜面反射。它满足 $H=H^T$ 与 $H^2=I$，因而是对称正交矩阵，且 $\det H=-1$。
 
 !!! abstract "定理 2.1（Householder 消元）"
     设 $\boldsymbol{x}\in\mathbb{R}^n$，$\boldsymbol{x}\ne\boldsymbol{0}$，记 $\alpha=\|\boldsymbol{x}\|_2$，$\boldsymbol{e}_1=(1,0,\dots,0)^T$ 是第一个单位向量。取 $\boldsymbol{v}=\boldsymbol{x}+\alpha\boldsymbol{e}_1$（当 $x_1\ge 0$）或 $\boldsymbol{v}=\boldsymbol{x}-\alpha\boldsymbol{e}_1$（当 $x_1<0$），则相应的 Householder 矩阵 $H=I-2\boldsymbol{v}\boldsymbol{v}^T/(\boldsymbol{v}^T\boldsymbol{v})$ 满足
-    
+
     $$H\boldsymbol{x}=-\alpha\boldsymbol{e}_1\quad\text{或}\quad H\boldsymbol{x}=\alpha\boldsymbol{e}_1.$$
-    
+
     即一次 Householder 变换可把 $\boldsymbol{x}$ 除第一个分量外的所有分量消为零。
 
 ??? note "证明"
     **要证**：当 $x_1\ge0$ 时，取 $\boldsymbol{v}=\boldsymbol{x}+\alpha\boldsymbol{e}_1$ 的 Householder 矩阵满足 $H\boldsymbol{x}=-\alpha\boldsymbol{e}_1$（$x_1<0$ 时取 $\boldsymbol{v}=\boldsymbol{x}-\alpha\boldsymbol{e}_1$，则 $H\boldsymbol{x}=\alpha\boldsymbol{e}_1$）。
 
     只证 $x_1\ge 0$ 的情形，取 $\boldsymbol{v}=\boldsymbol{x}+\alpha\boldsymbol{e}_1$。由 $\|\boldsymbol{x}\|_2=\alpha$，
-    
+
     $$\boldsymbol{v}^T\boldsymbol{v}=\|\boldsymbol{x}\|^2+2\alpha x_1+\alpha^2=2\alpha(\alpha+x_1),$$
-    
+
     $$\boldsymbol{v}^T\boldsymbol{x}=\|\boldsymbol{x}\|^2+\alpha x_1=\alpha(\alpha+x_1).$$
-    
+
     因此 $2\boldsymbol{v}^T\boldsymbol{x}/\boldsymbol{v}^T\boldsymbol{v}=1$，从而
-    
+
     $$H\boldsymbol{x}=\boldsymbol{x}-\frac{2\boldsymbol{v}^T\boldsymbol{x}}{\boldsymbol{v}^T\boldsymbol{v}}\boldsymbol{v}=\boldsymbol{x}-\boldsymbol{v}=-\alpha\boldsymbol{e}_1.$$
-    
+
     另一情形同理。$\square$
 
 选择 $\boldsymbol{v}=\boldsymbol{x}+\operatorname{sgn}(x_1)\|\boldsymbol{x}\|\boldsymbol{e}_1$ 是为了避免 $x_1$ 与 $\alpha$ 相消造成的精度损失；若 $x_1<0$ 仍取加号，$\boldsymbol{v}$ 的第一个分量可能接近于零，导致灾难性抵消。
@@ -97,9 +97,9 @@
 
 ??? note "解答"
     $\alpha=\|\boldsymbol{x}\|_2=5$，取 $\boldsymbol{v}=\boldsymbol{x}+5\boldsymbol{e}_1=(8,4,0)^T$。于是
-    
+
     $$H=I-2\frac{\boldsymbol{v}\boldsymbol{v}^T}{\boldsymbol{v}^T\boldsymbol{v}}=I-\frac{1}{40}\begin{pmatrix}64&32&0\\32&16&0\\0&0&0\end{pmatrix}=\begin{pmatrix}-0.6&-0.8&0\\-0.8&0.6&0\\0&0&1\end{pmatrix}.$$
-    
+
     直接计算 $H\boldsymbol{x}=(-5,0,0)^T$，符合定理。
 
 ## 3. Givens 变换
@@ -108,9 +108,9 @@
 
 !!! abstract "定义 3.1（Givens 变换）"
     设 $1\le i<k\le n$，$c^2+s^2=1$。在单位矩阵的第 $i$、$k$ 行与第 $i$、$k$ 列交叉位置填入
-    
+
     $$G(i,k)=\begin{pmatrix}c&s\\-s&c\end{pmatrix},$$
-    
+
     其余位置与单位矩阵相同，称 $G(i,k)$ 为 **Givens 变换**（Givens transformation）或**平面旋转**（plane rotation）。
 
 Givens 变换只作用于两个坐标，其余分量不变，因此适合稀疏矩阵和并行计算。对向量 $\boldsymbol{x}$，为把第 $k$ 个分量消为零，取
@@ -135,16 +135,16 @@ CGS 与 MGS 的数学公式完全相同，差别在于舍入误差的累积方�
 
 !!! abstract "定理 4.1（QR 分解的存在唯一性）"
     设 $A\in\mathbb{R}^{m\times n}$（$m\ge n$）列满秩，则存在列正交（即 $Q^TQ=I_n$）的 $Q\in\mathbb{R}^{m\times n}$ 与对角元全正的上三角矩阵 $R\in\mathbb{R}^{n\times n}$，使
-    
+
     $$A=QR.$$
-    
+
     若规定 $R$ 的对角元为正，则分解是唯一的。
 
 ??? note "证明"
     **要证**：列满秩的 $A$ 可写成 $A=QR$，其中 $Q$ 列正交、$R$ 是对角元全正的上三角阵；且在 $R$ 对角元为正的约束下 $Q$ 与 $R$ 都是唯一的。
 
     存在性由 Gram-Schmidt 过程给出：对 $A$ 的列向量依次正交化并单位化，得到 $\boldsymbol{q}_1,\dots,\boldsymbol{q}_n$；把 $\boldsymbol{a}_j$ 用 $\boldsymbol{q}_1,\dots,\boldsymbol{q}_j$ 展开，系数即 $r_{ij}$（$i\le j$），且 $r_{jj}=\|\boldsymbol{a}_j-\sum_{i<j}r_{ij}\boldsymbol{q}_i\|_2>0$。于是 $A=QR$。
-    
+
     唯一性：若 $Q_1R_1=Q_2R_2$，则 $Q_2^TQ_1=R_2R_1^{-1}$。左端是正交矩阵，右端是上三角矩阵；上三角的正交矩阵必为对角矩阵，且对角元为 $\pm 1$。由 $R_1,R_2$ 对角元均为正，得 $R_2R_1^{-1}=I$，从而 $R_1=R_2$、$Q_1=Q_2$。$\square$
 
 !!! example "例 4.1（Gram-Schmidt 求 QR）"
@@ -152,11 +152,11 @@ CGS 与 MGS 的数学公式完全相同，差别在于舍入误差的累积方�
 
 ??? note "解答"
     $\boldsymbol{q}_1=(1,1,0)^T/\sqrt{2}$。计算
-    
+
     $$\boldsymbol{v}_2=\boldsymbol{a}_2-(\boldsymbol{q}_1^T\boldsymbol{a}_2)\boldsymbol{q}_1=\left(\tfrac12,-\tfrac12,1\right)^T,\qquad \boldsymbol{q}_2=\frac{1}{\sqrt{6}}(1,-1,2)^T.$$
-    
+
     类似地 $\boldsymbol{v}_3=(-\tfrac23,\tfrac23,\tfrac23)^T$，$\boldsymbol{q}_3=\frac{1}{\sqrt{3}}(-1,1,1)^T$。因此
-    
+
     $$Q=\begin{pmatrix}\frac{1}{\sqrt2}&\frac{1}{\sqrt6}&-\frac{1}{\sqrt3}\\[2pt]\frac{1}{\sqrt2}&-\frac{1}{\sqrt6}&\frac{1}{\sqrt3}\\[2pt]0&\frac{2}{\sqrt6}&\frac{1}{\sqrt3}\end{pmatrix},\qquad R=\begin{pmatrix}\sqrt2&\frac{1}{\sqrt2}&\frac{1}{\sqrt2}\\0&\sqrt{\frac32}&\frac{1}{\sqrt6}\\0&0&\frac{2}{\sqrt3}\end{pmatrix}.$$
 
 ## 5. 数值稳定性比较
@@ -165,9 +165,9 @@ CGS 与 MGS 的数学公式完全相同，差别在于舍入误差的累积方�
 
 !!! abstract "定理 5.1（Householder QR 的向后稳定性）"
     用 Householder 变换计算 $A=QR$（$A\in\mathbb{R}^{m\times n}$ 列满秩），所得 $\hat Q,\hat R$ 满足
-    
+
     $$A+\delta A=\hat Q\hat R,\qquad \|\delta A\|_2\le c\,n^2u\,\|A\|_2,$$
-    
+
     其中 $u$ 是机器精度，$c$ 是与 $m,n$ 无关的常数。因此 Householder QR 是**向后稳定**的。
 
 ??? note "证明"
@@ -190,9 +190,9 @@ CGS 与 MGS 的数学公式完全相同，差别在于舍入误差的累积方�
 
 ??? note "解答"
     第一列 $\boldsymbol{x}=(3,4,0)^T$，由例 2.1 的 $H$，
-    
+
     $$HA=\begin{pmatrix}-0.6&-0.8&0\\-0.8&0.6&0\\0&0&1\end{pmatrix}\begin{pmatrix}3&1\\4&2\\0&1\end{pmatrix}=\begin{pmatrix}-5&-2.2\\0&0.4\\0&1\end{pmatrix}.$$
-    
+
     第一列已变为 $(-5,0,0)^T$，再对右下角子块继续做 Householder 变换即可完成 QR 分解。
 
 ## 习题
@@ -204,11 +204,11 @@ CGS 与 MGS 的数学公式完全相同，差别在于舍入误差的累积方�
 
 ??? note "习题答案"
     **1.** $\|QA\boldsymbol{x}\|_2=\|A\boldsymbol{x}\|_2$ 对一切 $\boldsymbol{x}$ 成立，故 $\|QA\|_2=\max_{\|\boldsymbol{x}\|=1}\|QA\boldsymbol{x}\|_2=\|A\|_2$。Frobenius 范数在正交变换下不变，因为 $\|QA\|_F^2=\operatorname{tr}(A^TQ^TQA)=\operatorname{tr}(A^TA)=\|A\|_F^2$。
-    
+
     **2.** $\|\boldsymbol{x}\|_2=3$，取 $x_1\ge 0$ 对应的 $\boldsymbol{v}=\boldsymbol{x}+3\boldsymbol{e}_1=(4,2,2)^T$，$\boldsymbol{v}^T\boldsymbol{v}=24$，$H=I-\frac{1}{12}\boldsymbol{v}\boldsymbol{v}^T$。由定理 2.1，$H\boldsymbol{x}=-\|\boldsymbol{x}\|_2\boldsymbol{e}_1=(-3,0,0)^T$；若改取 $\boldsymbol{v}=\boldsymbol{x}-3\boldsymbol{e}_1=(-2,2,2)^T$，则 $H\boldsymbol{x}=(3,0,0)^T$。
-    
+
     **3.** $c=3/5$，$s=4/5$，$G=\begin{pmatrix}3/5&4/5\\-4/5&3/5\end{pmatrix}$，$G\boldsymbol{x}=(5,0)^T$。
-    
+
     **4.** 正规方程的系数矩阵为 $A^TA$，其条件数是 $\operatorname{cond}(A)^2$，右端扰动与舍入误差都被平方放大；QR 方法只涉及正交变换，条件数为 $\operatorname{cond}(A)$，且 Householder QR 向后稳定。
 
 ## 相关页面

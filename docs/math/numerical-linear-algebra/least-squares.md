@@ -11,33 +11,33 @@
 
 !!! abstract "定义 1.1（线性最小二乘问题）"
     设 $A\in\mathbb{R}^{m\times n}$（$m\ge n$），$\boldsymbol{b}\in\mathbb{R}^m$。称
-    
+
     $$\min_{\boldsymbol{x}\in\mathbb{R}^n}\|A\boldsymbol{x}-\boldsymbol{b}\|_2^2$$
-    
+
     为**线性最小二乘问题**（linear least squares problem），$\boldsymbol{r}=A\boldsymbol{x}-\boldsymbol{b}$ 称为**残差**（residual）。若 $A$ 列满秩，称问题为**满秩**的；否则称为**秩亏**的。
 
 当 $m>n$ 时，方程个数多于未知数，$A\boldsymbol{x}=\boldsymbol{b}$ 一般无解。最小二乘退而求其次：在所有可能的 $A\boldsymbol{x}$ 中找离 $\boldsymbol{b}$ 最近的一个。几何上，这就是把 $\boldsymbol{b}$ 正交投影到 $A$ 的列空间 $\mathcal{R}(A)$ 上，投影点对应的系数就是最小二乘解。
 
 !!! abstract "定理 1.1（正规方程）"
     向量 $\boldsymbol{x}$ 是最小二乘问题的解，当且仅当
-    
+
     $$A^TA\boldsymbol{x}=A^T\boldsymbol{b}.$$
-    
+
     这组方程称为**正规方程**（normal equations）。若 $A$ 列满秩，则 $A^TA$ 正定，最小二乘解存在且唯一。
 
 ??? note "证明"
     **要证**：$\boldsymbol{x}$ 是最小二乘解的充要条件是正规方程 $A^TA\boldsymbol{x}=A^T\boldsymbol{b}$ 成立，且当 $A$ 列满秩时这样的 $\boldsymbol{x}$ 唯一。
 
     设 $\boldsymbol{x}$ 是解，令 $\boldsymbol{r}=\boldsymbol{b}-A\boldsymbol{x}$。对任意 $\boldsymbol{v}\in\mathbb{R}^n$ 与实数 $t$，考虑
-    
+
     $$f(t)=\|A(\boldsymbol{x}+t\boldsymbol{v})-\boldsymbol{b}\|_2^2=\|\boldsymbol{r}-tA\boldsymbol{v}\|_2^2=\|\boldsymbol{r}\|_2^2-2t\boldsymbol{r}^TA\boldsymbol{v}+t^2\|A\boldsymbol{v}\|_2^2.$$
-    
+
     因 $f$ 在 $t=0$ 取最小值，故 $f'(0)=-2\boldsymbol{r}^TA\boldsymbol{v}=0$ 对一切 $\boldsymbol{v}$ 成立，即 $A^T\boldsymbol{r}=A^T(\boldsymbol{b}-A\boldsymbol{x})=0$，这就是正规方程。
-    
+
     反之，若 $A^T\boldsymbol{r}=0$，则对任意 $\boldsymbol{y}$，
-    
+
     $$\|A\boldsymbol{y}-\boldsymbol{b}\|_2^2=\|A(\boldsymbol{y}-\boldsymbol{x})\|_2^2+\|\boldsymbol{r}\|_2^2\ge\|\boldsymbol{r}\|_2^2,$$
-    
+
     故 $\boldsymbol{x}$ 是解。若 $A$ 列满秩，$A^TA$ 正定，解唯一。$\square$
 
 几何上，正规方程等价于残差 $\boldsymbol{r}$ 与列空间 $\mathcal{R}(A)$ 正交：$A^T\boldsymbol{r}=0$ 表示 $\boldsymbol{r}\perp\mathcal{R}(A)$。最小二乘解就是投影系数，残差是投影误差。
@@ -53,13 +53,13 @@
 
 ??? note "解答"
     把三点代入得超定方程组
-    
+
     $$\begin{pmatrix}1&0\\1&1\\1&2\end{pmatrix}\begin{pmatrix}c\\d\end{pmatrix}=\begin{pmatrix}1\\2\\4\end{pmatrix}.$$
-    
+
     计算 $A^TA=\begin{pmatrix}3&3\\3&5\end{pmatrix}$，$A^T\boldsymbol{b}=\begin{pmatrix}7\\10\end{pmatrix}$。解正规方程
-    
+
     $$3c+3d=7,\qquad 3c+5d=10,$$
-    
+
     得 $d=1.5$，$c=5/6\approx0.833$。拟合直线为 $y=0.833+1.5t$。
 
 ## 2. 正规方程与数值解法
@@ -79,14 +79,14 @@
 
 !!! abstract "定理 2.1（正规方程的条件数）"
     设 $A\in\mathbb{R}^{m\times n}$ 列满秩，则
-    
+
     $$\operatorname{cond}_2(A^TA)=\operatorname{cond}_2(A)^2.$$
 
 ??? note "证明"
     **要证**：对列满秩的 $A$ 有 $\operatorname{cond}_2(A^TA)=\operatorname{cond}_2(A)^2$。
 
     设 $A$ 的奇异值为 $\sigma_1\ge\cdots\ge\sigma_n>0$（即 $A^TA$ 的 $n$ 个特征值的非负平方根）。矩阵 $A^TA$ 是对称正定矩阵，其特征值为 $\sigma_1^2,\dots,\sigma_n^2$。于是
-    
+
     $$\operatorname{cond}_2(A^TA)=\frac{\lambda_{\max}(A^TA)}{\lambda_{\min}(A^TA)}=\frac{\sigma_1^2}{\sigma_n^2}=\left(\frac{\sigma_1}{\sigma_n}\right)^2=\operatorname{cond}_2(A)^2.\qquad\square$$
 
 条件数被平方意味着有效数字大约损失一半。例如 $\operatorname{cond}_2(A)=10^4$ 时，正规方程的条件数达到 $10^8$，在双精度下已相当危险。因此正规方程只适用于良态问题，实际计算更常用 QR 分解或 SVD。
@@ -99,16 +99,16 @@
 
 !!! abstract "定理 3.1（QR 方法解最小二乘）"
     设 $A\in\mathbb{R}^{m\times n}$ 列满秩，$A=QR$ 为其 QR 分解，其中 $Q\in\mathbb{R}^{m\times n}$ 列正交，$R\in\mathbb{R}^{n\times n}$ 为上三角且对角元为正。令 $\boldsymbol{c}=Q^T\boldsymbol{b}$，则最小二乘解由回代 $R\boldsymbol{x}=\boldsymbol{c}$ 唯一确定，且最小残差为
-    
+
     $$\|A\boldsymbol{x}-\boldsymbol{b}\|_2=\|(I-QQ^T)\boldsymbol{b}\|_2.$$
 
 ??? note "证明"
     **要证**：$\|A\boldsymbol{x}-\boldsymbol{b}\|_2^2$ 可拆成只依赖 $\boldsymbol{x}$ 的项 $\|R\boldsymbol{x}-Q^T\boldsymbol{b}\|_2^2$ 与不含 $\boldsymbol{x}$ 的项 $\|(I-QQ^T)\boldsymbol{b}\|_2^2$ 之和，故最小值在 $R\boldsymbol{x}=Q^T\boldsymbol{b}$ 处取得，最小残差为 $\|(I-QQ^T)\boldsymbol{b}\|_2$。
 
     由 $A=QR$ 与 $Q^TQ=I$，对任意 $\boldsymbol{x}$ 有
-    
+
     $$\|A\boldsymbol{x}-\boldsymbol{b}\|_2^2=\|QR\boldsymbol{x}-\boldsymbol{b}\|_2^2=\|R\boldsymbol{x}-Q^T\boldsymbol{b}\|_2^2+\|(I-QQ^T)\boldsymbol{b}\|_2^2.$$
-    
+
     这里用到正交分解 $\boldsymbol{b}=QQ^T\boldsymbol{b}+(I-QQ^T)\boldsymbol{b}$，两项互相正交。第二项不含 $\boldsymbol{x}$，故只需使第一项为零，即 $R\boldsymbol{x}=Q^T\boldsymbol{b}$。$R$ 非奇异，回代得唯一解。$\square$
 
 QR 方法的运算量约为 $2mn^2-2n^3/3$，略多于正规方程，但只涉及正交变换，误差不被 $\operatorname{cond}(A)^2$ 放大，因此是满秩最小二乘问题的首选解法。
@@ -124,9 +124,9 @@ Householder QR 的一个实践优点是：无需显式形成 $Q$，只需把 $\b
 
 ??? note "解答"
     两列已正交：$\boldsymbol{a}_1=(1,1,1)^T$，$\boldsymbol{a}_2=(1,-1,0)^T$，且 $\boldsymbol{a}_1^T\boldsymbol{a}_2=0$。故
-    
+
     $$Q=\begin{pmatrix}\frac1{\sqrt3}&\frac1{\sqrt2}\\[2pt]\frac1{\sqrt3}&-\frac1{\sqrt2}\\[2pt]\frac1{\sqrt3}&0\end{pmatrix},\qquad R=\begin{pmatrix}\sqrt3&0\\0&\sqrt2\end{pmatrix}.$$
-    
+
     $\boldsymbol{c}=Q^T\boldsymbol{b}=(\sqrt3,\sqrt2)^T$，回代得 $x_1=1$，$x_2=1$。此时 $A\boldsymbol{x}=(2,0,1)^T=\boldsymbol{b}$，残差为零。
 
 ## 4. 秩亏情形、SVD 与正则化
@@ -135,9 +135,9 @@ Householder QR 的一个实践优点是：无需显式形成 $Q$，只需把 $\b
 
 !!! abstract "定理 4.1（SVD 与最小范数解）"
     设 $A\in\mathbb{R}^{m\times n}$ 的奇异值分解为 $A=U\Sigma V^T$，$\operatorname{rank}(A)=r$。对任意 $\boldsymbol{b}\in\mathbb{R}^m$，最小二乘问题的所有解中唯一的最小范数解为
-    
+
     $$\boldsymbol{x}^+=A^+\boldsymbol{b}=V\Sigma^+U^T\boldsymbol{b},$$
-    
+
     其中 $A^+$ 是**Moore–Penrose 伪逆**（pseudoinverse），$\Sigma^+$ 把 $\Sigma$ 中非零奇异值取倒数后转置得到。
 
 ??? note "证明"
@@ -165,7 +165,7 @@ $$\min_{\boldsymbol{x}}\|A\boldsymbol{x}-\boldsymbol{b}\|_2^2+\mu\|\boldsymbol{x
 
 !!! abstract "定理 5.1（最小二乘解的摄动界）"
     设 $A\in\mathbb{R}^{m\times n}$ 列满秩，$\boldsymbol{x}$ 与 $\boldsymbol{x}+\delta\boldsymbol{x}$ 分别是 $A\boldsymbol{x}\approx\boldsymbol{b}$ 与 $(A+\delta A)(\boldsymbol{x}+\delta\boldsymbol{x})\approx\boldsymbol{b}+\delta\boldsymbol{b}$ 的最小二乘解。若 $\eta=\operatorname{cond}(A)\|\delta A\|/\|A\|<1$，则
-    
+
     $$\frac{\|\delta\boldsymbol{x}\|}{\|\boldsymbol{x}\|}\le\frac{\operatorname{cond}(A)}{1-\eta}\frac{\|\delta\boldsymbol{b}\|}{\|\boldsymbol{b}\|}+\frac{\operatorname{cond}(A)^2}{1-\eta}\frac{\|\delta A\|}{\|A\|}.$$
 
 ??? note "证明"
@@ -174,13 +174,13 @@ $$\min_{\boldsymbol{x}}\|A\boldsymbol{x}-\boldsymbol{b}\|_2^2+\mu\|\boldsymbol{x
     $$\frac{\|\delta\boldsymbol{x}\|}{\|\boldsymbol{x}\|}\le\frac{\operatorname{cond}(A)}{1-\eta}\frac{\|\delta\boldsymbol{b}\|}{\|\boldsymbol{b}\|}+\frac{\operatorname{cond}(A)^2}{1-\eta}\frac{\|\delta A\|}{\|A\|}.$$
 
     由正规方程 $A^TA\boldsymbol{x}=A^T\boldsymbol{b}$，扰动后展开并略去二阶小量，得
-    
+
     $$A^TA\,\delta\boldsymbol{x}\approx A^T\delta\boldsymbol{b}+\delta A^T(\boldsymbol{b}-A\boldsymbol{x})-(\delta A^T A+A^T\delta A)\boldsymbol{x}.$$
-    
+
     注意到 $\boldsymbol{r}=\boldsymbol{b}-A\boldsymbol{x}\perp\mathcal{R}(A)$，故 $A^T\boldsymbol{r}=0$。两边左乘 $(A^TA)^{-1}$ 并取范数，利用 $\|(A^TA)^{-1}\|_2=1/\sigma_n^2$、$\|A\|_2=\sigma_1$，得
-    
+
     $$\|\delta\boldsymbol{x}\|\le\frac{\|\delta\boldsymbol{b}\|}{\sigma_n}+\frac{\|\delta A\|\,\|\boldsymbol{r}\|}{\sigma_n^2}+\frac{2\sigma_1\|\delta A\|\,\|\boldsymbol{x}\|}{\sigma_n^2}.$$
-    
+
     两边除以 $\|\boldsymbol{x}\|$。由 $\|\boldsymbol{r}\|_2\le\|\boldsymbol{b}\|_2$ 与 $\sigma_1\|\delta A\|_2/\sigma_n^2=\operatorname{cond}(A)^2\|\delta A\|_2/\|A\|_2$，后两项可合并为 $\operatorname{cond}(A)^2/(1-\eta)$ 倍的 $\|\delta A\|_2/\|A\|_2$（误差常数并入 $1/(1-\eta)$ 因子），于是
 
     $$\frac{\|\delta\boldsymbol{x}\|}{\|\boldsymbol{x}\|}\le\frac{\operatorname{cond}(A)}{1-\eta}\frac{\|\delta\boldsymbol{b}\|}{\|\boldsymbol{b}\|}+\frac{\operatorname{cond}(A)^2}{1-\eta}\frac{\|\delta A\|}{\|A\|},$$
@@ -208,11 +208,11 @@ $$\min_{\boldsymbol{x}}\|A\boldsymbol{x}-\boldsymbol{b}\|_2^2+\mu\|\boldsymbol{x
 
 ??? note "习题答案"
     **1.** $A^TA=\begin{pmatrix}3&6\\6&14\end{pmatrix}$，$A^T\boldsymbol{b}=(7,17)^T$。解得 $d=1.5$，$c=-2/3$，直线为 $y=-0.667+1.5t$。
-    
+
     **2.** $A^TA=\begin{pmatrix}3&6\\6&12\end{pmatrix}$，$A^T\boldsymbol{b}=(6,12)^T$，方程只有 $x_1+2x_2=2$。全部解为 $(2-2t,t)^T$，$\|\boldsymbol{x}\|_2^2=(2-2t)^2+t^2=5t^2-8t+4$ 在 $t=4/5$ 取最小，即最小范数解为 $(2/5,4/5)^T$。
-    
+
     **3.** $A^TA$ 的特征值为 $A$ 的奇异值的平方，故 $\operatorname{cond}_2(A^TA)=\sigma_{\max}^2/\sigma_{\min}^2=\operatorname{cond}_2(A)^2$。
-    
+
     **4.** 最小二乘解满足 $A^T\boldsymbol{r}=0$，而 $A=QR$，故 $R^TQ^T\boldsymbol{r}=0$。$R$ 非奇异，$R^T$ 可逆，故 $Q^T\boldsymbol{r}=0$。
 
 ## 相关页面

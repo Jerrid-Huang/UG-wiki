@@ -9,9 +9,9 @@
 
 !!! abstract "定义 1.1（字母表、符号串与语言）"
     **字母表**（alphabet）$\Sigma$ 是符号的非空有限集合；$\Sigma$ 中符号组成的有限序列称为**符号串**（string），空序列记作 $\varepsilon$，称为**空串**。
-    
+
     设 $x,y$ 为符号串，$xy$ 表示二者的**连接**（concatenation），$x^n$ 表示 $x$ 自连接 $n$ 次且 $x^0=\varepsilon$。$\Sigma^*$ 表示 $\Sigma$ 上所有符号串的集合，称为 **Kleene 闭包**；$\Sigma^+=\Sigma^*\setminus\{\varepsilon\}$ 称为**正闭包**。
-    
+
     $\Sigma^*$ 的任一子集 $L\subseteq\Sigma^*$ 称为 $\Sigma$ 上的**语言**（language）。语言的**连接**定义为 $LM=\{xy\mid x\in L,\ y\in M\}$，**闭包**定义为 $L^*=\bigcup_{i\ge 0}L^i$，其中 $L^0=\{\varepsilon\}$。
 
 语言是符号串的集合，因此集合的并、交、差都可以直接用于语言。此外还有三种与「串」有关的运算：
@@ -32,7 +32,7 @@
 
 !!! abstract "定义 2.1（文法、推导与语言）"
     **文法**（grammar）是一个四元组 $G=(V_N,V_T,P,S)$：$V_N$ 为**非终结符**（nonterminal）集合，$V_T$ 为**终结符**（terminal）集合，$V_N\cap V_T=\varnothing$；$P$ 为**产生式**（production）的有限集合，每条产生式形如 $\alpha\to\beta$，其中 $\alpha\in(V_N\cup V_T)^*V_N(V_N\cup V_T)^*$，$\beta\in(V_N\cup V_T)^*$；$S\in V_N$ 为**开始符号**（start symbol）。
-    
+
     若 $\alpha\to\beta\in P$ 且 $\gamma,\delta\in(V_N\cup V_T)^*$，称 $\gamma\alpha\delta\Rightarrow\gamma\beta\delta$ 为一次**直接推导**（direct derivation）。$\Rightarrow^*$ 为 $\Rightarrow$ 的传递闭包。若 $S\Rightarrow^*\alpha$，称 $\alpha$ 为**句型**（sentential form）；若进一步 $\alpha\in V_T^*$，称 $\alpha$ 为**句子**（sentence）。$L(G)=\{\alpha\in V_T^*\mid S\Rightarrow^*\alpha\}$ 称为 $G$ 生成的**语言**。
 
 书写时有几条通用约定：第一条产生式的左部默认为开始符号；右部相同的产生式合写为 $A\to\alpha_1\mid\alpha_2\mid\cdots\mid\alpha_n$；大写字母表示非终结符，小写字母与运算符表示终结符，$\varepsilon$ 表示空串。这种写法称为 **BNF**（Backus–Naur form），几乎所有程序设计语言的语法标准都用它书写。
@@ -52,21 +52,21 @@ $$S\Rightarrow AB\Rightarrow aAB\Rightarrow aaB\Rightarrow aabB\Rightarrow aabb,
 
 ??? note "解答"
     先证 $\{a^nb^n\mid n\ge1\}\subseteq L(G)$：对 $n$ 归纳。$n=1$ 时 $S\Rightarrow ab$；设 $S\Rightarrow^*a^{n-1}b^{n-1}$，则 $S\Rightarrow aSb\Rightarrow^*aa^{n-1}b^{n-1}b=a^nb^n$。
-    
+
     再证 $L(G)\subseteq\{a^nb^n\mid n\ge1\}$：观察不变式「由 $S$ 推出的含 $k$ 个 $a$ 的句型也含 $k$ 个 $b$，且所有 $a$ 都在所有 $b$ 之前」。$S\to aSb$ 同时引入一个 $a$ 与一个 $b$ 并把它们放在两端，$S\to ab$ 引入一对相邻的 $a,b$，不变式成立。
-    
+
     于是每个句子都形如 $a^nb^n$ 且 $n\ge1$，两个方向合起来即得 $L(G)=\{a^nb^n\mid n\ge1\}$。$\square$
 
 ## 3. 文法的类型
 
 !!! abstract "定义 3.1（Chomsky 四类文法）"
     按产生式限制从宽到严，文法分为四型：
-    
+
     - **0 型**（无限制文法，unrestricted）：产生式形如 $\alpha\to\beta$，$\alpha\neq\varepsilon$；
     - **1 型**（上下文有关文法，context-sensitive）：产生式形如 $\gamma A\delta\to\gamma\beta\delta$，其中 $A\in V_N$、$\gamma,\delta\in(V_N\cup V_T)^*$、$\beta\neq\varepsilon$，等价地要求 $|\beta|\ge|\alpha|$；
     - **2 型**（上下文无关文法，context-free）：产生式形如 $A\to\beta$，$A\in V_N$、$\beta\in(V_N\cup V_T)^*$；
     - **3 型**（正规文法，regular）：产生式形如 $A\to aB$ 或 $A\to a$（右线性），或 $A\to Ba$ 或 $A\to a$（左线性），其中 $A,B\in V_N$、$a\in V_T$。
-    
+
     四类文法生成的语言依次称为 0、1、2、3 型语言，包含关系为 $L_3\subsetneq L_2\subsetneq L_1\subsetneq L_0$。
 
 1 型文法称为「上下文有关」，是因为产生式 $\gamma A\delta\to\gamma\beta\delta$ 表示：只有当 $A$ 的左边是 $\gamma$、右边是 $\delta$ 时，才能把 $A$ 改写为 $\beta$。2 型文法没有这种左右上下文限制，故称「上下文无关」。
@@ -89,7 +89,7 @@ $$S\Rightarrow AB\Rightarrow aAB\Rightarrow aaB\Rightarrow aabB\Rightarrow aabb,
     **要证**：两个方向——(1) 若 $G=(V_N,V_T,P,S)$ 是右线性文法，则存在有穷自动机识别 $L(G)$；(2) 若 $M=(Q,\Sigma,\delta,q_0,F)$ 是有穷自动机，则存在右线性文法 $G'$ 使 $L(G')=L(M)$。
 
     **必要性**（即方向 (1)）：设 $G=(V_N,V_T,P,S)$ 为右线性文法。以 $V_N$ 为状态集、$S$ 为初态、新增 $F$ 为终态：对每条 $A\to aB$ 设转移 $A\xrightarrow{a}B$，对每条 $A\to a$ 设转移 $A\xrightarrow{a}F$；若允许 $S\to\varepsilon$，再令 $S$ 为终态。对任意串 $w$，$S\Rightarrow^*w$ 当且仅当存在从 $S$ 读尽 $w$ 到达终态的路径，故 $L(G)$ 被该 NFA 识别。
-    
+
     **充分性**：设有穷自动机 $M=(Q,\Sigma,\delta,q_0,F)$。令 $V_N=Q$、$S=q_0$，对每条 $\delta(q,a)=q'$ 设产生式 $q\to aq'$，对每个 $q\in F$ 设 $q\to\varepsilon$。对读入串长度归纳可证：$M$ 接受 $w$ 当且仅当 $q_0\Rightarrow^*w$，故 $L(M)=L(G)$。$\square$
 
 定理 3.1 是第 3 章「正规式 → NFA → DFA」这条构造链的理论依据：描述词法只需写正规式，其余工作可以交给算法完成。
@@ -98,7 +98,7 @@ $$S\Rightarrow AB\Rightarrow aAB\Rightarrow aaB\Rightarrow aabB\Rightarrow aabb,
 
 !!! abstract "定义 4.1（语法树、最左推导与二义性）"
     设 $G$ 为上下文无关文法。一棵**语法树**（parse tree）是满足以下条件的树：根标记为 $S$；每个内部结点标记为非终结符 $A$，其子结点从左到右依次标记为某条产生式 $A\to X_1X_2\cdots X_n$ 的右部；叶结点标记为终结符或 $\varepsilon$。叶结点从左到右的连接称为该树的**结果**（yield）。
-    
+
     推导中每一步都替换当前句型里最左的非终结符，称为**最左推导**（leftmost derivation）；每一步都替换最右非终结符，称为**最右推导**或**规范推导**（canonical derivation）。若某句子存在两棵不同的语法树，称该文法是**二义性的**（ambiguous）。
 
 !!! abstract "定理 4.1（语法树与最左推导一一对应）"
@@ -108,9 +108,9 @@ $$S\Rightarrow AB\Rightarrow aAB\Rightarrow aaB\Rightarrow aabB\Rightarrow aabb,
     **要证**：对 $w$ 的任一棵语法树 $T$，存在唯一的最左推导 $S\Rightarrow^*w$ 由 $T$ 按固定规则读出；对 $w$ 的任一最左推导，存在唯一语法树 $T$ 由它按固定规则构造；并且读出与构造互为逆过程。
 
     由树到推导：从根 $S$ 开始，反复取当前句型中最左的非终结符，用它所在内部结点的产生式展开，直到所有叶结点都是终结符。树的结点次序固定，每一步所选产生式唯一，故得到的推导唯一，且按定义就是最左推导。
-    
+
     由推导到树：初始只有根 $S$；每步对当前句型中最左的非终结符 $A$ 应用 $A\to X_1\cdots X_n$，就在树中对应的 $A$ 结点上挂 $n$ 个子结点。推导结束时所有叶结点为终结符，叶连接恰为 $w$。
-    
+
     两个构造互为逆过程：对任一树先读出其最左推导、再重建树，得到的正是原树；对任一最左推导先建树、再读推导，得到的正是原推导。故一一对应。$\square$
 
 语法树不只是「推导的图形记录」，它还是后续阶段的输入：语义分析在语法树上做类型检查，中间代码生成把语法树翻译为三地址码（见 [语法制导翻译与中间代码](sdt.md)）。因此在语法分析阶段就把树建对，是后面所有工作的前提。
@@ -130,9 +130,9 @@ $$S\Rightarrow AB\Rightarrow aAB\Rightarrow aaB\Rightarrow aabB\Rightarrow aabb,
 
 ??? note "解答"
     第一棵树取根产生式 $E\to E+E$：左子为 id，右子树是 $E\to E*E$ 得到的 id*id，语义为先乘后加，与常识一致。
-    
+
     第二棵树取根产生式 $E\to E*E$：左子树是 id+id，右子为 id，语义为先加后乘。两棵树的叶连接都是 id+id*id，结构却不同，故文法二义。
-    
+
     消除办法是分层改写：$E\to E+T\mid T$，$T\to T*F\mid F$，$F\to(E)\mid\text{id}$。此时加法的操作数只能是项，乘法的操作数只能是因子，id+id*id 只能按第一棵树的形态构造，语法树唯一。$\square$
 
 ## 5. 句型的分析
@@ -155,7 +155,7 @@ $$S\Rightarrow AB\Rightarrow aAB\Rightarrow aaB\Rightarrow aabB\Rightarrow aabb,
     **要证**：最左推导序列 $S=\gamma_0\Rightarrow\gamma_1\Rightarrow\cdots\Rightarrow\gamma_n=w$ 与归约序列 $w=\gamma_n\rightsquigarrow\gamma_{n-1}\rightsquigarrow\cdots\rightsquigarrow\gamma_0=S$ 一一对应，且第 $i$ 步归约的对象恰是句型 $\gamma_i$ 的句柄。
 
     设最左推导 $S=\gamma_0\Rightarrow\gamma_1\Rightarrow\cdots\Rightarrow\gamma_n=w$。由于每步都展开最左非终结符，$\gamma_i$ 中位于被展开符号之前的符号都是终结符；被展开的非终结符及其新挂上的子树在 $\gamma_{i+1}$ 中恰好构成一个直接短语，并且是最左的直接短语，即句柄。
-    
+
     于是从 $w=\gamma_n$ 出发，依次对 $\gamma_n,\gamma_{n-1},\dots,\gamma_1$ 的句柄做归约，得到 $\gamma_0=S$，这正是上述推导的逆序。反之，把任一这样的归约序列反向读出，每步都是展开最左非终结符，得到最左推导。$\square$
 
 自底向上分析器通常采用「移进—归约」结构：用一个栈保存已读入的符号，每次比较栈顶内容与输入的下一个记号，决定是移进（shift）还是按某条产生式归约（reduce）。栈中保存的总是规范句型的一个前缀，称为**活前缀**（viable prefix），第 5 章将用「项目」与「项目集」精确刻画它。
@@ -169,9 +169,9 @@ $$S\Rightarrow AB\Rightarrow aAB\Rightarrow aaB\Rightarrow aabB\Rightarrow aabb,
 
 ??? note "解答"
     语法树的根为 $E\to E+T$，右子结点 $T$ 再经 $T\to T*F$ 展开，左子结点 $E$ 保持为叶。
-    
+
     短语（子树的结果）：$T*F$（相对于右子树的 $T$）、$E+T*F$（相对于根 $E$）。由于最左 $E$ 没有展开，句型中不存在由 $E\to T$ 产生的短语。
-    
+
     直接短语（高度为 1 的子树）：只有 $T*F$（来自 $T\to T*F$）。故句柄为 $T*F$，下一次归约应把 $T*F$ 归约为 $T$。$\square$
 
 ## 例题
@@ -181,9 +181,9 @@ $$S\Rightarrow AB\Rightarrow aAB\Rightarrow aaB\Rightarrow aabB\Rightarrow aabb,
 
 ??? note "解答"
     (a) 每条产生式都是 $A\to aB$ 或 $A\to a$ 的右线性形式，是 3 型文法，生成正规语言 $ab^+$。
-    
+
     (b) 产生式左部都是单个非终结符，是 2 型文法；但它生成 $\{a^nb^n\mid n\ge1\}$，由定理 3.1 与正规语言的泵引理，该语言不是正规语言，故它不是 3 型。
-    
+
     (c) 产生式 $CB\to BC$ 左部含两个非终结符，是上下文有关的形式；整个文法生成 $\{a^nb^nc^n\mid n\ge1\}$，属于 1 型而非 2 型。$\square$
 
 ## 习题
@@ -195,11 +195,11 @@ $$S\Rightarrow AB\Rightarrow aAB\Rightarrow aaB\Rightarrow aabB\Rightarrow aabb,
 
 ??? note "习题答案"
     **1.** $L_1$：$S\to aS\mid aA$，$A\to bA\mid b$，右线性，3 型。$L_2$：$S\to aSb\mid ab$，2 型而非 3 型。$L_3$：$S\to aSBC\mid aBC$，$CB\to BC$，$aB\to ab$，$bB\to bb$，$bC\to bc$，$cC\to cc$，1 型。
-    
+
     **2.** 先对 $n$ 归纳证明 $S\Rightarrow^*a^nb^n$（$n=0$ 取 $S\to\varepsilon$，$n>0$ 用 $S\to aSb$）。再证每个句子都有 $n$ 个 $a$ 与 $n$ 个 $b$：每次应用 $S\to aSb$ 同时增加一对 $a,b$，且不改变「$a$ 全在 $b$ 之前」的次序。两者合起来即得结论。
-    
+
     **3.** 是二义的，句子 aba 有 (ab)a 与 a(ba) 两棵树。根源是 $S\to SS$ 未规定结合方向。等价的无二义文法如 $S\to aS\mid bS\mid\varepsilon$（只生成 $\{a,b\}^*$，每个句子只有一棵右递归树）；若要保持二叉树结构，可规定 $S\to aT\mid bT$、$T\to S\mid\varepsilon$ 并统一结合方向。
-    
+
     **4.** 短语：$T$（左子 $T$，相对 $E$）、$T*F$（相对右子 $T$）、$T+T*F$（相对根 $E$）。直接短语：$T$、$T*F$。句柄：最左直接短语 $T$。
 
 ## 相关页面

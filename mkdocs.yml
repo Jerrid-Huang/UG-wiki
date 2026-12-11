@@ -343,7 +343,6 @@ nav:
       - appendix/glossary.md
       - appendix/notation.md
       - appendix/roadmap.md
-      - appendix/sources.md
   - "关于本站": about.md
 
 markdown_extensions:

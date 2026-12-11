@@ -16,12 +16,12 @@
 
 !!! abstract "定义 1.2（TFL 的句子）"
     TFL 的符号包括**句字母**（sentence letters）$A,B,C,\dots$（可带数字下标）、五个联结词 $\neg,\land,\lor,\to,\leftrightarrow$ 与括号。**句子**（sentence）由以下归纳规则生成：
-    
+
     - 每个句字母是句子；
     - 若 $A$ 是句子，则 $\neg A$ 是句子；
     - 若 $A,B$ 是句子，则 $(A\land B)$、$(A\lor B)$、$(A\to B)$、$(A\leftrightarrow B)$ 是句子；
     - 除此之外没有别的句子。
-    
+
     构造句子时最后引入的联结词称为**主逻辑运算符**（main logical operator）；以某联结词为主运算符的子句称为该联结词的**辖域**（scope）。
 
 符号化需要一个**符号化键**（symbolization key），例如 $A$：外面在下雨；$C$：Jenny 很痛苦。于是论证“外面在下雨；如果外面在下雨，那么 Jenny 很痛苦；所以 Jenny 很痛苦”可写成 $A,A\to C\therefore C$。这里的 $\therefore$ 读作“所以”，是元语言符号，不属于 TFL。
@@ -39,16 +39,16 @@
 ??? note "证明"
     **要证**：对每个 TFL 句子 $A$ 与每个真值指派 $v$，$A$ 在 $v$ 下的真值存在且唯一。
     **已知**：$v$ 已给每个句字母指派唯一的 T 或 F，五个联结词的真值条件固定。
-    
+
     对 $A$ 的构造作结构归纳。**第一步（基础）**：若 $A$ 是句字母，则 $v$ 直接给出唯一的真值。**第二步（归纳）**：设 $A=\neg B$，且 $B$ 的真值唯一；按否定规则，$B$ 真时 $\neg B$ 假、$B$ 假时 $\neg B$ 真，故 $\neg B$ 的真值唯一。设 $A=(B\circ C)$，其中 $\circ$ 是二元联结词，且 $B,C$ 的真值唯一；每个二元联结词的特征真值表对 $B,C$ 的四种组合各给出唯一输出，故 $A$ 的真值唯一。
-    
+
     **结论**：由归纳原理，一切 TFL 句子的真值都被 $v$ 唯一确定，因此可以逐行计算真值表。$\square$
 
 ## 2. 五个真值函数联结词
 
 !!! abstract "定义 2.1（五个联结词）"
     TFL 有五个**真值函数联结词**（truth-functional connectives），真值条件如下：
-    
+
     - **否定**（negation）：$\neg A$ 真当且仅当 $A$ 假；
     - **合取**（conjunction）：$A\land B$ 真当且仅当 $A,B$ 都真；
     - **析取**（disjunction）：$A\lor B$ 真当且仅当 $A,B$ 至少一个真；
@@ -79,9 +79,9 @@ $\lor$ 表达的是**相容或**（inclusive or）：$A,B$ 都真时 $A\lor B$ �
 ??? note "证明"
     **要证**：对每个真值指派，$A\to B$ 与 $\neg A\lor B$ 的真值相同。
     **已知**：$A,B$ 的四种真值组合穷尽了所有可能。
-    
+
     按四种组合逐一检查。**第一步**：$A$ 真、$B$ 真时，$A\to B$ 真，$\neg A$ 假而 $\neg A\lor B$ 真。**第二步**：$A$ 真、$B$ 假时，$A\to B$ 假，$\neg A$ 假且 $B$ 假，故 $\neg A\lor B$ 假。**第三步**：$A$ 假时，无论 $B$ 真假，$A\to B$ 都真，而 $\neg A$ 真，故 $\neg A\lor B$ 也真。
-    
+
     **结论**：四种组合下两式真值完全一致，故它们等价。$\square$
 
 ## 3. 真值表与语义概念
@@ -106,9 +106,9 @@ $\lor$ 表达的是**相容或**（inclusive or）：$A,B$ 都真时 $A\lor B$ �
 
 !!! abstract "定义 3.2（语义推论与等价）"
     设 $A_1,\dots,A_n,C$ 是 TFL 句子。若不存在真值指派使所有 $A_i$ 真而 $C$ 假，则称 $A_1,\dots,A_n$ **语义蕴涵**（semantically entail）$C$，记作
-    
+
     $$A_1,\dots,A_n\models C.$$
-    
+
     若 $A$ 与 $B$ 在每一真值指派下真值相同，则称 $A,B$ **逻辑等价**（logically equivalent），记作 $A\equiv B$。左侧为空的 $\models C$ 表示 $C$ 是重言式。
 
 注意 $\models$ 与 $\to$ 分属不同层次：$\to$ 是 TFL 的联结词，$A\to B$ 仍是 TFL 句子；$\models$ 是元语言符号，$A\models B$ 是关于句子的断言。混淆二者是初学时的典型错误：$A\models B$ 成立时 $A\to B$ 是重言式，但“$A\models B$”本身不是 TFL 句子。
@@ -119,11 +119,11 @@ $\lor$ 表达的是**相容或**（inclusive or）：$A,B$ 都真时 $A\lor B$ �
 ??? note "证明"
     **要证**：两个方向——前提蕴涵结论时相应条件句是重言式，反之亦然。
     **已知**：$\models$ 与重言式都只涉及真值指派，$n\ge 1$。
-    
+
     **第一步（必要性）**：设 $A_1,\dots,A_n\models C$。任取指派 $v$。若 $v$ 使所有 $A_i$ 真，则由蕴涵定义 $v$ 使 $C$ 真，条件句真；若 $v$ 使某个 $A_i$ 假，则合取 $A_1\land\cdots\land A_n$ 假，条件句仍真。故条件句在一切指派下真。
-    
+
     **第二步（充分性）**：设 $(A_1\land\cdots\land A_n)\to C$ 是重言式。任取使所有 $A_i$ 真的指派 $v$。此时合取真，而条件句真，故 $C$ 不可能假，只能真。于是使前提全真的指派都使结论真，即 $A_1,\dots,A_n\models C$。
-    
+
     **结论**：两个方向都成立，故等价。$\square$
 
 !!! abstract "定理 3.2（真值表判定法）"
@@ -132,9 +132,9 @@ $\lor$ 表达的是**相容或**（inclusive or）：$A,B$ 都真时 $A\lor B$ �
 ??? note "证明"
     **要证**：真值表没有“前提真、结论假”的行，当且仅当论证有效。
     **已知**：完备表对 $m$ 个句字母枚举全部 $2^m$ 个真值指派，每行恰对应一个指派。
-    
+
     **第一步**：由定理 1.1，每行中每个前提与结论的真值都被该行指派唯一确定，故“表中存在前提全真而结论假的行”等价于“存在使前提全真结论假的真值指派”，即存在反例。**第二步**：表中没有这样的行，等价于不存在反例；“不存在反例”正是有效性的定义。
-    
+
     **结论**：真值表的行与指派一一对应，故判定条件与有效性定义等价。$\square$
 
 ## 4. 判定流程与反例
@@ -156,9 +156,9 @@ $\lor$ 表达的是**相容或**（inclusive or）：$A,B$ 都真时 $A\lor B$ �
 ??? note "证明"
     **要证**：任给 $n\ge 1$ 元真值函数 $f$，都能用只含 $\neg,\land,\lor$ 的句子表达。
     **已知**：$f$ 的真值表有 $2^n$ 行，每行是一个真值指派。
-    
+
     **第一步**：若 $f$ 在所有行取 F，则取 $A\land\neg A$（$A$ 为任一句字母），它在一切指派下假，与 $f$ 一致。**第二步**：否则，对每一行使 $f$ 取 T 的行 $r$ 构造**合取子句** $D_r$：对该行中每个句字母 $X$，若 $X$ 取 T 则写入 $X$，若取 F 则写入 $\neg X$，再把所有文字用 $\land$ 连接。$D_r$ 恰在指派 $r$ 下真：每个文字都按 $r$ 的取值取真，而合取真当且仅当所有合取项真。**第三步**：把所有 $D_r$ 用 $\lor$ 连接得 $D$。任取指派 $v$：若 $v$ 是使 $f$ 取 T 的行，则相应的 $D_r$ 真，故 $D$ 真；若 $v$ 使 $f$ 取 F，则 $v$ 与每个使 $f$ 取 T 的行至少在一个句字母上不同，相应 $D_r$ 必假，所有 $D_r$ 都假，故 $D$ 假。
-    
+
     **结论**：$D$ 的真值表恰为 $f$，故 $\{\neg,\land,\lor\}$ 功能完备，五个联结词也联合功能完备。$\square$
 
 !!! abstract "定理 5.2（$\{\neg,\land\}$ 的功能完备性）"
@@ -167,9 +167,9 @@ $\lor$ 表达的是**相容或**（inclusive or）：$A,B$ 都真时 $A\lor B$ �
 ??? note "证明"
     **要证**：每个只含 $\neg,\land,\lor$ 的句子都有等价的、只含 $\neg,\land$ 的句子。
     **已知**：$\lor$ 可由 $\neg,\land$ 定义：$(A\lor B)\equiv\neg(\neg A\land\neg B)$。
-    
+
     对句子的构造作归纳。**第一步**：若 $D$ 是句字母，取 $D'=D$。**第二步**：若 $D=\neg E$，由归纳假设有只含 $\neg,\land$ 的 $E'\equiv E$，取 $D'=\neg E'$。**第三步**：若 $D=(E\land F)$，取 $D'=(E'\land F')$。**第四步**：若 $D=(E\lor F)$，由上述等价式取 $D'=\neg(\neg E'\land\neg F')$，于是 $D'\equiv D$。
-    
+
     **结论**：每个 $\{\neg,\land,\lor\}$ 句子都能改写成 $\{\neg,\land\}$ 句子，故 $\{\neg,\land\}$ 功能完备。$\square$
 
 !!! abstract "命题 5.1（$\{\lor\}$ 不是功能完备的）"
@@ -178,9 +178,9 @@ $\lor$ 表达的是**相容或**（inclusive or）：$A,B$ 都真时 $A\lor B$ �
 ??? note "证明"
     **要证**：凡只含 $\lor$ 的句子都单调，而 $\neg X$ 不单调，故 $\neg X$ 不可表达。
     **已知**：称指派 $v$ 不大于 $v'$（记 $v\le v'$），若对每个句字母 $Y$，$v(Y)=T$ 蕴含 $v'(Y)=T$；只含 $\lor$ 的句子由句字母经 $\lor$ 逐层构造。
-    
+
     **第一步（基础）**：若 $D$ 是句字母 $X$，$v\le v'$ 且 $v(X)=T$ 时 $v'(X)=T$，故 $D$ 单调。**第二步（归纳）**：设 $E,F$ 单调，$D=(E\lor F)$。若 $v(D)=T$，则 $v(E)=T$ 或 $v(F)=T$；不妨设前者，由 $E$ 单调得 $v'(E)=T$，故 $v'(D)=T$。所以 $D$ 单调。**第三步**：取句字母 $X$ 与指派 $v(X)=F$、$v'(X)=T$，则 $v\le v'$，但 $v(\neg X)=T$ 而 $v'(\neg X)=F$，故 $\neg X$ 不单调。
-    
+
     **结论**：等价要求在所有指派上真值相同，而只含 $\lor$ 的句子不能与不单调的 $\neg X$ 等价。$\square$
 
 单个联结词也能功能完备。**Sheffer 竖**（Sheffer stroke）$A\uparrow B$ 读作“并非二者皆真”，满足 $\neg A\equiv(A\uparrow A)$ 与 $A\lor B\equiv(A\uparrow A)\uparrow(B\uparrow B)$，因此 $\{\uparrow\}$ 单独功能完备；**Peirce 箭头**$A\downarrow B$（“二者皆假”）同样如此。这也说明 TFL 的五个联结词存在冗余。
@@ -192,14 +192,14 @@ $\lor$ 表达的是**相容或**（inclusive or）：$A,B$ 都真时 $A\lor B$ �
 
 ??? note "解答"
     **译法一**：$\neg J\to D$。**译法二**：$J\lor D$。列真值表：
-    
+
     | $J$ | $D$ | $\neg J$ | $\neg J\to D$ | $J\lor D$ |
     | :--: | :--: | :--: | :--: | :--: |
     | T | T | F | T | T |
     | T | F | F | T | T |
     | F | T | T | T | T |
     | F | F | T | F | F |
-    
+
     两列真值完全相同，故 $\neg J\to D\equiv J\lor D$。这说明“unless $A$, $B$”既可译为 $\neg A\to B$，也可译为 $A\lor B$。
 
 !!! example "例 2（用真值表判定论证）"
@@ -207,14 +207,14 @@ $\lor$ 表达的是**相容或**（inclusive or）：$A,B$ 都真时 $A\lor B$ �
 
 ??? note "解答"
     列四行真值表：
-    
+
     | $A$ | $B$ | $A\to B$ | $\neg B$ | $\neg A$ | $A$ |
     | :--: | :--: | :--: | :--: | :--: | :--: |
     | T | T | T | F | F | T |
     | T | F | F | T | F | T |
     | F | T | T | F | T | F |
     | F | F | T | T | T | F |
-    
+
     两前提同时为真的行只有 $A$ 假、$B$ 假一行，该行 $\neg A$ 真，故原论证有效，这正是**拒取式**（modus tollens）。若结论换成 $A$，同一行前提真而 $A$ 假，故新论证无效，反例为 $A$ 假、$B$ 假。
 
 !!! example "例 3（用 $\{\neg,\land\}$ 表达异或）"
@@ -222,9 +222,9 @@ $\lor$ 表达的是**相容或**（inclusive or）：$A,B$ 都真时 $A\lor B$ �
 
 ??? note "解答"
     先写成 $A\oplus B\equiv(A\lor B)\land\neg(A\land B)$，再用 $A\lor B\equiv\neg(\neg A\land\neg B)$ 消去 $\lor$，得
-    
+
     $$A\oplus B\equiv\neg(\neg A\land\neg B)\land\neg(A\land B).$$
-    
+
     验证：$A,B$ 同真时 $\neg(A\land B)$ 假；$A,B$ 同假时 $\neg(\neg A\land\neg B)$ 假；两种情况下合取都假。$A,B$ 一真一假时两个因子都真，合取真。故该式恰在二者之一为真时为真，即排他或。
 
 ## 习题
@@ -235,9 +235,9 @@ $\lor$ 表达的是**相容或**（inclusive or）：$A,B$ 都真时 $A\lor B$ �
 
 ??? note "习题答案"
     **1.** 由 $\neg R$ 真知 $R$ 假。若 $(P\lor Q)\to R$ 真而 $R$ 假，则 $P\lor Q$ 必须假，故 $P,Q$ 都假，于是 $\neg P\land\neg Q$ 真。所以不存在前提真而结论假的行，论证有效；满足两前提的行只有 $P,Q,R$ 全假一行。
-    
+
     **2.** 由定理 5.1，只需把 $\lor,\land,\leftrightarrow$ 消去。由命题 2.1，$A\lor B\equiv\neg A\to B$；对 $A\to\neg B$ 用命题 2.1 得 $\neg A\lor\neg B$，否定之得 $A\land B\equiv\neg(A\to\neg B)$；又 $A\leftrightarrow B\equiv(A\to B)\land(B\to A)$。对句子结构归纳，即得任意真值函数都可由 $\{\neg,\to\}$ 表达。
-    
+
     **3.** 是重言式：若 $A\to B$ 假，则 $A$ 真 $B$ 假，此时 $B\to A$ 真，析取为真；若 $A\to B$ 真，析取也为真。第二问：两式等价，因为 $A\leftrightarrow B$ 的定义就是双向条件句的合取，两列真值表逐行相同。
 
 ## 相关页面

@@ -11,11 +11,11 @@
 
 !!! abstract "定义 1.1（频率响应）"
     放大电路在正弦输入 $v_i(t)=V_{im}\cos 2\pi ft$ 下的稳态输出仍为同频正弦 $v_o(t)=V_{om}\cos(2\pi ft+\varphi)$。复比值
-    
+
     $$\dot A(jf)=\frac{\dot V_o}{\dot V_i}=|A(jf)|\,e^{j\varphi(f)}$$
-    
+
     称为电路的**频率响应**（frequency response）。$|A(jf)|$ 称为**幅频特性**，$\varphi(f)$ 称为**相频特性**；只提“增益 $A_M$”时通常指中频段的实数值。
-    
+
     若输入不是正弦，只要电路线性，仍可用叠加原理逐频率计算——这正是频域分析的意义。
 
 为什么会出现频率响应？电路中总存在电抗元件：耦合电容与旁路电容在低频段容抗变大，分流了信号；晶体管的结电容与负载电容在高频段容抗变小，旁路了信号。两者使增益在中频段之外跌落，幅频特性因此呈“带通”形状。
@@ -24,7 +24,7 @@
 
 !!! abstract "定义 1.2（截止频率与通频带）"
     使 $|A(jf)|$ 下降到中频值 $|A_M|$ 的 $1/\sqrt2$（即下降 $3\,\mathrm{dB}$）的频率称为**截止频率**（cutoff frequency）。低于中频的称为**下限截止频率** $f_L$，高于中频的称为**上限截止频率** $f_H$。
-    
+
     二者之间的频率范围 $BW=f_H-f_L$ 称为**通频带**（bandwidth）。当 $f_H\gg f_L$ 时近似有 $BW\approx f_H$。
 
 !!! abstract "定理 1.1（一阶低通的幅频与相频）"
@@ -36,7 +36,7 @@
 
 ??? note "证明"
     **要证**：$|A(jf)|=\dfrac{|A_M|}{\sqrt{1+(f/f_H)^2}}$、$\varphi(f)=-\arctan\dfrac{f}{f_H}$，且 $f=f_H$ 时 $|A|=|A_M|/\sqrt2$、$\varphi=-45^\circ$，$f\gg f_H$ 时幅频特性按 $-20\,\mathrm{dB/dec}$ 下降。
-    
+
     把分母有理化，得模的平方
 
     $$|\dot A|^2=\frac{A_M^2}{1+(f/f_H)^2}.$$
@@ -63,21 +63,21 @@
 
 !!! abstract "定义 2.1（共射截止频率与特征频率）"
     BJT 的共射电流放大系数随频率下降，可用单极点形式描述：
-    
+
     $$\dot\beta(jf)=\frac{\beta_0}{1+jf/f_\beta},$$
-    
+
     其中 $\beta_0$ 为低频值，$f_\beta$ 称为**共射截止频率**（$|\dot\beta|$ 下降 $3\,\mathrm{dB}$ 处的频率）。使 $|\dot\beta(jf)|=1$ 的频率称为**特征频率**（transition frequency）$f_T$。
 
 !!! abstract "定理 2.1（$f_T$ 与 $f_\beta$ 的关系）"
     设共射电流放大系数按单极点形式 $\dot\beta(jf)=\dfrac{\beta_0}{1+jf/f_\beta}$ 变化（定义 2.1），则特征频率 $f_T$ 与共射截止频率 $f_\beta$ 满足
-    
+
     $$f_T=f_\beta\sqrt{\beta_0^2-1}\approx\beta_0f_\beta,$$
 
     且当 $f_\beta\ll f\ll f_T$ 时 $|\dot\beta|\approx f_T/f$。
 
 ??? note "证明"
     **要证**：$f_T=f_\beta\sqrt{\beta_0^2-1}\approx\beta_0f_\beta$，且当 $f_\beta\ll f\ll f_T$ 时 $|\dot\beta|\approx f_T/f$。
-    
+
     由定义 2.1，$|\dot\beta|=\beta_0/\sqrt{1+(f/f_\beta)^2}$。令其等于 $1$，得
 
     $$\beta_0^2=1+\left(\frac{f_T}{f_\beta}\right)^2\ \Longrightarrow\ f_T=f_\beta\sqrt{\beta_0^2-1}.$$
@@ -97,7 +97,7 @@ $C_\mu$ 虽小，危害却大：它跨接在输入与输出之间，被电压增
 
 ??? note "证明"
     **要证**：从节点 1 看入的等效阻抗为 $Z/(1-A)$，从节点 2 看入的为 $ZA/(A-1)$；当 $Z=1/(j\omega C)$ 时，两端等效电容分别为 $(1-A)C$ 与 $(1-1/A)C$。
-    
+
     从节点 1 流入 $Z$ 的电流为
 
     $$\dot I_1=\frac{\dot V_1-\dot V_2}{Z}=\frac{\dot V_1(1-A)}{Z},$$
@@ -151,7 +151,7 @@ $C_\mu$ 虽小，危害却大：它跨接在输入与输出之间，被电压增
 
 ??? note "证明"
     **要证**：$|A_M|f_H=\dfrac{g_m}{2\pi C_\Sigma}$，即增益带宽积与 $R_L'$ 无关。
-    
+
     中频增益为 $|A_M|=g_mR_L'$，其中 $R_L'=R_c\parallel R_L$。输出节点由 $R_L'$ 与 $C_\Sigma$ 构成一阶低通，主极点为
 
     $$f_H=\frac{1}{2\pi R_L'C_\Sigma}.$$
@@ -162,7 +162,7 @@ $C_\mu$ 虽小，危害却大：它跨接在输入与输出之间，被电压增
     某共射放大器 $g_m=40\,\mathrm{mA/V}$，输出节点总电容 $C_\Sigma=20\,\mathrm{pF}$。求 GBW；若要求 $|A_M|=100$，可得带宽是多少？若要求 $BW=10\,\mathrm{MHz}$ 呢？
 
 ??? note "解答"
-    
+
     $$GBW=\frac{g_m}{2\pi C_\Sigma}=\frac{40\times10^{-3}}{2\pi\times20\times10^{-12}}\approx3.18\times10^8\,\mathrm{Hz}=318\,\mathrm{MHz}.$$
 
     $|A_M|=100$ 时 $f_H=GBW/100\approx3.18\,\mathrm{MHz}$；要求 $BW=10\,\mathrm{MHz}$ 时 $|A_M|=GBW/10\,\mathrm{MHz}\approx31.8$，即增益只能取约 $32$（约 $30\,\mathrm{dB}$）。$\square$
@@ -190,7 +190,7 @@ $$|A_M|=\prod_{i=1}^{n}|A_{Mi}|,\qquad 20\lg|A_M|=\sum_{i=1}^{n}20\lg|A_{Mi}|.$$
 
 ??? note "证明"
     **要证**：$n$ 级完全相同、各自只有一个上限极点 $f_{H1}$ 的放大器，总上限截止频率为 $f_H=f_{H1}\sqrt{2^{1/n}-1}$。
-    
+
     总增益的模为
 
     $$|A(jf)|=\prod_{i=1}^{n}\frac{|A_{M1}|}{\sqrt{1+(f/f_{H1})^2}}=\frac{|A_{M1}|^{n}}{\left[1+(f/f_{H1})^2\right]^{n/2}}.$$

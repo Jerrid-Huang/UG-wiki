@@ -11,26 +11,26 @@
 
 !!! abstract "定理 1.1（奇异值分解）"
     设 $A\in\mathbb{R}^{m\times n}$，$\operatorname{rank}(A)=r$。则存在正交矩阵 $U\in\mathbb{R}^{m\times m}$、$V\in\mathbb{R}^{n\times n}$ 与矩阵 $\Sigma\in\mathbb{R}^{m\times n}$，使
-    
+
     $$A=U\Sigma V^T,\qquad \Sigma=\operatorname{diag}(\sigma_1,\dots,\sigma_r,0,\dots,0),$$
-    
+
     其中 $\sigma_1\ge\sigma_2\ge\cdots\ge\sigma_r>0$。这些 $\sigma_i$ 称为 $A$ 的**奇异值**（singular value），$U$ 的列称为**左奇异向量**，$V$ 的列称为**右奇异向量**。
 
 ??? note "证明"
     **要证**：存在正交矩阵 $U\in\mathbb{R}^{m\times m}$、$V\in\mathbb{R}^{n\times n}$ 与矩阵 $\Sigma\in\mathbb{R}^{m\times n}$（对角元为 $\sigma_1\ge\cdots\ge\sigma_r>0$，其余为 $0$），使 $A=U\Sigma V^T$。
 
     矩阵 $A^TA$ 对称半正定，故存在正交矩阵 $V=(\boldsymbol{v}_1,\dots,\boldsymbol{v}_n)$ 使
-    
+
     $$A^TA=V\operatorname{diag}(\sigma_1^2,\dots,\sigma_r^2,0,\dots,0)V^T,$$
-    
+
     其中 $\sigma_1\ge\cdots\ge\sigma_r>0$。当 $i>r$ 时 $\sigma_i=0$，由 $\|A\boldsymbol{v}_i\|_2^2=\boldsymbol{v}_i^TA^TA\boldsymbol{v}_i=0$ 得 $A\boldsymbol{v}_i=\boldsymbol{0}$。令 $\boldsymbol{u}_i=A\boldsymbol{v}_i/\sigma_i$（$i\le r$），则
-    
+
     $$\boldsymbol{u}_i^T\boldsymbol{u}_j=\frac{\boldsymbol{v}_i^TA^TA\boldsymbol{v}_j}{\sigma_i\sigma_j}=\frac{\sigma_j^2\boldsymbol{v}_i^T\boldsymbol{v}_j}{\sigma_i\sigma_j}=\delta_{ij},$$
-    
+
     即 $\boldsymbol{u}_1,\dots,\boldsymbol{u}_r$ 标准正交。把它们扩充为 $\mathbb{R}^m$ 的标准正交基，并令 $U=(\boldsymbol{u}_1,\dots,\boldsymbol{u}_m)$。对任意 $\boldsymbol{x}=\sum_i c_i\boldsymbol{v}_i$，
-    
+
     $$A\boldsymbol{x}=\sum_{i\le r}c_iA\boldsymbol{v}_i=\sum_{i\le r}c_i\sigma_i\boldsymbol{u}_i=U\Sigma V^T\boldsymbol{x},$$
-    
+
     故 $A=U\Sigma V^T$。$\square$
 
 SVD 与特征值分解的关系是：右奇异向量是 $A^TA$ 的特征向量，左奇异向量是 $AA^T$ 的特征向量，奇异值是这两个半正定矩阵特征值的平方根。但 SVD 不要求 $A$ 是方阵或对称的，因此适用范围更广。
@@ -49,7 +49,7 @@ SVD 与特征值分解的关系是：右奇异向量是 $A^TA$ 的特征向量�
 
 !!! abstract "定理 2.1（奇异值的基本性质）"
     设 $A\in\mathbb{R}^{m\times n}$，$\operatorname{rank}(A)=r$，$A=U\Sigma V^T$ 是定理 1.1 中的奇异值分解，$\sigma_1\ge\cdots\ge\sigma_r>0$ 为 $A$ 的奇异值。则：
-    
+
     1. $\operatorname{rank}(A)=r$，即非零奇异值的个数等于矩阵的秩；
     2. $\|A\|_2=\sigma_1$，$\|A\|_F=\sqrt{\sigma_1^2+\cdots+\sigma_r^2}$；
     3. $A$ 的奇异值与 $A^T$ 的奇异值相同；
@@ -59,9 +59,9 @@ SVD 与特征值分解的关系是：右奇异向量是 $A^TA$ 的特征向量�
     **要证**：四条性质同时成立：(1) $\operatorname{rank}(A)=r$；(2) $\|A\|_2=\sigma_1$、$\|A\|_F=\sqrt{\sigma_1^2+\cdots+\sigma_r^2}$；(3) $A$ 与 $A^T$ 的奇异值相同；(4) $A$ 可逆时 $\operatorname{cond}_2(A)=\sigma_1/\sigma_r$。
 
     由 $A=U\Sigma V^T$ 与正交变换保持 2 范数、Frobenius 范数，
-    
+
     $$\|A\|_2=\|\Sigma\|_2=\sigma_1,\qquad \|A\|_F=\|\Sigma\|_F=\sqrt{\sum_{i=1}^{r}\sigma_i^2}.$$
-    
+
     又 $A^T=V\Sigma^TU^T$，转置只交换 $U,V$ 的位置，奇异值不变。秩等于 $\Sigma$ 中非零对角元的个数 $r$。若 $A$ 可逆，则 $r=n$，$A^{-1}=V\Sigma^{-1}U^T$，故 $\operatorname{cond}_2(A)=\|A\|_2\|A^{-1}\|_2=\sigma_1/\sigma_n$。$\square$
 
 ### 2.2 与特征值分解的关系
@@ -71,9 +71,9 @@ SVD 与特征值分解的关系是：右奇异向量是 $A^TA$ 的特征向量�
 
 ??? note "解答"
     $A$ 的特征值为 $3,-1$，对应单位特征向量 $\boldsymbol{q}_1=(1,1)^T/\sqrt2$、$\boldsymbol{q}_2=(1,-1)^T/\sqrt2$。奇异值为 $3,1$。取 $Q=(\boldsymbol{q}_1,\boldsymbol{q}_2)$，则
-    
+
     $$U=Q=\frac{1}{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},\qquad V=Q\operatorname{diag}(1,-1),$$
-    
+
     则 $A=U\operatorname{diag}(3,1)V^T$。这里用 $V$ 的第二列变号来吸收特征值 $-1$ 的符号。
 
 ## 3. 伪逆与最小二乘
@@ -82,18 +82,18 @@ SVD 与特征值分解的关系是：右奇异向量是 $A^TA$ 的特征向量�
 
 !!! abstract "定理 3.1（伪逆与最小范数解）"
     设 $A=U\Sigma V^T$ 的秩为 $r$，定义
-    
+
     $$A^+=V\Sigma^+U^T,\qquad \Sigma^+=\operatorname{diag}\left(\frac1{\sigma_1},\dots,\frac1{\sigma_r},0,\dots,0\right),$$
-    
+
     称 $A^+$ 为 $A$ 的 **Moore–Penrose 伪逆**（pseudoinverse）。对任意 $\boldsymbol{b}\in\mathbb{R}^m$，$\boldsymbol{x}^+=A^+\boldsymbol{b}$ 是最小二乘问题的解，且在所有最小二乘解中它的 2 范数最小（称为**最小范数解**）。
 
 ??? note "证明"
     **要证**：对任意 $\boldsymbol{b}$，$\boldsymbol{x}^+=V\Sigma^+U^T\boldsymbol{b}$ 使 $\|A\boldsymbol{x}-\boldsymbol{b}\|_2$ 达到最小，且它是所有最小二乘解中 2 范数最小的那个。
 
     令 $\boldsymbol{x}=V\boldsymbol{z}$、$\boldsymbol{c}=U^T\boldsymbol{b}$，则
-    
+
     $$\|A\boldsymbol{x}-\boldsymbol{b}\|_2^2=\|\Sigma\boldsymbol{z}-\boldsymbol{c}\|_2^2=\sum_{i=1}^{r}(\sigma_iz_i-c_i)^2+\sum_{i=r+1}^{m}c_i^2.$$
-    
+
     要使其最小，必须取 $z_i=c_i/\sigma_i$（$i\le r$）；而 $z_{r+1},\dots,z_n$ 可任取。为了使 $\|\boldsymbol{x}\|_2=\|\boldsymbol{z}\|_2$ 最小，取 $z_i=0$（$i>r$）。于是 $\boldsymbol{x}^+=V\Sigma^+U^T\boldsymbol{b}$。$\square$
 
 ### 3.2 与正规方程、QR 解法的关系
@@ -107,9 +107,9 @@ SVD 与特征值分解的关系是：右奇异向量是 $A^TA$ 的特征向量�
 
 ??? note "解答"
     $A$ 只有一个非零奇异值 $\sigma_1=2$，对应 $\boldsymbol{u}_1=(1,1)^T/\sqrt2$、$\boldsymbol{v}_1=(1,1)^T/\sqrt2$。于是
-    
+
     $$A^+=\frac{1}{\sigma_1}\boldsymbol{v}_1\boldsymbol{u}_1^T=\frac14\begin{pmatrix}1&1\\1&1\end{pmatrix},\qquad \boldsymbol{x}^+=A^+\boldsymbol{b}=\begin{pmatrix}1/2\\1/2\end{pmatrix}.$$
-    
+
     这与在[最小二乘问题](least-squares.md)中按正规方程求得的最小范数解一致。
 
 ## 4. Eckart–Young 低秩逼近
@@ -120,28 +120,28 @@ SVD 给出了矩阵在低秩矩阵集合中的最佳逼近，这是数据压缩�
 
 !!! abstract "定理 4.1（Eckart–Young）"
     设 $A=U\Sigma V^T$，$\operatorname{rank}(A)=r$，令
-    
+
     $$A_k=\sum_{i=1}^{k}\sigma_i\boldsymbol{u}_i\boldsymbol{v}_i^T\qquad(0\le k<r).$$
-    
+
     则 $A_k$ 是 $A$ 的最佳秩 $k$ 逼近：
-    
+
     $$\|A-A_k\|_2=\sigma_{k+1},\qquad \|A-A_k\|_F=\sqrt{\sum_{i=k+1}^{r}\sigma_i^2}.$$
-    
+
     且任何秩不超过 $k$ 的矩阵 $B$ 都满足 $\|A-B\|_2\ge\sigma_{k+1}$。
 
 ??? note "证明"
     **要证**：截断的 $A_k=\sum_{i\le k}\sigma_i\boldsymbol{u}_i\boldsymbol{v}_i^T$ 满足 $\|A-A_k\|_2=\sigma_{k+1}$、$\|A-A_k\|_F=\sqrt{\sum_{i>k}\sigma_i^2}$，且任何秩不超过 $k$ 的 $B$ 都有 $\|A-B\|_2\ge\sigma_{k+1}$。
 
     先证 2 范数下界。设 $B$ 的秩不超过 $k$，则 $\dim\mathcal{N}(B)\ge n-k$。子空间 $\operatorname{span}\{\boldsymbol{v}_1,\dots,\boldsymbol{v}_{k+1}\}$ 的维数为 $k+1$，故与 $\mathcal{N}(B)$ 的交非平凡，存在单位向量 $\boldsymbol{x}$ 同时属于二者。于是 $B\boldsymbol{x}=0$，
-    
+
     $$\|A-B\|_2^2\ge\|(A-B)\boldsymbol{x}\|_2^2=\|A\boldsymbol{x}\|_2^2=\sum_{i=1}^{k+1}\sigma_i^2(\boldsymbol{v}_i^T\boldsymbol{x})^2\ge\sigma_{k+1}^2,$$
-    
+
     最后一步用到 $\sum_i(\boldsymbol{v}_i^T\boldsymbol{x})^2=\|\boldsymbol{x}\|^2=1$。故 $\|A-B\|_2\ge\sigma_{k+1}$。取 $B=A_k$ 时 $\|A-A_k\|_2=\sigma_{k+1}$，下界可达。
-    
+
     对 Frobenius 范数，使用 Mirsky 不等式
-    
+
     $$\sum_{i=1}^{n}\big(\sigma_i(A)-\sigma_i(B)\big)^2\le\|A-B\|_F^2.$$
-    
+
     因 $B$ 的秩不超过 $k$，有 $\sigma_{k+1}(B)=\cdots=\sigma_n(B)=0$，故 $\sum_{i=k+1}^{n}\sigma_i(A)^2\le\|A-B\|_F^2$。取 $B=A_k$ 时等号成立，Frobenius 范数的最佳性得证。$\square$
 
 !!! example "例 4.1（最佳秩 1 逼近）"
@@ -149,9 +149,9 @@ SVD 给出了矩阵在低秩矩阵集合中的最佳逼近，这是数据压缩�
 
 ??? note "解答"
     按定理 4.1，$A_1=\operatorname{diag}(3,0,0)$。误差为
-    
+
     $$\|A-A_1\|_2=2,\qquad \|A-A_1\|_F=\sqrt{2^2+1^2}=\sqrt5.$$
-    
+
     任何秩 1 矩阵都无法在 2 范数意义下把误差降到 $2$ 以下。
 
 ### 4.2 典型应用
@@ -180,9 +180,9 @@ SVD 给出了矩阵在低秩矩阵集合中的最佳逼近，这是数据压缩�
 
 !!! abstract "定义 5.1（数值秩）"
     给定容差 $\tau>0$，称满足 $\sigma_i>\tau$ 的奇异值个数为 $A$ 在容差 $\tau$ 下的**数值秩**（numerical rank）。常用取法为
-    
+
     $$\tau=\max(m,n)\,\varepsilon\,\sigma_1,$$
-    
+
     其中 $\varepsilon$ 是机器精度。若奇异值在 $\tau$ 附近成簇，数值秩的判定本身可能不稳定。
 
 数值秩的概念解释了一个常见现象：理论上满秩的矩阵，由于舍入误差，可能表现出低秩行为；反之，理论秩亏的矩阵在小扰动下也可能“看起来满秩”。因此判断秩时应同时观察奇异值的间隙，而不能只看是否严格为零。
@@ -206,11 +206,11 @@ SVD 给出了矩阵在低秩矩阵集合中的最佳逼近，这是数据压缩�
 
 ??? note "习题答案"
     **1.** $A$ 只有一个非零奇异值 $3$，$\boldsymbol{u}_1=(1,0)^T$，$\boldsymbol{v}_1=(0,1)^T$，$A=U\operatorname{diag}(3,0)V^T$，$A^+=\frac13\begin{pmatrix}0&0\\1&0\end{pmatrix}$。
-    
+
     **2.** 由 $A=U\Sigma V^T$ 及正交不变性，$\|A\|_2=\|\Sigma\|_2=\sigma_1$，$\|A\|_F^2=\|\Sigma\|_F^2=\sum_i\sigma_i^2$。
-    
+
     **3.** 最佳秩 2 逼近丢弃 $\sigma_3=1$，故 2 范数误差为 $1$，Frobenius 范数误差也为 $1$。
-    
+
     **4.** $A^TA$ 的条件数是 $A$ 的条件数平方，小奇异值在形成 $A^TA$ 时被平方后可能低于机器精度而丢失；Golub–Kahan 算法只对 $A$ 作正交变换，误差不被平方放大。
 
 ## 相关页面

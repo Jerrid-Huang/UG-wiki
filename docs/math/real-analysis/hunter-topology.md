@@ -11,9 +11,9 @@
 
 !!! abstract "定义 1.1（开集）"
     设 $G\subset\mathbb{R}$。若对每个 $x\in G$ 都存在 $\delta>0$ 使
-    
+
     $$(x-\delta,x+\delta)\subset G,$$
-    
+
     则称 $G$ 为**开集**，$(x-\delta,x+\delta)$ 称为 $x$ 的 $\delta$-邻域。开区间、$\varnothing$ 与 $\mathbb{R}$ 都是开集。
 
 !!! abstract "定义 1.2（闭集）"
@@ -30,9 +30,9 @@
     **第一步（并）**：任取 $x\in\bigcup_{i\in I}G_i$，则 $x\in G_{i_0}$ 对某个 $i_0$ 成立。由 $G_{i_0}$ 开，存在 $\delta>0$ 使 $(x-\delta,x+\delta)\subset G_{i_0}\subset\bigcup_i G_i$，故并是开集。
 
     **第二步（有限交）**：任取 $x\in\bigcap_{k=1}^{n}G_k$，对每个 $k$ 取 $\delta_k>0$ 使 $(x-\delta_k,x+\delta_k)\subset G_k$。令 $\delta=\min\{\delta_1,\dots,\delta_n\}>0$，有限性保证最小值仍为正。于是
-    
+
     $$(x-\delta,x+\delta)\subset\bigcap_{k=1}^{n}G_k,$$
-    
+
     故有限交是开集。
 
     **结论**：任意并开、有限交开。$\square$

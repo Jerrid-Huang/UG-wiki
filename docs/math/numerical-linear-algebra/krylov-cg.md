@@ -25,7 +25,7 @@ $$\boldsymbol{x}^{(k+1)}=\boldsymbol{x}^{(k)}+\alpha_k\boldsymbol{r}^{(k)},\qqua
 
 !!! abstract "定理 1.1（最速下降法的收敛性）"
     设 $A$ 对称正定，$\kappa=\operatorname{cond}_2(A)$。则最速下降法产生的迭代满足
-    
+
     $$\|\boldsymbol{x}^{(k)}-\boldsymbol{x}^*\|_A\le\left(\frac{\kappa-1}{\kappa+1}\right)^k\|\boldsymbol{x}^{(0)}-\boldsymbol{x}^*\|_A.$$
 
 ??? note "证明"
@@ -34,13 +34,13 @@ $$\boldsymbol{x}^{(k+1)}=\boldsymbol{x}^{(k)}+\alpha_k\boldsymbol{r}^{(k)},\qqua
     $$\|\boldsymbol{x}^{(k)}-\boldsymbol{x}^*\|_A\le\left(\frac{\kappa-1}{\kappa+1}\right)^k\|\boldsymbol{x}^{(0)}-\boldsymbol{x}^*\|_A.$$
 
     记 $\boldsymbol{e}^{(k)}=\boldsymbol{x}^{(k)}-\boldsymbol{x}^*$，则 $\boldsymbol{r}^{(k)}=-A\boldsymbol{e}^{(k)}$。由精确线搜索，
-    
+
     $$\|\boldsymbol{e}^{(k+1)}\|_A^2=\|\boldsymbol{e}^{(k)}\|_A^2-\frac{\big((\boldsymbol{e}^{(k)})^TA^2\boldsymbol{e}^{(k)}\big)^2}{(\boldsymbol{e}^{(k)})^TA^3\boldsymbol{e}^{(k)}}.$$
-    
+
     对对称正定矩阵应用 Kantorovich 不等式
-    
+
     $$\frac{(\boldsymbol{r}^T\boldsymbol{r})^2}{(\boldsymbol{r}^TA\boldsymbol{r})(\boldsymbol{r}^TA^{-1}\boldsymbol{r})}\ge\frac{4\lambda_{\min}\lambda_{\max}}{(\lambda_{\min}+\lambda_{\max})^2},$$
-    
+
     可得 $\|\boldsymbol{e}^{(k+1)}\|_A^2\le\left(\frac{\kappa-1}{\kappa+1}\right)^2\|\boldsymbol{e}^{(k)}\|_A^2$。把此式递推 $k$ 步并开方，得
 
     $$\|\boldsymbol{e}^{(k)}\|_A\le\left(\frac{\kappa-1}{\kappa+1}\right)^k\|\boldsymbol{e}^{(0)}\|_A,$$
@@ -56,9 +56,9 @@ $$\boldsymbol{x}^{(k+1)}=\boldsymbol{x}^{(k)}+\alpha_k\boldsymbol{r}^{(k)},\qqua
 
 ??? note "解答"
     $\boldsymbol{r}^{(0)}=(1,1)^T$，$\alpha_0=(1+1)/(1+10)=2/11$，故 $\boldsymbol{x}^{(1)}=(2/11,2/11)^T$。此时
-    
+
     $$\boldsymbol{r}^{(1)}=\left(\frac{9}{11},-\frac{9}{11}\right)^T,\qquad \alpha_1=\frac{162/121}{81/121+810/121}=\frac{2}{11},$$
-    
+
     于是 $\boldsymbol{x}^{(2)}=(40/121,4/121)^T$。精确解为 $(1,0.1)^T$，两步后仍有明显误差，说明最速下降法在 $\kappa=10$ 时收敛并不快。
 
 ## 2. 共轭梯度法
@@ -83,18 +83,18 @@ $$\boldsymbol{r}^{(k+1)}=\boldsymbol{r}^{(k)}-\alpha_kA\boldsymbol{p}^{(k)},\qqu
 
 !!! abstract "定理 2.1（CG 的有限终止性）"
     设 $A$ 对称正定。CG 在精确算术下产生的残差满足
-    
+
     $$(\boldsymbol{r}^{(i)})^T\boldsymbol{r}^{(j)}=0\quad(i\ne j),\qquad (\boldsymbol{p}^{(i)})^TA\boldsymbol{p}^{(j)}=0\quad(i\ne j),$$
-    
+
     且至多 $n$ 步得到精确解。
 
 ??? note "证明"
     **要证**：CG 的残差两两正交 $(\boldsymbol{r}^{(i)})^T\boldsymbol{r}^{(j)}=0$、搜索方向两两 $A$ 共轭 $(\boldsymbol{p}^{(i)})^TA\boldsymbol{p}^{(j)}=0$（$i\ne j$），因而在精确算术下至多 $n$ 步即得精确解。
 
     由 CG 的递推关系可以归纳证明：$\boldsymbol{r}^{(k)}$ 与 $\boldsymbol{p}^{(k)}$ 都属于 Krylov 子空间 $\mathcal{K}_{k+1}(A,\boldsymbol{r}^{(0)})=\operatorname{span}\{\boldsymbol{r}^{(0)},A\boldsymbol{r}^{(0)},\dots,A^k\boldsymbol{r}^{(0)}\}$；并且 $\boldsymbol{x}^{(k)}$ 在 $\boldsymbol{x}^{(0)}+\mathcal{K}_k$ 上最小化 $\|\boldsymbol{x}-\boldsymbol{x}^*\|_A$。
-    
+
     设 $\boldsymbol{x}^{(k)}=\boldsymbol{x}^{(0)}+q_{k-1}(A)\boldsymbol{r}^{(0)}$，则误差 $\boldsymbol{e}^{(k)}=p_k(A)\boldsymbol{e}^{(0)}$，其中 $p_k$ 是满足 $p_k(0)=1$ 的 $k$ 次多项式。CG 的构造保证 $p_k$ 使 $\|p_k(A)\boldsymbol{e}^{(0)}\|_A$ 最小。
-    
+
     当 $k=n$ 时，取 $p_n(t)=\prod_{i=1}^{n}(1-t/\lambda_i)$，由 Cayley–Hamilton 定理 $p_n(A)=0$，故 $\boldsymbol{e}^{(n)}=0$。有限终止性得证。$\square$
 
 !!! example "例 2.1（CG 两步精确）"
@@ -102,13 +102,13 @@ $$\boldsymbol{r}^{(k+1)}=\boldsymbol{r}^{(k)}-\alpha_kA\boldsymbol{p}^{(k)},\qqu
 
 ??? note "解答"
     $\boldsymbol{r}^{(0)}=\boldsymbol{p}^{(0)}=(1,1)^T$，$\alpha_0=2/11$，$\boldsymbol{x}^{(1)}=(2/11,2/11)^T$，$\boldsymbol{r}^{(1)}=(9/11,-9/11)^T$。
-    
+
     $$\beta_0=\frac{162/121}{2}=\frac{81}{121},\qquad \boldsymbol{p}^{(1)}=\left(\frac{180}{121},-\frac{18}{121}\right)^T.$$
-    
+
     计算 $\alpha_1=11/20$，于是
-    
+
     $$\boldsymbol{x}^{(2)}=\boldsymbol{x}^{(1)}+\alpha_1\boldsymbol{p}^{(1)}=(1,0.1)^T=\boldsymbol{x}^*.$$
-    
+
     二维问题两步收敛，与定理 2.1 一致。
 
 ## 3. 收敛性分析
@@ -119,7 +119,7 @@ CG 的误差满足 $\boldsymbol{e}^{(k)}=p_k(A)\boldsymbol{e}^{(0)}$，其中 $p
 
 !!! abstract "定理 3.1（CG 的收敛率）"
     设 $A$ 对称正定，$\kappa=\operatorname{cond}_2(A)$。则
-    
+
     $$\|\boldsymbol{x}^{(k)}-\boldsymbol{x}^*\|_A\le2\left(\frac{\sqrt{\kappa}-1}{\sqrt{\kappa}+1}\right)^k\|\boldsymbol{x}^{(0)}-\boldsymbol{x}^*\|_A.$$
 
 ??? note "证明"
@@ -128,9 +128,9 @@ CG 的误差满足 $\boldsymbol{e}^{(k)}=p_k(A)\boldsymbol{e}^{(0)}$，其中 $p
     $$\|\boldsymbol{x}^{(k)}-\boldsymbol{x}^*\|_A\le2\left(\frac{\sqrt{\kappa}-1}{\sqrt{\kappa}+1}\right)^k\|\boldsymbol{x}^{(0)}-\boldsymbol{x}^*\|_A.$$
 
     由 CG 的最小化性质，$\|\boldsymbol{e}^{(k)}\|_A\le\|p_k(A)\boldsymbol{e}^{(0)}\|_A$ 对任意满足 $p_k(0)=1$ 的多项式成立。取 $p_k$ 为缩放后的 Chebyshev 多项式，使它在区间 $[\lambda_{\min},\lambda_{\max}]$ 上尽可能小。Chebyshev 多项式在该区间上的最大值满足
-    
+
     $$\max_{t\in[\lambda_{\min},\lambda_{\max}]}|p_k(t)|\le2\left(\frac{\sqrt{\kappa}-1}{\sqrt{\kappa}+1}\right)^k.$$
-    
+
     由于 $A$ 的特征值都落在该区间内，$\|p_k(A)\|_2$ 不超过上式右端；再结合 $\|\cdot\|_A$ 与 $\|\cdot\|_2$ 的等价性，得
 
     $$\|\boldsymbol{e}^{(k)}\|_A\le\|p_k(A)\boldsymbol{e}^{(0)}\|_A\le2\left(\frac{\sqrt{\kappa}-1}{\sqrt{\kappa}+1}\right)^k\|\boldsymbol{e}^{(0)}\|_A,$$
@@ -169,9 +169,9 @@ PCG 的收敛性仍可由定理 3.1 描述，只需把 $\kappa$ 换成 $\operato
 
 ??? note "解答"
     $\operatorname{cond}_2(A)=100$。而
-    
+
     $$M^{-1}A=\operatorname{diag}(1,10),\qquad \operatorname{cond}_2(M^{-1}A)=10.$$
-    
+
     条件数从 $100$ 降到 $10$，CG 收敛因子中的 $\sqrt{\kappa}$ 从 $10$ 降到约 $3.16$，迭代次数可望减少到原来的三分之一左右。
 
 ## 5. Krylov 子空间的一般框架
@@ -192,7 +192,7 @@ CG 每步只有一次矩阵向量乘、两次内积与三次向量更新，天�
 
 !!! abstract "定义 5.1（Krylov 子空间方法）"
     若近似解 $\boldsymbol{x}^{(k)}$ 取自 $\boldsymbol{x}^{(0)}+\mathcal{K}_k(A,\boldsymbol{r}^{(0)})$，则称相应算法为 **Krylov 子空间方法**（Krylov subspace method）。
-    
+
     - CG 在 $\boldsymbol{x}^{(0)}+\mathcal{K}_k$ 上最小化 $\|\boldsymbol{x}-\boldsymbol{x}^*\|_A$；
     - GMRES 在 $\boldsymbol{x}^{(0)}+\mathcal{K}_k$ 上最小化残差 $\|\boldsymbol{b}-A\boldsymbol{x}\|_2$，适用于非对称矩阵；
     - Lanczos 与 Arnoldi 过程分别为对称与非对称情形构造 $\mathcal{K}_k$ 的标准正交基。
@@ -218,11 +218,11 @@ Krylov 方法的另一类代表是求解特征值问题的 Lanczos 与 Arnoldi �
 
 ??? note "习题答案"
     **1.** $\boldsymbol{r}^{(0)}=\boldsymbol{b}=(2,8)^T$，$\alpha_0=(4+64)/(2\cdot4+8\cdot64)=68/520=17/130$，$\boldsymbol{x}^{(1)}=(34/130,136/130)^T$。
-    
+
     **2.** 由 CG 的构造，$\boldsymbol{p}_k$ 是 $\boldsymbol{r}^{(k)}$ 与旧方向的线性组合，而残差两两正交；再结合三项递推关系可归纳证明 $\boldsymbol{p}_i^TA\boldsymbol{p}_j=0$。
-    
+
     **3.** 最速下降法因子 $(400-1)/(400+1)\approx0.995$；CG 因子 $(20-1)/(20+1)\approx0.905$。
-    
+
     **4.** $M\approx A$ 使 $M^{-1}A$ 接近单位矩阵、条件数小，从而减少迭代次数；$M\boldsymbol{z}=\boldsymbol{r}$ 易解保证每步额外开销小，否则预处理带来的收益会被求解 $M$ 的代价抵消。
 
 ## 相关页面

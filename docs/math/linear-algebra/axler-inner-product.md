@@ -11,11 +11,11 @@ $\mathbb{R}^n$ 的点积 $x\cdot y=\sum x_ky_k$ 已经把长度线性化：$x\cd
 
 !!! abstract "定义 1.1（内积与内积空间）"
     设 $V$ 是 $\mathbb{F}$ 上的向量空间。函数 $\langle\cdot,\cdot\rangle:V\times V\to\mathbb{F}$ 若对一切 $u,v,w\in V$、$\lambda\in\mathbb{F}$ 满足：
-    
+
     - 正性 $\langle v,v\rangle\ge0$，且 $\langle v,v\rangle=0$ 当且仅当 $v=0$；
     - 第一变量加性 $\langle u+v,w\rangle=\langle u,w\rangle+\langle v,w\rangle$ 与齐性 $\langle\lambda u,v\rangle=\lambda\langle u,v\rangle$；
     - 共轭对称 $\langle u,v\rangle=\overline{\langle v,u\rangle}$，
-    
+
     则称它是 $V$ 上的**内积**，称 $V$ 连同该内积为**内积空间**。$\mathbb{F}=\mathbb{R}$ 时共轭可去掉，即 $\langle u,v\rangle=\langle v,u\rangle$。
 
 典型例子：$\mathbb{F}^n$ 上的欧氏内积 $\langle w,z\rangle=\sum w_k\overline{z_k}$；正权内积 $\sum c_kw_k\overline{z_k}$（$c_k>0$）；$C[-1,1]$ 上的 $\langle f,g\rangle=\int_{-1}^1fg$；$\mathcal{P}(\mathbb{R})$ 上的 $\langle p,q\rangle=p(0)q(0)+\int_{-1}^1p'q'$。由共轭对称与第一变量线性可推出内积对第二变量共轭线性：$\langle u,\lambda v\rangle=\bar\lambda\langle u,v\rangle$。
@@ -30,15 +30,15 @@ $\mathbb{R}^n$ 的点积 $x\cdot y=\sum x_ky_k$ 已经把长度线性化：$x\cd
 
 ??? note "证明"
     **要证**：对一切 $u,v$ 有 $|\langle u,v\rangle|\le\|u\|\,\|v\|$，且等号只在两者共线时取到。
-    
+
     **已知**：内积的定义 1.1；当 $v\ne0$ 时 $\|v\|^2=\langle v,v\rangle>0$。
-    
+
     **第一步（$v=0$ 的情形）**：两边都是 $0$，不等式成立；此时 $u$ 是 $v=0$ 的标量倍，等号条件也成立。
-    
+
     **第二步（作正交分解）**：设 $v\ne0$，令 $c=\langle u,v\rangle/\|v\|^2$、$w=u-cv$。则 $\langle w,v\rangle=\langle u,v\rangle-c\langle v,v\rangle=0$，即 $u=cv+w$ 且 $w\perp v$。
-    
+
     **第三步（展开范数）**：$\|u\|^2=\langle cv+w,cv+w\rangle=|c|^2\|v\|^2+\|w\|^2$（交叉项为 $0$），故 $\|u\|^2\ge|\langle u,v\rangle|^2/\|v\|^2$。
-    
+
     **结论**：两边乘 $\|v\|^2$ 再开方即得不等式；等号成立当且仅当 $w=0$，即 $u=cv$。$\square$
 
 对 $u\ne0$，由 $\|u+v\|^2=\|u\|^2+2\operatorname{Re}\langle u,v\rangle+\|v\|^2\le(\|u\|+\|v\|)^2$ 得三角不等式 $\|u+v\|\le\|u\|+\|v\|$；把 $u+v$、$u-v$ 两式相加得平行四边形等式 $\|u+v\|^2+\|u-v\|^2=2\|u\|^2+2\|v\|^2$。
@@ -49,26 +49,26 @@ $\mathbb{R}^n$ 的点积 $x\cdot y=\sum x_ky_k$ 已经把长度线性化：$x\cd
 
 !!! abstract "定理 2.1（Gram–Schmidt 正交化）"
     设 $v_1,\dots,v_m$ 是 $V$ 中线性无关的向量组。令 $f_1=v_1$，对 $k\ge2$ 归纳地令
-    
+
     $$f_k=v_k-\frac{\langle v_k,f_1\rangle}{\|f_1\|^2}f_1-\dots-\frac{\langle v_k,f_{k-1}\rangle}{\|f_{k-1}\|^2}f_{k-1},\qquad e_k=\frac{f_k}{\|f_k\|}.$$
-    
+
     则 $e_1,\dots,e_m$ 是标准正交组，且 $\operatorname{span}(v_1,\dots,v_k)=\operatorname{span}(e_1,\dots,e_k)$ 对每个 $k$ 成立。特别地，有限维内积空间必有标准正交基，而任意标准正交组都可延拓成标准正交基。
 
 ??? note "证明"
     **要证**：对每个 $k$，$e_1,\dots,e_k$ 标准正交且与 $v_1,\dots,v_k$ 张成同一子空间。
-    
+
     **已知**：$v_1,\dots,v_m$ 线性无关；内积对第一变量线性、对第二变量共轭线性。
-    
+
     **第一步（$k=1$）**：$e_1=f_1/\|f_1\|$ 的范数为 $1$，且 $e_1$ 与 $v_1$ 只差非零倍数，故张成相同。
-    
+
     **第二步（归纳）**：设结论对 $k-1$ 成立。因 $v_k\notin\operatorname{span}(v_1,\dots,v_{k-1})=\operatorname{span}(f_1,\dots,f_{k-1})$，有 $f_k\ne0$，故 $e_k$ 有定义、范数为 $1$。对 $j<k$，
-    
+
     $$\langle f_k,f_j\rangle=\langle v_k,f_j\rangle-\frac{\langle v_k,f_j\rangle}{\|f_j\|^2}\|f_j\|^2=0,$$
-    
+
     故 $e_k\perp e_j$，$e_1,\dots,e_k$ 标准正交。
-    
+
     **第三步（张成）**：由公式，$f_k$ 与 $v_k$ 只差前 $k-1$ 个 $f_j$ 的组合，故 $\operatorname{span}(e_1,\dots,e_k)\subseteq\operatorname{span}(v_1,\dots,v_k)$；两边维数都是 $k$，故相等。
-    
+
     **结论**：归纳完成；取 $v_1,\dots,v_m$ 为 $V$ 的一组基即得标准正交基。$\square$
 
 ## 3. 正交补与正交投影
@@ -81,31 +81,31 @@ $\mathbb{R}^n$ 的点积 $x\cdot y=\sum x_ky_k$ 已经把长度线性化：$x\cd
 
 ??? note "证明"
     **要证**：每个 $v\in V$ 都能唯一写成 $u+w$，其中 $u\in U$、$w\in U^\perp$。
-    
+
     **已知**：$U$ 有限维，取它的标准正交基 $e_1,\dots,e_m$（定理 2.1）。
-    
+
     **第一步（存在性）**：令 $u=\sum_{k=1}^m\langle v,e_k\rangle e_k$、$w=v-u$。则 $u\in U$，且对每个 $j$，$\langle w,e_j\rangle=\langle v,e_j\rangle-\langle v,e_j\rangle=0$，故 $w$ 与 $U$ 的标准正交基正交，从而 $w\in U^\perp$。
-    
+
     **第二步（唯一性）**：若 $v=u+w=u'+w'$，则 $u-u'=w'-w\in U\cap U^\perp$；而 $x\in U\cap U^\perp$ 给出 $\langle x,x\rangle=0$，故 $x=0$。于是 $u=u'$、$w=w'$。
-    
+
     **结论**：$V=U\oplus U^\perp$，对直和取维数即得 $\dim U^\perp=\dim V-m$。$\square$
 
 !!! abstract "定理 3.2（正交投影与最佳逼近）"
     设 $U$ 是 $V$ 的有限维子空间。对 $v\in V$，按定理 3.1 唯一写成 $v=u+w$（$u\in U$，$w\in U^\perp$），令 $P_Uv=u$，称为 $v$ 在 $U$ 上的**正交投影**。则对一切 $u\in U$，
-    
+
     $$\|v-P_Uv\|\le\|v-u\|,$$
-    
+
     等号成立当且仅当 $u=P_Uv$。
 
 ??? note "证明"
     **要证**：$v-P_Uv$ 到 $U$ 中任一点的范数都不小于 $\|v-P_Uv\|$。
-    
+
     **已知**：$v-P_Uv\in U^\perp$，而 $u-P_Uv\in U$。
-    
+
     **第一步（正交分解）**：$v-u=(v-P_Uv)+(P_Uv-u)$，两项分别属于 $U^\perp$ 与 $U$，故正交。
-    
+
     **第二步（勾股定理）**：$\|v-u\|^2=\|v-P_Uv\|^2+\|P_Uv-u\|^2\ge\|v-P_Uv\|^2$。
-    
+
     **结论**：两边开方得不等式；等号成立当且仅当 $P_Uv=u$。$\square$
 
 $P_U$ 是线性算子、自伴且幂等（$P_U^2=P_U$），又 $\langle P_Uv,v\rangle=\langle P_Uv,P_Uv\rangle=\|P_Uv\|^2\ge0$，故 $P_U$ 是正算子。$\operatorname{range}P_U=U$、$\operatorname{null}P_U=U^\perp$。最小二乘问题 $\min_x\|Ax-b\|$ 就是取 $U=\operatorname{range}A$ 时的最佳逼近。
@@ -116,9 +116,9 @@ $P_U$ 是线性算子、自伴且幂等（$P_U^2=P_U$），又 $\langle P_Uv,v\r
 
 !!! abstract "定义 4.1（伴随）"
     设 $T\in\mathcal{L}(V,W)$。由 Riesz 表示定理，存在唯一的 $T^*\in\mathcal{L}(W,V)$ 使
-    
+
     $$\langle Tv,w\rangle=\langle v,T^*w\rangle\qquad(v\in V,\ w\in W),$$
-    
+
     称它为 $T$ 的**伴随**。若 $e_1,\dots,e_n$ 与 $f_1,\dots,f_m$ 分别是 $V$、$W$ 的标准正交基，则 $\mathcal{M}(T^*)$ 是 $\mathcal{M}(T)$ 的共轭转置；非标准正交基下此式不成立。
 
 基本性质：$(S+T)^*=S^*+T^*$、$(\lambda T)^*=\bar\lambda T^*$、$(T^*)^*=T$、$(ST)^*=T^*S^*$、$I^*=I$；并且 $\operatorname{null}T^*=(\operatorname{range}T)^\perp$、$\operatorname{range}T^*=(\operatorname{null}T)^\perp$。
@@ -133,9 +133,9 @@ $P_U$ 是线性算子、自伴且幂等（$P_U^2=P_U$），又 $\langle P_Uv,v\r
 
 ??? note "证明"
     **要证**：若 $T=T^*$ 且 $Tv=\lambda v$（$v\ne0$），则 $\lambda=\bar\lambda$。
-    
+
     **第一步**：$\lambda\|v\|^2=\langle\lambda v,v\rangle=\langle Tv,v\rangle=\langle v,Tv\rangle=\langle v,\lambda v\rangle=\bar\lambda\|v\|^2$。
-    
+
     **结论**：$\|v\|^2>0$，故 $\lambda=\bar\lambda$，即 $\lambda\in\mathbb{R}$。$\square$
 
 !!! abstract "定理 4.1（谱定理）"
@@ -143,15 +143,15 @@ $P_U$ 是线性算子、自伴且幂等（$P_U^2=P_U$），又 $\langle P_Uv,v\r
 
 ??? note "证明"
     **要证**：复正规情形与实自伴情形都能在标准正交基下对角化。
-    
+
     **已知**：Schur 定理（Axler 6.38）：有限维复内积空间上每个算子关于某组标准正交基有上三角矩阵；正规算子满足 $\|Tw\|=\|T^*w\|$ 对一切 $w$ 成立（因 $\langle T^*Tw,w\rangle=\langle TT^*w,w\rangle$）。
-    
+
     **第一步（复正规情形，取 Schur 基）**：设 $e_1,\dots,e_n$ 标准正交且矩阵为上三角 $(a_{jk})$。由上三角性 $Te_1=a_{11}e_1$，故 $\|Te_1\|^2=|a_{11}|^2$；而 $T^*e_1$ 的坐标是矩阵第一行的共轭，故 $\|T^*e_1\|^2=\sum_j|a_{1j}|^2$。由正规性两式相等，得 $a_{12}=\dots=a_{1n}=0$。此时 $Te_2=a_{22}e_2$，同法得第二行除对角元外全为 $0$；依次下去，矩阵为对角矩阵。
-    
+
     **第二步（实自伴情形）**：实自伴算子的极小多项式只有实根（Axler 7.27），故它关于某组标准正交基有上三角矩阵（Axler 6.37）；该矩阵是实矩阵且等于其转置（因 $T=T^*$），上三角且对称迫使非对角元全为 $0$。
-    
+
     **第三步（逆命题）**：若 $T$ 关于标准正交基有对角矩阵，则 $T^*$ 关于同一组基的矩阵是对角矩阵的共轭转置，仍为对角矩阵；对角矩阵两两交换，故 $T$ 正规；实对角矩阵的共轭转置就是它自己，故 $T$ 自伴。
-    
+
     **结论**：两个方向都成立，谱定理得证。$\square$
 
 谱定理的等价说法是谱分解：$V=\bigoplus_k E(\lambda_k,T)$ 是两两正交的特征子空间的直和，$T$ 在每个 $E(\lambda_k,T)$ 上等于数乘 $\lambda_k$。
@@ -166,17 +166,17 @@ $P_U$ 是线性算子、自伴且幂等（$P_U^2=P_U$），又 $\langle P_Uv,v\r
 
 ??? note "证明"
     **要证**：$(a)\Rightarrow(b)\Rightarrow(c)\Rightarrow(d)\Rightarrow(e)\Rightarrow(f)\Rightarrow(a)$。
-    
+
     **已知**：谱定理 4.1；$T$ 正时 $T$ 自伴（定义 5.1）。
-    
+
     **第一步（$(a)\Rightarrow(b)$）**：设 $Tv=\lambda v$、$v\ne0$，则 $0\le\langle Tv,v\rangle=\lambda\|v\|^2$，故 $\lambda\ge0$。
-    
+
     **第二步（$(b)\Rightarrow(c)\Rightarrow(d)$）**：由谱定理取特征向量标准正交基 $e_1,\dots,e_n$，对应特征值 $\lambda_k\ge0$，矩阵为 $\operatorname{diag}(\lambda_1,\dots,\lambda_n)$。令 $Re_k=\sqrt{\lambda_k}e_k$ 并线性延拓；$R$ 在该基下是对角元非负的对角矩阵，故为正算子，且 $R^2e_k=\lambda_ke_k=Te_k$，故 $R^2=T$。
-    
+
     **第三步（$(d)\Rightarrow(e)\Rightarrow(f)$）**：正的平方根自伴，故 $(e)$ 成立；又 $R=R^*$ 给出 $T=R^2=R^*R$。
-    
+
     **第四步（$(f)\Rightarrow(a)$）**：$T^*=(R^*R)^*=R^*R=T$ 自伴，且 $\langle Tv,v\rangle=\langle R^*Rv,v\rangle=\langle Rv,Rv\rangle=\|Rv\|^2\ge0$。
-    
+
     **结论**：六条条件首尾相连，故全体等价。$\square$
 
 正算子的正平方根唯一（Axler 7.39），记作 $\sqrt T$：在特征基上就是对每个特征值取算术平方根。由此得一个重要推论：若 $T$ 正且 $\langle Tv,v\rangle=0$，则 $Tv=0$——因为 $0=\langle\sqrt T\sqrt Tv,v\rangle=\|\sqrt Tv\|^2$。此外 $T^*T$ 恒为正算子：$\langle T^*Tv,v\rangle=\|Tv\|^2\ge0$，这正是下一节奇异值的来源。
@@ -191,26 +191,26 @@ $P_U$ 是线性算子、自伴且幂等（$P_U^2=P_U$），又 $\langle P_Uv,v\r
 
 !!! abstract "定理 6.1（奇异值分解）"
     设 $T\in\mathcal{L}(V,W)$ 的正奇异值为 $s_1,\dots,s_m$。则存在 $V$ 中的标准正交组 $e_1,\dots,e_m$ 与 $W$ 中的标准正交组 $f_1,\dots,f_m$，使
-    
+
     $$Tv=s_1\langle v,e_1\rangle f_1+\dots+s_m\langle v,e_m\rangle f_m\qquad(v\in V).$$
 
 ??? note "证明"
     **要证**：用 $T^*T$ 的特征向量标准正交基把 $T$ 写成上述形式。
-    
+
     **已知**：$T^*T$ 正（$\langle T^*Tv,v\rangle=\|Tv\|^2\ge0$），故由谱定理 4.1 存在 $V$ 的标准正交基 $e_1,\dots,e_n$ 使 $T^*Te_k=s_k^2e_k$，其中 $s_1^2\ge\dots\ge s_n^2\ge0$。
-    
+
     **第一步（构造 $f_k$）**：对 $k\le m$ 令 $f_k=Te_k/s_k$。则当 $j,k\le m$ 时
-    
+
     $$\langle f_j,f_k\rangle=\frac{1}{s_js_k}\langle Te_j,Te_k\rangle=\frac{1}{s_js_k}\langle e_j,T^*Te_k\rangle=\frac{s_k}{s_j}\langle e_j,e_k\rangle=\delta_{jk},$$
-    
+
     故 $f_1,\dots,f_m$ 是 $W$ 中的标准正交组。
-    
+
     **第二步（零奇异值）**：若 $k>m$，则 $s_k=0$，$T^*Te_k=0$，于是 $\|Te_k\|^2=\langle T^*Te_k,e_k\rangle=0$，即 $Te_k=0$。
-    
+
     **第三步（展开）**：对 $v=\sum_{k=1}^n\langle v,e_k\rangle e_k$ 用线性性与第一步的记号，
-    
+
     $$Tv=\sum_{k=1}^n\langle v,e_k\rangle Te_k=\sum_{k=1}^m s_k\langle v,e_k\rangle f_k.$$
-    
+
     **结论**：所构造的 $e_k$ 与 $f_k$ 给出 $T$ 的奇异值分解。$\square$
 
 !!! abstract "定理 6.2（极分解）"
@@ -218,13 +218,13 @@ $P_U$ 是线性算子、自伴且幂等（$P_U^2=P_U$），又 $\langle P_Uv,v\r
 
 ??? note "证明"
     **要证**：把 $T$ 的奇异值分解拆成「酉算子 × 正算子」两个因子。
-    
+
     **已知**：定理 6.1 给出 $Tv=\sum_{k\le m}s_k\langle v,e_k\rangle f_k$；而 $\sqrt{T^*T}\,v=\sum_{k\le m}s_k\langle v,e_k\rangle e_k$（在 $T^*T$ 的特征基上逐点开方）。
-    
+
     **第一步（延拓成酉算子）**：把 $e_1,\dots,e_m$ 与 $f_1,\dots,f_m$ 分别延拓为 $V$ 的标准正交基 $e_1,\dots,e_n$ 与 $f_1,\dots,f_n$（定理 2.1），定义 $S$ 使 $Se_k=f_k$。则 $\|Sv\|^2=\sum_k|\langle v,e_k\rangle|^2=\|v\|^2$，故 $S$ 是等距；有限维空间上等距可逆，故 $S$ 是酉算子。
-    
+
     **第二步（复合）**：$S\sqrt{T^*T}\,v=S\big(\sum_{k\le m}s_k\langle v,e_k\rangle e_k\big)=\sum_{k\le m}s_k\langle v,e_k\rangle f_k=Tv$。
-    
+
     **结论**：$T=S\sqrt{T^*T}$，其中 $S$ 酉。$\square$
 
 把极分解与奇异值分解并排看：$T=S\sqrt{T^*T}$ 说任意算子都是「旋转（酉）」乘「拉伸（正）」，而定理 6.1 把拉伸的方向 $e_k$ 与倍数 $s_k$ 显式写出；若 $T$ 正规，则 $S$ 与 $\sqrt{T^*T}$ 可同时被同组标准正交基对角化。
@@ -236,13 +236,13 @@ $P_U$ 是线性算子、自伴且幂等（$P_U^2=P_U$），又 $\langle P_Uv,v\r
 
 ??? note "解答"
     **目标**：把 $1,x,x^2$ 变成同一内积下的标准正交基。
-    
+
     **第一步**：$f_1=1$，$\|f_1\|^2=\int_{-1}^1 1=2$；$\langle x,1\rangle=\int_{-1}^1t\,dt=0$，故 $f_2=x$，$\|f_2\|^2=\frac23$。
-    
+
     **第二步**：$\langle x^2,1\rangle=\frac23$、$\langle x^2,x\rangle=0$，故
-    
+
     $$f_3=x^2-\frac{\langle x^2,1\rangle}{\|1\|^2}\cdot1=x^2-\frac13,\qquad \|f_3\|^2=\int_{-1}^1\Big(t^2-\frac13\Big)^2dt=\frac{8}{45}.$$
-    
+
     **结论**：标准正交基为 $\dfrac1{\sqrt2},\ \sqrt{\dfrac32}\,x,\ \sqrt{\dfrac{45}{8}}\Big(x^2-\dfrac13\Big)$。$\square$
 
 !!! example "例题 2（四维到三维线性映射的奇异值分解）"
@@ -250,23 +250,23 @@ $P_U$ 是线性算子、自伴且幂等（$P_U^2=P_U$），又 $\langle P_Uv,v\r
 
 ??? note "解答"
     **目标**：找出正奇异值以及标准正交组 $e_1,e_2$、$f_1,f_2$，使 $Tv=s_1\langle v,e_1\rangle f_1+s_2\langle v,e_2\rangle f_2$。
-    
+
     **第一步（算 $T^*T$）**：$T$ 的矩阵为 $\begin{pmatrix}0&0&0&-5\\0&0&0&0\\1&1&0&0\end{pmatrix}$，故
-    
+
     $$T^*T=\begin{pmatrix}1&1&0&0\\1&1&0&0\\0&0&0&0\\0&0&0&25\end{pmatrix},$$
-    
+
     其特征值为 $25,2,0,0$。
-    
+
     **第二步（取特征向量）**：$\dim E(25)=\dim E(2)=1$，正奇异值为 $s_1=5$、$s_2=\sqrt2$；取单位特征向量
-    
+
     $$e_1=(0,0,0,1),\qquad e_2=\Big(\tfrac{1}{\sqrt2},\tfrac{1}{\sqrt2},0,0\Big).$$
-    
+
     **第三步（取 $f_k$）**：$f_1=Te_1/5=(-1,0,0)$，$f_2=Te_2/\sqrt2=(0,0,1)$，二者标准正交。
-    
+
     **结论**：对一切 $v\in\mathbb{F}^4$，
-    
+
     $$Tv=5\langle v,e_1\rangle(-1,0,0)+\sqrt2\,\langle v,e_2\rangle(0,0,1)=(-5x_4,\,0,\,x_1+x_2),$$
-    
+
     这就是 $T$ 的奇异值分解。$\square$
 
 ## 习题
@@ -277,9 +277,9 @@ $P_U$ 是线性算子、自伴且幂等（$P_U^2=P_U$），又 $\langle P_Uv,v\r
 
 ??? note "习题答案"
     **1.** 由 $e_k=f_k/\|f_k\|$ 且 $f_k=v_k-\sum_{j<k}c_jf_j$（$c_j=\langle v_k,f_j\rangle/\|f_j\|^2$），每个 $f_j\perp f_k$ 给出 $\langle f_k,f_k\rangle=\langle f_k,v_k\rangle$；又 $f_k\ne0$（否则 $v_k$ 是前 $k-1$ 个向量的组合，与线性无关矛盾）。于是 $\langle v_k,e_k\rangle=\langle v_k,f_k\rangle/\|f_k\|=\|f_k\|>0$。
-    
+
     **2.** $S$ 关于标准基的矩阵为 $\begin{pmatrix}\cos\theta&-\sin\theta\\ \sin\theta&\cos\theta\end{pmatrix}$，两列标准正交，故 $S^*S=I$，$S$ 是等距。于是 $S^*S=I$ 的特征值全为 $1$，奇异值全为 $1$（共两个）。
-    
+
     **3.** 若 $U^\perp=\{0\}$，由定理 3.1 的维数公式 $\dim U=\dim V-\dim U^\perp=\dim V$，故 $U=V$。反之若 $U=V$，则 $v\in V^\perp$ 满足 $\langle v,v\rangle=0$，故 $v=0$，即 $U^\perp=\{0\}$。
 
 ## 相关页面

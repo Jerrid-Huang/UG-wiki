@@ -9,7 +9,7 @@
 
 !!! abstract "定义 1.1（规范归约与活前缀）"
     从输入串 $w$ 出发，反复把当前句型的句柄替换为相应产生式的左部，直到得到开始符号 $S$，这一过程称为**规范归约**（canonical reduction），以规范归约为核心的分析方式称为**自底向上分析**（bottom-up parsing）。
-    
+
     若 $S\Rightarrow^*_{rm}\alpha$（最右推导），称 $\alpha$ 为**规范句型**（canonical sentential form）；若 $\gamma$ 是 $\alpha$ 的前缀且 $\gamma$ 的右端恰好延伸到某个句柄的末尾，称 $\gamma$ 为**活前缀**（viable prefix）。
 
 由 [文法和语言](grammar.md) 的定理 5.1（最左推导与规范归约的对偶性），规范归约的每一步都是确定地把句柄换成左部，因此「如何找到句柄」就成了全部问题。自底向上分析器通常采用**移进—归约**结构：
@@ -29,9 +29,9 @@ LR 分析之所以能一遍扫描完成、且一旦归约就是正确的归约�
 
 !!! abstract "定义 2.1（LR(0) 项目、闭包与 GOTO）"
     在文法每条产生式右部的某个位置加一个圆点，得到一个 **LR(0) 项目**（item），如 $A\to\alpha\cdot\beta$ 表示「已识别 $\alpha$，期望识别 $\beta$」。圆点后是终结符的项目称**移进项目**，圆点后是非终结符的项目称**待约项目**，圆点在右部末尾的项目称**归约项目**；新增产生式 $S'\to S$ 对应的项目 $S'\to S\cdot$ 称**接受项目**。
-    
+
     设 $I$ 为项目集，定义 $\text{CLOSURE}(I)=I\cup\{B\to\cdot\gamma\mid A\to\alpha\cdot B\beta\in I,\ B\to\gamma\in P\}$ 并迭代到不动点；定义 $\text{GOTO}(I,X)=\text{CLOSURE}(\{A\to\alpha X\cdot\beta\mid A\to\alpha\cdot X\beta\in I\})$。
-    
+
     设 $\gamma$ 是活前缀（定义 1.1）。称项目 $A\to\alpha\cdot\beta$ 对 $\gamma$ **有效**（valid），若存在规范推导 $S\Rightarrow^*_{rm}\delta A\mu\Rightarrow_{rm}\delta\alpha\beta\mu$ 且 $\gamma=\delta\alpha$；若项目集 $I$ 中每个项目都对 $\gamma$ 有效，就称 $I$ 是 $\gamma$ 的**有效项目集**。
 
 !!! abstract "定理 2.1（有效项目集与闭包、GOTO 的关系）"
@@ -41,7 +41,7 @@ LR 分析之所以能一遍扫描完成、且一旦归约就是正确的归约�
     **要证**：两件事——(1) 闭包新加入的每个项目都对 $\gamma$ 有效；(2) $\text{GOTO}(I,X)$ 恰是对 $\gamma X$ 有效的全部项目，既不多算也不遗漏。
 
     项目 $A\to\alpha\cdot B\beta$ 对 $\gamma$ 有效，意味着存在规范推导 $S\Rightarrow^*_{rm}\delta A\mu\Rightarrow_{rm}\delta\alpha B\beta\mu$ 且 $\gamma=\delta\alpha$。由于 $B$ 是待约符号，该规范推导还可以继续展开 $B$：$\delta\alpha B\beta\mu\Rightarrow_{rm}\delta\alpha\lambda\beta\mu$，其中 $B\to\lambda\in P$。于是 $B\to\cdot\lambda$ 对同一前缀 $\delta\alpha=\gamma$ 有效，这正是闭包新加入的项目；反复这一论证，闭包中每个项目都对 $\gamma$ 有效。
-    
+
     对 GOTO：若 $A\to\alpha\cdot X\beta$ 对 $\gamma=\delta\alpha$ 有效，把圆点移过 $X$ 后，$A\to\alpha X\cdot\beta$ 对 $\gamma X$ 有效；再取闭包，仍对 $\gamma X$ 有效。反之，任何对 $\gamma X$ 有效的项目必来自某个对 $\gamma$ 有效的项目，故 GOTO 既不遗漏也不多算。$\square$
 
 构造项目集规范族的算法是：令 $I_0=\text{CLOSURE}(\{S'\to\cdot S\})$；对每个已得到的项目集 $I$ 与每个文法符号 $X$，计算 $\text{GOTO}(I,X)$，若非空且与已有的项目集不同，就作为一个新项目集加入；重复直到不再产生新的项目集。由于项目总数有限，算法必然终止；设文法的项目总数为 $n$，最坏情况下项目集数不超过 $2^{n}$。
@@ -62,13 +62,13 @@ LR 分析之所以能一遍扫描完成、且一旦归约就是正确的归约�
 
 ??? note "解答"
     $I_0=\text{CLOSURE}(\{S'\to\cdot S\})=\{S'\to\cdot S,\ S\to\cdot A,\ A\to\cdot aA,\ A\to\cdot b\}$。
-    
+
     由 $I_0$：$\text{GOTO}(I_0,S)=I_1=\{S'\to S\cdot\}$；$\text{GOTO}(I_0,A)=I_2=\{S\to A\cdot\}$；$\text{GOTO}(I_0,a)=I_3=\{A\to a\cdot A,\ A\to\cdot aA,\ A\to\cdot b\}$；$\text{GOTO}(I_0,b)=I_4=\{A\to b\cdot\}$。
-    
+
     由 $I_3$：$\text{GOTO}(I_3,A)=I_5=\{A\to aA\cdot\}$；$\text{GOTO}(I_3,a)=I_3$；$\text{GOTO}(I_3,b)=I_4$。再无新项目集，共 6 个状态。
-    
+
     分析表如下（空白表示出错，s 表示移进，r 表示归约，数字为状态编号）：
-    
+
     | 状态 | a | b | # | S | A |
     | :--- | :--- | :--- | :--- | :--- | :--- |
     | 0 | s3 | s4 | | 1 | 2 |
@@ -77,7 +77,7 @@ LR 分析之所以能一遍扫描完成、且一旦归约就是正确的归约�
     | 3 | s3 | s4 | | | 5 |
     | 4 | r($A\to b$) | r($A\to b$) | r($A\to b$) | | |
     | 5 | r($A\to aA$) | r($A\to aA$) | r($A\to aA$) | | |
-    
+
     $I_0,I_3$ 只有移进动作，$I_2,I_4,I_5$ 只有归约动作，$I_1$ 是接受状态；任何状态都不含「移进 + 归约」或两个归约项目，故该文法是 LR(0) 的。$\square$
 
 ## 3. SLR(1) 分析
@@ -98,18 +98,18 @@ SLR(1) 的实现代价极低：构造项目集规范族、算出 FOLLOW 集，�
 
 ??? note "解答"
     $I_0$ 含 $S\to\cdot L=R$、$S\to\cdot R$、$L\to\cdot*R$、$L\to\cdot\text{id}$、$R\to\cdot L$。$\text{GOTO}(I_0,L)$ 得到 $\{S\to L\cdot=R,\ R\to L\cdot\}$，即一个移进项目与一个归约项目共存。
-    
+
     计算 FOLLOW：由 $S\to R$ 得 $\#\in\text{FOLLOW}(R)$；由 $S\to L=R$ 得 $=\in\text{FOLLOW}(L)$；由 $R\to L$ 得 $\text{FOLLOW}(R)\subseteq\text{FOLLOW}(L)$；由 $L\to*R$ 得 $\text{FOLLOW}(L)\subseteq\text{FOLLOW}(R)$。故 $\text{FOLLOW}(R)=\text{FOLLOW}(L)=\{=,\#\}$。
-    
+
     归约项目 $R\to L\cdot$ 按 FOLLOW 集合要在 $=$ 上也归约，而同一状态在 $=$ 上还要移进，于是产生**移进—归约冲突**，故该文法不是 SLR(1) 文法。事实上，在正确的规范推导中，此处 $R\to L$ 的向前看符号只可能是 $\#$，绝不会是 $=$。$\square$
 
 ## 4. LR(1) 与 LALR(1)
 
 !!! abstract "定义 4.1（LR(1) 项目与 LALR(1) 文法）"
     **LR(1) 项目**形如 $[A\to\alpha\cdot\beta,\ a]$，其中 $a\in V_T\cup\{\#\}$ 称为**向前看符号**（lookahead），表示只有当下一个输入记号是 $a$ 时才允许按该产生式归约。
-    
+
     闭包规则相应修改：若 $[A\to\alpha\cdot B\beta,\ a]\in I$，则对每条 $B\to\gamma$ 与每个 $b\in\text{FIRST}(\beta a)$，把 $[B\to\cdot\gamma,\ b]$ 加入 $I$。
-    
+
     把**同心**（产生式相同、圆点位置相同）的 LR(1) 项目集合并为一个状态、向前看符号取并，得到的分析表称为 **LALR(1)** 表（lookahead LR）。
 
 构造 LALR(1) 表有两种等价途径：一种先生成完整的 LR(1) 项目集族，再把同心项目集合并；另一种（DeRemer 的 lookahead 方法）先按 LR(0) 构造状态，再用传播关系为每个归约项目单独计算向前看符号，避免生成后被丢弃的大量状态。前一种便于理解，后一种才是 bison 等工具的实现方式。
@@ -123,9 +123,9 @@ LR(1) 的向前看符号由上下文精确计算，因此比 FOLLOW 集更准。
     **要证**：三条包含关系，每条都含「包含」与「严格」两部分——(1) 每个 LR(0) 文法都是 SLR(1) 的，且有 SLR(1) 文法不是 LR(0)；(2) 每个 SLR(1) 文法都是 LALR(1) 的、每个 LALR(1) 文法都是 LR(1) 的，且有严格反例（例 6.1 给出 LR(1) 而非 LALR(1) 的例子）；(3) 存在无二义却不是 LR(1) 的文法。
 
     $\text{LR}(0)\subseteq\text{SLR}(1)$：SLR 的归约条件在 LR(0) 的基础上增加了「输入符号属于 FOLLOW 集」的限制，故任何 LR(0) 文法在 SLR 下不会产生新的冲突；严格包含的例子如 $S\to Ab\mid ac$、$A\to a$，它读入 $a$ 后既有 $A\to a$ 的归约又有 $c$ 上的移进，但归约只在 $b\in\text{FOLLOW}(A)$ 上进行，故是 SLR(1) 而非 LR(0)。
-    
+
     $\text{SLR}(1)\subseteq\text{LALR}(1)$ 与 $\text{LALR}(1)\subseteq\text{LR}(1)$：LR(1) 的向前看符号集合总是相应项目的 FOLLOW 集的子集（由闭包规则中的 $\text{FIRST}(\beta a)$ 可见），因此 LR(1) 表的冲突只会更少；合并同心项目集是把向前看符号取并，可能使原本互不相交的集合相交而新增冲突，见例 6.1。
-    
+
     最后一个断言来自经典结果：存在需要任意远向前看才能确定归约的无二义文法，它们不能被任何 LR(1) 分析器处理；本页不再展开其构造。$\square$
 
 LR(1) 的状态爆炸可以用一个具体数字体会：对典型的表达式与语句混合文法，LR(0)/LALR 可能只有几百个状态，而规范 LR(1) 往往上千甚至上万，转移表随之膨胀数倍。这正是几十年间 LALR 一直是默认选择的原因。
@@ -174,9 +174,9 @@ yacc/bison 的两条默认规则是：移进—归约冲突优先移进；归约
     **目标**：说明冲突从何而来，以及两条 %left 声明如何逐类消解这些冲突。
 
     文法 $E\to E+E\mid E*E\mid(E)\mid\text{NUM}$ 本身是二义的，LR 分析表中会出现大量冲突：在状态「已读到 $E+E$」上，既可以按 $E\to E+E$ 归约，也可以移进 $*$，还可以移进 $+$。
-    
+
     %left 声明使 $+$、$-$ 左结合且优先级低于 $*$、$/$。于是在 $E+E$ 之后遇到 $*$ 时移进（乘号优先级高），遇到 $+$ 时归约（同级左结合），冲突全部被规则消解，bison 报告冲突数为 0。
-    
+
     语义动作在归约时执行：yacc 用「美元符号 + 编号」引用右部符号的属性值（如第 1、3 个符号），用两个美元符号表示左部符号的属性值。在 LALR 分析器中，归约发生在句柄被识别之后，因此动作里看到的子结点属性都已算好。$\square$
 
 ## 例题
@@ -188,9 +188,9 @@ yacc/bison 的两条默认规则是：移进—归约冲突优先移进；归约
     **目标**：证明该文法按 LR(1) 构造无冲突，而把同心项目集合并成 LALR 后出现归约—归约冲突。
 
     读入 a 后得到项目集 $\{S\to a\cdot Ad,\ S\to a\cdot Be,\ A\to\cdot c,\ d;\ B\to\cdot c,\ e\}$。再读入 c，得到 $\{A\to c\cdot,\ d;\ B\to c\cdot,\ e\}$：两个归约项目的向前看符号分别是 d 与 e，互不相交，无冲突。
-    
+
     读入 b 后类似地得到 $\{A\to\cdot c,\ e;\ B\to\cdot c,\ d\}$，读入 c 后得到 $\{A\to c\cdot,\ e;\ B\to c\cdot,\ d\}$，同样无冲突。故按 LR(1) 构造可以正确分析 acd、ace、bcd、bce 四个句子，是 LR(1) 文法。
-    
+
     但这两个「读入 c 之后」的项目集同心，LALR 会把它们合并为 $\{A\to c\cdot,\ d/e;\ B\to c\cdot,\ d/e\}$。此时在输入 d 上，$A\to c$ 与 $B\to c$ 都可以归约，产生**归约—归约冲突**，故文法不是 LALR(1) 的。合并丢失的正是「a 引出 A、b 引出 B」这一上下文信息。$\square$
 
 ## 习题
@@ -202,11 +202,11 @@ yacc/bison 的两条默认规则是：移进—归约冲突优先移进；归约
 
 ??? note "习题答案"
     **1.** $I_0=\text{CLOSURE}(\{S'\to\cdot S\})$ 含 $S'\to\cdot S$、$S\to\cdot(A)$、$S\to\cdot a$。$\text{GOTO}(I_0,S)=\{S'\to S\cdot\}$。该文法不是 LR(0) 文法：在读到 $A$ 的状态 $\{S\to(A\cdot),\ A\to A\cdot,S\}$ 中，归约项目 $S\to(A\cdot)$ 与逗号上的移进同处一集，需要向前看才能决定。
-    
+
     **2.** LR(0) 的归约不依赖输入符号，只要栈顶匹配产生式右部就归约，因此在「既可归约又可移进」的状态上必然盲目选择；SLR 用 FOLLOW 集限定归约的适用范围，相当于在不增加状态的前提下引入了一比特上下文，从而把许多冲突消解掉。
-    
+
     **3.** 冲突出现在「已识别 $E+T$」与「已识别 $T*F$」的两个状态上：前者面对 $*$ 时应移进，后者面对 $+$ 时应归约。声明 $+$ 低于 $*$（均为左结合）后，$E+T$ 遇 $*$ 移进、$T*F$ 遇 $+$ 归约，冲突即被消解。
-    
+
     **4.** 状态数从 120 降到 70，ACTION 表约缩小到原来的 $70/120\approx 58\%$。风险是合并可能把互不相交的向前看符号集合取并，从而引入新的归约—归约冲突；一旦出现，只能退回 LR(1) 或改写文法。
 
 ## 相关页面

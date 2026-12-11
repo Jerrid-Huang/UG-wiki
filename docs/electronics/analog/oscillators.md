@@ -23,7 +23,7 @@
 
 ??? note "证明"
     **要证**：平衡条件 $\dot A\dot F=1$（即 $|AF|=1$、$\varphi_{AF}=2n\pi$），起振条件 $|AF|>1$，且稳幅后自动落回 $|AF|=1$。
-    
+
     正反馈时闭环增益为
 
     $$\dot A_f=\frac{\dot A}{1-\dot A\dot F}.$$
@@ -51,7 +51,7 @@
 
 ??? note "证明"
     **要证**：文氏桥的传输系数 $\dot F=\dfrac{1}{3+j\left(f/f_0-f_0/f\right)}$，且 $f=f_0$ 时 $\dot F=1/3$、相移为零。
-    
+
     串臂阻抗 $Z_1=R+\dfrac{1}{j\omega C}$，并臂阻抗 $Z_2=R\parallel\dfrac{1}{j\omega C}=\dfrac{R}{1+j\omega RC}$，则
 
     $$\dot F=\frac{Z_2}{Z_1+Z_2}=\frac{1}{1+\dfrac{Z_1}{Z_2}}=\frac{1}{1+\dfrac{(R+1/(j\omega C))(1+j\omega RC)}{R}}.$$
@@ -75,7 +75,7 @@
 
 ??? note "证明"
     **要证**：振荡频率 $f_0=\dfrac{1}{2\pi RC}$，起振条件 $A_u=1+\dfrac{R_f}{R_1}>3$（即 $R_f>2R_1$），稳定振荡时 $A_u=3$。
-    
+
     由定理 2.1，在 $f=f_0$ 处反馈网络相移为零、$F=1/3$。放大器为同相放大，相移在音频段可视为零，故环路总相移为零，相位条件满足。
 
     幅度条件要求 $|AF|>1$，即 $A_u/3>1$，得 $A_u>3$，也就是 $1+R_f/R_1>3$，即 $R_f>2R_1$。稳幅后增益恰好为 $3$，故 $R_f=2R_1$ 是稳定振荡的平衡点。$\square$
@@ -105,7 +105,7 @@
 
 ??? note "证明（谐振频率）"
     **要证**：谐振频率 $f_0=\dfrac{1}{2\pi\sqrt{LC}}$，且谐振时回路阻抗为纯电阻 $R_p\approx\dfrac{L}{RC}=Q^2R$。
-    
+
     并联回路的总导纳为
 
     $$Y=j\omega C+\frac{1}{R+j\omega L}=j\omega C+\frac{R-j\omega L}{R^2+\omega^2L^2}.$$
@@ -136,17 +136,17 @@ $$f_0=\frac{1}{2\pi\sqrt{L\dfrac{C_1C_2}{C_1+C_2}}}.$$
 
 !!! abstract "定义 3.1（石英晶体的电抗特性）"
     石英晶体（quartz crystal）的等效电路为 $L_q$、$C_q$、$R_q$ 串联后再并联静态电容 $C_0$。它有两个极近的谐振频率：**串联谐振频率** $f_s$ 与**并联谐振频率** $f_p$，两者的表达式见命题 3.2。在 $f_s<f<f_p$ 的极窄区间内晶体呈**感性**，可等效为一个大电感，区间之外呈容性。
-    
+
     由于 $C_q\ll C_0$，两频率只差千分之几；石英的 $Q$ 值可达 $10^5\sim10^6$，故频率稳定度可达 $10^{-6}\sim10^{-9}$，是电子系统中最稳定的时钟源。
 
 !!! abstract "命题 3.2（石英晶体的谐振频率）"
     设石英晶体等效电路中的动态电感为 $L_q$、动态电容为 $C_q$、静态电容为 $C_0$，则串联谐振频率与并联谐振频率分别为
-    
+
     $$f_s=\frac{1}{2\pi\sqrt{L_qC_q}},\qquad f_p=f_s\sqrt{1+\frac{C_q}{C_0}}.$$
 
 ??? note "证明（并联谐振频率）"
     **要证**：晶体的串联谐振频率 $f_s=\dfrac{1}{2\pi\sqrt{L_qC_q}}$，并联谐振频率 $f_p=f_s\sqrt{1+\dfrac{C_q}{C_0}}$。
-    
+
     晶体阻抗为串联支路与 $C_0$ 的并联：
 
     $$Z=\frac{\left(j\omega L_q+\dfrac{1}{j\omega C_q}\right)\cdot\dfrac{1}{j\omega C_0}}{j\omega L_q+\dfrac{1}{j\omega C_q}+\dfrac{1}{j\omega C_0}}.$$
@@ -170,7 +170,7 @@ $$f_0=\frac{1}{2\pi\sqrt{L\dfrac{C_1C_2}{C_1+C_2}}}.$$
 
 ??? note "证明"
     **要证**：方波发生器的振荡频率 $f=\dfrac{1}{2RC\ln\left(1+\dfrac{2R_2}{R_1}\right)}$。
-    
+
     设 $v_o=+U_{om}$，电容由 $-U_T$ 向 $+U_{om}$ 充电，一阶响应为
 
     $$v_C(t)=U_{om}-(U_{om}+U_T)e^{-t/(RC)}.$$

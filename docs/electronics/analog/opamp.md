@@ -11,7 +11,7 @@
 
 !!! abstract "定义 1.1（理想运算放大器）"
     理想运放是一个双端输入、单端输出的电压放大器，其**开环差模电压增益** $A_{od}\to\infty$、**差模输入电阻** $R_{id}\to\infty$、**输出电阻** $R_o\to0$、**共模抑制比** $K_{CMR}\to\infty$，且带宽无限、无失调与温漂。
-    
+
     同相端（$+$）与反相端（$-$）对地的电压分别为 $v_+$、$v_-$，输出 $v_o=A_{od}(v_+-v_-)$。理想化只保留一个事实：**开环增益大到可以认为无穷**。
 
 把增益理想化为无穷，是运放分析的全部技巧所在：它使“输出有限”这一条件反过来约束输入，从而得到不依赖具体增益的电路关系。实际运放 $A_{od}$ 约 $10^5\sim10^7$（$100\sim140\,\mathrm{dB}$），只要输出不饱和，理想化带来的误差通常在 $10^{-3}$ 以下。
@@ -22,12 +22,12 @@
     若运放工作在线性区（输出未饱和）且电路中存在**负反馈**，则两输入端近似等电位
 
     $$v_+\approx v_-,\qquad i_+\approx i_-\approx0.$$
-    
+
     前式称为**虚短**（virtual short），后式称为**虚断**（virtual open）。
 
 ??? note "证明"
     **要证**：运放线性工作且有负反馈时，$v_+\approx v_-$ 且 $i_+\approx i_-\approx0$。
-    
+
     由 $v_o=A_{od}(v_+-v_-)$ 得 $v_+-v_-=v_o/A_{od}$。线性工作时 $|v_o|\le V_{om}$（$V_{om}$ 为输出饱和电压，约 $10\,\mathrm{V}$），而 $A_{od}\ge10^5$，故
 
     $$|v_+-v_-|\le\frac{10}{10^5}=10^{-4}\,\mathrm{V}=0.1\,\mathrm{mV},$$
@@ -71,7 +71,7 @@
 
 ??? note "证明"
     **要证**：反相比例 $v_o=-\dfrac{R_f}{R_1}v_i$、$R_{if}=R_1$；同相比例 $v_o=\left(1+\dfrac{R_f}{R_1}\right)v_i$、$R_{if}\to\infty$。
-    
+
     反相：同相端接地，由虚短 $v_-=v_+=0$，反相端是**虚地**。对反相端节点列 KCL（虚断，流入运放的电流为零）：
 
     $$\frac{v_i-0}{R_1}+\frac{v_o-0}{R_f}=0\ \Longrightarrow\ v_o=-\frac{R_f}{R_1}v_i.$$
@@ -99,7 +99,7 @@
 
 ??? note "证明"
     **要证**：反相加法 $v_o=-R_f\sum_{k=1}^{n}\dfrac{v_{ik}}{R_k}$；当 $R_1=R_2$、$R_f=R_3$ 时，差分减法 $v_o=\dfrac{R_f}{R_1}(v_{i2}-v_{i1})$。
-    
+
     加法：反相端为虚地 $v_-=0$，由虚断，各支路电流之和为零：
 
     $$\sum_{k=1}^{n}\frac{v_{ik}}{R_k}+\frac{v_o}{R_f}=0\ \Longrightarrow\ v_o=-R_f\sum_{k=1}^{n}\frac{v_{ik}}{R_k}.$$
@@ -139,7 +139,7 @@
 
 ??? note "证明"
     **要证**：积分器 $v_o(t)=-\dfrac{1}{RC}\int_0^{t}v_i(\tau)\,\mathrm{d}\tau+v_o(0)$，微分器 $v_o(t)=-RC\dfrac{\mathrm{d}v_i(t)}{\mathrm{d}t}$。
-    
+
     积分器：反相端虚地 $v_-=0$，故 $i_R=v_i/R$。由虚断，$i_R$ 全部流入电容，$i_C=i_R$。电容两端电压为 $v_--v_o=-v_o$，故
 
     $$i_C=C\frac{\mathrm{d}(-v_o)}{\mathrm{d}t}=\frac{v_i}{R}\ \Longrightarrow\ \frac{\mathrm{d}v_o}{\mathrm{d}t}=-\frac{v_i}{RC}.$$
@@ -169,7 +169,7 @@ $$A_u=\left(1+\frac{2R_1}{R_G}\right)\frac{R_3}{R_2},$$
 
 ??? note "证明"
     **要证**：一阶有源低通 $A_u(jf)=\dfrac{A_{up}}{1+jf/f_0}$、一阶有源高通 $A_u(jf)=\dfrac{A_{up}\,jf/f_0}{1+jf/f_0}$，其中 $A_{up}=1+\dfrac{R_f}{R_1}$、$f_0=\dfrac{1}{2\pi RC}$。
-    
+
     低通：同相端接在 $RC$ 低通的分压点上，$v_+=\dfrac{1/(j\omega C)}{R+1/(j\omega C)}v_i=\dfrac{v_i}{1+j\omega RC}$。同相放大器增益 $A_{up}=1+R_f/R_1$，故
 
     $$A_u=\frac{v_o}{v_i}=A_{up}\cdot\frac{1}{1+j\omega RC}=\frac{A_{up}}{1+jf/f_0}.$$
@@ -187,7 +187,7 @@ $$A_u=\left(1+\frac{2R_1}{R_G}\right)\frac{R_3}{R_2},$$
 
 ??? note "证明"
     **要证**：$Q>1/\sqrt2$ 时二阶低通的幅频特性出现峰值，峰值位于 $f_m=f_0\sqrt{1-1/(2Q^2)}$，峰值为 $A_{up}Q/\sqrt{1-1/(4Q^2)}$。
-    
+
     记 $u=(f/f_0)^2$，则
 
     $$|A_u|^2=\frac{A_{up}^2}{(1-u)^2+u/Q^2}.$$
@@ -223,7 +223,7 @@ $$A_u=\left(1+\frac{2R_1}{R_G}\right)\frac{R_3}{R_2},$$
 
 ??? note "证明"
     **要证**：反相滞回比较器的上门限 $U_{T+}=\dfrac{R_2}{R_1+R_2}U_{om}$、下门限 $U_{T-}=-\dfrac{R_2}{R_1+R_2}U_{om}$，回差 $\Delta U=\dfrac{2R_2}{R_1+R_2}U_{om}$。
-    
+
     运放输出只有两态。设 $v_o=+U_{om}$，由分压 $v_+=+\dfrac{R_2}{R_1+R_2}U_{om}$。输入 $v_i$ 从负向正增大，当 $v_i$ 略超过 $v_+$ 时反相端高于同相端，输出翻转为 $-U_{om}$，此即上门限 $U_{T+}$。
 
     翻转后 $v_o=-U_{om}$，同相端变为 $-\dfrac{R_2}{R_1+R_2}U_{om}$。$v_i$ 必须降到该值以下才能再次翻转，此即下门限 $U_{T-}$。两阈值之差即回差 $\Delta U=U_{T+}-U_{T-}=\dfrac{2R_2}{R_1+R_2}U_{om}$。$\square$

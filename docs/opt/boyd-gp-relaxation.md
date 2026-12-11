@@ -11,16 +11,16 @@ GP 的全部结构都来自两个函数类：单项式（乘积幂）与正项�
 
 !!! abstract "定义 1.1（单项式）"
     设 $c>0$、$\boldsymbol a=(a_1,\dots,a_n)\in\mathbb{R}^n$，定义在开正卦限 $\operatorname{dom}f=\mathbb{R}^n_{++}=\{\boldsymbol x\mid x_i>0\}$ 上的函数
-    
+
     $$f(\boldsymbol x)=c\,x_1^{a_1}x_2^{a_2}\cdots x_n^{a_n}=c\,\boldsymbol x^{\boldsymbol a}$$
-    
+
     称为**单项式**（monomial）。指数 $a_i$ 可取任意实数（含分数与负数），系数 $c$ 只能取正数。
 
 !!! abstract "定义 1.2（正项式）"
     设 $K$ 为正整数，$c_k>0$、$\boldsymbol a_k\in\mathbb{R}^n$，则
-    
+
     $$f(\boldsymbol x)=\sum_{k=1}^{K}c_k\,\boldsymbol x^{\boldsymbol a_k}$$
-    
+
     称为含 $K$ 项的**正项式**（posynomial）；$K=1$ 时正项式退化为单项式，即定义 1.1。
 
 !!! abstract "命题 1.1（两个函数类的封闭性）"
@@ -40,9 +40,9 @@ GP 的约束一律规范成「右端为 $1$」：把常数挪进系数 $c_k$，�
 
 !!! abstract "定义 2.1（几何规划）"
     设 $f_0,\dots,f_m$ 是正项式，$h_1,\dots,h_p$ 是单项式，$\boldsymbol x\in\mathbb{R}^n_{++}$，称
-    
+
     $$\min\ f_0(\boldsymbol x)\quad\text{s.t.}\quad f_i(\boldsymbol x)\le1,\ i=1,\dots,m;\qquad h_j(\boldsymbol x)=1,\ j=1,\dots,p$$
-    
+
     为**几何规划**（GP）。其定义域为 $\mathbb{R}^n_{++}$，即约束 $\boldsymbol x\succ0$ 隐含在问题之中；$K_i$ 记正项式 $f_i$ 的项数。
 
 !!! abstract "命题 2.1（常见改写仍落在 GP 之内）"
@@ -64,9 +64,9 @@ GP 的约束一律规范成「右端为 $1$」：把常数挪进系数 $c_k$，�
 
 !!! abstract "定理 3.1（对数变换把 GP 化为凸问题）"
     令 $y_i=\log x_i$（即 $x_i=e^{y_i}$）。则单项式 $f(\boldsymbol x)=c\boldsymbol x^{\boldsymbol a}$ 满足 $f(e^{\boldsymbol y})=e^{\boldsymbol a^{\top}\boldsymbol y+b}$（$b=\log c$），正项式满足 $f(e^{\boldsymbol y})=\sum_{k=1}^{K}e^{\boldsymbol a_k^{\top}\boldsymbol y+b_k}$（$b_k=\log c_k$）。于是定义 2.1 的 GP 与下述**凸形式**同解：
-    
+
     $$\min_{\boldsymbol y}\ \log\Big(\sum_{k=1}^{K_0}e^{\boldsymbol a_{0k}^{\top}\boldsymbol y+b_{0k}}\Big)\quad\text{s.t.}\quad\log\Big(\sum_{k=1}^{K_i}e^{\boldsymbol a_{ik}^{\top}\boldsymbol y+b_{ik}}\Big)\le0,\ i=1,\dots,m;\quad\boldsymbol g_j^{\top}\boldsymbol y+\beta_j=0,\ j=1,\dots,p,$$
-    
+
     其中 $\beta_j=\log c_j$ 是单项式等式 $h_j$ 的系数对数。目标与不等式约束是 log-sum-exp 型凸函数、等式约束是仿射的，故这是凸优化问题；最优解满足 $x_i^{\star}=e^{y_i^{\star}}$。
 
 ??? note "证明"
@@ -74,9 +74,9 @@ GP 的约束一律规范成「右端为 $1$」：把常数挪进系数 $c_k$，�
     **已知**：定义 1.1、1.2；$(e^{y})^{a}=e^{ay}$、$e^{u}e^{v}=e^{u+v}$；$\log$ 在 $(0,\infty)$ 上严格递增；Hölder 不等式 $\sum_k u_k^{\theta}v_k^{1-\theta}\le\big(\sum_ku_k\big)^{\theta}\big(\sum_kv_k\big)^{1-\theta}$（$\theta\in[0,1]$，$u_k,v_k\ge0$）。
     **第一步（单项式变仿射）**：$f(e^{\boldsymbol y})=c\prod_ie^{a_iy_i}=e^{\sum_ia_iy_i+\log c}$，故 $\log f(e^{\boldsymbol y})=\boldsymbol a^{\top}\boldsymbol y+b$ 关于 $\boldsymbol y$ 仿射；用它把等式约束写成 $\log h_j(e^{\boldsymbol y})=\boldsymbol g_j^{\top}\boldsymbol y+\beta_j=0$。
     **第二步（正项式变 log-sum-exp，且凸）**：记 $g(\boldsymbol y)=\log\sum_{k=1}^Ke^{\boldsymbol a_k^{\top}\boldsymbol y+b_k}$、$z_k(\boldsymbol y)=\boldsymbol a_k^{\top}\boldsymbol y+b_k$。对 $\theta\in[0,1]$ 与任意 $\boldsymbol u,\boldsymbol v$，把 $e^{\theta z_k(\boldsymbol u)+(1-\theta)z_k(\boldsymbol v)}=\big(e^{z_k(\boldsymbol u)}\big)^{\theta}\big(e^{z_k(\boldsymbol v)}\big)^{1-\theta}$ 代入 Hölder 并取对数：
-    
+
     $$g(\theta\boldsymbol u+(1-\theta)\boldsymbol v)=\log\sum_ke^{\theta z_k(\boldsymbol u)+(1-\theta)z_k(\boldsymbol v)}\le\log\Big[\Big(\sum_ke^{z_k(\boldsymbol u)}\Big)^{\theta}\Big(\sum_ke^{z_k(\boldsymbol v)}\Big)^{1-\theta}\Big]=\theta g(\boldsymbol u)+(1-\theta)g(\boldsymbol v),$$
-    
+
     即 $g$ 满足凸函数定义；每项 $e^{\cdot}$ 为正、和有限，故 $g$ 是 $\mathbb{R}^n$ 上的凸函数。
     **第三步（对应可行集与目标值）**：$\boldsymbol x\mapsto\boldsymbol y=\log\boldsymbol x$ 是 $\mathbb{R}^n_{++}\to\mathbb{R}^n$ 的双射。由 $\log$ 严格增，$f_i(\boldsymbol x)\le1\iff\log f_i(e^{\boldsymbol y})\le0$，右端正是第二步的 log-sum-exp；等式约束由第一步给出；目标同理：$f_0(\boldsymbol x)<f_0(\boldsymbol x')\iff\log f_0(e^{\boldsymbol y})<\log f_0(e^{\boldsymbol y'})$，故极小点对应。
     **结论**：变换后得到凸问题，最优值与 GP 相同，最优解由 $x_i^{\star}=e^{y_i^{\star}}$ 恢复。$\square$
@@ -114,7 +114,7 @@ GP 的约束一律规范成「右端为 $1$」：把常数挪进系数 $c_k$，�
 
 !!! abstract "命题 5.1（加权 AM–GM 的对数形式）"
     设 $y_k>0$、$\delta_k\ge0$，$S=\sum_k\delta_k>0$（约定 $\delta_k=0$ 的项取 $0$）。则
-    
+
     $$\prod_{k}\Big(\frac{y_k}{\delta_k}\Big)^{\delta_k}\le\Big(\frac{1}{S}\sum_ky_k\Big)^{S};\qquad\text{等价地}\quad\sum_k\delta_k\log\frac{y_k}{\delta_k}\le S\log\Big(\frac{1}{S}\sum_ky_k\Big).$$
 
 ??? note "证明"
@@ -126,30 +126,30 @@ GP 的约束一律规范成「右端为 $1$」：把常数挪进系数 $c_k$，�
 
 !!! abstract "定理 5.1（GP 的拉格朗日松弛下界）"
     设 $\boldsymbol x\succ0$ 是定义 2.1 中 GP 的可行点。取 $\delta_{0k}\ge0$ 且 $\sum_{k=1}^{K_0}\delta_{0k}=1$，取 $\delta_{ik}\ge0$ 并记 $\lambda_i=\sum_{k=1}^{K_i}\delta_{ik}\ge0$（$\lambda_i=0$ 表示该约束不带权重，下式中对应的乘积按 $1$ 计）。若**平衡条件**
-    
+
     $$\sum_{k=1}^{K_0}\delta_{0k}\boldsymbol a_{0k}+\sum_{i=1}^{m}\sum_{k=1}^{K_i}\delta_{ik}\boldsymbol a_{ik}=\boldsymbol 0$$
-    
+
     成立，则
-    
+
     $$f_0(\boldsymbol x)\ \ge\ \prod_{k=1}^{K_0}\Big(\frac{c_{0k}}{\delta_{0k}}\Big)^{\delta_{0k}}\ \prod_{i=1}^{m}\prod_{k=1}^{K_i}\Big(\frac{\lambda_ic_{ik}}{\delta_{ik}}\Big)^{\delta_{ik}}.$$
-    
+
     右端与 $\boldsymbol x$ 无关，故它是 $f_0^{\star}$ 的下界；在平衡条件下对 $\delta$ 取最大，就是 GP 的**拉格朗日松弛**对偶问题：约束是线性的，目标是对数凹的。
 
 ??? note "证明"
     **要证**：在平衡条件下，对 GP 的每个可行点 $\boldsymbol x$，$f_0(\boldsymbol x)$ 不小于右端那个只含 $\delta$ 的乘积。
     **已知**：命题 5.1；$\boldsymbol x$ 可行即 $f_i(\boldsymbol x)\le1$ 且 $f_i(\boldsymbol x)>0$（$i=1,\dots,m$）。
     **第一步（目标项，$S=1$）**：取 $y_k=c_{0k}\boldsymbol x^{\boldsymbol a_{0k}}$，由命题 5.1（$S=\sum_k\delta_{0k}=1$）得
-    
+
     $$f_0(\boldsymbol x)=\sum_ky_k\ \ge\ \prod_k\Big(\frac{c_{0k}}{\delta_{0k}}\Big)^{\delta_{0k}}\boldsymbol x^{\sum_k\delta_{0k}\boldsymbol a_{0k}}.$$
-    
+
     **第二步（约束项，$S=\lambda_i$）**：对第 $i$ 条正项式约束取 $y_k=c_{ik}\boldsymbol x^{\boldsymbol a_{ik}}$，命题 5.1 两边乘 $\lambda_i^{\lambda_i}$ 得
-    
+
     $$\prod_{k=1}^{K_i}\Big(\frac{\lambda_ic_{ik}}{\delta_{ik}}\Big)^{\delta_{ik}}\boldsymbol x^{\sum_k\delta_{ik}\boldsymbol a_{ik}}\le f_i(\boldsymbol x)^{\lambda_i}.$$
-    
+
     **第三步（相加变相乘，用可行性收尾）**：由 $f_i\le1$ 与 $\lambda_i\ge0$ 得 $f_i^{-\lambda_i}\ge1$，于是
-    
+
     $$f_0=f_0\prod_if_i^{\lambda_i}\prod_if_i^{-\lambda_i}\ \ge\ f_0\prod_if_i^{\lambda_i}\ \ge\ \Big[\prod_k\Big(\frac{c_{0k}}{\delta_{0k}}\Big)^{\delta_{0k}}\Big]\Big[\prod_{i,k}\Big(\frac{\lambda_ic_{ik}}{\delta_{ik}}\Big)^{\delta_{ik}}\Big]\boldsymbol x^{\sum_k\delta_{0k}\boldsymbol a_{0k}+\sum_i\sum_k\delta_{ik}\boldsymbol a_{ik}},$$
-    
+
     最后那个 $\boldsymbol x$ 的指数向量正是平衡条件里的向量，故它等于 $\boldsymbol 0$，$\boldsymbol x$ 的因子消失。
     **结论**：$f_0(\boldsymbol x)$ 不小于只含 $\delta$ 的乘积，故对任意满足平衡条件的 $\delta$ 都是 $f_0^{\star}$ 的下界。$\square$
 
@@ -164,9 +164,9 @@ GP 的约束一律规范成「右端为 $1$」：把常数挪进系数 $c_k$，�
     **第一步（在单纯形上）**：$\sum_k\delta_k=\sum_kc_{0k}x^{\star\boldsymbol a_{0k}}/f_0(\boldsymbol x^{\star})=f_0(\boldsymbol x^{\star})/f_0(\boldsymbol x^{\star})=1$，且 $\delta_k\ge0$。
     **第二步（平衡条件即一阶最优性条件）**：$\nabla f_0(\boldsymbol x^{\star})=\boldsymbol 0$ 的第 $i$ 个分量是 $\sum_kc_{0k}a_{ik}x^{\star\boldsymbol a_{0k}}/x_i^{\star}=0$，乘以 $x_i^{\star}$、再除以 $f_0(\boldsymbol x^{\star})$，得 $\sum_k\delta_ka_{ik}=0$，即平衡条件成立。
     **第三步（代入下界）**：由第一步的定义 $c_{0k}/\delta_k=f_0(\boldsymbol x^{\star})x^{\star-\boldsymbol a_{0k}}$，故
-    
+
     $$\prod_k\Big(\frac{c_{0k}}{\delta_k}\Big)^{\delta_k}=f_0(\boldsymbol x^{\star})^{\sum_k\delta_k}\cdot\boldsymbol x^{\star-\sum_k\delta_k\boldsymbol a_{0k}}=f_0(\boldsymbol x^{\star})\cdot1.$$
-    
+
     **结论**：下界等于原问题最优值，对偶间隙为零；$\delta_k$ 就是第 $k$ 项在最优目标值里占的份额。$\square$
 
 有约束时同样的取法给出的是「按份额加权」的下界而不是等式，这正是经典 GP 对偶（Duffin–Peterson–Zener）与 Slater 条件讨论的接口；本页只保留无约束这一干净情形。
@@ -175,16 +175,16 @@ GP 的约束一律规范成「右端为 $1$」：把常数挪进系数 $c_k$，�
 
 !!! example "例 1（Frobenius 范数下的对角缩放）"
     设 $M\in\mathbb{R}^{n\times n}$，用正对角阵 $D=\operatorname{diag}(d)$ 做坐标缩放，希望 $DMD^{-1}$ 尽量小。按 Frobenius 范数计算，$(DMD^{-1})_{ij}=M_{ij}d_i/d_j$，故目标为
-    
+
     $$\|DMD^{-1}\|_F^2=\sum_{i,j=1}^{n}M_{ij}^2\frac{d_i^2}{d_j^2},$$
-    
+
     它是 $d$ 的正项式（$n^2$ 项，指数向量为 $2(\boldsymbol e_i-\boldsymbol e_j)$，$b_{ij}=\log M_{ij}^2$），故「选缩放使范数最小」是一个无约束 GP。令 $y_i=\log d_i$，凸形式是 $\min_{\boldsymbol y}\log\sum_{i,j}e^{2(y_i-y_j)+\log M_{ij}^2}$：变量只有 $n$ 个，项有 $n^2$ 个。注意指数成对出现 $\pm2(\boldsymbol e_i-\boldsymbol e_j)$，这解释了目标在 $d\mapsto td$ 下不变——整体缩放不改变 $DMD^{-1}$，故问题的最优解本质上只取决于 $n-1$ 个自由度。
 
 !!! example "例 2（用对偶下界手算 $\min_{x>0}(x+x^{-1})$）"
     目标 $f_0=x+x^{-1}$ 有两项：$c_1=c_2=1$，$a_1=1$，$a_2=-1$。取单纯形上的 $\delta$，平衡条件为 $\delta_1-\delta_2=0$，联立 $\delta_1+\delta_2=1$ 得 $\delta=(1/2,1/2)$，这是唯一的平衡权重。定理 5.1 于是断言
-    
+
     $$f_0(x)\ \ge\ \Big(\frac{1}{1/2}\Big)^{1/2}\Big(\frac{1}{1/2}\Big)^{1/2}=2,$$
-    
+
     即最优值不小于 $2$。而 $x=1$ 时 $f_0=2$，故最优值恰为 $2$，对偶间隙为零：命题 5.2 中的权重 $\delta_k=c_kx^{\star a_k}/f_0(x^{\star})$ 在 $x^{\star}=1$ 处正是 $(1/2,1/2)$，两项各占一半。若把目标换成 $x+2x^{-1}$，同一套计算给出下界 $2\sqrt{2}\approx2.828$（$\delta=(1/2,1/2)$），而 $x=\sqrt2$ 处取到该值，可见平衡权重与最优解互相决定。
 
 ## 习题

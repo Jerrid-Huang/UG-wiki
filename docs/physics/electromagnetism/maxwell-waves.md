@@ -10,16 +10,16 @@
 
 !!! abstract "定义 1.1（位移电流）"
     把安培环路定理用于正在充电的电容器回路会出问题：以穿过导线的曲面计算时环流为 $\mu_0I$，以穿过极板间隙的曲面计算时面内无传导电流、环流为零——同一回路给出两个结果，说明定理在非稳恒情形不完整。麦克斯韦补入
-    
+
     $$\boldsymbol j_d=\frac{\partial\boldsymbol D}{\partial t},\qquad I_d=\int_S\boldsymbol j_d\cdot d\boldsymbol S,$$
-    
+
     称为**位移电流密度**与**位移电流**（displacement current）；真空中 $\boldsymbol j_d=\varepsilon_0\dfrac{\partial\boldsymbol E}{\partial t}$。位移电流不是电荷的移动，而是电位移（电场）的变化；它的引入使“变化的电场”也成为磁场的源。
 
 !!! abstract "定理 1.1（安培-麦克斯韦定律）"
     磁场沿闭合路径的环流由传导电流与位移电流共同决定：
-    
+
     $$\oint_L\boldsymbol B\cdot d\boldsymbol l=\mu_0\Big(I_0+\varepsilon_0\frac{d\Phi_e}{dt}\Big),\qquad \nabla\times\boldsymbol B=\mu_0\boldsymbol j+\mu_0\varepsilon_0\frac{\partial\boldsymbol E}{\partial t},$$
-    
+
     右端两项之和称为**全电流**。介质中应改用磁场强度与电位移表述：$\nabla\times\boldsymbol H=\boldsymbol j+\dfrac{\partial\boldsymbol D}{\partial t}$。
 
 !!! abstract "定理 1.2（与电荷守恒的相容性）"
@@ -27,31 +27,31 @@
 
 ??? note "证明"
     **要证**：由 $\nabla\times\boldsymbol B=\mu_0\boldsymbol j+\mu_0\varepsilon_0\partial\boldsymbol E/\partial t$ 与 $\nabla\cdot\boldsymbol E=\rho/\varepsilon_0$ 可推出连续性方程；删去位移电流项后只在稳恒时自洽。
-    
+
     **已知**：(1) 安培-麦克斯韦定律的微分形式（定理 1.1）；(2) 高斯定理的微分形式 $\nabla\cdot\boldsymbol E=\rho/\varepsilon_0$；(3) 连续性方程 $\partial\rho/\partial t+\nabla\cdot\boldsymbol j=0$（见[稳恒电流与磁场](magnetostatics.md)定理 1.1）；(4) 任意矢量场旋度的散度为零：$\nabla\cdot(\nabla\times\boldsymbol B)=0$。
-    
+
     **第一步**（取散度）：对 (1) 两端取散度，左端由 (4) 为零。
-    
+
     **第二步**（代入高斯定理）：右端为 $\mu_0\nabla\cdot\boldsymbol j+\mu_0\varepsilon_0\dfrac{\partial}{\partial t}(\nabla\cdot\boldsymbol E)$，用 (2) 替换后等于 $\mu_0\Big(\nabla\cdot\boldsymbol j+\dfrac{\partial\rho}{\partial t}\Big)$，为零即 (3)。
-    
+
     **第三步**（反例）：若删去位移电流项，(1) 变为 $\nabla\times\boldsymbol B=\mu_0\boldsymbol j$，取散度得 $\nabla\cdot\boldsymbol j=0$，与 (3) 联立要求 $\partial\rho/\partial t=0$；在充电电容器的极板间隙中 $\partial\rho/\partial t\ne0$，矛盾正好出现。
-    
+
     **结论**：位移电流项是使安培环路定理在非稳恒情形自洽的唯一补充，所需的大小由电荷守恒唯一确定。$\square$
 
 ## 2. 麦克斯韦方程组
 
 !!! abstract "定义 2.1（真空中的麦克斯韦方程组：积分形式）"
     设 $q$、$I_0$ 分别为闭合曲面（或回路所围曲面）内的自由电荷与传导电流，$\Phi_e$、$\Phi_B$ 为对应的电通量与磁通量，则
-    
+
     $$\begin{aligned}\oint_S\boldsymbol E\cdot d\boldsymbol S&=\frac{q}{\varepsilon_0},&\oint_S\boldsymbol B\cdot d\boldsymbol S&=0,\\\oint_L\boldsymbol E\cdot d\boldsymbol l&=-\frac{d\Phi_B}{dt},&\oint_L\boldsymbol B\cdot d\boldsymbol l&=\mu_0I_0+\mu_0\varepsilon_0\frac{d\Phi_e}{dt}.\end{aligned}$$
-    
+
     四式依次称为高斯定理、磁场高斯定理、法拉第电磁感应定律与安培-麦克斯韦定律；它们分别只含电场、只含磁场、两场耦合各一式，前两式描述场的有源性，后两式描述场的环流性。
 
 !!! abstract "定义 2.2（微分形式与本构关系）"
     把积分形式用于无限小回路与曲面（散度定理与斯托克斯定理），得
-    
+
     $$\nabla\cdot\boldsymbol E=\frac{\rho}{\varepsilon_0},\quad \nabla\cdot\boldsymbol B=0,\quad \nabla\times\boldsymbol E=-\frac{\partial\boldsymbol B}{\partial t},\quad \nabla\times\boldsymbol B=\mu_0\boldsymbol j+\mu_0\varepsilon_0\frac{\partial\boldsymbol E}{\partial t}.$$
-    
+
     介质中把 $\varepsilon_0,\mu_0$ 换成 $\varepsilon,\mu$，并补充**本构关系** $\boldsymbol D=\varepsilon\boldsymbol E$、$\boldsymbol B=\mu\boldsymbol H$、$\boldsymbol j=\sigma\boldsymbol E$，方程组才封闭。
 
 四个方程的分工可以这样记：
@@ -69,42 +69,42 @@
 
 !!! abstract "定理 3.1（真空中的电磁波方程）"
     在无电荷、无电流的自由空间中，电场与磁场各自满足齐次波动方程
-    
+
     $$\nabla^2\boldsymbol E=\frac{1}{c^2}\frac{\partial^2\boldsymbol E}{\partial t^2},\qquad \nabla^2\boldsymbol B=\frac{1}{c^2}\frac{\partial^2\boldsymbol B}{\partial t^2},\qquad c=\frac{1}{\sqrt{\mu_0\varepsilon_0}}\approx2.998\times10^8\ \mathrm{m/s}.$$
-    
+
     这一波速与真空光速一致，正是“光是电磁波”的定量依据。
 
 ??? note "证明"
     **要证**：真空中 $\boldsymbol E$、$\boldsymbol B$ 各满足以 $c=1/\sqrt{\mu_0\varepsilon_0}$ 为波速的波动方程。
-    
+
     **已知**：(1) 真空麦克斯韦方程组（定义 2.2），其中 $\rho=0$、$\boldsymbol j=0$；(2) 矢量恒等式 $\nabla\times(\nabla\times\boldsymbol A)=\nabla(\nabla\cdot\boldsymbol A)-\nabla^2\boldsymbol A$；(3) 二阶偏导数可交换次序。
-    
+
     **第一步**（对法拉第定律取旋度）：由 $\nabla\times\boldsymbol E=-\partial\boldsymbol B/\partial t$ 得 $\nabla\times(\nabla\times\boldsymbol E)=-\dfrac{\partial}{\partial t}(\nabla\times\boldsymbol B)$。
-    
+
     **第二步**（化简左端）：由 (2) 左端等于 $\nabla(\nabla\cdot\boldsymbol E)-\nabla^2\boldsymbol E$；真空中 $\nabla\cdot\boldsymbol E=0$，故为 $-\nabla^2\boldsymbol E$。
-    
+
     **第三步**（化简右端）：由安培-麦克斯韦定律（$\boldsymbol j=0$）得 $\nabla\times\boldsymbol B=\mu_0\varepsilon_0\dfrac{\partial\boldsymbol E}{\partial t}$，故右端为 $-\mu_0\varepsilon_0\dfrac{\partial^2\boldsymbol E}{\partial t^2}$。
-    
+
     **第四步**（比较两端）：$-\nabla^2\boldsymbol E=-\mu_0\varepsilon_0\dfrac{\partial^2\boldsymbol E}{\partial t^2}$，即 $\nabla^2\boldsymbol E=\dfrac{1}{c^2}\dfrac{\partial^2\boldsymbol E}{\partial t^2}$，其中 $c=1/\sqrt{\mu_0\varepsilon_0}$。
-    
+
     **第五步**（磁场）：对安培-麦克斯韦定律取旋度，代入同一个矢量恒等式并用 $\nabla\cdot\boldsymbol B=0$ 消去散度项、用 $\nabla\times\boldsymbol E=-\partial\boldsymbol B/\partial t$ 消去旋度项，得 $\nabla^2\boldsymbol B=\dfrac{1}{c^2}\dfrac{\partial^2\boldsymbol B}{\partial t^2}$。
-    
+
     **结论**：两场满足同一波速的波动方程，$c=1/\sqrt{\mu_0\varepsilon_0}=2.998\times10^8\ \mathrm{m/s}$。$\square$
 
 !!! abstract "定理 3.2（介质中的波速与折射率）"
     线性均匀介质中电磁波的速度为
-    
+
     $$v=\frac{1}{\sqrt{\mu\varepsilon}}=\frac{c}{n},\qquad n=\sqrt{\varepsilon_r\mu_r},$$
-    
+
     对非磁性介质 $\mu_r\approx1$，故 $n\approx\sqrt{\varepsilon_r}$。介质的电容率随频率变化（色散），因此 $n$ 也是频率的函数，这解释了棱镜的分光。
 
 ## 4. 平面电磁波的性质
 
 !!! abstract "定义 4.1（平面波与偏振）"
     若某时刻场量在垂直于传播方向的平面上处处相同，则称**平面波**（plane wave）。沿 $z$ 方向传播的单色平面波可写为
-    
+
     $$\boldsymbol E=\boldsymbol E_0\cos(kz-\omega t+\varphi_0),\qquad k=\frac{2\pi}{\lambda},\ \omega=2\pi\nu,\ v=\frac{\omega}{k},$$
-    
+
     并把 $\boldsymbol E_0$ 的方向称为**偏振方向**（$\boldsymbol E_0$ 固定不变时为线偏振）。把 $kz-\omega t$ 换成 $\boldsymbol k\cdot\boldsymbol r-\omega t$ 即得沿任意方向 $\boldsymbol k$ 传播的平面波。
 
 !!! abstract "定理 4.1（横波性与场量关系）"
@@ -112,17 +112,17 @@
 
 ??? note "证明"
     **要证**：上述三条。
-    
+
     **已知**：(1) $\nabla\cdot\boldsymbol E=0$、$\nabla\cdot\boldsymbol B=0$（定义 2.2）；(2) 平面波 $\boldsymbol E=\boldsymbol E_0\cos(\boldsymbol k\cdot\boldsymbol r-\omega t)$（定义 4.1）；(3) 法拉第定律 $\nabla\times\boldsymbol E=-\partial\boldsymbol B/\partial t$。
-    
+
     **第一步**（横波性）：因 $\partial_x\cos(\boldsymbol k\cdot\boldsymbol r-\omega t)=-k_x\sin(\cdot)$，有 $\nabla\cdot\boldsymbol E=-(\boldsymbol k\cdot\boldsymbol E_0)\sin(\cdot)$；它对任意位置、时刻为零只可能因为 $\boldsymbol k\cdot\boldsymbol E_0=0$，即 $\boldsymbol E\perp\boldsymbol k$；把 $\boldsymbol E$ 换成 $\boldsymbol B$ 并对 $\nabla\cdot\boldsymbol B=0$ 重复这一步计算，得 $\boldsymbol k\cdot\boldsymbol B_0=0$，即 $\boldsymbol B\perp\boldsymbol k$。
-    
+
     **第二步**（两场正交）：用同一个偏导数公式算出 $\nabla\times\boldsymbol E=-(\boldsymbol k\times\boldsymbol E_0)\sin(\cdot)$，而 $-\partial\boldsymbol B/\partial t=-\omega\boldsymbol B_0\sin(\cdot)$，两者相等即 $\boldsymbol k\times\boldsymbol E_0=\omega\boldsymbol B_0$。叉积垂直于两个因子，故 $\boldsymbol B\perp\boldsymbol k$ 且 $\boldsymbol B\perp\boldsymbol E$。
-    
+
     **第三步**（大小与方向）：对第二步取模，$kE_0=\omega B_0$，即 $E_0=vB_0$；再把 $\boldsymbol B_0=\frac{1}{\omega}\boldsymbol k\times\boldsymbol E_0$ 代入 $\boldsymbol E_0\times\boldsymbol B_0$，用矢量公式 $\boldsymbol E\times(\boldsymbol k\times\boldsymbol E)=\boldsymbol kE^2-\boldsymbol E(\boldsymbol k\cdot\boldsymbol E)=\boldsymbol kE^2$（末步用了 $\boldsymbol E\perp\boldsymbol k$），知 $\boldsymbol E\times\boldsymbol B$ 沿 $\boldsymbol k$ 方向，三矢量构成右手系。
-    
+
     **第四步**（相位）：两场由同一个 $\cos(\boldsymbol k\cdot\boldsymbol r-\omega t)$ 决定，故同时达到最大、同时为零，即同相。
-    
+
     **结论**：平面电磁波是横波，$\boldsymbol E\perp\boldsymbol B\perp\boldsymbol k$ 成右手系，$E=vB$。$\square$
 
 由于 $\boldsymbol E\perp\boldsymbol k$，横波只有两个独立的偏振方向；自然光是大量偏振方向随机叠加的结果，而线偏振、圆偏振与椭圆偏振都是这两个方向的固定相位组合。横波性还带来一个直接推论：纵波（如声波）能通过流体传播，电磁波却不能——等离子体的截止频率之上才能透射，正是横波性加上“场推动的电荷反过来屏蔽场”的结果。
@@ -131,55 +131,55 @@
 
 !!! abstract "定义 5.1（能量密度与坡印廷矢量）"
     电磁场的能量密度是电场能与磁场能之和
-    
+
     $$u=\frac12\Big(\varepsilon_0E^2+\frac{B^2}{\mu_0}\Big),$$
-    
+
     单位时间通过单位垂直面积输运的能量，由**坡印廷矢量**（Poynting vector）描述
-    
+
     $$\boldsymbol S=\frac{1}{\mu_0}\boldsymbol E\times\boldsymbol B,$$
-    
+
     单位 $\mathrm{W/m^2}$，方向即能量流动的方向；介质中 $\boldsymbol S=\boldsymbol E\times\boldsymbol H$。$\boldsymbol S$ 与 $u$ 都不依赖“能量储存在哪里”的直观图像，只由场量决定。
 
 !!! abstract "定理 5.1（电磁能量守恒）"
     对任意固定体积 $V$（边界为闭合面 $S$，外法向），场能的减少率等于流出边界的能流与场对电荷做功的功率之和：
-    
+
     $$-\frac{d}{dt}\int_Vu\,dV=\oint_S\boldsymbol S\cdot d\boldsymbol S+\int_V\boldsymbol j\cdot\boldsymbol E\,dV .$$
-    
+
     右端末项的负值 $-\boldsymbol j\cdot\boldsymbol E$ 是场对电荷做正功（如焦耳热）时能量的去向，故该式是电磁场的能量守恒定律。
 
 ??? note "证明"
     **要证**：上式成立。
-    
+
     **已知**：(1) $u=\frac12\big(\varepsilon_0E^2+B^2/\mu_0\big)$、$\boldsymbol S=\boldsymbol E\times\boldsymbol B/\mu_0$（定义 5.1）；(2) 真空麦克斯韦方程组（定义 2.2）；(3) 恒等式 $\nabla\cdot(\boldsymbol E\times\boldsymbol B)=\boldsymbol B\cdot(\nabla\times\boldsymbol E)-\boldsymbol E\cdot(\nabla\times\boldsymbol B)$ 与散度定理。
-    
+
     **第一步**（对 $u$ 求时间导数）：$-\dfrac{\partial u}{\partial t}=-\varepsilon_0\boldsymbol E\cdot\dfrac{\partial\boldsymbol E}{\partial t}-\dfrac{1}{\mu_0}\boldsymbol B\cdot\dfrac{\partial\boldsymbol B}{\partial t}$。
-    
+
     **第二步**（代入两方程）：由 $\dfrac{\partial\boldsymbol B}{\partial t}=-\nabla\times\boldsymbol E$ 与 $\varepsilon_0\dfrac{\partial\boldsymbol E}{\partial t}=\dfrac{1}{\mu_0}\nabla\times\boldsymbol B-\boldsymbol j$ 代入，得 $-\dfrac{\partial u}{\partial t}=\dfrac{\boldsymbol B\cdot(\nabla\times\boldsymbol E)-\boldsymbol E\cdot(\nabla\times\boldsymbol B)}{\mu_0}+\boldsymbol j\cdot\boldsymbol E$。
-    
+
     **第三步**（合并为散度）：由 (3)，前两项等于 $\nabla\cdot\dfrac{\boldsymbol E\times\boldsymbol B}{\mu_0}=\nabla\cdot\boldsymbol S$，故 $-\dfrac{\partial u}{\partial t}=\nabla\cdot\boldsymbol S+\boldsymbol j\cdot\boldsymbol E$。
-    
+
     **第四步**（积分）：对 $V$ 积分左端得 $-\dfrac{d}{dt}\int_Vu\,dV$，右端第一项用散度定理化为 $\oint_S\boldsymbol S\cdot d\boldsymbol S$，即得要证式。
-    
+
     **结论**：$\oint_S\boldsymbol S\cdot d\boldsymbol S$ 确实是流出 $V$ 的能流，$\boldsymbol S$ 就是能流密度。$\square$
 
 !!! abstract "定理 5.2（平面波的能量输运）"
     平面电磁波中电场能与磁场能相等，能流密度等于能量密度乘波速：
-    
+
     $$u=\frac{B^2}{\mu_0}=\varepsilon_0E^2,\qquad |\boldsymbol S|=cu=\varepsilon_0cE^2 .$$
-    
+
     对简谐波取时间平均，$\langle S\rangle=\frac12\varepsilon_0cE_0^2$；辐射对全吸收表面的压强为 $p=\langle S\rangle/c$，对全反射表面为 $p=2\langle S\rangle/c$。
 
 ??? note "证明"
     **要证**：$u=\varepsilon_0E^2$、$|\boldsymbol S|=cu$。
-    
+
     **已知**：(1) $\boldsymbol S=\boldsymbol E\times\boldsymbol B/\mu_0$、$u=\frac12\big(\varepsilon_0E^2+B^2/\mu_0\big)$（定义 5.1）；(2) $E=cB$（定理 4.1）；(3) $c^2=1/(\mu_0\varepsilon_0)$（定理 3.1）。
-    
+
     **第一步**（能流）：由 $\boldsymbol E\perp\boldsymbol B$ 得 $|\boldsymbol S|=EB/\mu_0$；再用 (2) 把 $E$ 换成 $B$，得 $|\boldsymbol S|=cB^2/\mu_0$。
-    
+
     **第二步**（能量密度）：$u=\frac12\varepsilon_0c^2B^2+\dfrac{B^2}{2\mu_0}$，由 $\varepsilon_0c^2=1/\mu_0$ 得 $u=\dfrac{B^2}{2\mu_0}+\dfrac{B^2}{2\mu_0}=\dfrac{B^2}{\mu_0}$，即电场能与磁场能各占一半。
-    
+
     **第三步**（比较）：$|\boldsymbol S|=cB^2/\mu_0=cu$；以 $B=E/c$ 代入 $u$ 得 $u=\varepsilon_0E^2$。
-    
+
     **结论**：$|\boldsymbol S|=cu$，平面波以波速搬运能量。$\square$
 
 ## 例题
@@ -189,11 +189,11 @@
 
 ??? note "解答"
     **第一步**（磁场的方向）：由定理 4.1，$\boldsymbol B=\dfrac{1}{\omega}\boldsymbol k\times\boldsymbol E$，且 $\hat{\boldsymbol x}\times\hat{\boldsymbol z}=-\hat{\boldsymbol y}$，故 $\boldsymbol B=-\dfrac{E_0}{c}\cos(kx-\omega t)\,\hat{\boldsymbol y}$。
-    
+
     **第二步**（坡印廷矢量）：$\boldsymbol S=\dfrac1{\mu_0}\boldsymbol E\times\boldsymbol B=\dfrac{E_0^2}{\mu_0c}\cos^2(kx-\omega t)\,\hat{\boldsymbol x}=\varepsilon_0cE_0^2\cos^2(kx-\omega t)\,\hat{\boldsymbol x}$，指向 $+x$，与传播方向一致。
-    
+
     **第三步**（平均值）：$\langle\cos^2\rangle=\frac12$，故 $\langle S\rangle=\frac12\varepsilon_0cE_0^2=\frac12\times8.85\times10^{-12}\times3.00\times10^8\times10^4\approx13\ \mathrm{W/m^2}$。
-    
+
     **第四步**（校核）：$\langle u\rangle=\frac12\varepsilon_0E_0^2\approx4.4\times10^{-8}\ \mathrm{J/m^3}$，而 $\langle S\rangle=c\langle u\rangle$ 成立，与定理 5.2 一致。$\square$
 
 !!! example "例 1.2（电容器中的位移电流）"
@@ -201,11 +201,11 @@
 
 ??? note "解答"
     **第一步**（位移电流）：均匀场下 $I_d=\varepsilon_0\dfrac{dE}{dt}\pi R^2=8.85\times10^{-12}\times10^{12}\times\pi\times(0.05)^2\approx7.0\times10^{-2}\ \mathrm{A}$。
-    
+
     **第二步**（取回路）：板间磁场由轴对称性沿圆周方向，取半径 $r$ 的同心圆周为回路，环流为 $2\pi rB$；该回路所围曲面内的全电流只有位移电流 $\varepsilon_0\dfrac{dE}{dt}\pi r^2$。
-    
+
     **第三步**（用定理 1.1）：$2\pi rB=\mu_0\varepsilon_0\dfrac{dE}{dt}\pi r^2$，故 $B=\dfrac{\mu_0\varepsilon_0r}{2}\dfrac{dE}{dt}=\dfrac{4\pi\times10^{-7}\times8.85\times10^{-12}\times0.05\times10^{12}}{2}\approx2.8\times10^{-7}\ \mathrm{T}$。
-    
+
     **第四步**（与传导电流比较）：若把 $I_d$ 看成沿轴流动的电流，由例 1.1 的载流圆柱公式 $B=\dfrac{\mu_0I_dr}{2\pi R^2}$ 在 $r=R$ 处给出同一数值，说明位移电流与传导电流在激发磁场方面完全等效。$\square$
 
 ## 习题
@@ -218,9 +218,9 @@
 
 ??? note "习题答案"
     **1.** $\langle S\rangle=\dfrac{P}{A}=\dfrac{1.0\times10^{-3}}{1.0\times10^{-6}}=1.0\times10^{3}\ \mathrm{W/m^2}$。由 $\langle S\rangle=\frac12\varepsilon_0cE_0^2$ 得 $E_0=\sqrt{\dfrac{2\langle S\rangle}{\varepsilon_0c}}=\sqrt{\dfrac{2.0\times10^3}{8.85\times10^{-12}\times3.00\times10^8}}\approx8.7\times10^{2}\ \mathrm{V/m}$。
-    
+
     **2.** $v=\dfrac{c}{n}=2.0\times10^{8}\ \mathrm{m/s}$；频率由光源决定、进入介质不变，$\nu=\dfrac{c}{\lambda_0}=5.0\times10^{14}\ \mathrm{Hz}$；介质中 $\lambda=\dfrac{\lambda_0}{n}=400\ \mathrm{nm}$。由 $n=\sqrt{\varepsilon_r\mu_r}$ 且 $\mu_r=1$ 得 $\varepsilon_r=n^2=2.25$。
-    
+
     **3.** 全吸收时压强 $p=\dfrac{\langle S\rangle}{c}=\dfrac{1.4\times10^3}{3.0\times10^8}\approx4.7\times10^{-6}\ \mathrm{Pa}$；全反射时光子动量反向变化，压强加倍，$p\approx9.3\times10^{-6}\ \mathrm{Pa}$。
 
 ## 相关页面

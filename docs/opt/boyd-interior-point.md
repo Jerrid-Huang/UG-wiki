@@ -39,19 +39,19 @@ $t$ 的角色是"用多大的力把解从边界推回来"：$t$ 小的时候障�
     以及 Lagrange 对偶函数 $g(\lambda,\nu)=\inf_{\boldsymbol{x}}\bigl[f_0(\boldsymbol{x})+\sum_i\lambda_if_i(\boldsymbol{x})+\nu^\top(A\boldsymbol{x}-\boldsymbol{b})\bigr]$。
 
     **第一步（把最优性条件改写成乘子形式）**：把上式除以 $t$，并令 $\lambda_i^*=-1/(t f_i(\boldsymbol{x}^*(t)))$，即得
-    
+
     $$\nabla f_0(\boldsymbol{x}^*(t))+\sum_{i=1}^{m}\lambda_i^*(t)\nabla f_i(\boldsymbol{x}^*(t))+\nu^*(t)=\boldsymbol{0}.$$
-    
+
     这说明 $\boldsymbol{x}^*(t)$ 是 Lagrange 函数在 $(\lambda^*(t),\nu^*(t))$ 处的驻点。
 
     **第二步（对偶可行性）**：由 $f_i(\boldsymbol{x}^*(t))<0$ 与 $t>0$，有 $\lambda_i^*(t)>0$；等式约束乘子 $\nu^*(t)$ 无符号要求；故 $(\lambda^*,\nu^*)$ 对偶可行，$g(\lambda^*,\nu^*)$ 有限。
 
     **第三步（用驻点把间隙算出来）**：在驻点处 Lagrange 函数取到该乘子下的下确界（凸问题一阶条件充分），于是
-    
+
     $$g(\lambda^*,\nu^*)=f_0(\boldsymbol{x}^*(t))+\sum_{i=1}^{m}\lambda_i^*(t)f_i(\boldsymbol{x}^*(t)).$$
-    
+
     代入 $\lambda_i^*f_i(\boldsymbol{x}^*(t))=-1/t$，右端和式为 $-m/t$，故
-    
+
     $$f_0(\boldsymbol{x}^*(t))-g(\lambda^*,\nu^*)=\frac{m}{t}.\quad\square$$
 
 **结论**：$t=m/\varepsilon$ 时中心路径上已有一个对偶间隙不超过 $\varepsilon$ 的点——这就是障碍法"外层加 $t$、内层解无约束问题"的全部依据。
@@ -129,9 +129,9 @@ $t$ 的角色是"用多大的力把解从边界推回来"：$t$ 小的时候障�
 
 ??? note "解答"
     障碍 $\phi(x)=-\log(x-1)$，$t x^2-\log(x-1)$ 求导得 $2tx-\frac{1}{x-1}=0$，即 $2t x^2-2t x-1=0$，取大于 $1$ 的根
-    
+
     $$x^*(t)=\frac{1+\sqrt{1+2/t}}{2}.$$
-    
+
     当 $t\to\infty$ 时 $x^*\to1$。对偶间隙 $m/t=1/t$，$t=10^3$ 时约 $10^{-3}$。$\square$
 
 !!! example "例 2（LP 的障碍法一步）"
@@ -148,9 +148,9 @@ $t$ 的角色是"用多大的力把解从边界推回来"：$t$ 小的时候障�
 
 ??? note "习题答案"
     **1.** 障碍 $-\log(x-1)+tx$ 的驻点 $x^*=1+1/t$；对偶变量 $\lambda^*=-1/(t f)=1$，对偶函数值 $=1$，原值 $=1+1/t$，间隙 $1/t$ ✓。
-    
+
     **2.** 由凸性 $f_0(\boldsymbol{x})\ge f_0(\boldsymbol{x}^*(t))+\nabla f_0^\top(\boldsymbol{x}-\boldsymbol{x}^*(t))$；而 $m/t$ 的间隙说明 $\boldsymbol{x}^*(t)$ 已经 $\varepsilon$-最优，内积非负即"没有下降方向"。
-    
+
     **3.** 理论界随 $\mu\to1$ 变好，但每轮需要的内层 Newton 步数按 $1/(\mu-1)$ 增长，乘积在 $\mu\approx10$ 附近最优。$\square$
 
 ## 相关页面

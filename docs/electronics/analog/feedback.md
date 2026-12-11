@@ -11,7 +11,7 @@
 
 !!! abstract "定义 1.1（反馈）"
     把放大电路输出端的电量（电压或电流）的一部分或全部，经**反馈网络**（feedback network）送回输入端，与输入信号叠加后共同控制输出，称为**反馈**（feedback），这样的放大器称为**反馈放大器**。
-    
+
     若反馈使净输入减小、增益下降，称为**负反馈**（negative feedback）；若使净输入增大、增益上升，称为**正反馈**（positive feedback）。放大电路中主要使用负反馈，正反馈用于振荡器与比较器。
 
 反馈放大器的方框图由基本放大电路（增益 $A$）、反馈网络（反馈系数 $F$）与比较环节组成。设净输入 $\dot X_{id}=\dot X_i-\dot X_f$、反馈量 $\dot X_f=F\dot X_o$、输出 $\dot X_o=A\dot X_{id}$，消去中间量即得闭环增益
@@ -25,7 +25,7 @@ $AF$ 称为**环路增益**（loop gain），$1+AF$ 称为**反馈深度**。$|1
 
 ??? note "证明"
     **要证**：$A_f=\dfrac{A}{1+AF}$，且闭环增益的相对变化量满足 $\dfrac{\mathrm{d}A_f}{A_f}=\dfrac{1}{1+AF}\cdot\dfrac{\mathrm{d}A}{A}$。
-    
+
     由 $\dot X_o=A(\dot X_i-F\dot X_o)$ 解出 $\dot X_o(1+AF)=A\dot X_i$，即 $A_f=A/(1+AF)$。
 
     对 $A$ 求导：
@@ -47,7 +47,7 @@ $AF$ 称为**环路增益**（loop gain），$1+AF$ 称为**反馈深度**。$|1
 
 !!! abstract "定义 1.2（四种反馈组态）"
     **电压串联**（voltage-series）取输出电压作反馈量、在输入端以电压形式与输入串联比较；**电压并联**（voltage-shunt）取输出电压、在输入端以电流形式并联比较；**电流串联**（current-series）取输出电流、串联比较；**电流并联**（current-shunt）取输出电流、并联比较。
-    
+
     记忆口诀：**串联增大输入电阻、并联减小输入电阻；电压稳定输出电压并减小输出电阻、电流稳定输出电流并增大输出电阻。**
 
 判别分四步：
@@ -78,7 +78,7 @@ $AF$ 称为**环路增益**（loop gain），$1+AF$ 称为**反馈深度**。$|1
 
 ??? note "证明（串联负反馈与电压负反馈）"
     **要证**：串联负反馈使输入电阻增大为 $R_i(1+AF)$，电压负反馈使输出电阻减小为 $R_o/(1+AF)$。
-    
+
     串联：输入回路上 $\dot V_i=\dot V_{id}+\dot V_f$，而 $\dot V_f=AF\dot V_{id}$、$\dot I_i=\dot V_{id}/R_i$，故
 
     $$R_{if}=\frac{\dot V_i}{\dot I_i}=\frac{\dot V_{id}(1+AF)}{\dot V_{id}/R_i}=R_i(1+AF).$$
@@ -96,7 +96,7 @@ $AF$ 称为**环路增益**（loop gain），$1+AF$ 称为**反馈深度**。$|1
 
 ??? note "证明"
     **要证**：开环只有一个主极点时，闭环上限截止频率 $f_{Hf}=(1+AF)f_H$、下限截止频率 $f_{Lf}=f_L/(1+AF)$，且增益带宽积不变。
-    
+
     开环 $\dot A=\dfrac{A_M}{1+jf/f_H}$，闭环
 
     $$\dot A_f=\frac{\dot A}{1+\dot AF}=\frac{A_M}{1+jf/f_H+A_MF}=\frac{A_M/(1+A_MF)}{1+jf/\left[(1+A_MF)f_H\right]}.$$
@@ -133,7 +133,7 @@ $AF$ 称为**环路增益**（loop gain），$1+AF$ 称为**反馈深度**。$|1
 
 ??? note "证明"
     **要证**：当 $|AF|\gg1$ 时 $A_f\approx1/F$，且相对误差为 $1/|1+AF|$。
-    
+
     记环路增益 $T=AF$，则 $A_f=\dfrac{A}{1+AF}=\dfrac1F\cdot\dfrac{T}{1+T}$。两边减去 $1/F$：
 
     $$\frac{A_f-1/F}{1/F}=\frac{T}{1+T}-1=-\frac{1}{1+T}.$$

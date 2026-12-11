@@ -11,18 +11,18 @@
 
 !!! abstract "定义 1.1（逐点收敛与一致收敛）"
     设 $f_n:S\to\mathbb{R}$（$n\in\mathbb{N}$）与 $f:S\to\mathbb{R}$。
-    
+
     (i) 若对每个 $x\in S$ 都有 $f(x)=\lim_{n\to\infty}f_n(x)$，即对每个 $x\in S$ 与 $\varepsilon>0$ 存在 $N=N(x,\varepsilon)$，使 $n\ge N$ 时 $|f_n(x)-f(x)|<\varepsilon$，则称 $f_n$ **逐点收敛**（pointwise convergence）到 $f$；
-    
+
     (ii) 若对每个 $\varepsilon>0$ 存在只依赖 $\varepsilon$ 的 $N$，使 $n\ge N$ 与一切 $x\in S$ 都有 $|f_n(x)-f(x)|<\varepsilon$，则称 $f_n$ **一致收敛**（uniform convergence）到 $f$，记作 $f_n\rightrightarrows f$。
 
 一致收敛是「整条曲线落进 $f\pm\varepsilon$ 的带子」，逐点收敛只保证每条竖线上的点最终落进带子，允许带子外面永远鼓着一个包。$f_n(x)=x^n$ 在 $[0,1]$ 上逐点收敛到「$x<1$ 时为 $0$、$x=1$ 时为 $1$」的阶梯函数，而 $\|f_n-f\|_{[0,1]}=1$，包始终在 $x\to1^-$ 处。
 
 !!! abstract "定义 1.2（一致范数）"
     设 $f:S\to\mathbb{R}$ 有界，定义
-    
+
     $$\|f\|_S=\sup\{|f(x)|:x\in S\},$$
-    
+
     称为 $f$ 在 $S$ 上的**一致范数**（uniform norm），也称上确界范数；对 $K\subset S$，$\|f\|_K$ 表示在 $K$ 上取上确界。有界函数之差仍有界，故 $d(f,g)=\|f-g\|_S$ 是函数之间的一个距离。
 
 !!! abstract "定理 1.1（一致收敛的范数刻画）"
@@ -30,13 +30,13 @@
 
 ??? note "证明"
     **要证**：$\|f_n-f\|_S\to0$ 与定义 1.1(ii) 的 $\varepsilon$-$N$ 说法互相蕴含。
-    
+
     **已知**：$\|f_n-f\|_S$ 是集合 $\{|f_n(x)-f(x)|:x\in S\}$ 的上确界，故它是该集合的上界，且任何比它小的数都不是上界（确界的最小性）。
-    
+
     **第一步（充分性）**：设 $n\ge N$ 时 $\|f_n-f\|_S<\varepsilon$。由上界性，对一切 $x\in S$ 有 $|f_n(x)-f(x)|\le\|f_n-f\|_S<\varepsilon$，这正是定义 1.1(ii)。
-    
+
     **第二步（必要性）**：设 $f_n\rightrightarrows f$，给定 $\varepsilon>0$，取定义 1.1(ii) 中的 $N$。则对 $n\ge N$，$\varepsilon$ 是集合 $\{|f_n(x)-f(x)|:x\in S\}$ 的上界，故其上确界 $\le\varepsilon$，即 $\|f_n-f\|_S\le\varepsilon$。
-    
+
     **结论**：两种说法等价，此后判断一致收敛一律化为「$\|f_n-f\|_S\to0$」。$\square$
 
 !!! abstract "定理 1.2（一致 Cauchy 判据）"
@@ -44,15 +44,15 @@
 
 ??? note "证明"
     **要证**：一致 Cauchy 列有有界的一致极限，且一致收敛序列是一致 Cauchy 列。
-    
+
     **已知**：$\mathbb{R}$ 完备，即实 Cauchy 列必收敛；$|f_m(x)-f_k(x)|\le\|f_m-f_k\|_S$。
-    
+
     **第一步（逐点造极限）**：固定 $x$。由上式，$\{f_n(x)\}$ 是实 Cauchy 列，故收敛；定义 $f(x)=\lim_{n\to\infty}f_n(x)$。
-    
+
     **第二步（极限一致）**：给定 $\varepsilon>0$，取 $N$ 使 $m,k\ge N$ 时 $\|f_m-f_k\|_S<\varepsilon/2$。固定 $m\ge N$ 与 $x$，令 $k\to\infty$ 得 $|f_m(x)-f(x)|\le\varepsilon/2$；对 $x$ 取上确界得 $\|f_m-f\|_S\le\varepsilon/2<\varepsilon$，故 $f_n\rightrightarrows f$。
-    
+
     **第三步（有界与反向）**：由 $|f(x)|\le|f_N(x)|+\varepsilon/2$ 知 $f$ 有界；反向由 $\|f_m-f_k\|_S\le\|f_m-f\|_S+\|f-f_k\|_S\to0$ 得到。
-    
+
     **结论**：一致范数下的有界函数空间对 Cauchy 列封闭，这是后文 $C[a,b]$ 完备的雏形。$\square$
 
 ## 2. 一致收敛与极限交换
@@ -66,37 +66,37 @@ $$\lim_{n\to\infty}\lim_{k\to\infty}\frac{n}{n+k}=0,\qquad \lim_{k\to\infty}\lim
 
 ??? note "证明"
     **要证**：对每个 $c\in S$ 与 $\varepsilon>0$ 存在 $\delta>0$，使 $x\in S$ 且 $|x-c|<\delta$ 时 $|f(x)-f(c)|<\varepsilon$。
-    
+
     **已知**：$f_n\rightrightarrows f$；每个 $f_n$ 在 $c$ 连续；三角不等式。
-    
+
     **第一步（拆成三段）**：对任意 $n$ 与 $x$，
-    
+
     $$|f(x)-f(c)|\le|f(x)-f_n(x)|+|f_n(x)-f_n(c)|+|f_n(c)-f(c)|.$$
-    
+
     **第二步（压小外包项）**：给定 $\varepsilon>0$，取 $n$ 使 $\|f_n-f\|_S<\varepsilon/3$，则第一、三项对一切 $x$ 都小于 $\varepsilon/3$。
-    
+
     **第三步（压小中项）**：固定这个 $n$，由 $f_n$ 在 $c$ 连续取 $\delta>0$，使 $|x-c|<\delta$ 时中间项 $<\varepsilon/3$。
-    
+
     **结论**：三段相加得 $|f(x)-f(c)|<\varepsilon$，故 $f$ 连续。$\square$
 
 逐点收敛没有这条性质：$f_n(x)=x^n$ 在 $[0,1]$ 上逐点收敛到的阶梯函数在 $x=1$ 处间断，而每个 $f_n$ 都连续。
 
 !!! abstract "定理 2.2（积分与极限交换）"
     设 $f_n:[a,b]\to\mathbb{R}$ Riemann 可积且 $f_n\rightrightarrows f$ 于 $[a,b]$。则 $f$ Riemann 可积，且
-    
+
     $$\lim_{n\to\infty}\int_a^b f_n=\int_a^b f.$$
 
 ??? note "证明"
     **要证**：$f$ 可积，且 $\big|\int_a^b(f_n-f)\big|\to0$。
-    
+
     **已知**：Riemann 可积的 $\varepsilon$ 判据——$g$ 可积当且仅当对每个 $\varepsilon>0$ 存在分割 $P$ 使 $U(g,P)-L(g,P)<\varepsilon$；积分保序，且 $\big|\int_a^b g\big|\le\int_a^b|g|$。
-    
+
     **第一步（$f$ 可积）**：取 $n$ 与分割 $P$，使 $\|f_n-f\|_{[a,b]}<\varepsilon/\big(3(b-a)\big)$ 且 $U(f_n,P)-L(f_n,P)<\varepsilon/3$。记 $\varepsilon'=\varepsilon/\big(3(b-a)\big)$，由 $f_n-\varepsilon'\le f\le f_n+\varepsilon'$ 得 $U(f,P)\le U(f_n,P)+\varepsilon/3$、$L(f,P)\ge L(f_n,P)-\varepsilon/3$，故 $U(f,P)-L(f,P)<\varepsilon$。
-    
+
     **第二步（积分收敛）**：
-    
+
     $$\left|\int_a^b f_n-\int_a^b f\right|\le\int_a^b|f_n-f|\le(b-a)\|f_n-f\|_{[a,b]}\to0.$$
-    
+
     **结论**：$\lim_n\int_a^b f_n=\int_a^b\lim_n f_n$。$\square$
 
 !!! abstract "定理 2.3（导数与极限交换）"
@@ -104,19 +104,19 @@ $$\lim_{n\to\infty}\lim_{k\to\infty}\frac{n}{n+k}=0,\qquad \lim_{k\to\infty}\lim
 
 ??? note "证明"
     **要证**：$f_n$ 一致收敛到某个可微函数 $f$，且 $f'=g$。
-    
+
     **已知**：微积分基本定理 $f_n(x)=f_n(x_0)+\int_{x_0}^x f_n'$；定理 2.1 与定理 2.2。
-    
+
     **第一步（一致 Cauchy）**：对任意 $m,k$ 与 $x$，
-    
+
     $$|f_m(x)-f_k(x)|\le|f_m(x_0)-f_k(x_0)|+(b-a)\|f_m'-f_k'\|_{[a,b]},$$
-    
+
     右端与 $x$ 无关且随 $m,k\to\infty$ 趋于 $0$，故 $\{f_n\}$ 一致 Cauchy。
-    
+
     **第二步（写出极限）**：由定理 1.2 得 $f_n\rightrightarrows f$；对连续函数 $f_n'$ 用定理 2.2 交换积分，得 $f(x)=f(x_0)+\int_{x_0}^x g$。
-    
+
     **第三步（求导）**：$g$ 连续（定理 2.1），故微积分基本定理给出 $f'(x)=g(x)$。
-    
+
     **结论**：$(\lim_n f_n)'=\lim_n f_n'$，前提是导数序列一致收敛。$\square$
 
 ## 3. 幂级数
@@ -131,37 +131,37 @@ $$\lim_{n\to\infty}\lim_{k\to\infty}\frac{n}{n+k}=0,\qquad \lim_{k\to\infty}\lim
 
 ??? note "证明"
     **要证**：部分和在 $[a-r,a+r]$ 上一致收敛到 $S$。
-    
+
     **已知**：Weierstrass 判别法——若 $|u_k(x)|\le M_k$ 且 $\sum M_k$ 收敛，则 $\sum u_k$ 一致收敛（对部分和用定理 1.2 的 Cauchy 判据即可）；由 $r<\rho$ 与根值判别法，$\sum|c_k|r^k$ 收敛。
-    
+
     **第一步（逐项控住）**：对 $|x-a|\le r$ 有 $|c_k(x-a)^k|\le|c_k|r^k=:M_k$，且 $\sum M_k<\infty$。
-    
+
     **第二步（一致 Cauchy）**：对 $n>m$ 与 $|x-a|\le r$，
-    
+
     $$\Big|\sum_{k=m+1}^n c_k(x-a)^k\Big|\le\sum_{k=m+1}^n M_k,$$
-    
+
     右端是收敛级数的尾段，随 $m,n\to\infty$ 一致趋于 $0$。
-    
+
     **结论**：由定理 1.2，$S_n\rightrightarrows S$。$\square$
 
 !!! abstract "定理 3.2（逐项求导与逐项积分）"
     设 $f(x)=\sum_{k=0}^\infty c_k(x-a)^k$ 的收敛半径为 $\rho>0$。则 $f$ 在 $(a-\rho,a+\rho)$ 上可微，且
-    
+
     $$f'(x)=\sum_{k=1}^\infty k c_k(x-a)^{k-1},\qquad \int_a^x f(t)\,\mathrm{d}t=\sum_{k=0}^\infty\frac{c_k}{k+1}(x-a)^{k+1},$$
-    
+
     两个新幂级数的收敛半径都是 $\rho$。
 
 ??? note "证明"
     **要证**：导数级数与积分级数的半径仍为 $\rho$，且 $f'$ 等于导数级数。
-    
+
     **已知**：定理 2.3（导数交换）、定理 3.1（紧子区间一致收敛）；$k^{1/k}\to1$。
-    
+
     **第一步（半径不变）**：$\limsup_k|k c_k|^{1/k}=\limsup_k|c_k|^{1/k}=1/\rho$，因为因子 $k^{1/k}\to1$；积分级数系数为 $c_k/(k+1)$，$(k+1)^{1/k}\to1$，半径同样不变。
-    
+
     **第二步（导数交换）**：固定 $0<r<\rho$。部分和 $S_n$ 是多项式，$S_n'$ 在 $[a-r,a+r]$ 上一致收敛（定理 3.1），且 $S_n(a)\to f(a)$，故定理 2.3 给出 $f'=\lim_n S_n'$ 于 $(a-r,a+r)$。
-    
+
     **第三步（积分交换）**：对 $[a,x]\subset[a-r,a+r]$ 用定理 2.2 即得积分公式。
-    
+
     **结论**：幂级数可逐项求导、逐项积分且半径不变，反复求导知 $f$ 在收敛区间内无穷次可微。$\square$
 
 以 $\sum_{k=0}^\infty x^k$ 为例，$\rho=1$、和函数为 $1/(1-x)$；逐项求导给出
@@ -184,17 +184,17 @@ $$\sum_{k=1}^\infty k x^{k-1}=\frac{1}{(1-x)^2},\qquad |x|<1,$$
 
 ??? note "证明"
     **要证**：$d$ 满足定义 4.1 的四条，其中只有三角不等式需要 Cauchy–Schwarz 不等式。
-    
+
     **已知**：Cauchy–Schwarz 不等式 $\big(\sum_k a_kb_k\big)^2\le\big(\sum_k a_k^2\big)\big(\sum_k b_k^2\big)$；$t\mapsto t^2$ 在 $[0,\infty)$ 上严格递增。
-    
+
     **第一步（前三条）**：平方和 $\ge0$ 给出 (i)；$d(x,y)=0$ 迫使每个 $(x_k-y_k)^2=0$，即 $x=y$，反之 $x=y$ 时 $d=0$；(iii) 由 $(x_k-y_k)^2=(y_k-x_k)^2$ 得到。
-    
+
     **第二步（三角不等式）**：记 $a_k=x_k-y_k$、$b_k=y_k-z_k$，由 Cauchy–Schwarz，
-    
+
     $$d(x,z)^2=\sum_k(a_k+b_k)^2=d(x,y)^2+d(y,z)^2+2\sum_k a_kb_k\le\big(d(x,y)+d(y,z)\big)^2.$$
-    
+
     **第三步（开方）**：由平方的单调性得 $d(x,z)\le d(x,y)+d(y,z)$。
-    
+
     **结论**：$d$ 是 $\mathbb{R}^n$ 上的度量，称为**欧氏度量**（euclidean metric）。$\square$
 
 ## 5. 完备性与紧性
@@ -209,15 +209,15 @@ $$\sum_{k=1}^\infty k x^{k-1}=\frac{1}{(1-x)^2},\qquad |x|<1,$$
 
 ??? note "证明"
     **要证**：$\mathbb{R}^n$ 中每个 Cauchy 列都收敛于 $\mathbb{R}^n$ 中的点。
-    
+
     **已知**：$\mathbb{R}$ 完备；$|x_k-y_k|\le d(x,y)\le\sum_{j=1}^n|x_j-y_j|$。
-    
+
     **第一步（坐标 Cauchy）**：设 $\{x^{(m)}\}$ 是 $\mathbb{R}^n$ 的 Cauchy 列。由左边不等式，每个坐标序列 $\{x_k^{(m)}\}_m$ 是实 Cauchy 列。
-    
+
     **第二步（坐标收敛）**：由 $\mathbb{R}$ 完备，$x_k^{(m)}\to y_k$；令 $y=(y_1,\dots,y_n)\in\mathbb{R}^n$。
-    
+
     **第三步（回到整体）**：给定 $\varepsilon>0$，取 $N$ 使 $m\ge N$ 时每个坐标差 $<\varepsilon/n$，则右边不等式给出 $d(x^{(m)},y)<\varepsilon$。
-    
+
     **结论**：$x^{(m)}\to y$，故 $\mathbb{R}^n$ 完备。$\square$
 
 !!! abstract "定理 5.2（$C[a,b]$ 完备）"
@@ -225,13 +225,13 @@ $$\sum_{k=1}^\infty k x^{k-1}=\frac{1}{(1-x)^2},\qquad |x|<1,$$
 
 ??? note "证明"
     **要证**：$C[a,b]$ 中每个 Cauchy 列都收敛到 $C[a,b]$ 中的函数。
-    
+
     **已知**：定理 1.2（一致 Cauchy 列有有界的一致极限）、定理 2.1（一致极限保持连续）。
-    
+
     **第一步（一致 Cauchy）**：设 $f_n$ 是 $C[a,b]$ 的 Cauchy 列，则 $\|f_m-f_k\|_{[a,b]}\to0$，即 $\{f_n\}$ 一致 Cauchy。
-    
+
     **第二步（极限存在且连续）**：由定理 1.2 得 $f_n\rightrightarrows f$；每个 $f_n$ 连续，由定理 2.1 得 $f$ 连续，故 $f\in C[a,b]$，且 $d(f_n,f)=\|f_n-f\|_{[a,b]}\to0$。
-    
+
     **结论**：$C[a,b]$ 完备。$\square$
 
 这解释了为什么一致收敛是 $C[a,b]$ 上「正确」的收敛：完备性保证极限不会跑出连续函数之列，而逐点收敛没有这个保证。
@@ -244,19 +244,19 @@ $$\sum_{k=1}^\infty k x^{k-1}=\frac{1}{(1-x)^2},\qquad |x|<1,$$
 
 ??? note "证明"
     **要证**：紧集有界且闭，且连续像紧、能取到极值。
-    
+
     **已知**：紧性的开覆盖定义与序列紧刻画；开球 $B(p,r)=\{y:d(p,y)<r\}$。
-    
+
     **第一步（有界）**：固定 $p\in X$，开球族 $\{B(p,j):j\in\mathbb{N}\}$ 覆盖 $K$，取有限子覆盖 $B(p,j_1),\dots,B(p,j_m)$，令 $J=\max_i j_i$，则 $K\subset B(p,J)$。
-    
+
     **第二步（闭）**：设 $x\notin K$。对每个 $y\in K$ 令 $r_y=d(x,y)/2>0$，$\{B(y,r_y)\}$ 覆盖 $K$，取有限子覆盖 $B(y_1,r_{y_1}),\dots,B(y_m,r_{y_m})$，令 $r=\min_i r_{y_i}>0$。若 $z\in K\cap B(x,r)$，则 $z\in B(y_i,r_{y_i})$ 对某个 $i$ 成立，于是
-    
+
     $$d(x,y_i)\le d(x,z)+d(z,y_i)<r+r_{y_i}\le2r_{y_i}=d(x,y_i),$$
-    
+
     矛盾。故 $B(x,r)\cap K=\varnothing$，即 $x$ 是 $K^c$ 的内点。
-    
+
     **第三步（连续像与极值）**：取 $x_n\in K$ 使 $f(x_n)\to\sup_K f$；由序列紧，有子列 $x_{n_j}\to x\in K$，连续性给出 $f(x)=\sup_K f$，对 $-f$ 用同一论证得最小值。
-    
+
     **结论**：紧集上的连续函数自动有界并取到最值；由闭子集紧与 Bolzano–Weierstrass 定理可得 $\mathbb{R}^n$ 中有界闭集紧。$\square$
 
 ## 例题
@@ -266,9 +266,9 @@ $$\sum_{k=1}^\infty k x^{k-1}=\frac{1}{(1-x)^2},\qquad |x|<1,$$
 
 ??? note "解答"
     逐点极限是 $f$，因为 $f_n(x)-f(x)=\sin(nx^2)/n\to0$。按定理 1.1 估计一致范数：
-    
+
     $$\|f_n-f\|_{[0,1]}=\sup_{x\in[0,1]}\frac{|\sin(nx^2)|}{n}\le\frac1n.$$
-    
+
     于是 $\|f_n-f\|_{[0,1]}\to0$，由定理 1.1 得 $f_n\rightrightarrows f$ 于 $[0,1]$。$\square$
 
 !!! example "例 2（部分和在哪里一致收敛）"
@@ -276,13 +276,13 @@ $$\sum_{k=1}^\infty k x^{k-1}=\frac{1}{(1-x)^2},\qquad |x|<1,$$
 
 ??? note "解答"
     尾项为
-    
+
     $$R_n(x)=\frac{1}{1-x}-S_n(x)=\frac{x^{n+1}}{1-x}.$$
-    
+
     在 $[-c,c]$ 上 $|R_n(x)|\le c^{n+1}/(1-c)\to0$，由定理 1.1 得一致收敛。在 $(-1,1)$ 上取 $x_n=1-\dfrac{1}{n+2}$，则 $x_n^{n+1}\to e^{-1}$ 而 $1-x_n=\dfrac{1}{n+2}$，故
-    
+
     $$|R_n(x_n)|=(n+2)x_n^{n+1}\to\infty,$$
-    
+
     一致范数无界，故不一致收敛。$\square$
 
 ## 习题
@@ -293,9 +293,9 @@ $$\sum_{k=1}^\infty k x^{k-1}=\frac{1}{(1-x)^2},\qquad |x|<1,$$
 
 ??? note "习题答案"
     **1.** 在 $[0,a]$ 上 $\|f_n\|_{[0,a]}=a^n\to0$，由定理 1.1 一致收敛。在 $[0,1]$ 上 $f_n(1)=1$，而对 $x<1$ 极限为 $0$；若一致收敛，则 $n\ge N$ 时 $\|f_n\|_{[0,1]}<1/2$，与 $f_n(1)=1$ 矛盾。
-    
+
     **2.** 非负、同一、对称由定义直接验证；三角不等式分 $x=z$ 与 $x\ne z$：前者左端为 $0$，后者右端至少为 $1$，均成立。若 $\{x_n\}$ 是 Cauchy 列，取 $\varepsilon=1$ 得 $N$，使 $m,n\ge N$ 时 $d(x_m,x_n)<1$，故 $x_m=x_n$，即序列从第 $N$ 项起为常数列，因而收敛。
-    
+
     **3.** 对每个 $k$ 与每个 $x$ 有 $|2^{-k}\sin(kx)|\le2^{-k}$，且 $\sum_{k=1}^\infty 2^{-k}=1$ 收敛，故由 Weierstrass 判别法，该级数在 $\mathbb{R}$ 上一致收敛。
 
 ## 相关页面

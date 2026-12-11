@@ -9,27 +9,27 @@
 
 !!! abstract "定义 1.1（特征值与特征向量）"
     设 $A\in\mathbb{C}^{n\times n}$。若存在 $\lambda\in\mathbb{C}$ 与非零向量 $\boldsymbol{x}\in\mathbb{C}^n$，使
-    
+
     $$A\boldsymbol{x}=\lambda\boldsymbol{x},$$
-    
+
     则称 $\lambda$ 为 $A$ 的**特征值**（eigenvalue），$\boldsymbol{x}$ 为对应的**特征向量**（eigenvector）。特征值是特征多项式 $\det(\lambda I-A)=0$ 的根，其重数称为**代数重数**；对应特征子空间的维数称为**几何重数**，几何重数不超过代数重数。
 
 数值方法通常不展开特征多项式，而是通过相似变换把矩阵逐步化为容易读出特征值的形式。若 $A=X B X^{-1}$，则 $A$ 与 $B$ 有相同的特征值；若 $X$ 还是酉矩阵，则相似变换保持 2 范数与条件数，数值上最稳定。
 
 !!! abstract "定理 1.1（Schur 分解）"
     设 $A\in\mathbb{C}^{n\times n}$，则存在酉矩阵 $Q$ 与上三角矩阵 $T$，使
-    
+
     $$A=QTQ^*,$$
-    
+
     且 $T$ 的对角元恰为 $A$ 的特征值。若 $A$ 是 Hermite 矩阵，则 $T$ 可取为实对角矩阵。
 
 ??? note "证明"
     **要证**：任何 $A\in\mathbb{C}^{n\times n}$ 都可写成 $A=QTQ^*$，其中 $Q$ 取酉矩阵、$T$ 取上三角矩阵，且 $T$ 的对角元恰为 $A$ 的全部特征值；当 $A$ 是 Hermite 矩阵时 $T$ 还可取为实对角矩阵。
 
     对阶数 $n$ 归纳。$n=1$ 显然。设结论对 $n-1$ 阶成立。取 $A$ 的一个单位特征向量 $\boldsymbol{q}_1$（对应特征值 $\lambda_1$），把它扩充为酉矩阵 $Q_1=(\boldsymbol{q}_1,V)$。则
-    
+
     $$Q_1^*AQ_1=\begin{pmatrix}\lambda_1&\boldsymbol{w}^*\\0&A_1\end{pmatrix},$$
-    
+
     其中 $A_1$ 是 $n-1$ 阶矩阵。由归纳假设，存在酉矩阵 $Q_2$ 使 $Q_2^*A_1Q_2=T_1$ 为上三角。令 $Q=Q_1\operatorname{diag}(1,Q_2)$，则 $Q^*AQ$ 为上三角，对角元为 $\lambda_1$ 与 $A_1$ 的特征值，即 $A$ 的全部特征值。$\square$
 
 Schur 分解说明：任何矩阵都可通过酉相似变换化为上三角，特征值位于对角线上。但上三角化本身仍是迭代过程，实际算法通常先化为 Hessenberg 形，再用 QR 迭代求对角元。
@@ -54,18 +54,18 @@ $$\lambda^{(k)}=\frac{(\boldsymbol{x}^{(k)})^TA\boldsymbol{x}^{(k)}}{(\boldsymbo
 
 !!! abstract "定理 2.1（幂法的收敛性）"
     设 $A$ 可对角化且 $|\lambda_1|>|\lambda_2|\ge\cdots\ge|\lambda_n|$，初始向量在 $\boldsymbol{v}_1$ 方向的分量非零。则 $\boldsymbol{x}^{(k)}\to\pm\boldsymbol{v}_1/\|\boldsymbol{v}_1\|_2$，Rayleigh 商满足
-    
+
     $$|\lambda^{(k)}-\lambda_1|\le C\left|\frac{\lambda_2}{\lambda_1}\right|^{k},$$
-    
+
     其中 $C$ 与初始向量有关。
 
 ??? note "证明"
     **要证**：$\boldsymbol{x}^{(k)}$ 的方向收敛到 $\pm\boldsymbol{v}_1/\|\boldsymbol{v}_1\|_2$，且 Rayleigh 商满足 $|\lambda^{(k)}-\lambda_1|\le C\left|\frac{\lambda_2}{\lambda_1}\right|^k$。
 
     设 $\boldsymbol{x}^{(0)}=\sum_i c_i\boldsymbol{v}_i$，$c_1\ne0$。则
-    
+
     $$A^k\boldsymbol{x}^{(0)}=c_1\lambda_1^k\boldsymbol{v}_1+\sum_{i=2}^{n}c_i\lambda_i^k\boldsymbol{v}_i=\lambda_1^k\left(c_1\boldsymbol{v}_1+\sum_{i=2}^{n}c_i\left(\frac{\lambda_i}{\lambda_1}\right)^k\boldsymbol{v}_i\right).$$
-    
+
     由于 $|\lambda_i/\lambda_1|<1$（$i\ge2$），括号内第二项趋于零，故归一化后的 $\boldsymbol{x}^{(k)}$ 趋于 $\pm\boldsymbol{v}_1/\|\boldsymbol{v}_1\|_2$。对 Rayleigh 商作一阶展开，偏差的主项为 $\mathcal{O}(|\lambda_2/\lambda_1|^k)$，即存在只依赖 $c_i$ 与 $\lambda_i$ 的常数 $C$ 使 $|\lambda^{(k)}-\lambda_1|\le C\left|\frac{\lambda_2}{\lambda_1}\right|^k$。$\square$
 
 幂法的收敛速度由比值 $|\lambda_2/\lambda_1|$ 决定。当两个最大特征值模接近时收敛很慢，此时可用**原点平移**（shift）加速：对 $A-\sigma I$ 用幂法，收敛比变为 $|\lambda_2-\sigma|/|\lambda_1-\sigma|$。
@@ -83,9 +83,9 @@ $$\frac{|\lambda_j-\sigma|}{\min_{i\ne j}|\lambda_i-\sigma|}.$$
 
 ??? note "解答"
     $A\boldsymbol{x}^{(0)}=(2,1)^T$，归一化得 $\boldsymbol{x}^{(1)}=(2,1)^T/\sqrt5$，Rayleigh 商
-    
+
     $$\lambda^{(1)}=\frac{(2,1)A(2,1)^T}{5}=\frac{14}{5}=2.8.$$
-    
+
     再算 $A(2,1)^T=(5,4)^T$，故 $\boldsymbol{x}^{(2)}=(5,4)^T/\sqrt{41}$，Rayleigh 商 $\lambda^{(2)}=(5,4)A(5,4)^T/41=(5\cdot14+4\cdot13)/41=122/41\approx2.976$，已接近最大特征值 $3$。
 
 ## 3. Hessenberg 化与 QR 算法
@@ -100,18 +100,18 @@ Hessenberg 化是一次性的预处理，它的代价与一次矩阵乘法同阶
 
 !!! abstract "定理 3.1（QR 迭代保特征值）"
     设 $A_k$ 非奇异，作 QR 分解 $A_k=Q_kR_k$，令
-    
+
     $$A_{k+1}=R_kQ_k.$$
-    
+
     则 $A_{k+1}$ 与 $A_k$ 相似，故特征值完全相同；若 $A_k$ 是上 Hessenberg 形，则 $A_{k+1}$ 也是上 Hessenberg 形。
 
 ??? note "证明"
     **要证**：$A_{k+1}=R_kQ_k$ 与 $A_k$ 正交相似，因而特征值完全相同；并且当 $A_k$ 是上 Hessenberg 形时，$A_{k+1}$ 也是上 Hessenberg 形。
 
     由 $A_k=Q_kR_k$ 得 $R_k=Q_k^TA_k$，于是
-    
+
     $$A_{k+1}=R_kQ_k=Q_k^TA_kQ_k,$$
-    
+
     即 $A_{k+1}$ 与 $A_k$ 正交相似，特征值不变。若 $A_k$ 为上 Hessenberg 形，由 $A_k=Q_kR_k$ 知 $Q_k$ 的第 $j$ 列是 $A_k$ 前 $j$ 列的组合，故当 $i>j+1$ 时 $(Q_k)_{ij}=0$，即 $Q_k$ 也是上 Hessenberg 形。又 $R_k$ 为上三角阵，$A_{k+1}=R_kQ_k$ 的第 $i$ 行是 $Q_k$ 第 $i$ 行及其后各行的组合；对 $j<i-1$，这些行的第 $j$ 列全为零，故 $A_{k+1}$ 保持上 Hessenberg 形。$\square$
 
 实际使用的是**带位移的 QR 算法**（shifted QR algorithm）：每步选取位移 $\mu_k$（常取右下角元素或 Wilkinson 位移），对 $A_k-\mu_kI$ 作 QR 分解，再令
@@ -137,7 +137,7 @@ $$\tan 2\theta=\frac{2a_{pq}}{a_{pp}-a_{qq}}.$$
     **要证**：每次旋转使非对角元的平方和严格下降，循环扫描充分多次后它趋于零，$A$ 化为对角矩阵，其对角元即全部特征值。
 
     正交相似变换保持 Frobenius 范数，故 $\|A\|_F^2=\sum_i a_{ii}^2+\sum_{i\ne j}a_{ij}^2$ 不变。每次旋转把选定的 $a_{pq}=a_{qp}$ 变为零，同时只改变第 $p,q$ 行与列的其他元素。直接计算可验证非对角元平方和减少 $2a_{pq}^2$，故它单调下降且极限存在。
-    
+
     设极限的非对角元平方和为 $S>0$。由于每次循环都选取当前最大的非对角元，旋转后总和至少减少 $2S/n^2$，与极限存在矛盾。故 $S=0$，矩阵趋于对角形。正交相似保持特征值，极限对角元即特征值。$\square$
 
 进一步的分析表明，Jacobi 方法的非对角元范数在若干次扫描后按平方速度下降，因此通常只需 $O(\log n)$ 次扫描即可达到机器精度，是求对称矩阵全部特征值的高效方法。
@@ -149,9 +149,9 @@ Jacobi 方法特别适合并行计算：同一轮中互不重叠的 $(p,q)$ 对�
 
 ??? note "解答"
     由 $\tan2\theta=2\cdot2/(1-1)=\infty$ 得 $2\theta=\pi/2$，即 $\theta=\pi/4$。取
-    
+
     $$G=\frac{1}{\sqrt2}\begin{pmatrix}1&1\\-1&1\end{pmatrix},$$
-    
+
     则 $G^TAG=\operatorname{diag}(-1,3)$。两个对角元正是 $A$ 的特征值 $3$ 与 $-1$。
 
 ## 5. 特征值扰动与敏感性
@@ -160,16 +160,16 @@ Jacobi 方法特别适合并行计算：同一轮中互不重叠的 $(p,q)$ 对�
 
 !!! abstract "定理 5.1（Weyl 扰动界）"
     设 $A,E$ 都是 $n$ 阶 Hermite 矩阵，$\lambda_1\ge\cdots\ge\lambda_n$ 与 $\mu_1\ge\cdots\ge\mu_n$ 分别为 $A$ 与 $A+E$ 的特征值。则
-    
+
     $$|\lambda_i-\mu_i|\le\|E\|_2,\qquad i=1,2,\dots,n.$$
 
 ??? note "证明"
     **要证**：对每个 $i=1,\dots,n$ 有 $|\lambda_i-\mu_i|\le\|E\|_2$，其中 $\lambda_i$ 与 $\mu_i$ 分别是 $A$ 与 $A+E$ 按降序排列的第 $i$ 个特征值。
 
     由 Hermite 矩阵的变分刻画（Rayleigh 商），
-    
+
     $$\lambda_i=\max_{\dim\mathcal{S}=i}\min_{\boldsymbol{0}\ne\boldsymbol{x}\in\mathcal{S}}\frac{\boldsymbol{x}^TA\boldsymbol{x}}{\boldsymbol{x}^T\boldsymbol{x}}.$$
-    
+
     对任意单位向量 $\boldsymbol{x}$，有 $|\boldsymbol{x}^TE\boldsymbol{x}|\le\|E\|_2$，故 $\boldsymbol{x}^T(A+E)\boldsymbol{x}\le\boldsymbol{x}^TA\boldsymbol{x}+\|E\|_2$。对 $i$ 维子空间取极小、再取极大，得 $\mu_i\le\lambda_i+\|E\|_2$；交换 $A$ 与 $A+E$ 的角色得另一侧不等式。$\square$
 
 对非对称矩阵，特征值的敏感度由**特征值条件数**刻画：若 $\boldsymbol{x}$、$\boldsymbol{y}$ 分别是 $\lambda$ 的右、左单位特征向量，则
@@ -209,11 +209,11 @@ $\kappa(\lambda)$ 可以非常大（特征向量接近平行时），此时特�
 
 ??? note "习题答案"
     **1.** $A\boldsymbol{x}^{(0)}=(3,1)^T$，$\boldsymbol{x}^{(1)}=(3,1)^T/\sqrt{10}$；$A\boldsymbol{x}^{(1)}=(9,1)^T/\sqrt{10}$，$\boldsymbol{x}^{(2)}=(9,1)^T/\sqrt{82}$。收敛比为 $|\lambda_2/\lambda_1|=1/3$。
-    
+
     **2.** 设 $A_k$ 为上 Hessenberg 形，$A_k=Q_kR_k$。$Q_k=A_kR_k^{-1}$：$R_k^{-1}$ 为上三角，故 $Q_k$ 的第 $j$ 列是 $A_k$ 前 $j$ 列的组合，当 $i>j+1$ 时 $(Q_k)_{ij}=0$，即 $Q_k$ 也是上 Hessenberg 形。又 $R_k$ 为上三角，$(R_kQ_k)_{ij}=\sum_{l\ge i}(R_k)_{il}(Q_k)_{lj}$，与 $(Q_k)_{lj}\ne0$ 相容要求 $l\le i$ 且 $l\le j+1$，于是 $i\le j+1$，故 $A_{k+1}=R_kQ_k$ 保持上 Hessenberg 形。
-    
+
     **3.** 取 $\theta=\pi/4$，$G^TAG=\operatorname{diag}(-1,3)$，特征值仍为 $3,-1$，与 $A$ 相同。
-    
+
     **4.** $A$ 的特征值 $0$ 的代数重数为 $2$、几何重数为 $1$，是亏损矩阵。扰动 $E=\begin{pmatrix}0&0\\\varepsilon&0\end{pmatrix}$ 使 $A+E$ 的特征值变为 $\pm\sqrt{\varepsilon}$，当 $\varepsilon$ 很小时特征值仍发生 $O(\sqrt{\varepsilon})$ 的变化，远大于 $\|E\|$；这体现了非正规矩阵特征值问题的病态性。
 
 ## 相关页面

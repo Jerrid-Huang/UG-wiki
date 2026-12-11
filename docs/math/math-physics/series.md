@@ -23,7 +23,7 @@
     - 当 $|z-a|<R$ 时级数绝对收敛，且在任何闭圆 $|z-a|\le\rho<R$ 上一致收敛；
     - 当 $|z-a|>R$ 时级数发散；
     - 在圆周 $|z-a|=R$ 上，收敛性需具体判断。
-    
+
     收敛半径可由 $R=\dfrac{1}{\limsup_{n\to\infty}|c_n|^{1/n}}$ 计算；若极限 $\lim_{n\to\infty}\left|\dfrac{c_{n+1}}{c_n}\right|$ 存在，则 $R$ 等于该极限的倒数。
 
 ??? note "证明"
@@ -39,26 +39,26 @@
 
 !!! abstract "定理 2.1（Taylor 定理）"
     设 $f$ 在圆盘 $|z-a|<R$ 内解析，则 $f$ 在该圆盘内可展开为**Taylor 级数**（Taylor series）
-    
+
     $$f(z)=\sum_{n=0}^{\infty}c_n(z-a)^n,\qquad c_n=\frac{f^{(n)}(a)}{n!}=\frac{1}{2\pi\mathrm{i}}\oint_{|\zeta-a|=\rho}\frac{f(\zeta)}{(\zeta-a)^{n+1}}\,\mathrm{d}\zeta,$$
-    
+
     其中 $0<\rho<R$。该展开式是唯一的。
 
 ??? note "证明"
     **要证**：在 $|z-a|<R$ 内 $f(z)=\sum_{n=0}^{+\infty}c_n(z-a)^n$，其中 $c_n=\dfrac{f^{(n)}(a)}{n!}$，且这样的展开式唯一。
 
     任取 $z$ 满足 $|z-a|<\rho<R$，由 Cauchy 积分公式
-    
+
     $$f(z)=\frac{1}{2\pi\mathrm{i}}\oint_{|\zeta-a|=\rho}\frac{f(\zeta)}{\zeta-z}\,\mathrm{d}\zeta.$$
-    
+
     把被积函数写成
-    
+
     $$\frac{1}{\zeta-z}=\frac{1}{(\zeta-a)-(z-a)}=\frac{1}{\zeta-a}\cdot\frac{1}{1-\dfrac{z-a}{\zeta-a}}.$$
-    
+
     因为 $\left|\dfrac{z-a}{\zeta-a}\right|<1$，由几何级数展开并逐项积分（一致收敛保证可交换），
-    
+
     $$\frac{1}{\zeta-z}=\sum_{n=0}^{\infty}\frac{(z-a)^n}{(\zeta-a)^{n+1}},\qquad f(z)=\sum_{n=0}^{\infty}(z-a)^n\cdot\frac{1}{2\pi\mathrm{i}}\oint_{|\zeta-a|=\rho}\frac{f(\zeta)}{(\zeta-a)^{n+1}}\,\mathrm{d}\zeta.$$
-    
+
     由高阶导数公式，括号中的积分等于 $f^{(n)}(a)/n!$，故 Taylor 展开成立。唯一性由系数公式确定。$\square$
 
 Taylor 定理的一个重要推论是：解析函数 $f$ 在 $a$ 处的 Taylor 级数的收敛半径，等于从 $a$ 到 $f$ 的最近奇点的距离。因此只要知道奇点位置，就能预判展开的适用范围，而不必逐个计算系数。
@@ -76,9 +76,9 @@ $$\frac{1}{1-z}=1+z+z^2+z^3+\cdots\qquad(|z|<1).$$
 
 ??? note "解答"
     由几何级数 $\dfrac{1}{1-w}=\sum_{n=0}^{\infty}w^n$（$|w|<1$），取 $w=-z^2$ 得
-    
+
     $$\frac{1}{1+z^2}=\sum_{n=0}^{\infty}(-1)^nz^{2n}=1-z^2+z^4-z^6+\cdots.$$
-    
+
     奇点为 $z=\pm\mathrm{i}$，离原点最近的距离为 $1$，故收敛半径为 $R=1$。这与“收敛半径等于到最近奇点的距离”这一规律相符。
 
 ## 3. Laurent 展开
@@ -91,22 +91,22 @@ $$\sum_{n=-\infty}^{\infty}c_n(z-a)^n=\cdots+\frac{c_{-2}}{(z-a)^2}+\frac{c_{-1}
 
 !!! abstract "定理 3.1（Laurent 定理）"
     设 $f$ 在圆环 $D=\{z:r<|z-a|<R\}$（$0\le r<R\le+\infty$）内解析，则 $f$ 在 $D$ 内可唯一地展开为 Laurent 级数
-    
+
     $$f(z)=\sum_{n=-\infty}^{\infty}c_n(z-a)^n,\qquad c_n=\frac{1}{2\pi\mathrm{i}}\oint_{|\zeta-a|=\rho}\frac{f(\zeta)}{(\zeta-a)^{n+1}}\,\mathrm{d}\zeta\quad(n\in\mathbb{Z}),$$
-    
+
     其中 $r<\rho<R$，且积分沿逆时针方向。
 
 ??? note "证明"
     **要证**：在圆环 $r<|z-a|<R$ 内 $f(z)=\sum_{n=-\infty}^{+\infty}c_n(z-a)^n$，系数由题中的积分公式给出，且展开式唯一。
 
     取 $\rho_1,\rho_2$ 使 $r<\rho_1<|z-a|<\rho_2<R$。由多连通区域的 Cauchy 积分公式，
-    
+
     $$f(z)=\frac{1}{2\pi\mathrm{i}}\oint_{|\zeta-a|=\rho_2}\frac{f(\zeta)}{\zeta-z}\,\mathrm{d}\zeta-\frac{1}{2\pi\mathrm{i}}\oint_{|\zeta-a|=\rho_1}\frac{f(\zeta)}{\zeta-z}\,\mathrm{d}\zeta.$$
-    
+
     外圆上 $|z-a|<|\zeta-a|$，把 $\dfrac{1}{\zeta-z}$ 按 $\dfrac{z-a}{\zeta-a}$ 的几何级数展开，得到非负幂部分；内圆上 $|\zeta-a|<|z-a|$，按 $\dfrac{\zeta-a}{z-a}$ 展开，得到负幂部分。两部分的系数合并后恰为
-    
+
     $$c_n=\frac{1}{2\pi\mathrm{i}}\oint_{|\zeta-a|=\rho}\frac{f(\zeta)}{(\zeta-a)^{n+1}}\,\mathrm{d}\zeta\qquad(n\in\mathbb{Z}),$$
-    
+
     其中 $\rho$ 可取 $(r,R)$ 内任一值（积分值与 $\rho$ 无关）。唯一性由这一系数表达式保证。$\square$
 
 Laurent 展开同样具有唯一性：若 $f$ 在同一圆环内有两个 Laurent 展开，则对应系数相等。因此无论用积分公式还是用代数变形得到的展开，都是同一个展开。
@@ -118,13 +118,13 @@ Laurent 展开同样具有唯一性：若 $f$ 在同一圆环内有两个 Lauren
 
 ??? note "解答"
     在 $0<|z|<1$ 内，$\dfrac{1}{1-z}=\sum_{n=0}^{\infty}z^n$，故
-    
+
     $$f(z)=-\frac1z\cdot\frac{1}{1-z}=-\frac1z\sum_{n=0}^{\infty}z^n=-\sum_{n=0}^{\infty}z^{n-1}=-\frac1z-1-z-z^2-\cdots.$$
-    
+
     在 $1<|z|<+\infty$ 内，$\left|\dfrac1z\right|<1$，故
-    
+
     $$f(z)=\frac{1}{z^2}\cdot\frac{1}{1-\dfrac1z}=\frac{1}{z^2}\sum_{n=0}^{\infty}\frac{1}{z^n}=\sum_{n=0}^{\infty}\frac{1}{z^{n+2}}=\frac{1}{z^2}+\frac{1}{z^3}+\frac{1}{z^4}+\cdots.$$
-    
+
     同一个函数在不同圆环内有不同的 Laurent 展开，这正是由奇点 $z=0,1$ 的位置决定的。
 
 ## 4. 孤立奇点的分类
@@ -142,9 +142,9 @@ Laurent 展开同样具有唯一性：若 $f$ 在同一圆环内有两个 Lauren
     **要证**：主部为零时 $\lim_{z\to a}f(z)$ 存在且有限、补充定义后 $f$ 在 $a$ 解析；主部是有限项且末项系数 $c_{-m}\ne0$ 时极限为 $\infty$；主部有无穷多项时极限既不是有限数也不是 $\infty$。
 
     由 Laurent 展开 $f(z)=\sum_{n=0}^{\infty}c_n(z-a)^n+\sum_{n=1}^{\infty}c_{-n}(z-a)^{-n}$。若主部为零，则右端是幂级数，在 $|z-a|<\rho$ 内定义了一个解析函数，其在 $a$ 的值就是 $c_0$，故极限存在且等于 $c_0$。若主部为 $\sum_{n=1}^{m}c_{-n}(z-a)^{-n}$ 且 $c_{-m}\ne0$，则
-    
+
     $$f(z)=\frac{c_{-m}}{(z-a)^m}\left[1+O(z-a)\right],$$
-    
+
     当 $z\to a$ 时模趋于 $\infty$。若主部有无穷多项而极限存在且有限，则 $a$ 是可去奇点、主部应为零，矛盾；若极限为 $\infty$，则 $1/f$ 在 $a$ 的去心邻域内解析且以 $0$ 为极限，由可去奇点的情形，$1/f$ 在 $a$ 有有限阶零点，于是 $a$ 是 $f$ 的极点、主部只有有限项，同样矛盾。故极限既不存在也不为 $\infty$；例如 $\mathrm{e}^{1/z}$ 在 $z\to0$ 时沿正实轴趋于 $+\infty$，沿负实轴趋于 $0$。$\square$
 
 判定极点阶数有一个常用准则：若 $f(z)=\dfrac{P(z)}{Q(z)}$，$P,Q$ 在 $a$ 解析，$P(a)\ne0$，而 $Q$ 在 $a$ 有 $m$ 阶零点，则 $a$ 是 $f$ 的 $m$ 阶极点。若 $P$ 在 $a$ 也有零点，则先约去公因子再判断。
@@ -156,9 +156,9 @@ Laurent 展开同样具有唯一性：若 $f$ 在同一圆环内有两个 Lauren
 
 ??? note "解答"
     $\dfrac{\sin z}{z^3}=\dfrac1{z^3}\left(z-\dfrac{z^3}{6}+\cdots\right)=\dfrac1{z^2}-\dfrac16+\cdots$，主部为 $1/z^2$，故 $z=0$ 是**二阶极点**。
-    
+
     $z^2\mathrm{e}^{1/z}=z^2\left(1+\dfrac1z+\dfrac{1}{2z^2}+\dfrac{1}{6z^3}+\cdots\right)=z^2+z+\dfrac12+\dfrac{1}{6z}+\cdots$，主部有无穷多项，故 $z=0$ 是**本性奇点**。
-    
+
     $\dfrac{\mathrm{e}^z-1}{z}=\dfrac{(1+z+z^2/2+\cdots)-1}{z}=1+\dfrac z2+\cdots$，主部为零，故 $z=0$ 是**可去奇点**（补充定义 $f(0)=1$ 后解析）。
 
 奇点与零点有对偶关系：若 $f$ 在 $a$ 解析且 $f(a)=0$，则称 $a$ 为 $f$ 的**零点**（zero）。若 $f(z)=(z-a)^m\varphi(z)$，其中 $\varphi$ 在 $a$ 解析且 $\varphi(a)\ne0$，则称 $a$ 为 $f$ 的 **$m$ 阶零点**。此时 $1/f$ 在 $a$ 有 $m$ 阶极点；反之，$f$ 的 $m$ 阶极点对应 $1/f$ 的 $m$ 阶零点。这一对偶在留数计算中十分常用。
@@ -177,7 +177,7 @@ Laurent 展开同样具有唯一性：若 $f$ 在同一圆环内有两个 Lauren
     **要证**：若 $h=f-g$ 在 $D$ 内解析，且在 $D$ 内具有聚点的集合 $E$ 上恒为零，则 $h$ 在 $D$ 内恒为零。
 
     令 $h=f-g$，则 $h$ 在 $D$ 内解析且在 $E$ 上为零。设 $a\in D$ 是 $E$ 的聚点。若 $h$ 在 $a$ 的某邻域内不恒为零，把 $h$ 在 $a$ 处展开为 Taylor 级数，设 $c_m$ 是第一个非零系数（$m\ge0$），则 $h(z)=(z-a)^m\varphi(z)$，其中 $\varphi$ 在 $a$ 连续且 $\varphi(a)=c_m\ne0$。于是在 $a$ 的某去心邻域内 $h(z)\ne0$，与 $a$ 是 $h$ 的零点聚点矛盾。故 $h$ 在 $a$ 的某邻域内恒为零。
-    
+
     用连通性把“$h$ 恒为零”的集合同时证明为既开又闭：由上面的论证它是开集，由连续性它是闭集，且非空，故等于整个区域 $D$。于是 $f\equiv g$。$\square$
 
 解析延拓可以沿曲线逐段进行：从一个幂级数的收敛圆盘出发，在圆内取新中心再展开，把收敛圆盘“滚动”到更大范围。沿不同路径延拓可能得到不同的单值分支，这正是多值函数（如 $\operatorname{Ln}z$、$z^\alpha$）的来源：绕原点一周延拓 $\operatorname{Ln}z$，函数值增加 $2\pi\mathrm{i}$。若一条闭路径上的解析延拓回到起点时函数值不变，则称该延拓是单值的。
@@ -189,7 +189,7 @@ Laurent 展开同样具有唯一性：若 $f$ 在同一圆环内有两个 Lauren
 
 ??? note "解答"
     级数在 $|z|<1$ 内收敛于 $\dfrac{1}{1-z}$。函数 $F(z)=\dfrac{1}{1-z}$ 在 $\mathbb{C}\setminus\{1\}$ 内解析，且在 $|z|<1$ 上与级数相同，故它是该级数从单位圆盘到 $\mathbb{C}\setminus\{1\}$ 的解析延拓；由唯一性定理，这样的延拓唯一。
-    
+
     在 $z=2\mathrm{i}$ 处，$F(2\mathrm{i})=\dfrac{1}{1-2\mathrm{i}}=\dfrac{1+2\mathrm{i}}{5}=\dfrac15+\dfrac25\mathrm{i}$。注意原幂级数在 $z=2\mathrm{i}$（$|z|=2>1$）处发散，但解析延拓仍赋予它一个确定值。
 
 解析延拓不仅用于把函数定义域扩大，也是定义许多特殊函数的出发点：例如 Gamma 函数 $\Gamma(z)$ 先由积分 $\int_0^{\infty}t^{z-1}\mathrm{e}^{-t}\,\mathrm{d}t$ 在 $\operatorname{Re}z>0$ 定义，再利用函数方程 $\Gamma(z+1)=z\Gamma(z)$ 逐次延拓到整个复平面（除 $z=0,-1,-2,\dots$ 的极点外）。
@@ -205,11 +205,11 @@ Laurent 展开同样具有唯一性：若 $f$ 在同一圆环内有两个 Lauren
 
 ??? note "习题答案"
     **1.** $\dfrac{1}{1-z}=\sum_{n=0}^{\infty}z^n$（$|z|<1$）。两边求导得 $\dfrac{1}{(1-z)^2}=\sum_{n=1}^{\infty}nz^{n-1}=\sum_{n=0}^{\infty}(n+1)z^n$。
-    
+
     **2.** $\dfrac{1}{(z-1)(z-2)}=\dfrac{1}{z-2}-\dfrac{1}{z-1}=-\dfrac{1}{2}\cdot\dfrac{1}{1-z/2}-\dfrac1z\cdot\dfrac{1}{1-1/z}$。当 $1<|z|<2$ 时，前者按 $z/2$ 展开，后者按 $1/z$ 展开，得 $-\sum_{n=0}^{\infty}\dfrac{z^n}{2^{n+1}}-\sum_{n=0}^{\infty}\dfrac{1}{z^{n+1}}$。
-    
+
     **3.** $\dfrac{1-\cos z}{z^2}=\dfrac{1-(1-z^2/2+z^4/24-\cdots)}{z^2}=\dfrac12-\dfrac{z^2}{24}+\cdots$，可去奇点；$\dfrac1{z^2}\sin\dfrac1z=\dfrac1{z^3}-\dfrac1{6z^5}+\cdots$，本性奇点（主部无穷多项）；$z^3\mathrm{e}^{1/z^2}=z^3+z+\dfrac1{2z}+\cdots$，本性奇点。
-    
+
     **4.** $E=\{1/n:n=2,3,\dots\}$ 以 $0$ 为聚点，$0$ 属于定义域 $|z|<1$。$f$ 在 $E$ 上为零，由定理 5.1 得 $f\equiv0$。
 
 ## 相关页面

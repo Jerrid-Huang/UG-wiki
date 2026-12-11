@@ -16,16 +16,16 @@
     设 $f$ 在 $z_0$ 解析且 $f'(z_0)\ne0$，则 $f$ 在 $z_0$ 处保角，且
     - 伸缩率为 $|f'(z_0)|$：过 $z_0$ 的无穷小线段长度被放大 $|f'(z_0)|$ 倍；
     - 旋转角为 $\arg f'(z_0)$：过 $z_0$ 的切线方向旋转 $\arg f'(z_0)$。
-    
+
     反之，若 $f$ 在 $z_0$ 可导且保角，则必有 $f'(z_0)\ne0$。使 $f'(z_0)=0$ 的点称为 $f$ 的**临界点**（critical point），在该点保角性一般不成立。
 
 ??? note "证明"
     **要证**：像曲线的切向量等于原切向量乘以 $f'(z_0)$，因此两条曲线在 $z_0$ 处的夹角大小与旋转方向都不变；伸缩率为 $|f'(z_0)|$，旋转角为 $\arg f'(z_0)$。
 
     设过 $z_0$ 的曲线 $\gamma$ 有参数方程 $z=z(t)$，$z(0)=z_0$，切向量为 $z'(0)\ne0$。像曲线 $\Gamma=f(\gamma)$ 在 $w_0=f(z_0)$ 处的切向量为
-    
+
     $$\left.\frac{\mathrm{d}}{\mathrm{d}t}f(z(t))\right|_{t=0}=f'(z_0)z'(0).$$
-    
+
     因此像切向量等于原切向量乘以复数 $f'(z_0)=|f'(z_0)|\mathrm{e}^{\mathrm{i}\arg f'(z_0)}$：长度乘以 $|f'(z_0)|$，方向旋转 $\arg f'(z_0)$。这个乘数只与 $z_0$ 有关，与曲线 $\gamma$ 的选择无关。于是任意两条曲线在 $z_0$ 处的夹角，在映射后等于原来夹角加上同一个旋转角，故夹角大小与方向都不变。$\square$
 
 定理 1.1 说明：解析函数在导数非零处自动保角。因此寻找保形变换，本质上就是寻找在区域内单叶（一一）且导数处处不为零的解析函数。
@@ -40,11 +40,11 @@
 
 !!! abstract "定义 2.1（分式线性变换）"
     形如
-    
+
     $$w=\frac{az+b}{cz+d},\qquad a,b,c,d\in\mathbb{C},\ ad-bc\ne0$$
-    
+
     的映射称为**分式线性变换**（fractional linear transformation）或 **Möbius 变换**（Möbius transformation）。约定 $c\ne0$ 时 $w(\infty)=a/c$、$w(-d/c)=\infty$，从而它是扩充复平面 $\mathbb{C}_\infty$ 到自身的一一映射。
-    
+
     两个 Möbius 变换的复合仍是 Möbius 变换；每个 Möbius 变换都有逆变换 $z=\dfrac{-dw+b}{cw-a}$，它仍是 Möbius 变换。因此全体 Möbius 变换在复合下构成一个群，称为 **Möbius 群**（Möbius group）。
 
 Möbius 变换由四种基本变换复合而成：平移 $w=z+b$、旋转 $w=\mathrm{e}^{\mathrm{i}\theta}z$、伸缩 $w=az$（$a>0$）与反演 $w=1/z$。前三种显然是保形的；反演在 $z\ne0$ 处解析且导数 $-1/z^2\ne0$，也保形。因此 Möbius 变换在扩充复平面上处处保形。
@@ -64,33 +64,33 @@ Möbius 变换还保持**对称性**：若 $z_1,z_2$ 关于圆（或直线）$C$
     **要证**：Möbius 变换把圆周映为圆周、把直线映为直线（直线可看作过 $\infty$ 的圆），因而把圆盘映为圆盘或半平面。
 
     只需对四种基本变换逐一验证。平移、旋转、伸缩都是 $w=\alpha z+\beta$（$\alpha\ne0$）的形式，只把图形平移、旋转与伸缩，仍然把圆映成圆、直线映成直线。对反演 $w=1/z$，设 $z$ 满足圆方程
-    
+
     $$A|z|^2+\bar Bz+B\bar z+C=0\qquad(A,C\in\mathbb{R}).$$
-    
+
     代入 $z=1/w$、$\bar z=1/\bar w$，两边乘以 $|w|^2$，得
-    
+
     $$A+C|w|^2+\bar B\bar w+Bw=0,$$
-    
+
     这仍是 $w$ 的圆方程（当 $C\ne0$）或直线方程（当 $C=0$）。故反演把圆或直线映为圆或直线。一般 Möbius 变换是这些基本变换的复合，结论成立。$\square$
 
 !!! abstract "定理 2.2（交比不变性）"
     设 $z_1,z_2,z_3,z_4$ 是扩充复平面上四个互不相同的点，定义**交比**（cross ratio）
-    
+
     $$(z_1,z_2;z_3,z_4)=\frac{(z_1-z_3)(z_2-z_4)}{(z_1-z_4)(z_2-z_3)}.$$
-    
+
     则任一 Möbius 变换 $w=T(z)$ 保持交比不变：
-    
+
     $$(T(z_1),T(z_2);T(z_3),T(z_4))=(z_1,z_2;z_3,z_4).$$
-    
+
     反之，给定三对对应点 $z_k\mapsto w_k$（$k=1,2,3$），存在唯一的 Möbius 变换实现该对应。
 
 ??? note "证明"
     **要证**：任一 Möbius 变换 $T$ 与任意四个互不相同的点，满足 $(T(z_1),T(z_2);T(z_3),T(z_4))=(z_1,z_2;z_3,z_4)$。
 
     对基本变换逐一验证。平移、旋转、伸缩都是 $w=\alpha z+\beta$（$\alpha\ne0$），代入交比定义后分子分母中的 $\alpha$ 与 $\beta$ 相互抵消，交比不变。对反演 $w=1/z$，有
-    
+
     $$w_1-w_3=\frac{z_3-z_1}{z_1z_3},\qquad w_2-w_4=\frac{z_4-z_2}{z_2z_4},$$
-    
+
     以及类似的 $w_1-w_4$、$w_2-w_3$。代入交比，所有 $z_k$ 因子成对消去，仍得原交比。一般 Möbius 变换是基本变换的复合，故保持交比。唯一性可由交比方程 $(w,w_1;w_2,w_3)=(z,z_1;z_2,z_3)$ 解出 $w$ 关于 $z$ 的分式线性表达式得到。$\square$
 
 !!! example "例 2.1"
@@ -98,9 +98,9 @@ Möbius 变换还保持**对称性**：若 $z_1,z_2$ 关于圆（或直线）$C$
 
 ??? note "解答"
     取 $w=\dfrac{z-\mathrm{i}}{z+\mathrm{i}}$。当 $z$ 为实数时，$|z-\mathrm{i}|=|z+\mathrm{i}|$，故 $|w|=1$，实轴被映为单位圆周。取 $z=\mathrm{i}$（上半平面内），得 $w=0$，故上半平面映为单位圆盘内部。$z=-\mathrm{i}$ 映为 $\infty$，符合“边界上的点映为边界点”的预期。
-    
+
     更一般地，把上半平面映为单位圆盘、且把 $z_0$（$\operatorname{Im}z_0>0$）映为 $0$ 的变换为
-    
+
     $$w=\mathrm{e}^{\mathrm{i}\alpha}\frac{z-z_0}{z-\bar z_0},\qquad \alpha\in\mathbb{R}.$$
 
 ## 3. 常见初等映射
@@ -173,7 +173,7 @@ $$u(r\mathrm{e}^{\mathrm{i}\varphi})=\frac{1}{2\pi}\int_0^{2\pi}\frac{1-r^2}{1-2
 
 ??? note "解答"
     取 $w=\mathrm{e}^z$。设 $z=x+\mathrm{i}y$，$0<y<\pi$，则 $w=\mathrm{e}^x(\cos y+\mathrm{i}\sin y)$，其辐角为 $y\in(0,\pi)$，故像落在上半平面。$\mathrm{e}^z$ 在带形内解析且导数 $\mathrm{e}^z\ne0$，又是单射：若 $\mathrm{e}^{z_1}=\mathrm{e}^{z_2}$，则 $z_1-z_2=2k\pi\mathrm{i}$，但两点的虚部都在 $(0,\pi)$ 内，只能是 $k=0$。
-    
+
     边界 $y=0$（实轴）映为正实轴，边界 $y=\pi$ 映为负实轴，二者共同构成上半平面的边界实轴。带形的两端 $x\to-\infty$ 与 $x\to+\infty$ 分别对应 $w=0$ 与 $w=\infty$。
 
 边界对应原理还提供了判断映射唯一性的手段：若两个保形变换把同一区域映为同一标准区域，且在某些边界点上有相同的对应关系，则由边界对应与解析延拓的唯一性，二者至多相差标准区域的一个自同构（例如圆盘的旋转）。因此构造映射时，边界上三对点的对应通常就足以确定整个变换。
@@ -185,11 +185,11 @@ $$u(r\mathrm{e}^{\mathrm{i}\varphi})=\frac{1}{2\pi}\int_0^{2\pi}\frac{1-r^2}{1-2
 
 ??? note "解答"
     取 $w=\dfrac{1+z}{1-z}$。当 $z=\mathrm{e}^{\mathrm{i}\theta}$（$0\le\theta<2\pi$）在单位圆周上时，由半角公式
-    
+
     $$1+\mathrm{e}^{\mathrm{i}\theta}=2\cos\frac{\theta}{2}\mathrm{e}^{\mathrm{i}\theta/2},\qquad 1-\mathrm{e}^{\mathrm{i}\theta}=-2\mathrm{i}\sin\frac{\theta}{2}\mathrm{e}^{\mathrm{i}\theta/2},$$
-    
+
     得 $w=\mathrm{i}\cot\dfrac{\theta}{2}$，为纯虚数，故单位圆周映为虚轴。取 $z=0$，得 $w=1$，位于右半平面，故圆盘内部映为右半平面。$z=1$ 对应 $w=\infty$，$z=-1$ 对应 $w=0$。
-    
+
     检查：$w=\dfrac{1+z}{1-z}$ 的逆为 $z=\dfrac{w-1}{w+1}$，它把右半平面映回单位圆盘，符合预期。
 
 ## 习题
@@ -201,11 +201,11 @@ $$u(r\mathrm{e}^{\mathrm{i}\varphi})=\frac{1}{2\pi}\int_0^{2\pi}\frac{1-r^2}{1-2
 
 ??? note "习题答案"
     **1.** 由例 2.1 的一般公式，取 $z_0=\mathrm{i}$，得 $w=\mathrm{e}^{\mathrm{i}\alpha}\dfrac{z-\mathrm{i}}{z+\mathrm{i}}$；若只要求 $z=\mathrm{i}\mapsto0$，可取 $\alpha=0$，即 $w=\dfrac{z-\mathrm{i}}{z+\mathrm{i}}$。
-    
+
     **2.** 设 $z=r\mathrm{e}^{\mathrm{i}\theta}$，$0<\theta<\pi/3$，则 $w=r^3\mathrm{e}^{3\mathrm{i}\theta}$，辐角 $3\theta\in(0,\pi)$，故像为上半平面。
-    
+
     **3.** $w=\mathrm{e}^z$ 把 $0<\operatorname{Im}z<2\pi$ 一一映为 $\mathbb{C}\setminus[0,+\infty)$：辐角 $y\in(0,2\pi)$ 覆盖除正实轴外的所有方向，模 $\mathrm{e}^x$ 取遍 $(0,+\infty)$。
-    
+
     **4.** 对任意 $r<1$，由最大模原理应用于 $f(z)/z$（补充定义 $z=0$ 处为 $f'(0)$），在 $|z|=r$ 上 $|f(z)/z|\le1/r$，令 $r\to1$ 得 $|f'(0)|\le1$。
 
 ## 相关页面
