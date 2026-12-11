@@ -55,6 +55,9 @@ nav:
       - "线性代数":
           - math/linear-algebra/index.md
           - math/linear-algebra/axler-determinant.md
+          - math/linear-algebra/axler-determinant-multilinear.md
+          - math/linear-algebra/axler-determinant-definition.md
+          - math/linear-algebra/axler-determinant-volume.md
           - math/linear-algebra/axler-eigenvalues.md
           - math/linear-algebra/axler-inner-product.md
           - math/linear-algebra/axler-linear-maps.md
@@ -112,6 +115,9 @@ nav:
           - math/numerical-analysis/approximation.md
           - math/numerical-analysis/error-arithmetic.md
           - math/numerical-analysis/interpolation.md
+          - math/numerical-analysis/interpolation-lagrange-newton.md
+          - math/numerical-analysis/interpolation-hermite-spline.md
+          - math/numerical-analysis/interpolation-error-runge.md
           - math/numerical-analysis/linear-systems-direct.md
           - math/numerical-analysis/nonlinear-equations.md
           - math/numerical-analysis/numerical-integration.md
@@ -156,9 +162,15 @@ nav:
               - opt/convex-sets-common.md
               - opt/convex-sets-operations.md
               - opt/convex-functions.md
+              - opt/convex-functions-basics.md
+              - opt/convex-functions-operations.md
+              - opt/convex-functions-conjugate-quasiconvex.md
           - "最优性与对偶":
               - opt/optimality.md
               - opt/duality.md
+              - opt/duality-basics.md
+              - opt/duality-strong.md
+              - opt/duality-sensitivity.md
           - "一阶与二阶方法":
               - opt/gradient-descent.md
               - opt/gradient-descent-stepsize.md
@@ -169,19 +181,31 @@ nav:
               - opt/gradient-accelerated-proximal.md
               - opt/gradient-accelerated-momentum.md
               - opt/newton.md
+              - opt/newton-classical.md
+              - opt/newton-damped-inexact.md
+              - opt/newton-quasinewton.md
           - "约束与分解算法":
               - opt/dual-algorithms.md
+              - opt/dual-algorithms-dual-problem.md
+              - opt/dual-algorithms-proximal.md
+              - opt/dual-algorithms-chambolle-pock.md
               - opt/alm.md
               - opt/alm-penalty-multiplier.md
               - opt/alm-general-constraints.md
               - opt/alm-basis-pursuit-dual.md
               - opt/admm.md
+              - opt/admm-derivation.md
+              - opt/admm-convergence.md
+              - opt/admm-applications.md
           - "随机方法与前沿":
               - opt/sgd.md
               - opt/sgd-sampling.md
               - opt/sgd-momentum-adaptive.md
               - opt/sgd-convergence.md
               - opt/variance-reduction.md
+              - opt/variance-reduction-sag-saga.md
+              - opt/variance-reduction-svrg.md
+              - opt/variance-reduction-nonconvex-adaptive.md
           - "凸优化经典（Boyd）":
               - opt/boyd-modeling.md
               - opt/boyd-interior-point.md
@@ -232,10 +256,16 @@ nav:
           - physics/qm/cohen-states-measurement.md
           - physics/qm/cohen-states-stationary.md
           - physics/qm/angular-momentum.md
+          - physics/qm/angular-momentum-algebra.md
+          - physics/qm/angular-momentum-spherical-harmonics.md
+          - physics/qm/angular-momentum-coupling.md
           - physics/qm/cohen-spin.md
           - physics/qm/symmetry-conservation.md
           - physics/qm/approximation-methods.md
           - physics/qm/perturbation-scattering.md
+          - physics/qm/perturbation-scattering-stationary.md
+          - physics/qm/perturbation-scattering-variational.md
+          - physics/qm/perturbation-scattering-cross-section.md
           - physics/qm/dirac-equation.md
       - "热力学":
           - physics/thermal/index.md

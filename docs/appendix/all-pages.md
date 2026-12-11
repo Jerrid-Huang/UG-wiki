@@ -14,6 +14,9 @@
 | [一阶逻辑与自然演绎](../math/logic-formal/fol.md) | — | 形式逻辑 |
 | [真值函数逻辑](../math/logic-formal/tfl.md) | — | 形式逻辑 |
 | [多线性代数与行列式](../math/linear-algebra/axler-determinant.md) | — | 线性代数 |
+| [多线性形式、交错形式与置换](../math/linear-algebra/axler-determinant-multilinear.md) | — | 线性代数 |
+| [行列式的定义与性质](../math/linear-algebra/axler-determinant-definition.md) | — | 线性代数 |
+| [体积、可逆性与特征多项式](../math/linear-algebra/axler-determinant-volume.md) | — | 线性代数 |
 | [特征值与上三角化](../math/linear-algebra/axler-eigenvalues.md) | — | 线性代数 |
 | [内积空间与谱定理](../math/linear-algebra/axler-inner-product.md) | — | 线性代数 |
 | [线性映射与矩阵](../math/linear-algebra/axler-linear-maps.md) | — | 线性代数 |
@@ -25,6 +28,9 @@
 | [函数列与度量空间](../math/real-analysis/lebl-function-sequences.md) | — | 实分析 |
 | [Riemann 积分](../math/real-analysis/lebl-integral.md) | — | 实分析 |
 | [实数、序列与级数](../math/real-analysis/lebl-reals-sequences.md) | — | 实分析 |
+| [实数、绝对值与上确界](../math/real-analysis/lebl-reals-sequences-supremum.md) | — | 实分析 |
+| [数列极限、Cauchy 列与完备性](../math/real-analysis/lebl-reals-sequences-limits.md) | — | 实分析 |
+| [级数与收敛判别](../math/real-analysis/lebl-reals-sequences-series.md) | — | 实分析 |
 | [L^p 空间与 Fourier 变换](../math/real-analysis/lp-fourier.md) | — | 实分析 |
 | [测度与积分](../math/real-analysis/measure-integral.md) | — | 实分析 |
 | [一阶方程](../math/ode/ode-first-order.md) | — | 常微分方程 |
@@ -45,6 +51,9 @@
 | [正交变换与 QR 分解](../math/numerical-linear-algebra/orthogonal-qr.md) | Householder 变换、Givens 变换、Gram-Schmidt 正交化 | 数值线性代数 |
 | [奇异值分解与低秩逼近](../math/numerical-linear-algebra/svd.md) | SVD 存在性证明 | 数值线性代数 |
 | [一元函数微分学](../math/calculus/single-variable-differential.md) | — | 微积分 |
+| [极限与连续](../math/calculus/single-variable-differential-limits.md) | — | 微积分 |
+| [导数与中值定理](../math/calculus/single-variable-differential-derivative.md) | — | 微积分 |
+| [Taylor 展开与极值](../math/calculus/single-variable-differential-taylor.md) | — | 微积分 |
 | [一元函数积分学](../math/calculus/single-variable-integral.md) | — | 微积分 |
 | [空间解析几何与向量代数](../math/calculus/space-analytic-geometry.md) | — | 微积分 |
 | [多元函数微分学](../math/calculus/multivariable-differential.md) | — | 微积分 |
@@ -53,6 +62,9 @@
 | [函数逼近与最小二乘拟合](../math/numerical-analysis/approximation.md) | 近似比与 PTAS | 数值分析 |
 | [误差分析与计算机算术](../math/numerical-analysis/error-arithmetic.md) | 绝对/相对误差与有效数字 | 数值分析 |
 | [插值法](../math/numerical-analysis/interpolation.md) | Lagrange 与 Newton 插值 | 数值分析 |
+| [多项式插值：Lagrange 与 Newton](../math/numerical-analysis/interpolation-lagrange-newton.md) | — | 数值分析 |
+| [Hermite 插值与三次样条](../math/numerical-analysis/interpolation-hermite-spline.md) | — | 数值分析 |
+| [插值余项、Runge 现象与插值矩阵](../math/numerical-analysis/interpolation-error-runge.md) | — | 数值分析 |
 | [线性方程组直接解法](../math/numerical-analysis/linear-systems-direct.md) | Gauss 消去与主元策略 | 数值分析 |
 | [非线性方程求根](../math/numerical-analysis/nonlinear-equations.md) | 二分法 | 数值分析 |
 | [数值积分与数值微分](../math/numerical-analysis/numerical-integration.md) | Newton–Cotes 公式 | 数值分析 |
@@ -61,6 +73,9 @@
 | [Brown 运动](../math/probability/brownian.md) | Brown 运动的定义与性质 | 概率与随机过程 |
 | [连续时间 Markov 链与生灭过程](../math/probability/continuous-markov.md) | Q 矩阵 | 概率与随机过程 |
 | [概率论基础](../math/probability/foundations.md) | — | 概率与随机过程 |
+| [概率空间与条件概率](../math/probability/foundations-axioms.md) | — | 概率与随机过程 |
+| [随机变量与常见分布](../math/probability/foundations-random-variables.md) | — | 概率与随机过程 |
+| [矩、大数律与中心极限定理](../math/probability/foundations-moments-limits.md) | — | 概率与随机过程 |
 | [母函数、特征函数与极限定理](../math/probability/generating-functions.md) | — | 概率与随机过程 |
 | [Markov 链](../math/probability/markov-chain.md) | 转移概率与 C–K 方程 | 概率与随机过程 |
 | [鞅过程](../math/probability/martingale.md) | 鞅、下鞅、上鞅 | 概率与随机过程 |
@@ -81,17 +96,50 @@
 | [积分变换方法与 Green 函数](../math/math-physics/integral-transform.md) | Fourier 变换解 PDE | 数学物理方程 |
 | [机器学习与最优化](../opt/intro.md) | 优化问题的标准形式与分类、机器学习中的典型优化问题、算法评价指标 | 导论与凸分析 |
 | [凸集](../opt/convex-sets.md) | 凸集与凸组合、重要凸集、保凸运算、广义不等式与对偶锥、分离超平面定理 | 导论与凸分析 |
+| [凸集、凸组合与凸包](../opt/convex-sets-basics.md) | — | 导论与凸分析 |
+| [常见凸集与范数](../opt/convex-sets-common.md) | — | 导论与凸分析 |
+| [保凸运算与分离超平面](../opt/convex-sets-operations.md) | — | 导论与凸分析 |
 | [凸函数](../opt/convex-functions.md) | 凸函数的一阶/二阶判别、Jensen 不等式、保凸运算、共轭函数、拟凸与对数凸 | 导论与凸分析 |
+| [凸函数的定义与一二阶判据](../opt/convex-functions-basics.md) | — | 导论与凸分析 |
+| [Jensen 不等式与保凸运算](../opt/convex-functions-operations.md) | — | 导论与凸分析 |
+| [共轭函数与凸性推广](../opt/convex-functions-conjugate-quasiconvex.md) | — | 导论与凸分析 |
 | [最优性条件](../opt/optimality.md) | 解的存在性、无约束一阶与二阶条件、KKT 条件与约束规范、凸问题的最优性 | 最优性与对偶 |
 | [对偶理论](../opt/duality.md) | Lagrange 对偶函数、弱对偶与对偶间隙、Slater 强对偶、鞍点刻画、敏感性 | 最优性与对偶 |
+| [Lagrange 函数与弱对偶](../opt/duality-basics.md) | — | 最优性与对偶 |
+| [Slater 条件与鞍点](../opt/duality-strong.md) | — | 最优性与对偶 |
+| [互补松弛与敏感性](../opt/duality-sensitivity.md) | — | 最优性与对偶 |
 | [梯度下降法](../opt/gradient-descent.md) | 梯度下降与线搜索、L-光滑与强凸收敛率、PL 条件、非凸收敛到稳定点 | 一阶与二阶方法 |
+| [梯度下降的迭代格式与步长](../opt/gradient-descent-stepsize.md) | — | 一阶与二阶方法 |
+| [光滑与强凸假设下的收敛率](../opt/gradient-descent-convergence.md) | — | 一阶与二阶方法 |
+| [结构性条件与非凸收敛](../opt/gradient-descent-nonconvex.md) | — | 一阶与二阶方法 |
 | [梯度类方法与加速](../opt/gradient-accelerated.md) | 次梯度法、投影梯度、邻近算子与 ISTA、重球法、Nesterov 加速 | 一阶与二阶方法 |
+| [次梯度法与投影梯度法](../opt/gradient-accelerated-subgradient.md) | — | 一阶与二阶方法 |
+| [邻近算子与近似点梯度法](../opt/gradient-accelerated-proximal.md) | — | 一阶与二阶方法 |
+| [重球法与 Nesterov 加速](../opt/gradient-accelerated-momentum.md) | — | 一阶与二阶方法 |
 | [牛顿法](../opt/newton.md) | 经典牛顿法与局部二次收敛、阻尼牛顿、拟牛顿条件与 BFGS/L-BFGS | 一阶与二阶方法 |
+| [经典牛顿法与局部二次收敛](../opt/newton-classical.md) | — | 一阶与二阶方法 |
+| [阻尼、线搜索与非精确牛顿法](../opt/newton-damped-inexact.md) | — | 一阶与二阶方法 |
+| [拟牛顿条件、BFGS 与 L-BFGS](../opt/newton-quasinewton.md) | — | 一阶与二阶方法 |
 | [对偶算法](../opt/dual-algorithms.md) | 对偶近似点梯度法、原始–对偶混合梯度（Chambolle–Pock）、收敛性 | 约束与分解算法 |
+| [从原问题到对偶问题](../opt/dual-algorithms-dual-problem.md) | — | 约束与分解算法 |
+| [对偶近似点梯度法](../opt/dual-algorithms-proximal.md) | — | 约束与分解算法 |
+| [原始–对偶混合梯度与 Chambolle–Pock](../opt/dual-algorithms-chambolle-pock.md) | — | 约束与分解算法 |
 | [增广拉格朗日函数法](../opt/alm.md) | 二次罚函数的困难、增广拉格朗日函数、一般约束的 ALM、不精确子问题与收敛性 | 约束与分解算法 |
+| [二次罚函数与乘子更新](../opt/alm-penalty-multiplier.md) | — | 约束与分解算法 |
+| [一般约束与收敛性](../opt/alm-general-constraints.md) | — | 约束与分解算法 |
+| [基追踪与对偶视角](../opt/alm-basis-pursuit-dual.md) | — | 约束与分解算法 |
 | [交替方向乘子法](../opt/admm.md) | ADMM 的迭代格式与缩放形式、常见变形、收敛性与残差、Douglas–Rachford 分裂 | 约束与分解算法 |
+| [ADMM 的推导与迭代格式](../opt/admm-derivation.md) | — | 约束与分解算法 |
+| [ADMM 的收敛性](../opt/admm-convergence.md) | — | 约束与分解算法 |
+| [ADMM 的应用与变体](../opt/admm-applications.md) | — | 约束与分解算法 |
 | [随机优化算法](../opt/sgd.md) | SGD 格式与无放回采样、动量、强凸与凸收敛、AdaGrad/Adam、学习率与批大小 | 随机方法与前沿 |
+| [随机梯度与采样](../opt/sgd-sampling.md) | — | 随机方法与前沿 |
+| [动量与自适应步长](../opt/sgd-momentum-adaptive.md) | — | 随机方法与前沿 |
+| [随机梯度的收敛性](../opt/sgd-convergence.md) | — | 随机方法与前沿 |
 | [方差缩减与前沿](../opt/variance-reduction.md) | SAG/SAGA、SVRG、非凸降方差方法、优化器与泛化、自动优化器搜索 | 随机方法与前沿 |
+| [方差缩减：控制变量与 SAG/SAGA](../opt/variance-reduction-sag-saga.md) | — | 随机方法与前沿 |
+| [SVRG：检查点与全梯度控制变量](../opt/variance-reduction-svrg.md) | — | 随机方法与前沿 |
+| [非凸降方差与自适应优化器](../opt/variance-reduction-nonconvex-adaptive.md) | — | 随机方法与前沿 |
 | [凸优化建模：LP、QP、SOCP、SDP](../opt/boyd-modeling.md) | — | 凸优化经典（Boyd） |
 | [内点法](../opt/boyd-interior-point.md) | — | 凸优化经典（Boyd） |
 | [几何规划与凸松弛](../opt/boyd-gp-relaxation.md) | — | 凸优化经典（Boyd） |
@@ -130,11 +178,20 @@
 | [形式体系与态矢量](../physics/qm/formalism.md) | — | 量子力学 |
 | [表象、绘景与矩阵力学](../physics/qm/pictures.md) | — | 量子力学 |
 | [态、表象与测量](../physics/qm/cohen-states.md) | — | 量子力学 |
+| [态矢量与表象](../physics/qm/cohen-states-vectors.md) | — | 量子力学 |
+| [测量与不确定关系](../physics/qm/cohen-states-measurement.md) | — | 量子力学 |
+| [一维定态与能谱](../physics/qm/cohen-states-stationary.md) | — | 量子力学 |
 | [角动量与对称性](../physics/qm/angular-momentum.md) | — | 量子力学 |
+| [角动量代数与本征谱](../physics/qm/angular-momentum-algebra.md) | — | 量子力学 |
+| [球谐函数与转动对称性](../physics/qm/angular-momentum-spherical-harmonics.md) | — | 量子力学 |
+| [角动量相加与 Clebsch–Gordan 系数](../physics/qm/angular-momentum-coupling.md) | — | 量子力学 |
 | [角动量与自旋](../physics/qm/cohen-spin.md) | — | 量子力学 |
 | [对称性与守恒律](../physics/qm/symmetry-conservation.md) | — | 量子力学 |
 | [近似方法：变分法、WKB 与绝热近似](../physics/qm/approximation-methods.md) | — | 量子力学 |
 | [定态微扰与散射](../physics/qm/perturbation-scattering.md) | — | 量子力学 |
+| [定态微扰：非简并与简并](../physics/qm/perturbation-scattering-stationary.md) | — | 量子力学 |
+| [变分法](../physics/qm/perturbation-scattering-variational.md) | — | 量子力学 |
+| [散射截面与分波分析](../physics/qm/perturbation-scattering-cross-section.md) | — | 量子力学 |
 | [相对论性电子方程与自旋](../physics/qm/dirac-equation.md) | — | 量子力学 |
 | [气体动理论与统计分布](../physics/thermal/kinetic-theory.md) | — | 热力学 |
 | [热力学定律与循环](../physics/thermal/thermodynamics-laws.md) | — | 热力学 |
@@ -147,6 +204,9 @@
 | [静电场：库仑定律、高斯定理与电势](../physics/electromagnetism/electrostatics.md) | — | 电磁学 |
 | [稳恒电流与磁场：毕奥-萨伐尔定律、安培环路定理与电磁感应](../physics/electromagnetism/magnetostatics.md) | — | 电磁学 |
 | [静电场的边值问题：唯一性与镜像法](../physics/electromagnetism/boundary-value.md) | — | 电磁学 |
+| [边值问题的表述：三类边界条件与唯一性定理](../physics/electromagnetism/boundary-value-formulation.md) | — | 电磁学 |
+| [镜像法与 Green 函数](../physics/electromagnetism/boundary-value-images-green.md) | — | 电磁学 |
+| [分离变量与电容矩阵](../physics/electromagnetism/boundary-value-separation-capacitance.md) | — | 电磁学 |
 | [多极展开、电介质与宏观电磁场](../physics/electromagnetism/multipoles-dielectrics.md) | — | 电磁学 |
 | [麦克斯韦方程组与电磁波：位移电流、平面波与能量输运](../physics/electromagnetism/maxwell-waves.md) | — | 电磁学 |
 | [电磁辐射：推迟势、多极辐射与辐射反作用](../physics/electromagnetism/radiation.md) | — | 电磁学 |
@@ -285,4 +345,4 @@
 | [符号表](notation.md) | 数学、算法、系统、电路、物理各领域常用符号及其含义对照 | — |
 | [学习路线图](roadmap.md) | 按先修关系的依赖图与三条推荐路线（数学/系统/电路） | — |
 
-共 258 个页面。
+共 318 个页面。

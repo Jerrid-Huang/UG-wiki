@@ -9,3 +9,13 @@ math/calculus	single-variable-differential.md	single-variable-differential-limit
 opt	opt/convex-sets.md	opt/convex-sets-basics.md;opt/convex-sets-common.md;opt/convex-sets-operations.md	凸集与凸包;常见凸集与范数;保凸运算与分离超平面
 physics/qm	physics/qm/cohen-states.md	physics/qm/cohen-states-vectors.md;physics/qm/cohen-states-measurement.md;physics/qm/cohen-states-stationary.md	态矢量与表象;测量与不确定关系;一维定态与能谱
 opt	opt/gradient-accelerated.md	opt/gradient-accelerated-subgradient.md;opt/gradient-accelerated-proximal.md;opt/gradient-accelerated-momentum.md	次梯度法与投影梯度法;邻近算子与 ISTA;重球法与 Nesterov 加速
+math/linear-algebra	math/linear-algebra/axler-determinant.md	math/linear-algebra/axler-determinant-multilinear.md;math/linear-algebra/axler-determinant-definition.md;math/linear-algebra/axler-determinant-volume.md	多线性形式与交错形式;行列式的定义与性质;体积、可逆性与特征多项式
+opt	opt/duality.md	opt/duality-basics.md;opt/duality-strong.md;opt/duality-sensitivity.md	Lagrange 函数与弱对偶;Slater 条件与鞍点;互补松弛与敏感性
+opt	opt/convex-functions.md	opt/convex-functions-basics.md;opt/convex-functions-operations.md;opt/convex-functions-conjugate-quasiconvex.md	凸函数的定义与判据;Jensen 与保凸运算;共轭与凸性推广
+opt	opt/variance-reduction.md	opt/variance-reduction-sag-saga.md;opt/variance-reduction-svrg.md;opt/variance-reduction-nonconvex-adaptive.md	控制变量与 SAG/SAGA;SVRG 与检查点;非凸与自适应优化器
+opt	opt/admm.md	opt/admm-derivation.md;opt/admm-convergence.md;opt/admm-applications.md	推导与迭代格式;收敛性;应用与变体
+physics/qm	physics/qm/perturbation-scattering.md	physics/qm/perturbation-scattering-stationary.md;physics/qm/perturbation-scattering-variational.md;physics/qm/perturbation-scattering-cross-section.md	定态微扰;变分法;散射截面与分波
+physics/qm	physics/qm/angular-momentum.md	physics/qm/angular-momentum-algebra.md;physics/qm/angular-momentum-spherical-harmonics.md;physics/qm/angular-momentum-coupling.md	角动量代数与本征谱;球谐与转动;角动量相加与 CG 系数
+opt	opt/dual-algorithms.md	opt/dual-algorithms-dual-problem.md;opt/dual-algorithms-proximal.md;opt/dual-algorithms-chambolle-pock.md	从原问题到对偶问题;对偶近似点梯度法;原始–对偶与 Chambolle–Pock
+opt	opt/newton.md	opt/newton-classical.md;opt/newton-damped-inexact.md;opt/newton-quasinewton.md	经典牛顿法与局部二次收敛;阻尼与非精确牛顿法;拟牛顿 BFGS 与 L-BFGS
+math/numerical-analysis	math/numerical-analysis/interpolation.md	math/numerical-analysis/interpolation-lagrange-newton.md;math/numerical-analysis/interpolation-error-runge.md;math/numerical-analysis/interpolation-hermite-spline.md	Lagrange 与 Newton 形式;插值误差与节点选择;Hermite 插值与三次样条
