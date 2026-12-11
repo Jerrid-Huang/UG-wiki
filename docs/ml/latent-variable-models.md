@@ -14,7 +14,7 @@
 
     $$\boldsymbol{h}\sim p(\boldsymbol{h}),\qquad \boldsymbol{x}=\boldsymbol{W}\boldsymbol{h}+\boldsymbol{b}+\boldsymbol{\epsilon},\qquad \boldsymbol{\epsilon}\sim\mathcal{N}(\boldsymbol{0},\boldsymbol{\psi}).$$
 
-    $\boldsymbol{W}\in\mathbb{R}^{n\times d}$ 的每一列是一个**因子方向**。$\boldsymbol{\psi}=\mathrm{diag}(\sigma_1^2,\dots,\sigma_n^2)$ 取对角阵时，各观测维度在给定 $\boldsymbol{h}$ 后条件独立。
+    $\boldsymbol{W}\in\mathbb{R}^{n\times d}$ 的每一列是一个**因子方向**。$\boldsymbol{\psi}=\mathrm{diag}(\sigma_1^2,\dots,\sigma_n^2)$ 是对角阵，故各观测维度在给定 $\boldsymbol{h}$ 后条件独立。
 
 !!! abstract "定理 1.1（边缘分布与低秩协方差）"
     若 $\boldsymbol{h}\sim\mathcal{N}(\boldsymbol{0},\boldsymbol{I})$、$\boldsymbol{\epsilon}\sim\mathcal{N}(\boldsymbol{0},\boldsymbol{\psi})$ 且二者独立，则
@@ -97,7 +97,7 @@ PCA 只用二阶统计量，把数据解到「互不相关」为止。但互不�
 !!! abstract "定义 3.1（ICA 模型）"
     设 $\boldsymbol{W}$ 为可逆方阵，$\boldsymbol{x}=\boldsymbol{W}\boldsymbol{h}$，先验因子化 $p(\boldsymbol{h})=\prod_ip(h_i)$，目标是估 $\boldsymbol{W}$（等价地估 $\boldsymbol{W}^{-1}$）使 $\boldsymbol{h}$ 的分量独立。与概率 PCA 相比两点不同：解码是**确定性**的（不含噪声），且「可辨识」的含义放宽为「只差置换与逐分量缩放」。
 
-非高斯性是全部关键。若先验是各向同性高斯，$\boldsymbol{W}$ 根本不可辨识。
+非高斯性是一切的关键。若先验是各向同性高斯，$\boldsymbol{W}$ 根本不可辨识。
 
 !!! abstract "定理 3.1（高斯先验下不可辨识）"
     若 $\boldsymbol{h}\sim\mathcal{N}(\boldsymbol{0},\boldsymbol{I})$，则对任意正交阵 $\boldsymbol{Q}$，取 $\boldsymbol{W}'=\boldsymbol{W}\boldsymbol{Q}^{\top}$、$\boldsymbol{h}'=\boldsymbol{Q}\boldsymbol{h}$ 给出同一个 $\boldsymbol{x}$，且 $\boldsymbol{h}'$ 的分量仍独立、先验仍是 $\mathcal{N}(\boldsymbol{0},\boldsymbol{I})$。
@@ -111,7 +111,7 @@ PCA 只用二阶统计量，把数据解到「互不相关」为止。但互不�
 
     **第二步（独立性与同一个 $\boldsymbol{x}$）**：协方差为 $\boldsymbol{I}$ 的高斯密度等于 $\prod_i(2\pi)^{-1/2}e^{-h_i'^2/2}$，即各分量独立；同时 $\boldsymbol{W}'\boldsymbol{h}'=\boldsymbol{W}\boldsymbol{Q}^{\top}\boldsymbol{Q}\boldsymbol{h}=\boldsymbol{W}\boldsymbol{h}=\boldsymbol{x}$。
 
-    **结论**：任意正交 $\boldsymbol{Q}$ 都给出合法解，$\boldsymbol{W}$ 只能定到「白化之后的一个正交旋转」之外，$d(d-1)/2$ 维自由度无法由数据裁决——这正是 PCA 保留旋转自由度的概率解释。$\square$
+    **结论**：任意正交 $\boldsymbol{Q}$ 都给出合法解，$\boldsymbol{W}$ 在数据白化之后仍剩下一个任意的正交旋转，$d(d-1)/2$ 维自由度无法由数据裁决——这也解释了为什么 PCA 只能确定子空间，却给不出子空间里「正确」的那组方向。$\square$
 
 非高斯如何打开这个旋转？核心是一个关于独立性的代数事实：两个独立线性组合要同时保持独立，就不能共用同一个非高斯分量。
 
@@ -127,7 +127,7 @@ PCA 只用二阶统计量，把数据解到「互不相关」为止。但互不�
 
     **第二步（二阶混合偏导）**：对 $t_1,t_2$ 各求一次偏导，右端交叉项为零，故 $\sum_i a_ib_i\varPsi_i''(a_it_1+b_it_2)=0$ 恒成立。若只有两个下标使 $a_ib_i\neq0$，这就是 $c_1f(L_1)+c_2g(L_2)=0$，其中 $L_1,L_2$ 是不成比例的线性式；再对 $t_1,t_2$ 求导得到关于 $f'(L_1),g'(L_2)$ 的二元方程组，系数行列式为 $c_1c_2(a_1b_2-a_2b_1)\neq0$，故 $f'\equiv g'\equiv0$，$\varPsi_i''$ 为常数，$\varphi_i$ 是高斯特征函数。
 
-    **结论**：$a_ib_i\neq0$ 的分量只能是高斯；系数更多时对同一恒等式按线性式分组、逐组套用第二步即可。也就是说，非高斯分量无法被「摊进」另一个独立分量而不暴露自己。$\square$
+    **结论**：$a_ib_i\neq0$ 的分量只能是高斯；系数多于两个时，对同一恒等式按线性式分组、逐组重复第二步，即可排除每个重叠分量。也就是说，非高斯分量无法被「摊进」另一个独立分量而不暴露自己。$\square$
 
 !!! abstract "定理 3.2（非高斯情形的可辨识性）"
     设 $\boldsymbol{h}$ 各分量独立且**都非高斯**，$\boldsymbol{W}$ 可逆；若另一个无噪声分解 $\boldsymbol{x}=\boldsymbol{W}'\boldsymbol{h}'$ 也满足同样前提，则 $\boldsymbol{W}'=\boldsymbol{W}\boldsymbol{P}\boldsymbol{D}$，其中 $\boldsymbol{P}$ 为置换阵、$\boldsymbol{D}$ 为可逆对角阵。
