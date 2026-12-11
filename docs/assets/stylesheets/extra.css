@@ -50,3 +50,23 @@
 
 /* 页脚导航 */
 .md-typeset .md-footer__link { font-size: .7rem; }
+
+/* 侧栏独立滚动：导航条目多时（单个模块可达上百页）保证目录可滚动，
+   否则 Material 的 sticky 侧栏会把超出视口的部分裁掉、无法到达。 */
+@media screen and (min-width: 76.25em) {
+  .md-sidebar--primary .md-sidebar__scrollwrap,
+  .md-sidebar--secondary .md-sidebar__scrollwrap {
+    position: sticky;
+    top: 2.4rem;
+    max-height: calc(100vh - 3.6rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    padding-bottom: 1rem;
+  }
+  .md-sidebar--primary,
+  .md-sidebar--secondary {
+    height: auto;
+    align-self: flex-start;
+  }
+}
