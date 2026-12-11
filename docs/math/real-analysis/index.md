@@ -1,10 +1,13 @@
 # 实分析
 
-本区 5 个页面：Lebl《Basic Analysis I》四页（实数与序列、连续与导数、积分、函数列与度量空间）加 Hunter《An Introduction to Real Analysis》一页（R 的拓扑）。
+本区 8 个页面：Lebl《Basic Analysis I》七页（实数与序列的概览页加三个专题页、连续与导数、积分、函数列与度量空间），加 Hunter《An Introduction to Real Analysis》一页（R 的拓扑）。
 
 | 页面 | 来源 | 主要内容 |
 | :--- | :--- | :--- |
-| [实数、序列与级数](lebl-reals-sequences.md) | Lebl 第 2–3 章 | 实数公理、确界、数列与级数、收敛判别 |
+| [实数、序列与级数](lebl-reals-sequences.md) | Lebl 第 2–3 章 | 概览：实数、数列、级数三条主线的入口与阅读顺序 |
+| [实数、绝对值与上确界](lebl-reals-sequences-supremum.md) | Lebl 第 2 章 | 有序域、确界原理、$\varepsilon$ 判据、绝对值与三角不等式、区间套 |
+| [数列极限与完备性](lebl-reals-sequences-limits.md) | Lebl 第 3 章 | $\varepsilon$-$N$ 定义、单调收敛、子列、Bolzano–Weierstrass、Cauchy 判据 |
+| [级数与收敛判别](lebl-reals-sequences-series.md) | Lebl 第 3 章 | 部分和、几何与 $p$ 级数、比较、比值与交错判别、绝对收敛 |
 | [连续与导数](lebl-continuity-derivative.md) | Lebl 第 4–5 章 | 连续、一致连续、中值定理、Taylor 展开 |
 | [Riemann 积分](lebl-integral.md) | Lebl 第 6 章 | Darboux 和、可积性、积分中值定理、换元与分部 |
 | [函数列与度量空间](lebl-function-sequences.md) | Lebl 第 7–8 章 | 一致收敛、幂级数、度量空间与完备性 |
@@ -12,6 +15,6 @@
 
 ## 阅读顺序
 
-[实数、序列与级数](lebl-reals-sequences.md) → [连续与导数](lebl-continuity-derivative.md) → [Riemann 积分](lebl-integral.md) → [函数列与度量空间](lebl-function-sequences.md)；[Hunter 的拓扑页](hunter-topology.md) 可与第二页并行读。
+[实数、序列与级数](lebl-reals-sequences.md) → [实数、绝对值与上确界](lebl-reals-sequences-supremum.md) → [数列极限与完备性](lebl-reals-sequences-limits.md) → [级数与收敛判别](lebl-reals-sequences-series.md) → [连续与导数](lebl-continuity-derivative.md) → [Riemann 积分](lebl-integral.md) → [函数列与度量空间](lebl-function-sequences.md)；[Hunter 的拓扑页](hunter-topology.md) 可与[连续与导数](lebl-continuity-derivative.md) 并行读。
 
 数值计算视角见[数值分析](../numerical-analysis/index.md)；复分析的延伸见[数学物理方法](../math-physics/index.md)。

@@ -68,6 +68,9 @@ nav:
           - math/real-analysis/lebl-function-sequences.md
           - math/real-analysis/lebl-integral.md
           - math/real-analysis/lebl-reals-sequences.md
+          - math/real-analysis/lebl-reals-sequences-supremum.md
+          - math/real-analysis/lebl-reals-sequences-limits.md
+          - math/real-analysis/lebl-reals-sequences-series.md
           - math/real-analysis/lp-fourier.md
           - math/real-analysis/measure-integral.md
       - "常微分方程":
@@ -96,6 +99,9 @@ nav:
       - "微积分":
           - math/calculus/index.md
           - math/calculus/single-variable-differential.md
+          - math/calculus/single-variable-differential-limits.md
+          - math/calculus/single-variable-differential-derivative.md
+          - math/calculus/single-variable-differential-taylor.md
           - math/calculus/single-variable-integral.md
           - math/calculus/space-analytic-geometry.md
           - math/calculus/multivariable-differential.md
@@ -116,6 +122,9 @@ nav:
           - math/probability/brownian.md
           - math/probability/continuous-markov.md
           - math/probability/foundations.md
+          - math/probability/foundations-axioms.md
+          - math/probability/foundations-random-variables.md
+          - math/probability/foundations-moments-limits.md
           - math/probability/generating-functions.md
           - math/probability/markov-chain.md
           - math/probability/martingale.md
@@ -143,20 +152,35 @@ nav:
           - "导论与凸分析":
               - opt/intro.md
               - opt/convex-sets.md
+              - opt/convex-sets-basics.md
+              - opt/convex-sets-common.md
+              - opt/convex-sets-operations.md
               - opt/convex-functions.md
           - "最优性与对偶":
               - opt/optimality.md
               - opt/duality.md
           - "一阶与二阶方法":
               - opt/gradient-descent.md
+              - opt/gradient-descent-stepsize.md
+              - opt/gradient-descent-convergence.md
+              - opt/gradient-descent-nonconvex.md
               - opt/gradient-accelerated.md
+              - opt/gradient-accelerated-subgradient.md
+              - opt/gradient-accelerated-proximal.md
+              - opt/gradient-accelerated-momentum.md
               - opt/newton.md
           - "约束与分解算法":
               - opt/dual-algorithms.md
               - opt/alm.md
+              - opt/alm-penalty-multiplier.md
+              - opt/alm-general-constraints.md
+              - opt/alm-basis-pursuit-dual.md
               - opt/admm.md
           - "随机方法与前沿":
               - opt/sgd.md
+              - opt/sgd-sampling.md
+              - opt/sgd-momentum-adaptive.md
+              - opt/sgd-convergence.md
               - opt/variance-reduction.md
           - "凸优化经典（Boyd）":
               - opt/boyd-modeling.md
@@ -204,6 +228,9 @@ nav:
           - physics/qm/formalism.md
           - physics/qm/pictures.md
           - physics/qm/cohen-states.md
+          - physics/qm/cohen-states-vectors.md
+          - physics/qm/cohen-states-measurement.md
+          - physics/qm/cohen-states-stationary.md
           - physics/qm/angular-momentum.md
           - physics/qm/cohen-spin.md
           - physics/qm/symmetry-conservation.md
@@ -227,6 +254,9 @@ nav:
           - physics/electromagnetism/electrostatics.md
           - physics/electromagnetism/magnetostatics.md
           - physics/electromagnetism/boundary-value.md
+          - physics/electromagnetism/boundary-value-formulation.md
+          - physics/electromagnetism/boundary-value-images-green.md
+          - physics/electromagnetism/boundary-value-separation-capacitance.md
           - physics/electromagnetism/multipoles-dielectrics.md
           - physics/electromagnetism/maxwell-waves.md
           - physics/electromagnetism/radiation.md

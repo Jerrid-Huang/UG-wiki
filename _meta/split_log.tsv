@@ -1,0 +1,11 @@
+dir	original	parts	groups
+math/real-analysis	math/real-analysis/lebl-reals-sequences.md	math/real-analysis/lebl-reals-sequences-supremum.md;math/real-analysis/lebl-reals-sequences-limits.md;math/real-analysis/lebl-reals-sequences-series.md	实数与上确界;数列与完备性;级数判别
+physics/electromagnetism	physics/electromagnetism/boundary-value.md	physics/electromagnetism/boundary-value-formulation.md;physics/electromagnetism/boundary-value-images-green.md;physics/electromagnetism/boundary-value-separation-capacitance.md	边值问题的表述与唯一性;镜像法与 Green 函数;分离变量与电容矩阵
+opt	opt/gradient-descent.md	opt/gradient-descent-stepsize.md;opt/gradient-descent-convergence.md;opt/gradient-descent-nonconvex.md	迭代格式与步长;光滑与强凸收敛率;结构性条件与非凸收敛
+math/probability	math/probability/foundations.md	math/probability/foundations-axioms.md;math/probability/foundations-random-variables.md;math/probability/foundations-moments-limits.md	概率空间与条件概率;随机变量与常见分布;矩与极限定理
+opt	opt/sgd.md	opt/sgd-sampling.md;opt/sgd-momentum-adaptive.md;opt/sgd-convergence.md	随机梯度与采样;动量与自适应步长;收敛性
+opt	opt/alm.md	opt/alm-penalty-multiplier.md;opt/alm-general-constraints.md;opt/alm-basis-pursuit-dual.md	二次罚函数与乘子更新;一般约束与收敛性;基追踪与对偶视角
+math/calculus	single-variable-differential.md	single-variable-differential-limits.md;single-variable-differential-derivative.md;single-variable-differential-taylor.md	极限与连续;导数与中值定理;Taylor 展开与极值
+opt	opt/convex-sets.md	opt/convex-sets-basics.md;opt/convex-sets-common.md;opt/convex-sets-operations.md	凸集与凸包;常见凸集与范数;保凸运算与分离超平面
+physics/qm	physics/qm/cohen-states.md	physics/qm/cohen-states-vectors.md;physics/qm/cohen-states-measurement.md;physics/qm/cohen-states-stationary.md	态矢量与表象;测量与不确定关系;一维定态与能谱
+opt	opt/gradient-accelerated.md	opt/gradient-accelerated-subgradient.md;opt/gradient-accelerated-proximal.md;opt/gradient-accelerated-momentum.md	次梯度法与投影梯度法;邻近算子与 ISTA;重球法与 Nesterov 加速

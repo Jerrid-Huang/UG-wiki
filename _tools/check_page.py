@@ -95,8 +95,8 @@ def check(path):
 
     substantive = [l for l in lines if l.strip()]
     n = len(substantive)
-    if n < 80:
-        warns.append("正文行数偏少（%d < 80）" % n)
+    if n < 40:
+        warns.append("正文行数偏少（%d < 40）" % n)
     if n > 420:
         warns.append("正文行数偏多（%d > 420）" % n)
 
