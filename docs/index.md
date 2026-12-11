@@ -1,20 +1,20 @@
 # 知识库
 
-数学、物理、计算机三大模块共 **240** 个知识点，按**知识主题**组织、按认知顺序排列，**所有证明默认折叠**，适合快速查阅与系统复习。
+数学、物理、计算机三大模块共 **244** 个知识点，按**知识主题**组织、按认知顺序排列，**所有证明默认折叠**，适合快速查阅与系统复习。
 
 <div class="grid cards" markdown>
 
 -   :material-calculus: __[数学](math/index.md)__
 
-    数理逻辑、数值线性代数、数值分析、概率与随机过程、数学物理方法、最优化、图论、线性代数、实分析、常微分方程、形式逻辑（60 页）。
+    数理逻辑、数值线性代数、数值分析、概率与随机过程、数学物理方法、最优化、图论、线性代数、实分析、微积分、常微分方程、形式逻辑（96 页）。
 
 -   :material-atom: __[物理](physics/index.md)__
 
-    量子物理、量子力学、经典力学、电磁学、电路理论、电子电路（55 页）。
+    量子物理、量子力学、经典力学、热力学、电磁学、电路理论、电子电路（58 页）。
 
 -   :material-laptop: __[计算机](cs/index.md)__
 
-    数据结构、算法、专题、计算系统（组成 / 操作系统 / 网络 / 数据库）、编译原理、机器学习（82 页）。
+    数据结构、算法、专题、计算系统（组成 / 操作系统 / 网络 / 数据库）、编译原理、机器学习（90 页）。
 
 </div>
 
@@ -22,9 +22,9 @@
 
 | 模块 | 子模块 | 页面数 |
 | :--- | :--- | ---: |
-| **数学**（60） | [数理逻辑](math/logic/index.md) 5 · [线性代数](math/linear-algebra/index.md) 7 · [数值线性代数](math/numerical-linear-algebra/index.md) 8 · [数值分析](math/numerical-analysis/index.md) 7 · [实分析](math/real-analysis/index.md) 5 · [常微分方程](math/ode/index.md) 4 · [概率与随机过程](math/probability/index.md) 9 · [数学物理方法](math/math-physics/index.md) 11 · [最优化](opt/index.md) 16 · [图论](graph/index.md) 16 · [形式逻辑](math/logic-formal/index.md) 2 | 60 |
-| **物理**（55） | [量子物理](physics/quantum/index.md) 10 · [量子力学](physics/qm/index.md) 9 · [经典力学](physics/mechanics/index.md) 4 · [电磁学](physics/electromagnetism/index.md) 8 · [电路理论](physics/circuits/index.md) 5 · [电子电路](electronics/index.md) 19 | 55 |
-| **计算机**（82） | [数据结构](ds/index.md) 9 · [算法](algo/index.md) 16 · [专题](misc/index.md) 6 · [计算系统](systems/index.md) 34（[组成](systems/ics/index.md) 9 / [OS](systems/os/index.md) 12 / [网络](systems/network/index.md) 10 / [数据库](systems/db/index.md) 3）· [编译原理](compiler/index.md) 8 · [机器学习](ml/index.md) 9 | 82 |
+| **数学**（96） | [数理逻辑](math/logic/index.md) 5 · [形式逻辑](math/logic-formal/index.md) 2 · [线性代数](math/linear-algebra/index.md) 7 · [实分析](math/real-analysis/index.md) 7 · [微积分](math/calculus/index.md) 4 · [常微分方程](math/ode/index.md) 4 · [数值线性代数](math/numerical-linear-algebra/index.md) 8 · [数值分析](math/numerical-analysis/index.md) 7 · [概率与随机过程](math/probability/index.md) 9 · [数学物理方法](math/math-physics/index.md) 11 · [最优化](opt/index.md) 16 · [图论](graph/index.md) 16 | 96 |
+| **物理**（58） | [经典力学](physics/mechanics/index.md) 4 · [热力学](physics/thermal/index.md) 3 · [电磁学](physics/electromagnetism/index.md) 8 · [电路理论](physics/circuits/index.md) 5 · [量子物理](physics/quantum/index.md) 10 · [量子力学](physics/qm/index.md) 9 · [电子电路](electronics/index.md) 19 | 58 |
+| **计算机**（90） | [数据结构](ds/index.md) 9 · [算法](algo/index.md) 16 · [专题](misc/index.md) 6 · [计算系统](systems/index.md) 34（[组成](systems/ics/index.md) 9 / [操作系统](systems/os/index.md) 12 / [网络](systems/network/index.md) 10 / [数据库](systems/db/index.md) 3）· [机器学习](ml/index.md) 17 · [编译原理](compiler/index.md) 8 | 90 |
 
 另有[阅读指南](guide.md)、[附录](appendix/index.md)（全站索引、符号表、术语表、学习路线图）与[关于本站](about.md)。
 

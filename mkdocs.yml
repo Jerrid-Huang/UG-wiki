@@ -93,6 +93,12 @@ nav:
           - math/numerical-linear-algebra/norms.md
           - math/numerical-linear-algebra/orthogonal-qr.md
           - math/numerical-linear-algebra/svd.md
+      - "微积分":
+          - math/calculus/index.md
+          - math/calculus/space-analytic-geometry.md
+          - math/calculus/multivariable-differential.md
+          - math/calculus/multiple-integrals.md
+          - math/calculus/series.md
       - "数值分析":
           - math/numerical-analysis/index.md
           - math/numerical-analysis/approximation.md
@@ -199,6 +205,11 @@ nav:
           - physics/qm/approximation-methods.md
           - physics/qm/perturbation-scattering.md
           - physics/qm/dirac-equation.md
+      - "热力学":
+          - physics/thermal/index.md
+          - physics/thermal/kinetic-theory.md
+          - physics/thermal/thermodynamics-laws.md
+          - physics/thermal/transport-phase.md
       - "经典力学":
           - physics/mechanics/index.md
           - physics/mechanics/central-force.md

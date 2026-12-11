@@ -44,6 +44,10 @@
 | [向量范数与矩阵范数](../math/numerical-linear-algebra/norms.md) | 向量 p 范数与等价性 | 数值线性代数 |
 | [正交变换与 QR 分解](../math/numerical-linear-algebra/orthogonal-qr.md) | Householder 变换、Givens 变换、Gram-Schmidt 正交化 | 数值线性代数 |
 | [奇异值分解与低秩逼近](../math/numerical-linear-algebra/svd.md) | SVD 存在性证明 | 数值线性代数 |
+| [空间解析几何与向量代数](../math/calculus/space-analytic-geometry.md) | — | 微积分 |
+| [多元函数微分学](../math/calculus/multivariable-differential.md) | — | 微积分 |
+| [重积分与场论公式](../math/calculus/multiple-integrals.md) | — | 微积分 |
+| [无穷级数与傅里叶展开](../math/calculus/series.md) | — | 微积分 |
 | [函数逼近与最小二乘拟合](../math/numerical-analysis/approximation.md) | 近似比与 PTAS | 数值分析 |
 | [误差分析与计算机算术](../math/numerical-analysis/error-arithmetic.md) | 绝对/相对误差与有效数字 | 数值分析 |
 | [插值法](../math/numerical-analysis/interpolation.md) | Lagrange 与 Newton 插值 | 数值分析 |
@@ -127,6 +131,9 @@
 | [近似方法：变分法、WKB 与绝热近似](../physics/qm/approximation-methods.md) | — | 量子力学 |
 | [定态微扰与散射](../physics/qm/perturbation-scattering.md) | — | 量子力学 |
 | [相对论性电子方程与自旋](../physics/qm/dirac-equation.md) | — | 量子力学 |
+| [气体动理论与统计分布](../physics/thermal/kinetic-theory.md) | — | 热力学 |
+| [热力学定律与循环](../physics/thermal/thermodynamics-laws.md) | — | 热力学 |
+| [输运过程与相变](../physics/thermal/transport-phase.md) | — | 热力学 |
 | [中心力场与开普勒问题](../physics/mechanics/central-force.md) | — | 经典力学 |
 | [小振动与简正模](../physics/mechanics/oscillations.md) | — | 经典力学 |
 | [刚体运动学与定点转动](../physics/mechanics/rigid-body.md) | — | 经典力学 |
@@ -267,4 +274,4 @@
 | [符号表](notation.md) | 数学、算法、系统、电路、物理各领域常用符号及其含义对照 | — |
 | [学习路线图](roadmap.md) | 按先修关系的依赖图与三条推荐路线（数学/系统/电路） | — |
 
-共 240 个页面。
+共 247 个页面。
