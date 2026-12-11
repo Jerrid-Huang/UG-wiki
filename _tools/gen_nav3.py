@@ -22,9 +22,9 @@ def title_of(rel):
     return rel
 def files_of(d):
     o=[p for p in prev if p.startswith(d+'/') and not p.endswith('index.md')]
-    if len(o)==len([f for f in os.listdir(os.path.join(DOCS,d)) if f.endswith('.md') and f!='index.md']):
-        return o
-    return order(d)
+    on_disk=[d+'/'+f for f in sorted(os.listdir(os.path.join(DOCS,d))) if f.endswith('.md') and f!='index.md']
+    missing=[p for p in on_disk if p not in o]
+    return o+missing
 def q(s): return '"%s"'%s.replace('"','\\"')
 tree=[
  ("首页","index.md"),

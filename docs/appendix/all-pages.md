@@ -1,6 +1,6 @@
 # 全部页面索引
 
-全站 201 个知识点页面与 5 个参考页的一览表，按数学 / 物理 / 计算机三大模块及其子模块的顺序排列。适合用来快速定位“某个知识点在哪一页”。
+全站 240 个知识点页面与 5 个参考页的一览表，按数学 / 物理 / 计算机三大模块及其子模块的顺序排列。适合用来快速定位“某个知识点在哪一页”。
 
 !!! tip "怎么用"
     - 想按主题浏览：从顶部导航进入对应栏目；
@@ -232,6 +232,8 @@
 | [无线与移动网络](../systems/network/wireless.md) | 无线链路特征 | 计算机网络 |
 | [关系模型与查询](../systems/db/relational-model.md) | — | 数据库系统 |
 | [事务、并发与新型架构](../systems/db/transactions-architectures.md) | — | 数据库系统 |
+| [近似推断与配分函数](../ml/approximate-inference.md) | — | 机器学习 |
+| [自编码器](../ml/autoencoders.md) | — | 机器学习 |
 | [深度神经网络](../ml/bishop-deep.md) | — | 机器学习 |
 | [生成模型](../ml/bishop-generative.md) | — | 机器学习 |
 | [概率分布与推断](../ml/bishop-probabilistic.md) | — | 机器学习 |
@@ -239,8 +241,14 @@
 | [线性网络与多层感知机](../ml/d2l-linear-mlp.md) | — | 机器学习 |
 | [循环网络与注意力](../ml/d2l-rnn-attention.md) | — | 机器学习 |
 | [深度网络的训练：正则化、优化与归一化](../ml/deep-learning-training.md) | — | 机器学习 |
+| [深度学习的实践方法](../ml/deep-practice.md) | — | 机器学习 |
+| [密度估计与 EM 算法](../ml/density-estimation.md) | — | 机器学习 |
+| [结构化概率模型](../ml/graphical-models.md) | — | 机器学习 |
+| [潜变量与线性因子模型](../ml/latent-variable-models.md) | — | 机器学习 |
+| [蒙特卡罗方法与马尔可夫链采样](../ml/monte-carlo.md) | — | 机器学习 |
 | [生成模型与扩散](../ml/prince-generative.md) | — | 机器学习 |
 | [神经网络基础与训练](../ml/prince-neural.md) | — | 机器学习 |
+| [表示学习](../ml/representation-learning.md) | — | 机器学习 |
 | [文法和语言](../compiler/grammar.md) | 符号串与语言 | 编译原理 |
 | [编译程序与编译过程](../compiler/intro.md) | 编译程序的组成与阶段 | 编译原理 |
 | [词法分析与有穷自动机](../compiler/lexer.md) | 词法分析程序的接口与设计 | 编译原理 |
@@ -259,4 +267,4 @@
 | [符号表](notation.md) | 数学、算法、系统、电路、物理各领域常用符号及其含义对照 | — |
 | [学习路线图](roadmap.md) | 按先修关系的依赖图与三条推荐路线（数学/系统/电路） | — |
 
-共 232 个页面。
+共 240 个页面。

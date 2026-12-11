@@ -337,6 +337,8 @@ nav:
               - systems/db/transactions-architectures.md
       - "机器学习":
           - ml/index.md
+          - ml/approximate-inference.md
+          - ml/autoencoders.md
           - ml/bishop-deep.md
           - ml/bishop-generative.md
           - ml/bishop-probabilistic.md
@@ -344,8 +346,14 @@ nav:
           - ml/d2l-linear-mlp.md
           - ml/d2l-rnn-attention.md
           - ml/deep-learning-training.md
+          - ml/deep-practice.md
+          - ml/density-estimation.md
+          - ml/graphical-models.md
+          - ml/latent-variable-models.md
+          - ml/monte-carlo.md
           - ml/prince-generative.md
           - ml/prince-neural.md
+          - ml/representation-learning.md
       - "编译原理":
           - compiler/index.md
           - compiler/grammar.md
