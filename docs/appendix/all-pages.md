@@ -44,6 +44,8 @@
 | [向量范数与矩阵范数](../math/numerical-linear-algebra/norms.md) | 向量 p 范数与等价性 | 数值线性代数 |
 | [正交变换与 QR 分解](../math/numerical-linear-algebra/orthogonal-qr.md) | Householder 变换、Givens 变换、Gram-Schmidt 正交化 | 数值线性代数 |
 | [奇异值分解与低秩逼近](../math/numerical-linear-algebra/svd.md) | SVD 存在性证明 | 数值线性代数 |
+| [一元函数微分学](../math/calculus/single-variable-differential.md) | — | 微积分 |
+| [一元函数积分学](../math/calculus/single-variable-integral.md) | — | 微积分 |
 | [空间解析几何与向量代数](../math/calculus/space-analytic-geometry.md) | — | 微积分 |
 | [多元函数微分学](../math/calculus/multivariable-differential.md) | — | 微积分 |
 | [重积分与场论公式](../math/calculus/multiple-integrals.md) | — | 微积分 |
@@ -58,12 +60,14 @@
 | [随机过程引论](../math/probability/basics.md) | 图、子图、补图 | 概率与随机过程 |
 | [Brown 运动](../math/probability/brownian.md) | Brown 运动的定义与性质 | 概率与随机过程 |
 | [连续时间 Markov 链与生灭过程](../math/probability/continuous-markov.md) | Q 矩阵 | 概率与随机过程 |
+| [概率论基础](../math/probability/foundations.md) | — | 概率与随机过程 |
 | [母函数、特征函数与极限定理](../math/probability/generating-functions.md) | — | 概率与随机过程 |
 | [Markov 链](../math/probability/markov-chain.md) | 转移概率与 C–K 方程 | 概率与随机过程 |
 | [鞅过程](../math/probability/martingale.md) | 鞅、下鞅、上鞅 | 概率与随机过程 |
 | [Poisson 过程](../math/probability/poisson.md) | Poisson 过程的定义与等价刻画 | 概率与随机过程 |
 | [随机游走与分支过程](../math/probability/random-walk.md) | — | 概率与随机过程 |
 | [平稳过程](../math/probability/stationary.md) | 宽平稳与严平稳 | 概率与随机过程 |
+| [统计推断](../math/probability/statistical-inference.md) | — | 概率与随机过程 |
 | [复数与平面点集](../math/math-physics/complex.md) | 复数运算与共轭 | 复变函数 |
 | [解析函数](../math/math-physics/analytic.md) | 复变函数、极限与连续 | 复变函数 |
 | [复积分与 Cauchy 定理](../math/math-physics/integration.md) | 复积分的定义与性质 | 复变函数 |
@@ -120,6 +124,7 @@
 | [氢原子与角动量](../physics/quantum/hydrogen.md) | 球坐标下的定态方程 | 量子物理 |
 | [自旋与泡利矩阵](../physics/quantum/spin.md) | Stern–Gerlach 实验 | 量子物理 |
 | [交换对称性与多电子原子](../physics/quantum/many-electron.md) | 全同粒子与交换对称性 | 量子物理 |
+| [原子物理](../physics/quantum/atomic-physics.md) | — | 量子物理 |
 | [二能级体系与量子信息](../physics/quantum/qubit.md) | 二能级体系 | 量子物理 |
 | [量子技术：通信、计算与测量](../physics/quantum/quantum-tech.md) | 量子密钥分发（BB84） | 量子物理 |
 | [形式体系与态矢量](../physics/qm/formalism.md) | — | 量子力学 |
@@ -138,6 +143,7 @@
 | [小振动与简正模](../physics/mechanics/oscillations.md) | — | 经典力学 |
 | [刚体运动学与定点转动](../physics/mechanics/rigid-body.md) | — | 经典力学 |
 | [拉格朗日力学与哈密顿正则形式](../physics/mechanics/analytical-mechanics.md) | — | 经典力学 |
+| [流体力学](../physics/mechanics/fluid-mechanics.md) | — | 经典力学 |
 | [静电场：库仑定律、高斯定理与电势](../physics/electromagnetism/electrostatics.md) | — | 电磁学 |
 | [稳恒电流与磁场：毕奥-萨伐尔定律、安培环路定理与电磁感应](../physics/electromagnetism/magnetostatics.md) | — | 电磁学 |
 | [静电场的边值问题：唯一性与镜像法](../physics/electromagnetism/boundary-value.md) | — | 电磁学 |
@@ -146,11 +152,13 @@
 | [电磁辐射：推迟势、多极辐射与辐射反作用](../physics/electromagnetism/radiation.md) | — | 电磁学 |
 | [狭义相对论电动力学](../physics/electromagnetism/relativistic-ed.md) | — | 电磁学 |
 | [波导与谐振腔](../physics/electromagnetism/waveguides.md) | — | 电磁学 |
-| [正弦稳态与相量法](../physics/circuits/ac-phasors.md) | — | 电路理论 |
-| [动态电路的 s 域分析](../physics/circuits/s-domain.md) | — | 电路理论 |
-| [频率响应与谐振](../physics/circuits/frequency-resonance.md) | — | 电路理论 |
-| [二端口网络](../physics/circuits/two-port.md) | — | 电路理论 |
-| [分布参数电路与传输线](../physics/circuits/distributed.md) | — | 电路理论 |
+| [电阻电路与网络定理](../physics/circuits/resistive-networks.md) | — | 电路分析 |
+| [一阶与二阶电路的暂态分析](../physics/circuits/transient-analysis.md) | — | 电路分析 |
+| [正弦稳态与相量法](../physics/circuits/ac-phasors.md) | — | 电路分析 |
+| [动态电路的 s 域分析](../physics/circuits/s-domain.md) | — | 电路分析 |
+| [频率响应与谐振](../physics/circuits/frequency-resonance.md) | — | 电路分析 |
+| [二端口网络](../physics/circuits/two-port.md) | — | 电路分析 |
+| [分布参数电路与传输线](../physics/circuits/distributed.md) | — | 电路分析 |
 | [数模与模数转换](../electronics/digital/adc-dac.md) | DAC（权电阻、倒 T 形网络） | 数字电路 |
 | [逻辑函数化简](../electronics/digital/boolean-simplification.md) | 公式化简法 | 数字电路 |
 | [组合逻辑电路](../electronics/digital/combinational.md) | 分析与设计方法 | 数字电路 |
@@ -202,6 +210,7 @@
 | [在线算法与竞争比](../algo/online-algorithms.md) | — | 算法技巧 |
 | [近似算法与随机算法](../misc/approximation.md) | 近似比与 PTAS | 专题 |
 | [位运算技巧](../misc/bit-tricks.md) | 位运算恒等式 | 专题 |
+| [组合计数](../misc/counting.md) | — | 专题 |
 | [计算几何](../misc/geometry.md) | 线段相交与叉积定向 | 专题 |
 | [NP 完全性](../misc/np.md) | 判定问题与归约 | 专题 |
 | [数论算法](../misc/number-theory.md) | GCD 与扩展欧几里得 | 专题 |
@@ -238,7 +247,9 @@
 | [传输层与可靠数据传输](../systems/network/transport.md) | 多路复用/分解 | 计算机网络 |
 | [无线与移动网络](../systems/network/wireless.md) | 无线链路特征 | 计算机网络 |
 | [关系模型与查询](../systems/db/relational-model.md) | — | 数据库系统 |
+| [查询处理与优化](../systems/db/query-processing.md) | — | 数据库系统 |
 | [事务、并发与新型架构](../systems/db/transactions-architectures.md) | — | 数据库系统 |
+| [分布式数据与一致性](../systems/db/distributed-data.md) | — | 数据库系统 |
 | [近似推断与配分函数](../ml/approximate-inference.md) | — | 机器学习 |
 | [自编码器](../ml/autoencoders.md) | — | 机器学习 |
 | [深度神经网络](../ml/bishop-deep.md) | — | 机器学习 |
@@ -274,4 +285,4 @@
 | [符号表](notation.md) | 数学、算法、系统、电路、物理各领域常用符号及其含义对照 | — |
 | [学习路线图](roadmap.md) | 按先修关系的依赖图与三条推荐路线（数学/系统/电路） | — |
 
-共 247 个页面。
+共 258 个页面。

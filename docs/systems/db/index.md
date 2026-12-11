@@ -1,15 +1,18 @@
 # 数据库系统
 
-本区 3 个页面整理自 Bailis、Hellerstein、Stonebraker 编的《Readings in Database Systems》（红皮书，第 5 版）——它把数据库领域的经典论文按主题编成三部分，因此本区按「关系模型 → 存储与索引 → 事务与架构」组织。
+本区 5 个页面从关系模型出发，经存储与索引、查询执行，走到事务与分布式一致性：先用代数把「要什么」写清楚，再谈怎么存、怎么算、怎么在并发与故障下不变形。
 
 | 页面 | 主要内容 |
 | :--- | :--- |
-| [关系模型与查询](relational-model.md) | 关系代数、SQL、查询优化、执行计划 |
+| [关系模型与查询](relational-model.md) | 关系代数、SQL、连接与聚合、视图与约束 |
+| [查询处理与优化](query-processing.md) | 逻辑计划到物理计划、代价模型、连接算法、数据倾斜与自适应执行 |
 | [存储引擎与索引](storage-index.md) | 页与缓冲池、B+ 树与哈希索引、列存、LSM 树 |
-| [事务、并发与新型架构](transactions-architectures.md) | ACID、并发控制、恢复、分布式与 NewSQL |
+| [事务、并发与新型架构](transactions-architectures.md) | ACID、隔离级别、并发控制、恢复、NewSQL 与 HTAP |
+| [分布式数据与一致性](distributed-data.md) | 复制与分区、CAP/PACELC、quorum、共识、2PC 与 Spanner、CRDT |
 
 ## 阅读顺序
 
-[关系模型与查询](relational-model.md) → [存储引擎与索引](storage-index.md) → [事务、并发与新型架构](transactions-architectures.md)。
+[关系模型与查询](relational-model.md) → [存储引擎与索引](storage-index.md) → [查询处理与优化](query-processing.md) → [事务、并发与新型架构](transactions-architectures.md) → [分布式数据与一致性](distributed-data.md)。
 
-底层数据结构（B 树、散列）见[数据结构](../../ds/index.md)；文件系统与 I/O 见[操作系统](../os/index.md)。
+前三页是单机视角（模型、存储、执行），后两页是并发与分布视角（事务、复制）。底层数据结构（B 树、散列）见[数据结构](../../ds/index.md)；文件系统与 I/O 见[操作系统](../os/index.md)；一致性模型在分布式系统里的另一面见[计算机网络](../network/index.md)。
+

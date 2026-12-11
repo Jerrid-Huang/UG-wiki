@@ -95,6 +95,8 @@ nav:
           - math/numerical-linear-algebra/svd.md
       - "微积分":
           - math/calculus/index.md
+          - math/calculus/single-variable-differential.md
+          - math/calculus/single-variable-integral.md
           - math/calculus/space-analytic-geometry.md
           - math/calculus/multivariable-differential.md
           - math/calculus/multiple-integrals.md
@@ -113,12 +115,14 @@ nav:
           - math/probability/basics.md
           - math/probability/brownian.md
           - math/probability/continuous-markov.md
+          - math/probability/foundations.md
           - math/probability/generating-functions.md
           - math/probability/markov-chain.md
           - math/probability/martingale.md
           - math/probability/poisson.md
           - math/probability/random-walk.md
           - math/probability/stationary.md
+          - math/probability/statistical-inference.md
       - "数学物理方法":
           - math/math-physics/index.md
           - "复变函数":
@@ -192,6 +196,7 @@ nav:
           - physics/quantum/hydrogen.md
           - physics/quantum/spin.md
           - physics/quantum/many-electron.md
+          - physics/quantum/atomic-physics.md
           - physics/quantum/qubit.md
           - physics/quantum/quantum-tech.md
       - "量子力学":
@@ -216,6 +221,7 @@ nav:
           - physics/mechanics/oscillations.md
           - physics/mechanics/rigid-body.md
           - physics/mechanics/analytical-mechanics.md
+          - physics/mechanics/fluid-mechanics.md
       - "电磁学":
           - physics/electromagnetism/index.md
           - physics/electromagnetism/electrostatics.md
@@ -226,15 +232,17 @@ nav:
           - physics/electromagnetism/radiation.md
           - physics/electromagnetism/relativistic-ed.md
           - physics/electromagnetism/waveguides.md
-      - "电路理论":
-          - physics/circuits/index.md
-          - physics/circuits/ac-phasors.md
-          - physics/circuits/s-domain.md
-          - physics/circuits/frequency-resonance.md
-          - physics/circuits/two-port.md
-          - physics/circuits/distributed.md
-      - "电子电路":
+      - "电子":
           - electronics/index.md
+          - "电路分析":
+              - physics/circuits/index.md
+              - physics/circuits/resistive-networks.md
+              - physics/circuits/transient-analysis.md
+              - physics/circuits/ac-phasors.md
+              - physics/circuits/s-domain.md
+              - physics/circuits/frequency-resonance.md
+              - physics/circuits/two-port.md
+              - physics/circuits/distributed.md
           - "数字电路":
               - electronics/digital/index.md
               - electronics/digital/adc-dac.md
@@ -298,6 +306,7 @@ nav:
           - misc/index.md
           - misc/approximation.md
           - misc/bit-tricks.md
+          - misc/counting.md
           - misc/geometry.md
           - misc/np.md
           - misc/number-theory.md
@@ -345,7 +354,9 @@ nav:
               - systems/db/index.md
               - systems/db/relational-model.md
               - systems/db/storage-index.md
+              - systems/db/query-processing.md
               - systems/db/transactions-architectures.md
+              - systems/db/distributed-data.md
       - "机器学习":
           - ml/index.md
           - ml/approximate-inference.md
