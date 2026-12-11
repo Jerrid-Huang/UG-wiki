@@ -158,7 +158,7 @@ Dirac 记号的好处是把“态”与“对偶态”分开：ket 是矢量，b
     
     $$\Delta A=\sqrt{\langle(A-\langle A\rangle I)^{2}\rangle}=\sqrt{\langle A^{2}\rangle-\langle A\rangle^{2}}.$$
     
-    $\Delta A$ 是测量结果在期望值附近的均方根宽度，量纲与 $A$ 相同。本页统一用“不确定度”，教材中的“方均根偏差”是同义词。
+    $\Delta A$ 是测量结果在期望值附近的均方根宽度，量纲与 $A$ 相同。本页统一用“不确定度”，它与“方均根偏差”同义。
 
 !!! abstract "定理 5.1（广义不确定关系）"
     设 $A,B$ 是厄米算符，$|\psi\rangle$ 是任一归一化态，则
@@ -350,11 +350,7 @@ Dirac 记号的好处是把“态”与“对偶态”分开：ket 是矢量，b
 - 先修：[波粒二象性与不确定关系](../quantum/wave-particle.md)——波函数的统计诠释与不确定关系的物理来源。
 - 后续：[角动量与自旋](cohen-spin.md)——把态空间与测量假设用到二维自旋空间。
 - 相关：[薛定谔方程与一维定态问题](../quantum/schrodinger.md)——本页第 6 节两个模型的入门推导。
-- 平行路线：[形式体系与态矢量](formalism.md)——Gottfried 教材从态矢量与算符出发处理同一组主题。
+- 平行路线：[形式体系与态矢量](formalism.md)——从态矢量与算符出发处理同一组主题。
 - 相关：[物理量的测量与算符](../quantum/measurement.md)——测量假设的物理图像版。
 - 数学工具：[积分变换方法与 Green 函数](../../math/math-physics/integral-transform.md)——傅里叶变换与 Plancherel 定理。
 - 栏目：[量子力学](index.md)——本区全部页面的阅读顺序。
-
-## 教材出处
-
-教材：*Quantum Mechanics, Vol. 1*（Cohen-Tannoudji, Diu, Laloë，第二版，Wiley-VCH），第 I 章，PDF p.25–110；第 II 章，PDF p.111–236；第 III 章，PDF p.237–416；第 V 章，PDF p.521–690。无限深势阱的显式解见第 I 章 Complement H_I，PDF p.87–98；不确定关系的严格形式见第 III 章 Complement C_III，PDF p.313–316。

@@ -217,7 +217,3 @@ Laurent 展开同样具有唯一性：若 $f$ 在同一圆环内有两个 Lauren
 - 先修：[解析函数](analytic.md)、[复积分与 Cauchy 定理](integration.md)
 - 后续：[留数及其应用](residue.md)、[保形变换](conformal.md)、[拉普拉斯变换](laplace-transform.md)
 - 应用：[特殊函数](special-functions.md)
-
-## 教材出处
-
-教材：*数学物理方法*（严镇军，中国科学技术大学出版社），第 4 章“解析函数的级数表示”，PDF p.121–160。

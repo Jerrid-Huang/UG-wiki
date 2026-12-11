@@ -234,7 +234,3 @@ Gauss 过程的重要性在于：二阶矩信息足以决定全部概率规律�
 - 先修：[符号表](../../appendix/notation.md)、[集合与映射](../logic/preliminaries.md)
 - 后续：[Poisson 过程](poisson.md)、[Markov 链](markov-chain.md)、[Brown 运动](brownian.md)
 - 专题：[平稳过程](stationary.md)、[鞅过程](martingale.md)
-
-## 教材出处
-
-教材：*随机过程*（第三版），第 1 章“引论”，PDF p.13–24。

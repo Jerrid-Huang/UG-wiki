@@ -280,7 +280,3 @@
 - 后续：[Fourier 级数与偏微分方程](ode-fourier-pde.md)、[常微分方程数值解](../numerical-analysis/ode.md)、[拉普拉斯变换](../math-physics/laplace-transform.md)
 - 相关：[向量范数与矩阵范数](../numerical-linear-algebra/norms.md)、[分离变量法](../math-physics/separation.md)
 - 目录：[常微分方程](index.md)
-
-## 教材出处
-
-教材：*Notes on Diffy Qs: Differential Equations for Engineers*（Lebl，6.11 版），第 3 章“Systems of ODEs”，PDF p.119–176。

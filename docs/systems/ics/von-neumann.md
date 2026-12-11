@@ -186,7 +186,3 @@ LC-3 没有乘法指令，但乘法可以由重复加法实现：要计算 $A\ti
 - 先修：[数字逻辑结构](logic-structures.md)、[信息表示：补码、浮点与编码](representation.md)
 - 后续：[LC-3 指令集与机器语言](isa-lc3.md)、[汇编语言与栈](assembly.md)
 - 扩展：[操作系统导论与体系结构](../os/intro.md)、[进程与线程](../os/process.md)
-
-## 教材出处
-
-教材：*Introduction to Computing Systems: From Bits & Gates to C/C++ & Beyond*（Patt & Patel，第 3 版），第 4 章“The von Neumann Model”，PDF p.150–173。

@@ -229,7 +229,3 @@ Itô 积分与普通积分的关键差别在于二次变差：Brown 运动的 $(
 - 先修：[随机过程引论](basics.md)、[平稳过程](stationary.md)
 - 后续：[鞅过程](martingale.md)
 - 对照：[连续时间 Markov 链与生灭过程](continuous-markov.md)
-
-## 教材出处
-
-教材：*随机过程*（第三版），第 5 章“Brown 运动”，PDF p.120–156。

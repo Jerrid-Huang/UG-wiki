@@ -330,7 +330,3 @@ $\eta_k$ 是一步线性求解允许的相对误差：它越小，牛顿方程�
 - 一阶方法：[梯度下降法](gradient-descent.md)、[梯度类方法与加速](gradient-accelerated.md)
 - 线性代数工具：[向量范数与矩阵范数](../math/numerical-linear-algebra/norms.md)、[高斯消去、LU 分解与灵敏度分析](../math/numerical-linear-algebra/gauss-lu.md)
 - 解方程与应用：[非线性方程求根](../math/numerical-analysis/nonlinear-equations.md)、[机器学习与最优化](intro.md)
-
-## 教材出处
-
-教材：*优化理论基础*（陈景润，中国科学技术大学，2025 年秋季讲义），第 7 讲「牛顿法」，PDF p.1–53。

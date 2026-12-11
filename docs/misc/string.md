@@ -199,7 +199,3 @@ AC 自动机的构造时间为 $O(\sum|P_i|\cdot|\Sigma|)$（使用完整转移�
 - 后续：[动态规划](../algo/dp.md) 中的编辑距离与最长公共子序列、[散列表](../ds/hash.md) 中的字符串哈希
 - 应用：[词法分析与有穷自动机](../compiler/lexer.md)、[网络安全](../systems/network/security.md) 中的模式匹配
 - 相关：[分治法](../algo/divide-conquer.md) 中的快速傅里叶变换
-
-## 教材出处
-
-教材：*算法导论*（CLRS 中文版，第 3 版），第 32 章“字符串匹配”，PDF p.591–608。

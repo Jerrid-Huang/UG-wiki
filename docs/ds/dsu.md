@@ -204,7 +204,3 @@ Kruskal 算法总共做 $2m$ 次 `FIND-SET` 与至多 $n-1$ 次 `UNION`，因此
 - 先修：[栈、队列、链表与根树](elementary-ds.md)、[摊还分析](../algo/amortized.md)
 - 后续：[最小生成树](../graph/mst.md)、[图的表示与遍历](../graph/graph-basic.md)
 - 应用：[进程与线程](../systems/os/process.md) 中的资源分组、[运行时存储组织与符号表](../compiler/runtime.md) 中的等价类合并
-
-## 教材出处
-
-教材：*算法导论*（CLRS，中文版），第 21 章“用于不相交集合的数据结构”，PDF p.338–351。

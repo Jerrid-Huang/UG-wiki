@@ -54,7 +54,7 @@
     
     **结论**：$\mathbb{N}$ 无上界，且区间 $(x,y)$ 内必含有理数。$\square$
 
-因此 $\sqrt2$ 可以用 $\sup\{x\in\mathbb{R}:x^2<2\}$ 造出来（教材 §1.2 的完整论证）；把同一构造限制在 $\mathbb{Q}$ 上，可见 $\{x\in\mathbb{Q}:x^2<2\}$ 若有有理上确界 $q$ 就必有 $q^2=2$，而这是不可能的：若有理数 $m/n$（最简）满足 $m^2=2n^2$，则 $2\mid m$ 与 $2\mid n$ 同时成立，矛盾。
+因此 $\sqrt2$ 可以用 $\sup\{x\in\mathbb{R}:x^2<2\}$ 造出来；把同一构造限制在 $\mathbb{Q}$ 上，可见 $\{x\in\mathbb{Q}:x^2<2\}$ 若有有理上确界 $q$ 就必有 $q^2=2$，而这是不可能的：若有理数 $m/n$（最简）满足 $m^2=2n^2$，则 $2\mid m$ 与 $2\mid n$ 同时成立，矛盾。
 
 ## 2. 绝对值与不等式
 
@@ -282,7 +282,7 @@
     **结论**：两个方向都成立；判别法只给出收敛性，不给出和的值。$\square$
 
 !!! abstract "定理 5.2（$p$ 级数）"
-    对 $p\in\mathbb{R}$，$\sum_{n=1}^\infty n^{-p}$ 收敛当且仅当 $p>1$。其中实数幂 $n^{-p}$ 按 $e^{-p\ln n}$ 理解（指数与对数在教材 §5.4 才定义），证明实际只用到 $2^{1-p}<1$ 这一比较。
+    对 $p\in\mathbb{R}$，$\sum_{n=1}^\infty n^{-p}$ 收敛当且仅当 $p>1$。其中实数幂 $n^{-p}$ 按 $e^{-p\ln n}$ 理解（指数与对数稍后才定义），证明实际只用到 $2^{1-p}<1$ 这一比较。
 
 ??? note "证明"
     **要证**：$p\le1$ 时发散，$p>1$ 时收敛。
@@ -374,7 +374,3 @@
 - [向量范数与矩阵范数](../numerical-linear-algebra/norms.md)：三角不等式在有限维的推广，本页第 2 节的不等式成为范数公理。
 - [解析函数的级数表示](../math-physics/series.md)：幂级数与收敛半径在复分析中的对应。
 - [预备知识：集合、Peano 公理与可数集](../logic/preliminaries.md)：本页用到的归纳法、集合记号与可数性。
-
-## 教材出处
-
-教材：*Basic Analysis I: Introduction to Real Analysis, Volume I*（Jiří Lebl，version 6.3，CC BY-NC-SA），第 1 章“Real Numbers”§1.1–1.3 与第 2 章“Sequences and Series”§2.1–2.5 及 §2.6.1–2.6.2，PDF p.23–39、p.51–101。

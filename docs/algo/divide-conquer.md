@@ -220,7 +220,3 @@ Strassen 算法要求 $n$ 为 $2$ 的幂（否则补零到最近的 $2$ 的幂�
 - 后续：[动态规划](dp.md)、[贪心算法](greedy.md)、[快速排序](quicksort.md)
 - 同族算法：[简单排序与比较排序下界](elementary-sorting.md)、[顺序统计量](order-statistics.md)
 - 数学背景：[奇异值分解与低秩逼近](../math/numerical-linear-algebra/svd.md)
-
-## 教材出处
-
-教材：*算法导论*（CLRS 中文版），第 4 章“分治策略”，PDF p.51–78（4.1 最大子数组 p.52–56，4.2 Strassen 算法 p.57–60，4.5 主方法 p.67–68）；第 30 章“多项式与快速傅里叶变换”，PDF p.541–556（30.2 DFT 与 FFT p.545–549）。

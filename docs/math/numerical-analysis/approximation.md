@@ -251,7 +251,3 @@ $$\mathrm{e}^{x}\approx\frac{12+6x+x^{2}}{12-6x+x^{2}},$$
 - 后续：[数值积分与数值微分](numerical-integration.md)、[常微分方程数值解](ode.md)
 - 线性代数：[最小二乘问题](../numerical-linear-algebra/least-squares.md)、[奇异值分解与低秩逼近](../numerical-linear-algebra/svd.md)、[正交变换与 QR 分解](../numerical-linear-algebra/orthogonal-qr.md)、[向量范数与矩阵范数](../numerical-linear-algebra/norms.md)
 - 同区：[线性方程组直接解法](linear-systems-direct.md)
-
-## 教材出处
-
-教材：*数值分析*（Kincaid–Cheney，中文版），第 5–6 章“函数逼近”（最佳逼近：最小二乘理论、切比雪夫理论、刻画最佳逼近的特征、正交集与正交多项式、格拉姆–施密特过程、勒让德与切比雪夫多项式、最佳逼近的唯一性、切比雪夫交错定理、有理逼近）。扫描版无文本层，只标注章号。

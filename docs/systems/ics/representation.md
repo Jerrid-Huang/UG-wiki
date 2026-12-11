@@ -201,7 +201,3 @@ ASCII 的编号顺序有两个实用性质：同一类字符的编码连续，�
 - 先修：[数字逻辑结构](logic-structures.md)；[数制、编码与逻辑代数](../../electronics/digital/number-systems.md)
 - 后续：[LC-3 指令集与机器语言](isa-lc3.md)、[汇编语言与栈](assembly.md)
 - 横向：[C 语言要素与调试](c-programming.md)、[位运算技巧](../../misc/bit-tricks.md)
-
-## 教材出处
-
-教材：*Introduction to Computing Systems: From Bits & Gates to C/C++ & Beyond*（Patt & Patel，第 3 版），第 2 章“Bits, Data Types, and Operations”，PDF p.54–87。

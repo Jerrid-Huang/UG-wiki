@@ -59,6 +59,8 @@ tree=[
    "physics/index.md",
    ("量子物理",["physics/quantum/index.md"]+files_of("physics/quantum")),
    ("量子力学",["physics/qm/index.md"]+files_of("physics/qm")),
+   ("经典力学",["physics/mechanics/index.md"]+files_of("physics/mechanics")),
+   ("电磁学",["physics/electromagnetism/index.md"]+files_of("physics/electromagnetism")),
    ("电子电路",[
       "electronics/index.md",
       ("数字电路",["electronics/digital/index.md"]+files_of("electronics/digital")),

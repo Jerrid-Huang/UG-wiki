@@ -218,7 +218,3 @@ $$\pi Q=0,\qquad \sum_j\pi_j=1,\ \pi_j\ge0$$
 - 先修：[Markov 链](markov-chain.md)、[Poisson 过程](poisson.md)
 - 后续：[Brown 运动](brownian.md)、[平稳过程](stationary.md)
 - 应用：[随机过程引论](basics.md)
-
-## 教材出处
-
-教材：*随机过程*（第三版），第 3 章“Markov 过程”3.5–3.6 节，PDF p.58–66。

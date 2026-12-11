@@ -222,7 +222,3 @@ AVL 树的高度满足 $h\le1.44\log_2(n+2)-0.328$，这一界来自“高度为
 - 先修：[栈、队列、链表与根树](elementary-ds.md)、[概率分析与随机化算法](../algo/probabilistic.md)
 - 后续：[红黑树](red-black.md)、[B 树](btree.md)、[堆与可并堆](heap-ds.md)
 - 应用：[顺序统计量](../algo/order-statistics.md)、[动态规划](../algo/dp.md) 中的最优二叉搜索树
-
-## 教材出处
-
-教材：*算法导论*（CLRS，中文版），第 12 章“二叉搜索树”，PDF p.175–187；平衡树部分另见第 13 章“红黑树”，PDF p.188–205。

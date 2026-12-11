@@ -34,7 +34,3 @@
 | [凸优化建模](boyd-modeling.md) | Boyd：LP/QP/SOCP/SDP 的建模范式与技巧 |
 | [内点法](boyd-interior-point.md) | Boyd：障碍函数、中心路径、原始–对偶内点法 |
 | [几何规划与凸松弛](boyd-gp-relaxation.md) | Boyd：几何规划的对数变换、凸松弛与拉格朗日松弛 |
-
-## 教材来源
-
-优化理论基础（陈景润，中国科学技术大学，2025 年秋季学期讲义），共 11 讲 590 页；每页页尾标注对应讲次与 PDF 页范围。

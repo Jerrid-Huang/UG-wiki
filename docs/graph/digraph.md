@@ -320,7 +320,3 @@ $$\sum_{e\in\alpha(v)}f(e)=\sum_{e\in\beta(v)}f(e),$$
 - 先修：[图的基本概念](basics.md)、[树的遍历](graph-basic.md)
 - 后续：[网络流理论](network-flow.md)、[图矩阵与图空间](graph-matrix.md)、[Euler 图与 Hamilton 图](euler-hamilton.md)
 - 算法：[强连通分量](graph-basic.md)、[拓扑排序](graph-basic.md)
-
-## 教材出处
-
-教材：*图论导引*（West，中文版），第 8 章“有向图”，PDF p.180–193。

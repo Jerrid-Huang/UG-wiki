@@ -365,7 +365,3 @@ $$\nabla^2f(x,y)=\frac{2}{y^3}\begin{pmatrix}y\\-x\end{pmatrix}\begin{pmatrix}y\
 - 先修：[向量范数与矩阵范数](../math/numerical-linear-algebra/norms.md)、[特征值问题的数值方法](../math/numerical-linear-algebra/eigenvalue.md)
 - 后续：[最小二乘问题](../math/numerical-linear-algebra/least-squares.md)、[函数逼近与最小二乘拟合](../math/numerical-analysis/approximation.md)
 - 相关：[随机过程引论](../math/probability/basics.md)、[鞅过程](../math/probability/martingale.md)
-
-## 教材出处
-
-教材：*优化理论基础*（陈景润，中国科学技术大学，2025 年秋季讲义），第 3 讲「凸函数」，PDF p.1–53。

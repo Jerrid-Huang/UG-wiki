@@ -207,7 +207,3 @@ Peterson 算法只适用于两个进程，且依赖**顺序一致性**（sequent
 - 先修：[进程与线程](process.md)、[进程调度](scheduling.md)
 - 后续：[死锁](deadlock.md)
 - 相关：[操作系统结构与服务](structure.md)、[汇编语言与栈](../ics/assembly.md)、[Linux 与 Windows 实例及演化](case-studies.md)
-
-## 教材出处
-
-教材：*操作系统*（硅谷《操作系统概念》体系），第 6 章“同步”，PDF p.196–232。

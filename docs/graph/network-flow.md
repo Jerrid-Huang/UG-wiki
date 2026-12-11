@@ -217,7 +217,3 @@ Dinic 也适用于多源多汇问题：添加一个超级源向所有源连容�
 - 先修：[有向图](digraph.md)、[图的基本概念](basics.md)
 - 后续：[匹配理论](matching.md)、[图矩阵与图空间](graph-matrix.md)、[Euler 图与 Hamilton 图](euler-hamilton.md)
 - 算法：[最大流与最小割](maxflow.md)、[图的表示与遍历](graph-basic.md)
-
-## 教材出处
-
-教材：*图论导引*（West，中文版），第 9 章“网络流理论”，PDF p.194–223；Dinic 算法与最小费用流为标准补充内容。

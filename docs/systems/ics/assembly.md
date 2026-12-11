@@ -198,7 +198,3 @@
 - 先修：[LC-3 指令集与机器语言](isa-lc3.md)、[冯·诺依曼模型](von-neumann.md)
 - 后续：[数据结构与递归](data-structures.md)、[输入输出与中断](io.md)
 - 对照：[C 语言要素与调试](c-programming.md)、[指针、数组与动态数据结构](pointers.md)
-
-## 教材出处
-
-教材：*Introduction to Computing Systems: From Bits & Gates to C/C++ & Beyond*（Patt & Patel，第 3 版），第 7 章“Assembly Language”，PDF p.260–291；子程序、栈与递归部分参考第 8 章“Data Structures”，PDF p.292–317。

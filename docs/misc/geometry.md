@@ -208,7 +208,3 @@
 - 后续：[分治法](../algo/divide-conquer.md)、[动态规划](../algo/dp.md) 中的几何 DP
 - 应用：[信息表示：补码、浮点与编码](../systems/ics/representation.md)、[网络安全](../systems/network/security.md) 中的区域检测
 - 相关：[图的基本概念](../graph/basics.md) 中的平面嵌入
-
-## 教材出处
-
-教材：*算法导论*（CLRS 中文版，第 3 版），第 33 章“计算几何学”，PDF p.609–629。

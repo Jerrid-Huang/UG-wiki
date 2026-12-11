@@ -393,7 +393,3 @@ $$\begin{pmatrix}\boldsymbol{e}^{k+1}\\ \boldsymbol{e}^{k}\end{pmatrix}=H_k\begi
 - 先修：[向量范数与矩阵范数](../math/numerical-linear-algebra/norms.md)、[非线性方程求根](../math/numerical-analysis/nonlinear-equations.md)
 - 相关：[最小二乘问题](../math/numerical-linear-algebra/least-squares.md)、[奇异值分解与低秩逼近](../math/numerical-linear-algebra/svd.md)（核范数与矩阵补全的正则项）
 - 相关：[古典迭代法](../math/numerical-linear-algebra/classical-iteration.md)（迭代格式与收敛率对照）、[常微分方程数值解](../math/numerical-analysis/ode.md)（连续极限的数值验证）
-
-## 教材出处
-
-教材：*优化理论基础*（陈景润，中国科学技术大学，2025 年秋季讲义），第 6 讲「梯度类方法及加速」，PDF p.1–63。

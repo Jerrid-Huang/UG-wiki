@@ -238,7 +238,3 @@ RSA 的安全性依赖于大整数分解的困难性：已知 $n$ 求 $p,q$ 目�
 - 后续：[字符串匹配](string.md)、[NP 完全性](np.md)、[近似算法与随机算法](approximation.md)
 - 应用：[网络安全](../systems/network/security.md)、[散列表](../ds/hash.md)
 - 数学基础：[预备知识：集合、Peano 公理与可数集](../math/logic/preliminaries.md)
-
-## 教材出处
-
-教材：*算法导论*（CLRS 中文版，第 3 版），第 31 章“数论算法”，PDF p.557–590。

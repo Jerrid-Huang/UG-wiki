@@ -25,6 +25,8 @@
 | [函数列与度量空间](../math/real-analysis/lebl-function-sequences.md) | — | 实分析 |
 | [Riemann 积分](../math/real-analysis/lebl-integral.md) | — | 实分析 |
 | [实数、序列与级数](../math/real-analysis/lebl-reals-sequences.md) | — | 实分析 |
+| [L^p 空间与 Fourier 变换](../math/real-analysis/lp-fourier.md) | — | 实分析 |
+| [测度与积分](../math/real-analysis/measure-integral.md) | — | 实分析 |
 | [一阶方程](../math/ode/ode-first-order.md) | — | 常微分方程 |
 | [Fourier 级数与偏微分方程](../math/ode/ode-fourier-pde.md) | — | 常微分方程 |
 | [高阶线性方程](../math/ode/ode-higher-order.md) | — | 常微分方程 |
@@ -52,9 +54,11 @@
 | [随机过程引论](../math/probability/basics.md) | 图、子图、补图 | 概率与随机过程 |
 | [Brown 运动](../math/probability/brownian.md) | Brown 运动的定义与性质 | 概率与随机过程 |
 | [连续时间 Markov 链与生灭过程](../math/probability/continuous-markov.md) | Q 矩阵 | 概率与随机过程 |
+| [母函数、特征函数与极限定理](../math/probability/generating-functions.md) | — | 概率与随机过程 |
 | [Markov 链](../math/probability/markov-chain.md) | 转移概率与 C–K 方程 | 概率与随机过程 |
 | [鞅过程](../math/probability/martingale.md) | 鞅、下鞅、上鞅 | 概率与随机过程 |
 | [Poisson 过程](../math/probability/poisson.md) | Poisson 过程的定义与等价刻画 | 概率与随机过程 |
+| [随机游走与分支过程](../math/probability/random-walk.md) | — | 概率与随机过程 |
 | [平稳过程](../math/probability/stationary.md) | 宽平稳与严平稳 | 概率与随机过程 |
 | [复数与平面点集](../math/math-physics/complex.md) | 复数运算与共轭 | 复变函数 |
 | [解析函数](../math/math-physics/analytic.md) | 复变函数、极限与连续 | 复变函数 |
@@ -115,10 +119,17 @@
 | [自旋与泡利矩阵](../physics/quantum/spin.md) | Stern–Gerlach 实验 | 量子物理 |
 | [波粒二象性与不确定关系](../physics/quantum/wave-particle.md) | 德布罗意物质波 | 量子物理 |
 | [角动量与对称性](../physics/qm/angular-momentum.md) | — | 量子力学 |
+| [近似方法：变分法、WKB 与绝热近似](../physics/qm/approximation-methods.md) | — | 量子力学 |
 | [角动量与自旋](../physics/qm/cohen-spin.md) | — | 量子力学 |
 | [态、表象与测量](../physics/qm/cohen-states.md) | — | 量子力学 |
 | [形式体系与态矢量](../physics/qm/formalism.md) | — | 量子力学 |
 | [定态微扰与散射](../physics/qm/perturbation-scattering.md) | — | 量子力学 |
+| [对称性与守恒律](../physics/qm/symmetry-conservation.md) | — | 量子力学 |
+| [拉格朗日力学与哈密顿正则形式](../physics/mechanics/analytical-mechanics.md) | — | 经典力学 |
+| [刚体运动学与定点转动](../physics/mechanics/rigid-body.md) | — | 经典力学 |
+| [静电场：库仑定律、高斯定理与电势](../physics/electromagnetism/electrostatics.md) | — | 电磁学 |
+| [稳恒电流与磁场：毕奥-萨伐尔定律、安培环路定理与电磁感应](../physics/electromagnetism/magnetostatics.md) | — | 电磁学 |
+| [麦克斯韦方程组与电磁波：位移电流、平面波与能量输运](../physics/electromagnetism/maxwell-waves.md) | — | 电磁学 |
 | [数模与模数转换](../electronics/digital/adc-dac.md) | DAC（权电阻、倒 T 形网络） | 数字电路 |
 | [逻辑函数化简](../electronics/digital/boolean-simplification.md) | 公式化简法 | 数字电路 |
 | [组合逻辑电路](../electronics/digital/combinational.md) | 分析与设计方法 | 数字电路 |
@@ -206,12 +217,13 @@
 | [关系模型与查询](../systems/db/relational-model.md) | — | 数据库系统 |
 | [事务、并发与新型架构](../systems/db/transactions-architectures.md) | — | 数据库系统 |
 | [深度神经网络](../ml/bishop-deep.md) | — | 机器学习 |
-| [生成模型（Bishop）](../ml/bishop-generative.md) | — | 机器学习 |
+| [生成模型](../ml/bishop-generative.md) | — | 机器学习 |
 | [概率分布与推断](../ml/bishop-probabilistic.md) | — | 机器学习 |
 | [卷积神经网络](../ml/d2l-cnn.md) | — | 机器学习 |
 | [线性网络与多层感知机](../ml/d2l-linear-mlp.md) | — | 机器学习 |
 | [循环网络与注意力](../ml/d2l-rnn-attention.md) | — | 机器学习 |
-| [生成模型与扩散（Prince）](../ml/prince-generative.md) | — | 机器学习 |
+| [深度网络的训练：正则化、优化与归一化](../ml/deep-learning-training.md) | — | 机器学习 |
+| [生成模型与扩散](../ml/prince-generative.md) | — | 机器学习 |
 | [神经网络基础与训练](../ml/prince-neural.md) | — | 机器学习 |
 | [文法和语言](../compiler/grammar.md) | 符号串与语言 | 编译原理 |
 | [编译程序与编译过程](../compiler/intro.md) | 编译程序的组成与阶段 | 编译原理 |
@@ -230,6 +242,6 @@
 | [术语表（中英对照）](glossary.md) | 按字母/主题排列的核心术语中英文对照与一句话解释 | — |
 | [符号表](notation.md) | 数学、算法、系统、电路、物理各领域常用符号及其含义对照 | — |
 | [学习路线图](roadmap.md) | 按先修关系的依赖图与三条推荐路线（数学/系统/电路） | — |
-| [教材索引与页码对照](sources.md) | 18 部教材的书目信息、章节结构与对应本站页面 | — |
+| [教材索引与页码对照](sources.md) | 各页面的材料来源一览，按学科与页面分组 | — |
 
-共 205 个页面。
+共 217 个页面。

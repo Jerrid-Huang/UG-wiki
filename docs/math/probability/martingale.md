@@ -226,7 +226,3 @@
 - 先修：[随机过程引论](basics.md)、[Markov 链](markov-chain.md)
 - 后续：[Brown 运动](brownian.md)的鞅性、[Poisson 过程](poisson.md)的补偿过程
 - 对照：[平稳过程](stationary.md)、[连续时间 Markov 链与生灭过程](continuous-markov.md)
-
-## 教材出处
-
-教材：*随机过程*（第三版），第 6 章“鞅过程及其性质”，PDF p.157–172。

@@ -221,7 +221,3 @@ $\kappa(\lambda)$ 可以非常大（特征向量接近平行时），此时特�
 - 先修：[正交变换与 QR 分解](orthogonal-qr.md)、[向量范数与矩阵范数](norms.md)
 - 后续：[奇异值分解与低秩逼近](svd.md)、[Krylov 子空间方法与共轭梯度法](krylov-cg.md)
 - 应用：[图矩阵与图空间](../../graph/graph-matrix.md)、[线性方程组直接解法](../numerical-analysis/linear-systems-direct.md)
-
-## 教材出处
-
-教材：*数值线性代数*（徐树方、高立、张平文，第二版，北京大学出版社），第 5 章。

@@ -213,7 +213,3 @@ $$u(r\mathrm{e}^{\mathrm{i}\varphi})=\frac{1}{2\pi}\int_0^{2\pi}\frac{1-r^2}{1-2
 - 先修：[解析函数](analytic.md)、[复数与平面点集](complex.md)
 - 后续：[拉普拉斯变换](laplace-transform.md)、[数学物理方程与定解问题](pde-modeling.md)
 - 应用：[分离变量法](separation.md)、[特殊函数](special-functions.md)
-
-## 教材出处
-
-教材：*数学物理方法*（严镇军，中国科学技术大学出版社），第 6 章“保形变换”，PDF p.201–240。

@@ -197,7 +197,3 @@ LC-3 本身没有 DMA，因为它的 I/O 页只接了三台慢速设备；但真
 - 后续：[汇编语言与栈](assembly.md) 中的中断服务程序写法，[C 语言要素与调试](c-programming.md)
 - 操作系统视角：[I/O 系统与大容量存储](../os/io-storage.md)、[进程与线程](../os/process.md)
 - 数据结构：[数据结构与递归](data-structures.md) 中的环形缓冲区正是键盘缓冲区的实现
-
-## 教材出处
-
-教材：*Introduction to Computing Systems: From Bits and Gates to C and Beyond*（Patt & Patel），第 9 章“I/O”，PDF p.342–407。教材第 9 章只讲轮询、陷阱与中断三种机制，§5 的 DMA 是通用计算机原理的补充，用于与操作系统课程的 I/O 章节衔接。

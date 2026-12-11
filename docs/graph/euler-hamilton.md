@@ -248,7 +248,3 @@ Dirac 定理是 Ore 定理的特例：若 $\delta(G)\geqslant\nu/2$，则任意�
 - 先修：[图的基本概念](basics.md)、[树与生成树](trees.md)
 - 后续：[有向图](digraph.md)、[网络流理论](network-flow.md)、[图矩阵与图空间](graph-matrix.md)
 - 算法实现：[图的表示与遍历](graph-basic.md)、[最小生成树](mst.md)、[NP 完全性](../misc/np.md)
-
-## 教材出处
-
-教材：*图论导引*（West，中文版），第 6 章“Euler 图与 Hamilton 图”，PDF p.124–152。

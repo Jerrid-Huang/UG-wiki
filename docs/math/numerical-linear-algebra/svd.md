@@ -218,7 +218,3 @@ SVD 给出了矩阵在低秩矩阵集合中的最佳逼近，这是数据压缩�
 - 先修：[正交变换与 QR 分解](orthogonal-qr.md)、[最小二乘问题](least-squares.md)、[特征值问题的数值方法](eigenvalue.md)
 - 后续：[线性方程组直接解法](../numerical-analysis/linear-systems-direct.md)
 - 应用：[图矩阵与图空间](../../graph/graph-matrix.md)、[函数逼近与最小二乘拟合](../numerical-analysis/approximation.md)
-
-## 教材出处
-
-教材：*数值线性代数*（徐树方、高立、张平文，第二版，北京大学出版社），第 5–6 章。

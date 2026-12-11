@@ -18,9 +18,9 @@ TFL 把整句当作不可分析的句字母，因此无法表达“所有”“�
     
     变量 $x$ 的一次出现是**约束的**（bound），若它落在某个 $\forall x$ 或 $\exists x$ 的辖域内；否则是**自由的**（free）。没有自由变量出现的公式称为**句子**（sentence）。只有句子才谈得上真假，公式本身不是断言。
 
-例如 $(\forall x(E(x)\lor D(y))\to\exists z(E(x)\to L(z,x)))$ 中，第一个 $x$ 被 $\forall x$ 约束，第二、三个 $x$ 与 $y$ 自由，$z$ 被 $\exists z$ 约束。教材还允许**空量化**（vacuous quantification），如 $\exists xF(a)$：该量词不约束任何变量，整句与 $F(a)$ 等价。
+例如 $(\forall x(E(x)\lor D(y))\to\exists z(E(x)\to L(z,x)))$ 中，第一个 $x$ 被 $\forall x$ 约束，第二、三个 $x$ 与 $y$ 自由，$z$ 被 $\exists z$ 约束。FOL 也允许**空量化**（vacuous quantification），如 $\exists xF(a)$：该量词不约束任何变量，整句与 $F(a)$ 等价。
 
-谓词的**元数**必须与它跟随的项数一致：$F(a)$ 中的 $F$ 是一元谓词，$R(a,b)$ 中的 $R$ 是二元谓词。教材用上标标明元数，如 $F^1$ 与 $R^2$，以免同一字母在不同符号化键中元数混淆。
+谓词的**元数**必须与它跟随的项数一致：$F(a)$ 中的 $F$ 是一元谓词，$R(a,b)$ 中的 $R$ 是二元谓词。一种通行写法是用上标标明元数，如 $F^1$ 与 $R^2$，以免同一字母在不同符号化键中元数混淆。
 
 ### 1.2 域与量词的搭配
 
@@ -79,7 +79,7 @@ TFL 把整句当作不可分析的句字母，因此无法表达“所有”“�
     
     TFL 的基本规则按联结词分组：**重复** R 从 $A$ 得 $A$；**合取**从 $A,B$ 得 $A\land B$（$\land$I），从 $A\land B$ 得 $A$ 或 $B$（$\land$E）；**条件**从 $A\to B$ 与 $A$ 得 $B$（$\to$E），若从假设 $A$ 推出 $B$ 则解除 $A$ 得 $A\to B$（$\to$I）；**析取**从 $A$ 得 $A\lor B$ 或 $B\lor A$（$\lor$I），若从 $A\lor B$ 及分别以 $A$、$B$ 为假设推出 $C$ 的两个子证明，则得 $C$（$\lor$E）；**双条件**由 $A\vdash B$ 与 $B\vdash A$ 得 $A\leftrightarrow B$（$\leftrightarrow$I），从 $A\leftrightarrow B$ 与 $A$ 得 $B$，反之亦然（$\leftrightarrow$E）；**否定**从 $A$ 与 $\neg A$ 得 $\bot$（$\neg$E），若从假设 $A$ 推出 $\bot$ 则得 $\neg A$（$\neg$I），若从假设 $\neg A$ 推出 $\bot$ 则得 $A$（间接证明 IP），从 $\bot$ 得任意 $B$（爆炸 X）。
 
-在此之上，教材把**析取三段论**（DS）、**拒取式**（MT）与**排中律**（TND）列为派生规则：它们都能由基本规则推出，只是为缩短证明而加入。$\bot$ 读作“矛盾”，在语义上恒假。
+在此之上，**析取三段论**（DS）、**拒取式**（MT）与**排中律**（TND）也作为派生规则加入：它们都能由基本规则推出，只是为缩短证明而加入。$\bot$ 读作“矛盾”，在语义上恒假。
 
 !!! abstract "命题 4.1（爆炸规则与语义蕴涵一致）"
     对任意 TFL 句子 $B$，$\bot\models B$。
@@ -105,7 +105,7 @@ TFL 把整句当作不可分析的句字母，因此无法表达“所有”“�
     
     **存在消去** $\exists$E：从 $\exists xA(x)$ 出发，在子证明中以 $A(c)$ 为假设推出 $B$；若 $c$ 不出现在 $\exists xA(x)$、$B$ 及任何更早的未解除假设中，则解除该假设得 $B$。
 
-教材还把以下四条**量词转换**（conversion of quantifiers，CQ）作为派生规则：$\neg\forall xA(x)$ 与 $\exists x\neg A(x)$ 可互相替换，$\neg\exists xA(x)$ 与 $\forall x\neg A(x)$ 可互相替换。反复使用可以把量词移到句首，得到**前束范式**（prenex normal form）。
+以下四条**量词转换**（conversion of quantifiers，CQ）作为派生规则：$\neg\forall xA(x)$ 与 $\exists x\neg A(x)$ 可互相替换，$\neg\exists xA(x)$ 与 $\forall x\neg A(x)$ 可互相替换。反复使用可以把量词移到句首，得到**前束范式**（prenex normal form）。
 
 量词证明的策略与联结词类似，但多了名称管理。目标为 $\forall xA(x)$ 时，选一个全新名称 $c$，把 $A(c)$ 作为新目标，证得后用 $\forall$I；目标为 $\exists xA(x)$ 时，寻找见证 $c$（通常是已出现的名称），证得 $A(c)$ 后用 $\exists$I，这一步应尽量最后做。手头有 $\exists xA(x)$ 时，开子证明、用全新名称假设 $A(c)$，在其中推出目标 $B$，再用 $\exists$E；手头有 $\forall xA(x)$ 时，对有用的名称做 $\forall$E，通常也放在最后。总体顺序是先倒推（$\to$I、$\neg$I、$\leftrightarrow$I、$\land$I、$\forall$I），再正推（$\land$E、$\to$E、$\lor$E、$\exists$E），最后才用 $\forall$E、$\exists$I 与 $\to$E 组合。
 
@@ -189,9 +189,5 @@ TFL 把整句当作不可分析的句字母，因此无法表达“所有”“�
 
 - 先修：[真值函数逻辑](tfl.md)、[谓词逻辑](../logic/predicate.md)
 - 后续：[形式算术与哥德尔不完备性](../logic/incompleteness.md)
-- 同区：[形式逻辑（forallx）](index.md)
+- 同区：[形式逻辑](index.md)
 - 对照：[命题逻辑](../logic/propositional.md)、[数理逻辑：预备知识](../logic/preliminaries.md)
-
-## 教材出处
-
-教材：*forallx: An Introduction to Formal Logic*（Magnus、Button、Trueman、Zach 等，Calgary 版，CC BY 4.0），第 IV–VII 部分（第 16–41 章），PDF p.119–345。

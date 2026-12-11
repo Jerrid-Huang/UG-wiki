@@ -406,7 +406,3 @@ Wolfe 的第二式要求 $\varphi'(\alpha)=\nabla f(\boldsymbol{x}^k+\alpha\bold
 - 对照：[非线性方程求根](../math/numerical-analysis/nonlinear-equations.md)、[古典迭代法](../math/numerical-linear-algebra/classical-iteration.md)
 - 应用：[最小二乘问题](../math/numerical-linear-algebra/least-squares.md)
 - 相关：[特征值问题的数值方法](../math/numerical-linear-algebra/eigenvalue.md)
-
-## 教材出处
-
-教材：*优化理论基础*（陈景润，中国科学技术大学，2025 年秋季讲义），第 5 讲「无约束问题的梯度法」，PDF p.1–55。

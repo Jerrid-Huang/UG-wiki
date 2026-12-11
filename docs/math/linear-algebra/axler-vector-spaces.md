@@ -268,7 +268,3 @@ $$(0,0,0)=(0,1,0)+(0,0,1)+(0,-1,-1)$$
 - 后续：[线性映射与矩阵](axler-linear-maps.md)、[特征值与上三角化](axler-eigenvalues.md)
 - 数值视角：[向量范数与矩阵范数](../numerical-linear-algebra/norms.md)、[高斯消去、LU 分解与灵敏度分析](../numerical-linear-algebra/gauss-lu.md)
 - 其他：[凸集](../../opt/convex-sets.md)、[符号表](../../appendix/notation.md)
-
-## 教材出处
-
-教材：*Linear Algebra Done Right*（Axler，第 4 版，Springer 2024），第 1 章“Vector Spaces”与第 2 章“Finite-Dimensional Vector Spaces”，PDF p.19–68。

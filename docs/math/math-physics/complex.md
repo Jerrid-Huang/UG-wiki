@@ -249,7 +249,3 @@ $$|x_n-x_0|\le|z_n-z_0|,\qquad |y_n-y_0|\le|z_n-z_0|\le|x_n-x_0|+|y_n-y_0|$$
 - 先修：[预备知识：集合、Peano 公理与可数集](../logic/preliminaries.md)
 - 后续：[解析函数](analytic.md)、[复积分与 Cauchy 定理](integration.md)、[解析函数的级数表示](series.md)、[保形变换](conformal.md)
 - 后续课程：[数学物理方程与定解问题](pde-modeling.md)
-
-## 教材出处
-
-教材：*数学物理方法*（严镇军，中国科学技术大学出版社），第 1 章“复数和平面点集”，PDF p.13–40。

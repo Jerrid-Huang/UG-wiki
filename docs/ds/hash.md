@@ -211,7 +211,3 @@ $$h_{a,b}(k)=((ak+b)\bmod p)\bmod m,\qquad a\in\{1,\dots,p-1\},\ b\in\{0,\dots,p
 - 先修：[栈、队列、链表与根树](elementary-ds.md)、[概率分析与随机化算法](../algo/probabilistic.md)
 - 后续：[二叉搜索树与平衡树](bst.md)、[B 树](btree.md)
 - 应用：[字符串匹配](../misc/string.md) 中的指纹与散列、[词法分析与有穷自动机](../compiler/lexer.md) 的符号表
-
-## 教材出处
-
-教材：*算法导论*（CLRS，中文版），第 11 章“散列表”，PDF p.156–174。

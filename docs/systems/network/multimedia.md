@@ -200,7 +200,3 @@ SIP 的竞争者是 ITU 的 H.323 协议族：后者更完备也更复杂，SIP 
 - 后续：[无线与移动网络](wireless.md)、[网络安全](security.md)
 - 相邻：[TCP 与拥塞控制](tcp.md)、[网络层：数据平面](network-layer.md)、[链路层与局域网](link.md)
 - 索引：[计算机网络](index.md)、[术语表](../../appendix/glossary.md)
-
-## 教材出处
-
-教材：*计算机网络：自顶向下方法*（第七版），第 9 章“多媒体网络”，PDF p.444–484。

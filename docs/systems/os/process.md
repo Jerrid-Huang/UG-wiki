@@ -213,7 +213,3 @@ Linux 中的 PCB 是 `task_struct` 结构。
 - 先修：[操作系统导论与体系结构](intro.md)、[操作系统结构与服务](structure.md)
 - 后续：[进程调度](scheduling.md)、[同步与互斥](sync.md)、[死锁](deadlock.md)
 - 相关：[内存管理策略](memory.md)、[虚拟内存](virtual-memory.md)、[传输层与可靠数据传输](../network/transport.md)
-
-## 教材出处
-
-教材：*操作系统*（硅谷《操作系统概念》体系），第 3 章“进程”与第 4 章“多线程编程”，PDF p.93–158。

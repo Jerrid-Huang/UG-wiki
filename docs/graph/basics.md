@@ -229,7 +229,3 @@
 - 后续：[树](trees.md)、[连通性](connectivity.md)、[平面图](planar.md)、[匹配理论](matching.md)、[图的着色](coloring.md)
 - 算法实现：[图的表示与遍历](graph-basic.md)、[最小生成树](mst.md)
 - 谱方法：[图矩阵与图空间](graph-matrix.md)
-
-## 教材出处
-
-教材：*图论导引*（West，中文版），第 1 章“图的基本概念”，PDF p.17–39；握手定理与二部图判定的英文表述另见 *Introduction to Graph Theory* §1.1–1.3。

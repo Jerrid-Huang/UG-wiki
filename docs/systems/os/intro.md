@@ -203,7 +203,3 @@ I/O 设备与 CPU 的并行依赖**中断**（interrupt）：设备完成一次�
 - 先修：[冯·诺依曼模型](../ics/von-neumann.md)、[数字逻辑结构](../ics/logic-structures.md)
 - 后续：[操作系统结构与服务](structure.md)、[进程与线程](process.md)、[内存管理策略](memory.md)
 - 相关：[I/O 系统与大容量存储](io-storage.md)、[保护与安全](protection.md)
-
-## 教材出处
-
-教材：*操作系统*（硅谷《操作系统概念》体系），第 1 章“导论”，PDF p.23–58。

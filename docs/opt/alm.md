@@ -384,7 +384,3 @@ $$\min_{x,s}\ f(x)\quad\text{s.t.}\quad c_i(x)=0,\ i\in E;\qquad c_i(x)+s_i=0,\ 
 - 后续：[对偶算法](./dual-algorithms.md)、[牛顿法](./newton.md)
 - 相关：[梯度类方法与加速](./gradient-accelerated.md)、[最小二乘问题](../math/numerical-linear-algebra/least-squares.md)
 - 求解子问题：[Krylov 子空间方法与共轭梯度法](../math/numerical-linear-algebra/krylov-cg.md)、[非线性方程求根](../math/numerical-analysis/nonlinear-equations.md)
-
-## 教材出处
-
-教材：*优化理论基础*（陈景润，中国科学技术大学，2025 年秋季讲义），第 9 讲「ALM：增广拉格朗日函数法」，PDF p.1–38。

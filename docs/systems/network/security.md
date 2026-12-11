@@ -220,7 +220,3 @@ TLS 位于 TCP 之上，必须先完成 TCP 三次握手才能开始 TLS 握手�
 - 后续：[无线与移动网络](wireless.md)、[多媒体网络](multimedia.md)
 - 相邻：[应用层](application.md)、[链路层与局域网](link.md)
 - 数学基础：[数论](../../misc/number-theory.md)、[术语表](../../appendix/glossary.md)
-
-## 教材出处
-
-教材：*计算机网络：自顶向下方法*（第七版），第 8 章“计算机网络中的安全”，PDF p.390–443。

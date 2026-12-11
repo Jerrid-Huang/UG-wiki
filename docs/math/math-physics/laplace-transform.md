@@ -228,7 +228,3 @@ $$Q(s)=\frac{E_0}{s(Rs+1/C)}=CE_0\left(\frac1s-\frac{1}{s+1/(RC)}\right),$$
 - 先修：[复积分与 Cauchy 定理](integration.md)、[留数及其应用](residue.md)
 - 后续：[积分变换方法与 Green 函数](integral-transform.md)、[数学物理方程与定解问题](pde-modeling.md)
 - 应用：[分离变量法](separation.md)、[特殊函数](special-functions.md)
-
-## 教材出处
-
-教材：*数学物理方法*（严镇军，中国科学技术大学出版社），第 7 章“拉普拉斯变换”，PDF p.241–280。

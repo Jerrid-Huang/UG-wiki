@@ -375,7 +375,3 @@ $V$ 非奇异但可能极端病态：等距节点下 $\kappa(V)$ 随 $n$ 指数�
 - 先修：[误差分析与计算机算术](error-arithmetic.md)
 - 后续：[函数逼近与最小二乘拟合](approximation.md)、[数值积分与数值微分](numerical-integration.md)、[常微分方程数值解](ode.md)
 - 线性代数：[线性方程组直接解法](linear-systems-direct.md)（三对角方程组与追赶法）、[最小二乘问题](../numerical-linear-algebra/least-squares.md)、[正交变换与 QR 分解](../numerical-linear-algebra/orthogonal-qr.md)
-
-## 教材出处
-
-教材：*数值分析*（Kincaid–Cheney，中文版），第 5–6 章“函数逼近”（多项式插值、拉格朗日型与牛顿型插值多项式、多项式插值的误差、切比雪夫多项式与节点、递归公式与 Neville 算法、样条函数与插值矩阵）。扫描版无文本层，只标注章号。

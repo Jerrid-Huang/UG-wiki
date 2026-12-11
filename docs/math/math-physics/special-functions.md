@@ -130,7 +130,7 @@ Legendre 方程可写成自伴形式 $\dfrac{\mathrm{d}}{\mathrm{d}x}\bigl[(1-x^
     
     $$Y_l^m(\theta,\varphi)=(-1)^m\sqrt{\frac{2l+1}{4\pi}\frac{(l-m)!}{(l+m)!}}\,P_l^m(\cos\theta)\,\mathrm{e}^{\mathrm{i}m\varphi},\qquad -l\le m\le l,$$
     
-    称为 **$l$ 阶 $m$ 次球谐函数**（spherical harmonic）。这里采用含 $(-1)^m$ 的 Condon–Shortley 相位约定；不同教材的相位可能相差一个常数，但正交性与展开公式不变。它们在单位球面上构成标准正交系：
+    称为 **$l$ 阶 $m$ 次球谐函数**（spherical harmonic）。这里采用含 $(-1)^m$ 的 Condon–Shortley 相位约定；不同相位约定之间可能相差一个常数，但正交性与展开公式不变。它们在单位球面上构成标准正交系：
     
     $$\int_0^{2\pi}\int_0^{\pi}Y_l^m(\theta,\varphi)\overline{Y_{l'}^{m'}(\theta,\varphi)}\sin\theta\,\mathrm{d}\theta\,\mathrm{d}\varphi=\delta_{ll'}\delta_{mm'}.$$
 
@@ -221,7 +221,3 @@ $$J_\nu(x)\sim\sqrt{\frac{2}{\pi x}}\cos\left(x-\frac{\nu\pi}{2}-\frac{\pi}{4}\r
 - 后续：[积分变换方法与 Green 函数](integral-transform.md)
 - 物理应用：[氢原子与角动量](../../physics/quantum/hydrogen.md)
 - 数值方法：[函数逼近与最小二乘拟合](../numerical-analysis/approximation.md)
-
-## 教材出处
-
-教材：*数学物理方法*（严镇军），第 10 章“特殊函数”，PDF p.266–300。

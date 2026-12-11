@@ -237,7 +237,3 @@
 - 先修：[渐进记号与算法分析](asymptotics.md)、[符号表](../appendix/notation.md)
 - 后续：[分治法](divide-conquer.md)、[简单排序与比较排序下界](elementary-sorting.md)、[快速排序](quicksort.md)
 - 延伸：[概率分析与随机化算法](probabilistic.md)、[摊还分析](amortized.md)、[NP 完全性](../misc/np.md)
-
-## 教材出处
-
-教材：*算法导论*（CLRS，第三版中文版），第 4 章“分治策略”§4.3–§4.6（代入法、递归树法、主方法及其证明），PDF p.51–78；Akra–Bazzi 方法为原书之外的补充。

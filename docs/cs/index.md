@@ -20,7 +20,3 @@
 **系统线**：[信息表示](../systems/ics/representation.md) → [数字逻辑结构](../systems/ics/logic-structures.md) → [冯·诺依曼模型](../systems/ics/von-neumann.md) → [LC-3 指令集](../systems/ics/isa-lc3.md) → [汇编与栈](../systems/ics/assembly.md) → [进程与线程](../systems/os/process.md) → [调度](../systems/os/scheduling.md) → [同步与互斥](../systems/os/sync.md) → [虚拟内存](../systems/os/virtual-memory.md) → [文件系统](../systems/os/filesystem.md) → [网络分层](../systems/network/layers.md)
 
 图论既是最优化的近邻也是算法的分支，本站放在[数学](../math/index.md)模块；位运算、数论、字符串等工程技巧放在[专题](../misc/index.md)。
-
-## 教材来源
-
-算法导论（CLRS 中/英文）、算法心得、计算机系统概论（Patt & Patel）、操作系统概念（Silberschatz）、计算机网络：自顶向下方法（Kurose & Ross）、编译原理（陈意云 / 王生原等）。

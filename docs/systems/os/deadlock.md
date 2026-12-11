@@ -204,7 +204,3 @@
 - 先修：[进程与线程](process.md)、[同步与互斥](sync.md)
 - 后续：[内存管理策略](memory.md)、[文件系统](filesystem.md)
 - 相关：[进程调度](scheduling.md)、[Linux 与 Windows 实例及演化](case-studies.md)
-
-## 教材出处
-
-教材：*操作系统*（硅谷《操作系统概念》体系），第 7 章“死锁”，PDF p.233–254。

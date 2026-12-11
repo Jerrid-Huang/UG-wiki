@@ -22,7 +22,3 @@
 | [交换对称性与多电子原子](many-electron.md) | 全同粒子与 Pauli 原理、Hartree–Fock 思想、元素周期表 |
 | [二能级体系与量子信息](qubit.md) | 态叠加与测量、Bloch 球、纠缠、量子门 |
 | [量子技术](quantum-tech.md) | 量子计算（Shor/Grover）、量子密钥分发、量子传感与退相干 |
-
-## 教材来源
-
-量子物理（讲义，231 页）。

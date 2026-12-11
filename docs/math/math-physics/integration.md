@@ -223,7 +223,3 @@ Cauchy 定理中“单连通”的条件不能去掉。例如 $f(z)=1/z$ 在挖�
 - 先修：[解析函数](analytic.md)、[复数与平面点集](complex.md)
 - 后续：[解析函数的级数表示](series.md)、[留数及其应用](residue.md)、[保形变换](conformal.md)
 - 应用：[拉普拉斯变换](laplace-transform.md)、[数学物理方程与定解问题](pde-modeling.md)
-
-## 教材出处
-
-教材：*数学物理方法*（严镇军，中国科学技术大学出版社），第 3 章“解析函数的积分表示”，PDF p.81–120。

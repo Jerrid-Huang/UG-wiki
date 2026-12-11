@@ -228,7 +228,3 @@
 - 后续：[分离变量法](separation.md)、[特殊函数](special-functions.md)、[积分变换方法与 Green 函数](integral-transform.md)
 - 数值视角：[常微分方程数值解](../numerical-analysis/ode.md)
 - 物理应用：[薛定谔方程与一维定态问题](../../physics/quantum/schrodinger.md)
-
-## 教材出处
-
-教材：*数学物理方法*（严镇军），第 8 章“数学物理中的偏微分方程”，PDF p.203–232。

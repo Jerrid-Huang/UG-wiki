@@ -220,7 +220,3 @@
 - 后续：[应用层](application.md)、[传输层与可靠数据传输](transport.md)、[TCP 与拥塞控制](tcp.md)、[网络层：数据平面](network-layer.md)
 - 相邻：[网络层：控制平面](routing.md)、[链路层与局域网](link.md)、[无线与移动网络](wireless.md)、[网络安全](security.md)
 - 算法背景：[图的表示与遍历](../../graph/graph-basic.md)、[单源最短路径](../../graph/sssp.md)
-
-## 教材出处
-
-教材：*计算机网络：自顶向下方法*（第七版，Kurose & Ross），第 1 章“计算机网络和因特网”，PDF p.6–58。

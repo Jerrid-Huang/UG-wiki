@@ -199,7 +199,3 @@
 - 先修：[操作系统导论与体系结构](intro.md)
 - 后续：[进程与线程](process.md)、[内存管理策略](memory.md)、[文件系统](filesystem.md)
 - 相关：[保护与安全](protection.md)、[Linux 与 Windows 实例及演化](case-studies.md)、[汇编语言与栈](../ics/assembly.md)
-
-## 教材出处
-
-教材：*操作系统*（硅谷《操作系统概念》体系），第 2 章“操作系统结构”，PDF p.59–92。

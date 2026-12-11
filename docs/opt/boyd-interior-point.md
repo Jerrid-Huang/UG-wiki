@@ -158,7 +158,3 @@ $t$ 的角色是"用多大的力把解从边界推回来"：$t$ 小的时候障�
 - 前置：[凸集](convex-sets.md)、[凸函数](convex-functions.md)、[对偶理论](duality.md)
 - 同栏目：[凸优化建模](boyd-modeling.md)、[几何规划与凸松弛](boyd-gp-relaxation.md)、[牛顿法](newton.md)
 - 对照：[增广拉格朗日函数法](alm.md)、[交替方向乘子法](admm.md)
-
-## 教材出处
-
-教材：*Convex Optimization*（Boyd & Vandenberghe, 2004），第 11 章「Interior-point methods」，PDF p.561–643；障碍函数与中心路径见 §11.1–11.3，原始–对偶内点法见 §11.7。

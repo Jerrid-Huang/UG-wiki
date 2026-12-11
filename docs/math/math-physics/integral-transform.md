@@ -270,7 +270,3 @@ $$u(x_0,y_0,z_0)=\frac{z_0}{2\pi}\int_{\mathbb{R}^2}\frac{\varphi(\xi,\eta)}{[(x
 - 后续：[分离变量法](separation.md)、[特殊函数](special-functions.md)
 - 物理应用：[薛定谔方程与一维定态问题](../../physics/quantum/schrodinger.md)
 - 数值方法：[常微分方程数值解](../numerical-analysis/ode.md)
-
-## 教材出处
-
-教材：*数学物理方法*（严镇军），第 11 章“积分变换方法”与第 12 章“基本解和解的积分表达式”，PDF p.301–360。

@@ -212,7 +212,3 @@ $$T(n)=T(n-1)+T(0)+\Theta(n)=\Theta(n^2),$$
 - 先修：[简单排序与比较排序下界](elementary-sorting.md)、[概率分析与随机化算法](probabilistic.md)、[递归式与主定理](recurrences.md)
 - 后续：[顺序统计量](order-statistics.md)、[堆排序与优先队列](heapsort.md)、[线性时间排序](linear-sorting.md)
 - 延伸：[分治法](divide-conquer.md)、[摊还分析](amortized.md)、[NP 完全性](../misc/np.md)
-
-## 教材出处
-
-教材：*算法导论*（CLRS，第三版中文版），第 7 章“快速排序”§7.1–§7.4（描述、性能、随机化版本、分析），PDF p.109–120；第 8 章 §8.1（比较排序的下界）作为对照。

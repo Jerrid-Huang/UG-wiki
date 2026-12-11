@@ -216,7 +216,3 @@ Intel 的分段实践是个有意思的案例：IA-32 用段选择子与描述�
 - 先修：[操作系统导论与体系结构](intro.md)、[进程与线程](process.md)
 - 后续：[虚拟内存](virtual-memory.md)、[文件系统](filesystem.md)
 - 实例：[Linux 与 Windows 实例及演化](case-studies.md)、[I/O 系统与大容量存储](io-storage.md)
-
-## 教材出处
-
-教材：*操作系统概念*（Silberschatz、Galvin、Gagne，中文版），第 8 章“内存管理策略”，PDF p.255–284。

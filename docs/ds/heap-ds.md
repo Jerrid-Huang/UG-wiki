@@ -205,7 +205,3 @@ vEB 树适合关键字为稠密整数的场景（如 IP 路由表、区间调度
 - 先修：[栈、队列、链表与根树](elementary-ds.md)、[摊还分析](../algo/amortized.md)
 - 后续：[堆排序与优先队列](../algo/heapsort.md)、[最小生成树](../graph/mst.md)、[单源最短路径](../graph/sssp.md)
 - 对照：[二叉搜索树与平衡树](bst.md)、[B 树](btree.md)
-
-## 教材出处
-
-教材：*算法导论*（CLRS，中文版），第 19 章“斐波那契堆”，PDF p.304–319；第 20 章“van Emde Boas 树”，PDF p.320–337；二叉堆另见第 6 章，PDF p.98–108。

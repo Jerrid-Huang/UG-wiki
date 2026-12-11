@@ -306,8 +306,3 @@ $$\sum_{k=1}^\infty k x^{k-1}=\frac{1}{(1-x)^2},\qquad |x|<1,$$
 - 延伸：[函数逼近与最小二乘拟合](../numerical-analysis/approximation.md)——最佳一致逼近用 sup 范数度量误差，与一致收敛是同一把尺子。
 - 延伸：[解析函数的级数表示](../math-physics/series.md)——收敛半径与逐项求导在复变函数中的对应版本。
 - 上级：[数学](../index.md)。
-
-## 教材出处
-
-教材：*Basic Analysis I*（Lebl，版本 6.3），第 6 章 “Sequences of Functions”（§6.1 逐点与一致收敛、§6.2 极限交换与幂级数），PDF p.227–254。
-同书第 7 章 “Metric Spaces”（§7.1 度量空间、§7.4 完备性与紧性），PDF p.255–300。

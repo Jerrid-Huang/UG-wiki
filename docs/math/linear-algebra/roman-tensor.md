@@ -80,7 +80,7 @@
 !!! abstract "定义 3.1（对称幂与外幂）"
     设 $\dim V=n$，$k\ge0$。记 $V^{\otimes k}$ 为 $k$ 个 $V$ 的张量幂（$V^{\otimes 0}=\mathbb{F}$）。对 $\sigma\in S_k$，令 $\sigma(v_1\otimes\cdots\otimes v_k)=v_{\sigma^{-1}(1)}\otimes\cdots\otimes v_{\sigma^{-1}(k)}$。称 $\tau\in V^{\otimes k}$ **对称**，若 $\sigma\tau=\tau$ 对一切 $\sigma$；称**反对称**，若 $\sigma\tau=\operatorname{sgn}(\sigma)\tau$。对称张量全体记作 $S^kV$，反对称张量全体记作 $\Lambda^kV$，分别称为**对称幂**（symmetric power）与**外幂**（exterior power）。
 
-当 $\operatorname{char}\mathbb{F}\ne2$ 时，$\Lambda^kV$ 就是通常的外幂；特征 $2$ 时 $-1=1$，反对称条件退化为对称条件，不能区分外幂，需改用交替张量与商空间定义。Roman 第 14 章采用特征无关的版本；本页默认 $\operatorname{char}\mathbb{F}=0$，以便直接使用张量子空间。
+当 $\operatorname{char}\mathbb{F}\ne2$ 时，$\Lambda^kV$ 就是通常的外幂；特征 $2$ 时 $-1=1$，反对称条件退化为对称条件，不能区分外幂，需改用交替张量与商空间定义。交替张量与商空间的定义与特征无关；本页默认 $\operatorname{char}\mathbb{F}=0$，以便直接使用张量子空间。
 
 !!! abstract "定理 3.1（两类张量的维数）"
     设 $\dim V=n$，则
@@ -158,7 +158,7 @@
     
     **结论**：$q\leftrightarrow\beta$ 一一对应。$\square$
 
-二次型在特征 $2$ 时不能这样还原：此时 $\beta_q(v,v)=q(2v)-2q(v)=0$，对称双线性型的信息不足以决定 $q$。这正是教材把双线性型与二次型分开处理的原因。
+二次型在特征 $2$ 时不能这样还原：此时 $\beta_q(v,v)=q(2v)-2q(v)=0$，对称双线性型的信息不足以决定 $q$。这正是双线性型与二次型必须分开处理的原因。
 
 ## 5. 对偶与伴随
 
@@ -274,7 +274,3 @@
 - 后续：[内积空间与谱定理](axler-inner-product.md)
 - 相关：[特征值与上三角化](axler-eigenvalues.md)
 - 相关：[凸函数](../../opt/convex-functions.md)
-
-## 教材出处
-
-教材：*Advanced Linear Algebra*（Steven Roman，3rd ed.，Springer GTM 135），第 11、14 章，PDF p.267–308、p.362–416；对偶与伴随另见第 3 章，PDF p.100–120。

@@ -175,7 +175,7 @@ $$\boldsymbol{y}_{k+1}=\boldsymbol{x}_k+\mu_k(\boldsymbol{x}_k-\boldsymbol{x}_{k
     
     $$\mathbb{E}[F(\boldsymbol{x}_t)-F(\boldsymbol{x}^{*})]\le\frac{\eta L\sigma_g^{2}}{2\mu}+(1-\eta\mu)^{t}\big[F(\boldsymbol{x}_0)-F(\boldsymbol{x}^{*})\big].$$
     
-教材只引用 Bottou–Curtis–Nocedal（2018，定理 4.6）的证明，本页不再展开。结论的结构值得记住：第二项按 $1-\eta\mu$ 几何衰减，第一项与 $t$ 无关，是噪声造成的**不消失邻域**（neighborhood）。$\sigma_g=0$ 时退化为一阶方法的线性收敛；步长越小邻域越小，但衰减越慢。这解释了实践中最常用的策略：先用固定步长跑到停滞，再把步长减半继续。
+证明的标准版本见 Bottou–Curtis–Nocedal（2018，定理 4.6），本页不再展开。结论的结构值得记住：第二项按 $1-\eta\mu$ 几何衰减，第一项与 $t$ 无关，是噪声造成的**不消失邻域**（neighborhood）。$\sigma_g=0$ 时退化为一阶方法的线性收敛；步长越小邻域越小，但衰减越慢。这解释了实践中最常用的策略：先用固定步长跑到停滞，再把步长减半继续。
 
 !!! abstract "定理 3.2（强凸问题的递减步长收敛率）"
     设 $F$ 是 $\mu$-强凸的，假设 3.1 中 $c_g=0$（即 $\mathbb{E}[\|\boldsymbol{g}(\boldsymbol{x};\xi)\|_2^{2}]\le\sigma_g^{2}$）。取 $\eta_t=\frac{\theta}{t+1}$ 且 $\theta>\frac{1}{2\mu}$，则
@@ -391,8 +391,3 @@ Adam 对某些凸问题并不收敛，AMSGrad 通过让二阶矩的估计单调�
 - 后续：[方差缩减与前沿](variance-reduction.md)
 - 同栏目：[最优化](./index.md)
 - 相关：[概率分析与随机化算法](../algo/probabilistic.md)、[向量范数与矩阵范数](../math/numerical-linear-algebra/norms.md)
-
-## 教材出处
-
-教材：*优化理论基础*（陈景润，中国科学技术大学，2025 年秋季讲义），第 11 讲「随机优化算法」（前半），PDF p.3–53。
-

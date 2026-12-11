@@ -1,6 +1,6 @@
 # 数值分析
 
-本区共 7 个知识点页面，内容取自相关教材并经统一改写与重组，按认知顺序排列。
+本区共 7 个知识点页面，按认知顺序排列。
 
 ## 阅读顺序
 
@@ -19,7 +19,3 @@
 | [函数逼近与最小二乘拟合](approximation.md) | 最佳一致逼近与 Chebyshev 多项式；正交多项式与 Legendre；最小二乘拟合；离散/连续情形；有理逼近 |
 | [数值积分与数值微分](numerical-integration.md) | Newton–Cotes 公式；复合求积与误差；Romberg 积分；Gauss 求积；自适应求积；数值微分与 Richardson 外推 |
 | [常微分方程数值解](ode.md) | Euler 与 Taylor 方法；Runge–Kutta 方法；线性多步法（Adams）；收敛性与稳定性；刚性方程；边值问题打靶法 |
-
-## 教材来源
-
-数值分析.pdf（646 页，扫描版；结构见 _src/num-analysis/front_ocr.txt，Kincaid–Cheney 体系）

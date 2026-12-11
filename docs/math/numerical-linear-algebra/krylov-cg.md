@@ -230,7 +230,3 @@ Krylov 方法的另一类代表是求解特征值问题的 Lanczos 与 Arnoldi �
 - 先修：[古典迭代法](classical-iteration.md)、[向量范数与矩阵范数](norms.md)
 - 后续：[特征值问题的数值方法](eigenvalue.md)、[奇异值分解与低秩逼近](svd.md)
 - 背景：[线性方程组直接解法](../numerical-analysis/linear-systems-direct.md)
-
-## 教材出处
-
-教材：*数值线性代数*（徐树方、高立、张平文，第二版，北京大学出版社），第 4–5 章。

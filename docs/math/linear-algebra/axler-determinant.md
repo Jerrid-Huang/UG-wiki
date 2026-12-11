@@ -340,7 +340,3 @@
 - 计算：[高斯消去、LU 分解与灵敏度分析](../numerical-linear-algebra/gauss-lu.md)（行变换与行列式的符号）、[正交变换与 QR 分解](../numerical-linear-algebra/orthogonal-qr.md)（$\det Q=\pm1$）
 - 体积与谱：[奇异值分解与低秩逼近](../numerical-linear-algebra/svd.md)（$|\det|$ 与奇异值）、[特征值问题的数值方法](../numerical-linear-algebra/eigenvalue.md)（特征多项式）
 - 应用与术语：[图矩阵与图空间](../../graph/graph-matrix.md)（矩阵树定理中的行列式）、[术语表（中英对照）](../../appendix/glossary.md)
-
-## 教材出处
-
-教材：*Linear Algebra Done Right*（Axler，第 4 版，Springer 2024），第 9 章“Multilinear Algebra and Determinants”，PDF p.350–400；双线性形式与对称双线性形式见 9A，交错多线性形式与置换见 9B，行列式与特征多项式见 9C。

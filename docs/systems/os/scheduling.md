@@ -210,7 +210,3 @@ $$U=\sum_{i=1}^{n}\frac{C_i}{T_i}\le n\left(2^{1/n}-1\right),$$
 - 先修：[进程与线程](process.md)
 - 后续：[同步与互斥](sync.md)、[死锁](deadlock.md)
 - 相关：[操作系统导论与体系结构](intro.md)、[内存管理策略](memory.md)、[堆排序与优先队列](../../algo/heapsort.md)
-
-## 教材出处
-
-教材：*操作系统*（硅谷《操作系统概念》体系），第 5 章“进程调度”，PDF p.159–195。

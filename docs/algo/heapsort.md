@@ -212,7 +212,3 @@ $d$ 叉堆的取舍是一条典型的常数优化曲线：当 $d=4$ 时，在外
 - 先修：[渐进记号与算法分析](asymptotics.md)、[递归式与主定理](recurrences.md)、[简单排序与比较排序下界](elementary-sorting.md)
 - 后续：[堆与可并堆](../ds/heap-ds.md)、[快速排序](quicksort.md)、[线性时间排序](linear-sorting.md)
 - 应用：[单源最短路径](../graph/sssp.md)、[最小生成树](../graph/mst.md)、[贪心算法](greedy.md)（Huffman 编码）、[摊还分析](amortized.md)
-
-## 教材出处
-
-教材：*算法导论*（CLRS，第三版中文版），第 6 章“堆排序”§6.1–§6.5（堆、维护堆的性质、建堆、堆排序算法、优先队列），PDF p.98–108。

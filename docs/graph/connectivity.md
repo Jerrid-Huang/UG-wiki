@@ -214,7 +214,3 @@ ear 分解把 2-连通图拆成“一个圈加若干条耳朵”，非常适合�
 - 先修：[图的基本概念](basics.md)、[树与生成树](trees.md)
 - 后续：[平面图](planar.md)、[网络流理论](network-flow.md)、[Euler 图与 Hamilton 图](euler-hamilton.md)
 - 算法实现：[图的表示与遍历](graph-basic.md)、[最大流与最小割](maxflow.md)
-
-## 教材出处
-
-教材：*图论导引*（West，中文版），第 3 章“图的连通性”，PDF p.65–82。

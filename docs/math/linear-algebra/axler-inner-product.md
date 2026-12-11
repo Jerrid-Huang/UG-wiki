@@ -289,7 +289,3 @@ $P_U$ 是线性算子、自伴且幂等（$P_U^2=P_U$），又 $\langle P_Uv,v\r
 - 谱结构：[特征值与上三角化](axler-eigenvalues.md)、[特征值问题的数值方法](../numerical-linear-algebra/eigenvalue.md)
 - 正定性与二次型：[凸函数](../../opt/convex-functions.md)；范数的数值视角：[向量范数与矩阵范数](../numerical-linear-algebra/norms.md)
 - 术语：[术语表（中英对照）](../../appendix/glossary.md)
-
-## 教材出处
-
-教材：*Linear Algebra Done Right*（Axler，第 4 版，Springer 2024），第 6 章“Inner Product Spaces”，PDF p.199–244（内积、范数、Cauchy–Schwarz、Gram–Schmidt、正交补与极小化问题）；第 7 章“Operators on Inner Product Spaces”，PDF p.245–314（伴随、谱定理、正算子与平方根，7E 奇异值分解、7F 极分解）。

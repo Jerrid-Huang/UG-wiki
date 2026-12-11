@@ -225,7 +225,3 @@ $$T_{\text{avg}}=h\,t_c+(1-h)\,t_d .$$
 - 先修：[操作系统导论与体系结构](intro.md)、[内存管理策略](memory.md)
 - 后续：[文件系统](filesystem.md)、[虚拟内存](virtual-memory.md)
 - 实例与安全：[Linux 与 Windows 实例及演化](case-studies.md)、[保护与安全](protection.md)
-
-## 教材出处
-
-教材：*操作系统概念*（Silberschatz、Galvin、Gagne，中文版），第 12 章“大容量存储结构”与第 13 章“I/O 系统”，PDF p.388–436。

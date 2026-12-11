@@ -260,11 +260,7 @@ Stern–Gerlach 实验把银原子束放进非均匀磁场，束流只分裂成�
 - 前置：[态、表象与测量](cohen-states.md)——态空间、测量假设与不确定关系。
 - 相关：[自旋与泡利矩阵](../quantum/spin.md)——Stern–Gerlach 实验与自旋的入门图像。
 - 相关：[氢原子与角动量](../quantum/hydrogen.md)——球谐函数与中心势中的角动量。
-- 相关：[角动量与对称性](angular-momentum.md)——Gottfried 教材的转动生成元与角动量代数。
+- 相关：[角动量与对称性](angular-momentum.md)——转动生成元与角动量代数。
 - 后续：[二能级体系与量子信息](../quantum/qubit.md)——把自旋 $1/2$ 当作量子比特。
 - 后续：[交换对称性与多电子原子](../quantum/many-electron.md)——自旋与全同粒子的交换对称性。
 - 栏目：[量子力学](index.md)——本区全部页面的阅读顺序。
-
-## 教材出处
-
-教材：*Quantum Mechanics, Vol. 1*（Cohen-Tannoudji, Diu, Laloë，第二版，Wiley-VCH），第 IV 章，PDF p.417–520；第 VI 章，PDF p.691–826。Pauli 矩阵的完整讨论见第 IV 章 Complement A_IV，PDF p.449–452；拉莫尔进动见第 IV 章 § B-3，PDF p.433–435。

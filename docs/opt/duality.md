@@ -338,9 +338,3 @@ $$\min_{x}\ x\qquad \text{s.t.}\ \ x^2\le0$$
 - 先修：[凸集](convex-sets.md)、[凸函数](convex-functions.md)
 - 后续：[最优性条件](optimality.md)、[对偶算法](dual-algorithms.md)
 - 相关：[增广拉格朗日函数法](alm.md)、[机器学习与最优化](intro.md)、[最小二乘问题](../math/numerical-linear-algebra/least-squares.md)
-
-## 教材出处
-
-教材：*优化理论基础*（陈景润，中国科学技术大学，2025 年秋季讲义），第 4 讲「最优性理论」中的对偶理论部分，PDF p.20–42。
-
-补充：Slater 约束品性与强对偶原理见同讲 PDF p.73–79，互补松弛条件见同讲 PDF p.61–62。

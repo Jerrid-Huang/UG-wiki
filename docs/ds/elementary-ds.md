@@ -220,7 +220,3 @@ POP(S):      x = S[S.top];  S.top = S.top - 1;  return x
 - 先修：[渐进记号与算法分析](../algo/asymptotics.md)
 - 后续：[散列表](hash.md)、[二叉搜索树与平衡树](bst.md)、[堆与可并堆](heap-ds.md)、[不相交集合（并查集）](dsu.md)
 - 应用：[图的表示与遍历](../graph/graph-basic.md)、[文法和语言](../compiler/grammar.md)、[进程与线程](../systems/os/process.md)
-
-## 教材出处
-
-教材：*算法导论*（CLRS，中文版），第 10 章“基本数据结构”，PDF p.143–155。

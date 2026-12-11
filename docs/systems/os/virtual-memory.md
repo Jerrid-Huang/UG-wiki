@@ -223,7 +223,3 @@ OPT 虽然不可实现，但它是评价其他算法的基准：LRU 与 Clock �
 - 先修：[内存管理策略](memory.md)、[操作系统导论与体系结构](intro.md)
 - 后续：[文件系统](filesystem.md)、[I/O 系统与大容量存储](io-storage.md)
 - 实例：[Linux 与 Windows 实例及演化](case-studies.md)、[进程调度](scheduling.md)
-
-## 教材出处
-
-教材：*操作系统概念*（Silberschatz、Galvin、Gagne，中文版），第 9 章“虚拟内存管理”，PDF p.285–330。

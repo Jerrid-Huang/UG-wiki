@@ -357,7 +357,3 @@
 - [氢原子与角动量](../quantum/hydrogen.md)：球谐函数与库仑问题的 $l$ 量子数，本页第 3 节的具体物理背景。
 - [定态微扰与散射](perturbation-scattering.md)：分波展开把角动量本征态用于连续谱散射。
 - [特殊函数](../../math/math-physics/special-functions.md)：球谐函数、Legendre 多项式与相关函数的性质。
-
-## 教材出处
-
-教材：*Quantum Mechanics: Fundamentals*（Gottfried & Yan，2nd ed., Springer 2003），第 2 章 §2.5（PDF p.86–99）与第 3 章 §3.1–3.5（PDF p.129–157）。第 2 章 §2.5 给出转动、角动量生成元与对称性—守恒量的一般论证；第 3 章 §3.1–3.2 给出角动量谱与球谐函数，§3.3 讨论自旋，§3.5 给出角动量相加、CG 系数与矢量算符的选择规则。

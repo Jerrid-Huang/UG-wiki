@@ -223,7 +223,3 @@ Cayley 公式数的是**标定树**：同一棵无标号树的不同标号方式
 - 先修：[图的基本概念](basics.md)
 - 后续：[图的连通性](connectivity.md)、[平面图](planar.md)、[图矩阵与图空间](graph-matrix.md)
 - 算法实现：[最小生成树](mst.md)、[图的表示与遍历](graph-basic.md)
-
-## 教材出处
-
-教材：*图论导引*（West，中文版），第 2 章“树”，PDF p.40–64。

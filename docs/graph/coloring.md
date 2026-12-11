@@ -278,7 +278,3 @@ Mycielski 构造说明色数可以远大于团数：从 $K_2$ 出发，每次为
 - 先修：[图的基本概念](basics.md)、[平面图](planar.md)
 - 后续：[匹配理论](matching.md)、[图矩阵与图空间](graph-matrix.md)、[NP 完全性](../misc/np.md)
 - 应用：[网络流理论](network-flow.md) 中的匹配与覆盖
-
-## 教材出处
-
-教材：*图论导引*（West，中文版），第 7 章“图的着色”，PDF p.153–179。

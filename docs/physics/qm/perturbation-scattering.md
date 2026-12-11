@@ -338,7 +338,3 @@ $$C(k)=\frac{1}{k}\int_0^{\infty}e^{ikr}\sin(kr)\,U(r)\,dr,\qquad U(r)=\frac{2m}
 - [氢原子与角动量](../quantum/hydrogen.md)：库仑问题与球谐函数，微扰与变分在原子物理中的典型应用场景。
 - [特殊函数](../../math/math-physics/special-functions.md)：Legendre 多项式、球谐函数与 Bessel 函数，分波展开的计算工具。
 - [数学物理方法](../../math/math-physics/index.md)：分离变量、积分方程与 Green 函数，Lippmann–Schwinger 方程的数学背景。
-
-## 教材出处
-
-教材：*Quantum Mechanics: Fundamentals*（Gottfried & Yan，2nd ed., Springer 2003），第 3 章 §3.7（PDF p.164–179）与第 8 章 §8.1–8.3（PDF p.348–381）。第 3 章 §3.7 给出非简并与简并定态微扰、含时微扰与变分原理，其中变分原理的证明对应本节定理 3.1；第 8 章 §8.1 给出截面、分波与光学定理，§8.2 给出 Lippmann–Schwinger 方程，§8.3 给出 Born 近似及其适用条件。原书在散射部分取 $\hbar=1$，本页恢复了 $\hbar$。

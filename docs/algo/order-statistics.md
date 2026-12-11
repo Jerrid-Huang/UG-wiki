@@ -259,7 +259,3 @@ SELECT 的价值更多在理论：它证明了选择问题的最坏情形复杂�
 - 先修：[快速排序](quicksort.md)、[概率分析与随机化算法](probabilistic.md)、[递归式与主定理](recurrences.md)
 - 后续：[二叉搜索树与平衡树](../ds/bst.md)、[红黑树](../ds/red-black.md)、[堆排序与优先队列](heapsort.md)
 - 延伸：[简单排序与比较排序下界](elementary-sorting.md)、[线性时间排序](linear-sorting.md)、[分治法](divide-conquer.md)
-
-## 教材出处
-
-教材：*算法导论*（CLRS，第三版中文版），第 9 章“中位数和顺序统计量”§9.1–§9.3（最小值和最大值、期望为线性时间的选择算法、最坏情况为线性时间的选择算法），PDF p.133–140。

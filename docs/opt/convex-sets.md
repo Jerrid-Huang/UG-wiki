@@ -398,7 +398,3 @@ $$\|\boldsymbol{v}\|_p=\left(\sum_{i=1}^{n}|v_i|^p\right)^{1/p},\qquad \|\boldsy
 - 相关：[奇异值分解与低秩逼近](../math/numerical-linear-algebra/svd.md)（核范数与矩阵内积）
 - 相关：[特征值问题的数值方法](../math/numerical-linear-algebra/eigenvalue.md)（半正定锥与特征值判据）
 - 本区索引：[最优化](./index.md)
-
-## 教材出处
-
-教材：*优化理论基础*（陈景润，中国科学技术大学，2025 年秋季讲义），第 2 讲「凸集」，PDF p.1–46。

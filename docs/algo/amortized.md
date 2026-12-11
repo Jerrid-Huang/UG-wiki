@@ -213,7 +213,3 @@
 - 先修：[渐进记号与算法分析](asymptotics.md)、[递归式与主定理](recurrences.md)
 - 后续：[堆与可并堆](../ds/heap-ds.md)、[不相交集合（并查集）](../ds/dsu.md)、[散列表](../ds/hash.md)
 - 对照：[概率分析与随机化算法](probabilistic.md)（平均分析）、[简单排序与比较排序下界](elementary-sorting.md)（最坏情形分析）
-
-## 教材出处
-
-教材：*算法导论*（CLRS，第三版中文版），第 17 章“摊还分析”§17.1–§17.4，PDF p.272–288。

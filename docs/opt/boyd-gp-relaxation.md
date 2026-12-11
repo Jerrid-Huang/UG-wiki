@@ -207,8 +207,3 @@ GP 的约束一律规范成「右端为 $1$」：把常数挪进系数 $c_k$，�
 - [对偶理论](duality.md)：Lagrange 对偶、弱对偶与 Slater 条件，第 5 节的下界放回这个框架就是弱对偶；
 - [凸优化建模](boyd-modeling.md)：LP/QP/SOCP/SDP 的建模范式，命题 4.2 说 GP 在这条层级里如何接住 LP；
 - [增广拉格朗日函数法](alm.md)：把约束放松成罚项的近似路线，与第 5 节不用罚项的精确对偶互为参照。
-
-## 教材出处
-
-教材：*Convex Optimization*（Boyd & Vandenberghe，Cambridge University Press, 2004），第 4 章「Convex optimization problems」§4.5「Geometric programming」，PDF p.174–181。本页定义 1.1–2.1 与定理 3.1 对应 p.174–177（单项式与正项式、GP 标准形式、对数变换与凸形式），命题 4.2 对应 p.177 的「全部项都是单项式时凸形式退化为 LP」一句，例 1 对应 p.177 的 Frobenius 范数对角缩放，同节 p.178–179 的悬臂梁设计与 p.179–181 用 Perron–Frobenius 定理把谱半径极小化写成 GP 是其余两个例子，例 2 的对偶手算则对应本页定理 5.1 与命题 5.2（教材未收此例）；选址与布局中的应用见第 8 章「Geometric problems」§8.8.3，PDF p.458–459。
-

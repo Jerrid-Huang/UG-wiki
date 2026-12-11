@@ -260,7 +260,3 @@ $\{0\}$ 与 $V$ 在任何算子下都不变。一维不变子空间与特征向�
 - 后续：[特征值问题的数值方法](../numerical-linear-algebra/eigenvalue.md)、[图矩阵与图空间](../../graph/graph-matrix.md)
 - 数值视角：[向量范数与矩阵范数](../numerical-linear-algebra/norms.md)（谱半径）、[古典迭代法](../numerical-linear-algebra/classical-iteration.md)、[奇异值分解与低秩逼近](../numerical-linear-algebra/svd.md)
 - 术语：[术语表（中英对照）](../../appendix/glossary.md)
-
-## 教材出处
-
-教材：*Linear Algebra Done Right*（Axler，第 4 版，Springer 2024），第 5 章“Eigenvalues and Eigenvectors”，PDF p.150–198；代数基本定理与多项式分解见第 4 章“Polynomials”，PDF p.137–149。

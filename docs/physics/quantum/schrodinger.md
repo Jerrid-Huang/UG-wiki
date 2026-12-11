@@ -237,7 +237,3 @@ $$T=\left[1+\frac{\sin^2(k'D)}{4\frac{E}{V_0}\left(\frac{E}{V_0}-1\right)}\right
 - 前置：[波粒二象性与不确定关系](wave-particle.md)、[光的特性：几何光学、干涉、衍射与偏振](light.md)
 - 后续：[物理量的测量与算符](measurement.md)、[氢原子与角动量](hydrogen.md)、[自旋与泡利矩阵](spin.md)
 - 应用：[量子技术：通信、计算与测量](quantum-tech.md)
-
-## 教材出处
-
-教材：*量子物理*（2025 修订版讲义），第 3 章“波函数与薛定谔方程”，PDF p.90–102。

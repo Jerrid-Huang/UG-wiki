@@ -1,6 +1,6 @@
 # 数学物理方法
 
-本区共 11 个知识点页面，内容取自相关教材并经统一改写与重组，按认知顺序排列。
+本区共 11 个知识点页面，按认知顺序排列。
 
 ## 阅读顺序
 
@@ -23,7 +23,3 @@
 | [分离变量法](separation.md) | 直角坐标分离变量；本征值问题与 Sturm–Liouville 理论；Fourier 级数解；非齐次问题 |
 | [特殊函数](special-functions.md) | Legendre 多项式与连带 Legendre 函数；Bessel 函数；球谐函数；正交性与递推关系；渐近行为 |
 | [积分变换方法与 Green 函数](integral-transform.md) | Fourier 变换解 PDE；Laplace 变换解初值问题；δ 函数；基本解；Green 函数与积分表示 |
-
-## 教材来源
-
-数学物理方法.pdf（385 页，严镇军；文本层标点错乱但汉字可读）

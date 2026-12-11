@@ -241,7 +241,3 @@
 - 先修：[解析函数的级数表示](series.md)、[复积分与 Cauchy 定理](integration.md)
 - 后续：[保形变换](conformal.md)、[拉普拉斯变换](laplace-transform.md)
 - 应用：[特殊函数](special-functions.md)、[积分变换方法与 Green 函数](integral-transform.md)
-
-## 教材出处
-
-教材：*数学物理方法*（严镇军，中国科学技术大学出版社），第 5 章“留数及其应用”，PDF p.161–200。

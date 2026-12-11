@@ -213,7 +213,3 @@ $$[X_t,H_{t-1}]\begin{bmatrix}W_{xh}\\W_{hh}\end{bmatrix}=X_tW_{xh}+H_{t-1}W_{hh
 - [马尔可夫链](../math/probability/markov-chain.md)：序列数据的概率模型与平稳性。
 - [随机梯度下降](../opt/sgd.md)：梯度裁剪所服务的优化算法。
 - [线性代数](../math/linear-algebra/index.md)：特征分解与奇异值分解，谱半径与多头子空间分析的预备。
-
-## 教材出处
-
-教材：*动手学深度学习*（第二版，中文版），第 8、10 章，PDF p.551–567、p.640–657。

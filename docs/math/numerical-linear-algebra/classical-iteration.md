@@ -220,7 +220,3 @@ $$R(G)=-\ln\rho(G)$$
 - 先修：[向量范数与矩阵范数](norms.md)、[高斯消去、LU 分解与灵敏度分析](gauss-lu.md)
 - 后续：[Krylov 子空间方法与共轭梯度法](krylov-cg.md)、[特征值问题的数值方法](eigenvalue.md)
 - 背景：[线性方程组直接解法](../numerical-analysis/linear-systems-direct.md)
-
-## 教材出处
-
-教材：*数值线性代数*（徐树方、高立、张平文，第二版，北京大学出版社），第 4 章。

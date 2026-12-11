@@ -204,7 +204,3 @@
 - 先修：[渐进记号与算法分析](asymptotics.md)、[递归式与主定理](recurrences.md)
 - 后续：[快速排序](quicksort.md)、[堆排序与优先队列](heapsort.md)、[线性时间排序](linear-sorting.md)
 - 延伸：[分治法](divide-conquer.md)、[算法导论符号表](../appendix/notation.md)、[NP 完全性](../misc/np.md)
-
-## 教材出处
-
-教材：*算法导论*（CLRS，第三版中文版），第 2 章“算法基础”§2.1–§2.3（插入排序、分析算法、分治与归并排序），PDF p.23–38；第 8 章“线性时间排序”§8.1（排序算法的下界），PDF p.121–122。

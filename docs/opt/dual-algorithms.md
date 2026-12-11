@@ -359,7 +359,3 @@ PDHG 的思想是分别对两类变量做近似点梯度：先固定 $\boldsymbo
 - 先修：[对偶理论](duality.md)、[向量范数与矩阵范数](../math/numerical-linear-algebra/norms.md)
 - 后续：[增广拉格朗日函数法](alm.md)、[交替方向乘子法](admm.md)
 - 相关：[最小二乘问题](../math/numerical-linear-algebra/least-squares.md)、[奇异值分解与低秩逼近](../math/numerical-linear-algebra/svd.md)、[Krylov 子空间方法与共轭梯度法](../math/numerical-linear-algebra/krylov-cg.md)
-
-## 教材出处
-
-教材：*优化理论基础*（陈景润，中国科学技术大学，2025 年秋季讲义），第 8 讲「对偶算法」，PDF p.1–29。

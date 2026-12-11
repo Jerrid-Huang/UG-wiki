@@ -307,7 +307,3 @@
 - 后续：[分离变量法](../math-physics/separation.md)、[数学物理方程与定解问题](../math-physics/pde-modeling.md)
 - 相关：[拉普拉斯变换](../math-physics/laplace-transform.md)、[一阶方程](ode-first-order.md)
 - 目录：[常微分方程](index.md)
-
-## 教材出处
-
-教材：*Notes on Diffy Qs: Differential Equations for Engineers*（Lebl，6.11 版），第 4 章“Fourier series and PDEs”，PDF p.189–251。

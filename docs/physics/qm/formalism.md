@@ -268,7 +268,3 @@ $$\langle A\rangle_\psi=\sum_a a\,|c_a|^2.$$
 - [角动量与对称性](angular-momentum.md)：本页的对易关系与谱分解在转动群上的第一个重要应用。
 - [定态微扰与散射](perturbation-scattering.md)：本页的本征值问题在近似方法与连续谱中的推广。
 - [线性代数](../../math/linear-algebra/index.md)：内积空间、厄米矩阵与酉对角化的数学基础。
-
-## 教材出处
-
-教材：*Quantum Mechanics: Fundamentals*（Gottfried & Yan，2nd ed., Springer 2003），第 1 章（PDF p.17–42）与第 2 章（PDF p.44–85）。第 1 章 §1.2 给出叠加原理与双缝干涉的物理图像；第 2 章 §2.1–2.2 建立希尔伯特空间、算符、测量与密度矩阵，§2.3–2.4 给出对易关系、不确定关系、薛定谔方程与海森堡绘景。

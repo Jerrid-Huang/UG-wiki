@@ -219,7 +219,3 @@ ext3 提供三种日志模式：**journal** 把数据块也写入日志，最安
 - 先修：[I/O 系统与大容量存储](io-storage.md)、[内存管理策略](memory.md)
 - 后续：[虚拟内存](virtual-memory.md)中的内存映射文件、[保护与安全](protection.md)中的访问控制
 - 实例：[Linux 与 Windows 实例及演化](case-studies.md)中的 VFS、ext3 与 NTFS
-
-## 教材出处
-
-教材：*操作系统概念*（Silberschatz、Galvin、Gagne，中文版），第 10 章“文件系统”与第 11 章“文件系统实现”，PDF p.331–387。

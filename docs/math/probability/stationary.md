@@ -216,7 +216,3 @@ $$Y(t)=\int_{-\infty}^{\infty}h(u)X(t-u)\,du,$$
 - 先修：[随机过程引论](basics.md)、[Poisson 过程](poisson.md)
 - 后续：[Brown 运动](brownian.md)、[鞅过程](martingale.md)
 - 应用：[概率分析与随机化算法](../../algo/probabilistic.md)
-
-## 教材出处
-
-教材：*随机过程*（第三版），第 4 章“平稳过程”，PDF p.72–119。

@@ -224,7 +224,3 @@ Windows 把域实现为**访问令牌**（access token）：进程创建时从�
 - 先修：[进程与线程](process.md)、[文件系统](filesystem.md)、[内存管理策略](memory.md)
 - 后续：[I/O 系统与大容量存储](io-storage.md)、[Linux 与 Windows 实例及演化](case-studies.md)
 - 对照：[网络安全](../network/security.md)中的密码学与 TLS
-
-## 教材出处
-
-教材：*操作系统概念*（Silberschatz、Galvin、Gagne，中文版），第 14 章“系统保护”与第 15 章“系统安全”，PDF p.437–494。

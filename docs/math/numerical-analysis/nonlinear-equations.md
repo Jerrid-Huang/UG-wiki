@@ -124,7 +124,7 @@ $$x_{k+1}=x_k-\frac{f(x_k)}{f'(x_k)}.$$
     
     令 $M=\left|\frac{f''(x^*)}{2f'(x^*)}\right|$，当 $x_k$ 足够接近 $x^*$ 时 $\left|\frac{f''(\xi_k)}{2f'(x_k)}\right|\le2M$，于是 $|e_{k+1}|\le2M|e_k|^2$。只要 $|e_0|<\frac{1}{2M}$，就有 $2M|e_{k+1}|\le(2M|e_0|)^2<\cdots\to0$，迭代收敛。$\square$
     
-定理 3.1 只保证**局部**收敛：初值太远时切线可能把迭代点抛出定义域，或陷入循环。实践中常把 Newton 法与二分法混合——用二分法保证括号、用 Newton 法加速（教材称为带保护的 Newton 法）。
+定理 3.1 只保证**局部**收敛：初值太远时切线可能把迭代点抛出定义域，或陷入循环。实践中常把 Newton 法与二分法混合——用二分法保证括号、用 Newton 法加速（称为带保护的 Newton 法）。
 
 常见的变形有：
 
@@ -273,7 +273,3 @@ $$\boldsymbol x_{k+1}=\boldsymbol x_k-J(\boldsymbol x_k)^{-1}F(\boldsymbol x_k),
 - 后续：[插值法](interpolation.md)、[函数逼近与最小二乘拟合](approximation.md)
 - 线性代数：[线性方程组直接解法](linear-systems-direct.md)、[高斯消去、LU 分解与灵敏度分析](../numerical-linear-algebra/gauss-lu.md)、[古典迭代法](../numerical-linear-algebra/classical-iteration.md)
 - 应用：[常微分方程数值解](ode.md)
-
-## 教材出处
-
-教材：*数值分析*（Kincaid–Cheney，中文版），第 3 章“非线性方程的解”（对分法、Newton 法与图形解释、误差分析、割线法、不动点迭代与压缩映射、多项式的根、贝尔斯托法、非线性方程组）。扫描版无文本层，只标注章号。

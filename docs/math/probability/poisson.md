@@ -226,7 +226,3 @@ Poisson 过程是描述“稀有事件在时间或空间上随机发生”的基
 - 先修：[随机过程引论](basics.md)
 - 后续：[Markov 链](markov-chain.md)、[连续时间 Markov 链与生灭过程](continuous-markov.md)
 - 对照：[Brown 运动](brownian.md)、[平稳过程](stationary.md)
-
-## 教材出处
-
-教材：*随机过程*（第三版），第 2 章“Poisson 过程”，PDF p.25–37。

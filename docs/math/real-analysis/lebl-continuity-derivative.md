@@ -286,7 +286,3 @@
 - [非线性方程求根](../numerical-analysis/nonlinear-equations.md)：二分法来自介值定理的证明，Newton 法来自 Taylor 展开。
 - [梯度下降法](../../opt/gradient-descent.md)：用导数确定下降方向，收敛分析用到中值定理型的估计。
 - [牛顿法](../../opt/newton.md)：把 $f$ 在迭代点作一阶 Taylor 展开得到迭代格式。
-
-## 教材出处
-
-教材：*Basic Analysis I: Introduction to Real Analysis, Volume I*（Jiří Lebl，version 6.3，CC BY-NC-SA），第 3 章“Continuous Functions”§3.1–3.4 与第 4 章“The Derivative”§4.1–4.3，PDF p.113–142、p.155–174。

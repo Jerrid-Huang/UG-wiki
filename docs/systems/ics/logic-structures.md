@@ -200,7 +200,3 @@ R-S 锁存器的“记忆”来自反馈：输出 $Q$ 反过来作为另一个�
 - 先修：[信息表示：补码、浮点与编码](representation.md)、[数制、编码与逻辑代数](../../electronics/digital/number-systems.md)
 - 后续：[冯·诺依曼模型](von-neumann.md)、[LC-3 指令集与机器语言](isa-lc3.md)
 - 深入：[组合逻辑电路](../../electronics/digital/combinational.md)、[锁存器与触发器](../../electronics/digital/latches.md)、[时序逻辑电路分析与设计](../../electronics/digital/sequential.md)
-
-## 教材出处
-
-教材：*Introduction to Computing Systems: From Bits & Gates to C/C++ & Beyond*（Patt & Patel，第 3 版），第 3 章“Digital Logic Structures”，PDF p.88–149。

@@ -215,7 +215,3 @@ VLAN 的划分方式有三种：按端口划分（最简单，交换机静态配
 - 后续：[无线与移动网络](wireless.md)、[网络安全](security.md)
 - 相邻：[网络层：控制平面](routing.md)、[传输层与可靠数据传输](transport.md)
 - 编码背景：[数制、编码与逻辑代数](../../electronics/digital/number-systems.md)
-
-## 教材出处
-
-教材：*计算机网络：自顶向下方法*（第七版），第 6 章“链路层和局域网”，PDF p.290–342。

@@ -249,7 +249,3 @@ $$\mathrm{CIRCUIT\text{-}SAT}\le_{\mathrm{P}}\mathrm{SAT}\le_{\mathrm{P}}\mathrm
 - 后续：[近似算法与随机算法](approximation.md)、[最大流与最小割](../graph/maxflow.md) 中的多项式时间算法
 - 相关：[动态规划](../algo/dp.md) 处理的多项式可解问题、[贪心算法](../algo/greedy.md) 的拟阵结构
 - 理论背景：[不完备性定理](../math/logic/incompleteness.md)
-
-## 教材出处
-
-教材：*算法导论*（CLRS 中文版，第 3 版），第 34 章“NP 完全性”，PDF p.630–663。

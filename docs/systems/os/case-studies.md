@@ -224,7 +224,3 @@ Macintosh 与 Windows 把图形用户界面带入主流，事件循环与窗口�
 - 先修：[进程与线程](process.md)、[进程调度](scheduling.md)、[虚拟内存](virtual-memory.md)
 - 同层：[文件系统](filesystem.md)、[I/O 系统与大容量存储](io-storage.md)、[保护与安全](protection.md)
 - 概览：[操作系统导论与体系结构](intro.md)、[操作系统结构与服务](structure.md)
-
-## 教材出处
-
-教材：*操作系统概念*（Silberschatz、Galvin、Gagne，中文版），第 16 章“Linux 系统”、第 17 章“Windows 7”与第 18 章“有影响的操作系统”，PDF p.495–627。

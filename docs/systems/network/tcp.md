@@ -205,7 +205,3 @@ TCP 的实现中同时存在四个定时器，它们各自解决一类“等不�
 - 后续：[网络层：数据平面](network-layer.md)（IP 如何承载 TCP 报文段）、[网络安全](security.md)（SYN flood、TLS 与 TCP 的关系）
 - 相邻：[应用层](application.md)、[因特网与分层体系](layers.md)、[链路层与局域网](link.md)
 - 背景概念：[单源最短路径](../../graph/sssp.md)（路由器转发表的计算方式）
-
-## 教材出处
-
-教材：*计算机网络：自顶向下方法*（第七版，Kurose & Ross），第 3 章“传输层”第 3.5–3.7 节，PDF p.175–202。

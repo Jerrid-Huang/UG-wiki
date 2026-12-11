@@ -219,7 +219,3 @@ P2P 文件分发的代表是 **BitTorrent**。一个文件被切成典型大小�
 - 后续：[传输层与可靠数据传输](transport.md)、[TCP 与拥塞控制](tcp.md)
 - 相邻：[网络安全](security.md)（HTTPS、TLS 与证书）、[多媒体网络](multimedia.md)（流式视频与 RTP）、[网络层：控制平面](routing.md)
 - 数据结构背景：[散列表](../../ds/hash.md)（DNS 缓存与 Web 缓存常用的索引结构）
-
-## 教材出处
-
-教材：*计算机网络：自顶向下方法*（第七版，Kurose & Ross），第 2 章“应用层”，PDF p.59–125。

@@ -207,7 +207,3 @@ B 树与 B+ 树的主要差异：
 - 先修：[二叉搜索树与平衡树](bst.md)、[红黑树](red-black.md)
 - 后续：[散列表](hash.md) 作为内存字典的对照、[摊还分析](../algo/amortized.md)
 - 应用：[文件系统](../systems/os/filesystem.md)、[I/O 系统与大容量存储](../systems/os/io-storage.md)
-
-## 教材出处
-
-教材：*算法导论*（CLRS，中文版），第 18 章“B 树”，PDF p.291–303。

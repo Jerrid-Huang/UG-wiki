@@ -208,7 +208,3 @@ $$S\Rightarrow AB\Rightarrow aAB\Rightarrow aaB\Rightarrow aabB\Rightarrow aabb,
 - 后续：[词法分析与有穷自动机](lexer.md)、[自顶向下语法分析](ll.md)、[自底向上语法分析](lr.md)
 - 延伸：[语法制导翻译与中间代码](sdt.md)、[形式算术与递归函数](../math/logic/formal-arithmetic.md)（可判定性背景）
 - 术语对照：[术语表（中英对照）](../appendix/glossary.md)
-
-## 教材出处
-
-教材：*编译原理*（陈意云，清华大学出版社），第 2 章“文法和语言”，PDF p.31–48。

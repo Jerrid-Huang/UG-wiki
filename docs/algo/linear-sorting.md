@@ -208,7 +208,3 @@
 - 先修：[简单排序与比较排序下界](elementary-sorting.md)、[渐进记号与算法分析](asymptotics.md)、[概率分析与随机化算法](probabilistic.md)
 - 后续：[顺序统计量](order-statistics.md)、[字符串匹配](../misc/string.md)、[散列表](../ds/hash.md)
 - 延伸：[堆排序与优先队列](heapsort.md)、[快速排序](quicksort.md)、[分治法](divide-conquer.md)
-
-## 教材出处
-
-教材：*算法导论*（CLRS，第三版中文版），第 8 章“线性时间排序”§8.1–§8.4（排序算法的下界、计数排序、基数排序、桶排序），PDF p.121–132。

@@ -240,7 +240,3 @@ $$\frac{1}{\lambda}=R_H\left(\frac{1}{2^2}-\frac{1}{n^2}\right),\qquad n=3,4,5,\
 - 前置：[光的特性：几何光学、干涉、衍射与偏振](light.md)
 - 后续：[波粒二象性与不确定关系](wave-particle.md)、[薛定谔方程与一维定态问题](schrodinger.md)、[氢原子与角动量](hydrogen.md)
 - 多电子体系：[交换对称性与多电子原子](many-electron.md)
-
-## 教材出处
-
-教材：*量子物理*（2025 修订版讲义），第 2 章“量子论和原子模型”，PDF p.54–71。

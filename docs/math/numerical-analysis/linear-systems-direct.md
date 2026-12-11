@@ -237,7 +237,3 @@ $$A^{(2)}=\begin{pmatrix}0&-1&-1\\-1&0&-1\\-1&-1&0\end{pmatrix},$$
 - 先修：[误差分析与计算机算术](error-arithmetic.md)
 - 后续：[非线性方程求根](nonlinear-equations.md)、[插值法](interpolation.md)、[常微分方程数值解](ode.md)
 - 线性代数：[向量范数与矩阵范数](../numerical-linear-algebra/norms.md)、[高斯消去、LU 分解与灵敏度分析](../numerical-linear-algebra/gauss-lu.md)、[正交变换与 QR 分解](../numerical-linear-algebra/orthogonal-qr.md)、[古典迭代法](../numerical-linear-algebra/classical-iteration.md)
-
-## 教材出处
-
-教材：*数值分析*（Kincaid–Cheney，中文版），第 4 章“解线性方程组”（矩阵与行列式、LU 分解与楚列斯基分解、选主元与构造算法、三对角方程组、范数和误差分析、高斯算法中的舍入误差分析、迭代法）。扫描版无文本层，只标注章号。

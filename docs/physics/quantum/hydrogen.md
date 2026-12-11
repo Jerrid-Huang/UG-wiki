@@ -264,7 +264,3 @@ $$\bar{r}=\int_0^{\infty}rP_{nl}(r)\,dr=\frac{1}{2}\left[3n^{2}-l(l+1)\right]\fr
 - 先修：[薛定谔方程与一维定态问题](schrodinger.md)、[物理量的测量与算符](measurement.md)
 - 后续：[自旋与泡利矩阵](spin.md)、[交换对称性与多电子原子](many-electron.md)、[二能级体系与量子信息](qubit.md)
 - 数学工具：[特殊函数](../../math/math-physics/special-functions.md) 中的 Legendre 多项式与球谐函数，[分离变量法](../../math/math-physics/separation.md)
-
-## 教材出处
-
-教材：*量子物理*（讲义 2025 修订版），第 4 章“氢原子的定态波函数”，PDF p.115–139。

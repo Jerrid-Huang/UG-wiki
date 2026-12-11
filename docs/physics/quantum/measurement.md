@@ -221,7 +221,3 @@ $$P_n(T)\approx\left[1-\frac{(\Delta t)^2(\Delta E_n)^2}{\hbar^2}\right]^k\xrigh
 - 前置：[波粒二象性与不确定关系](wave-particle.md)、[薛定谔方程与一维定态问题](schrodinger.md)
 - 后续：[氢原子与角动量](hydrogen.md)、[自旋与泡利矩阵](spin.md)、[交换对称性与多电子原子](many-electron.md)
 - 应用：[二能级体系与量子信息](qubit.md)
-
-## 教材出处
-
-教材：*量子物理*（2025 修订版讲义），第 3 章“波函数与薛定谔方程”，PDF p.103–114。

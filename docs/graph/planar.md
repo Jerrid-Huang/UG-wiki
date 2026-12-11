@@ -207,7 +207,3 @@ Euler 公式也是多面体理论的基石：把多面体的顶点、棱、面�
 - 先修：[图的基本概念](basics.md)、[图的连通性](connectivity.md)
 - 后续：[图的着色](coloring.md)、[图矩阵与图空间](graph-matrix.md)、[Euler 图与 Hamilton 图](euler-hamilton.md)
 - 算法实现：[图的表示与遍历](graph-basic.md)
-
-## 教材出处
-
-教材：*图论导引*（West，中文版），第 4 章“平面图”，PDF p.83–101。

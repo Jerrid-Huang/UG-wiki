@@ -1,6 +1,6 @@
 # 误差分析与计算机算术
 
-数值分析的一切结论都建立在**有限精度**之上：计算机只能精确表示有限多个实数，每次运算都要舍入。本页先建立误差的度量语言——绝对误差、相对误差与有效数字，再描述浮点数系统与 IEEE 算术的边界行为（上溢、下溢、NaN），最后给出两条贯穿全书的判据：问题的**病态性**（conditioning）与算法的**数值稳定性**（stability）。
+数值分析的一切结论都建立在**有限精度**之上：计算机只能精确表示有限多个实数，每次运算都要舍入。本页先建立误差的度量语言——绝对误差、相对误差与有效数字，再描述浮点数系统与 IEEE 算术的边界行为（上溢、下溢、NaN），最后给出两条贯穿数值分析的判据：问题的**病态性**（conditioning）与算法的**数值稳定性**（stability）。
 
 !!! tip "前置与后续"
     前置：微积分（Taylor 展开、中值定理）与 [预备知识](../logic/preliminaries.md)。后续：[非线性方程求根](nonlinear-equations.md)、[线性方程组直接解法](linear-systems-direct.md)、[插值法](interpolation.md)、[数值积分与数值微分](numerical-integration.md)。浮点数的机器表示见 [信息表示](../../systems/ics/representation.md)，范数与条件数的系统讨论见 [向量范数与矩阵范数](../numerical-linear-algebra/norms.md)。
@@ -80,7 +80,7 @@ $\mathbb{F}$ 是有限集：尾数有 $(\beta-1)\beta^{t-1}$ 种，指数有 $U-
     
 定理 2.1 是浮点误差分析的“公理”：一次舍入相当于把精确值乘以 $1+\delta$，$|\delta|\le u$。串联 $k$ 次运算时，诸因子 $(1+\delta_i)$ 相乘，一阶近似下相对误差相加，这就是后文误差传播公式的来源。
 
-**Marc-32 与 IEEE 754。** 教材讨论的 Marc-32 是 $\beta=2,t=24,L=-126,U=127$ 的二进制系统：$\varepsilon_{\mathrm{mach}}=2^{-23}\approx1.19\times10^{-7}$，$u=2^{-24}\approx5.96\times10^{-8}$。IEEE 754 双精度取 $t=53$、$L=-1022$、$U=1023$，$\varepsilon_{\mathrm{mach}}=2^{-52}\approx2.22\times10^{-16}$。十进制手算时可取 $\beta=10$，$u=5\times10^{-t}$。
+**Marc-32 与 IEEE 754。** Marc-32 是 $\beta=2,t=24,L=-126,U=127$ 的二进制系统：$\varepsilon_{\mathrm{mach}}=2^{-23}\approx1.19\times10^{-7}$，$u=2^{-24}\approx5.96\times10^{-8}$。IEEE 754 双精度取 $t=53$、$L=-1022$、$U=1023$，$\varepsilon_{\mathrm{mach}}=2^{-52}\approx2.22\times10^{-16}$。十进制手算时可取 $\beta=10$，$u=5\times10^{-t}$。
 
 **边界行为。** 结果超出最大机器数称为**上溢**（overflow），系统返回 $\pm\infty$ 或终止；绝对值小于最小正规数 $\beta^{L-1}$ 时进入**次正规数**（subnormal）区间，有效位数逐位减少，再小则**下溢**（underflow）为 $0$。$0/0$、$\infty-\infty$、$\sqrt{-1}$ 等无定义运算返回 **NaN**（not a number），且 NaN 参与的任何比较都为假。这些都是算术在极限处失效的显式信号，程序必须显式处理而不能依赖“数值自然合理”。
 
@@ -218,7 +218,3 @@ $\mathbb{F}$ 是有限集：尾数有 $(\beta-1)\beta^{t-1}$ 种，指数有 $U-
 - 先修：[预备知识](../logic/preliminaries.md)、[信息表示](../../systems/ics/representation.md)
 - 后续：[非线性方程求根](nonlinear-equations.md)、[线性方程组直接解法](linear-systems-direct.md)、[插值法](interpolation.md)、[函数逼近与最小二乘拟合](approximation.md)、[数值积分与数值微分](numerical-integration.md)、[常微分方程数值解](ode.md)
 - 进阶：[向量范数与矩阵范数](../numerical-linear-algebra/norms.md)、[高斯消去、LU 分解与灵敏度分析](../numerical-linear-algebra/gauss-lu.md)
-
-## 教材出处
-
-教材：*数值分析*（Kincaid–Cheney，中文版），第 1 章“数学预备知识”（误差、相对误差与有效数字、收敛序列）与第 2 章“计算机算术运算”（浮点数、Marc-32、IEEE 标准浮点运算、机器 epsilon、上溢下溢与 NaN、相近数相减、稳定与不稳定计算、调节）。扫描版无文本层，只标注章号。

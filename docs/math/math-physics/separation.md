@@ -58,7 +58,7 @@ $$X''+\lambda X=0,\qquad X(0)=X(l)=0.$$
     
     $$\lambda_n=\left(\frac{n\pi}{l}\right)^2,\qquad X_n(x)=\sin\frac{n\pi x}{l},\qquad n=1,2,\dots$$
     
-    这些 $\lambda_n$ 称为**本征值**（eigenvalue，教材亦作固有值），$X_n$ 称为相应的**本征函数**（eigenfunction）。
+    这些 $\lambda_n$ 称为**本征值**（eigenvalue，也称作固有值），$X_n$ 称为相应的**本征函数**（eigenfunction）。
 
 ??? note "推导"
     **目标**：求边值问题 $X''+\lambda X=0$、$X(0)=X(l)=0$ 的全部本征值与本征函数，即证明非零解只出现在 $\lambda_n=(n\pi/l)^2$、$X_n(x)=\sin(n\pi x/l)$。
@@ -224,7 +224,3 @@ $$w(x)=U_1+\frac{U_2-U_1}{l}x,$$
 - 后续：[特殊函数](special-functions.md)、[积分变换方法与 Green 函数](integral-transform.md)
 - 正交展开：[函数逼近与最小二乘拟合](../numerical-analysis/approximation.md)
 - 数值方法：[常微分方程数值解](../numerical-analysis/ode.md)
-
-## 教材出处
-
-教材：*数学物理方法*（严镇军），第 9 章“分离变量法”，PDF p.233–265。

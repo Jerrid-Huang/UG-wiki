@@ -217,7 +217,3 @@ LP 松弛与随机舍入的结合则产生了更强的近似算法：先解 LP�
 - 后续：[最小二乘问题](../math/numerical-linear-algebra/least-squares.md)、[最大流与最小割](../graph/maxflow.md) 中的整数性
 - 相关：[动态规划](../algo/dp.md) 的精确算法、[分治法](../algo/divide-conquer.md) 的近似技巧
 - 应用：[网络安全](../systems/network/security.md) 中的资源分配
-
-## 教材出处
-
-教材：*算法导论*（CLRS 中文版，第 3 版），第 35 章“近似算法”，PDF p.665–683。

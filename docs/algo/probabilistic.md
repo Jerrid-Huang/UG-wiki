@@ -223,7 +223,3 @@
 - 先修：[渐进记号与算法分析](asymptotics.md)、[递归式与主定理](recurrences.md)
 - 后续：[快速排序](quicksort.md)、[顺序统计量](order-statistics.md)、[散列表](../ds/hash.md)
 - 延伸：[近似算法与随机算法](../misc/approximation.md)、[摊还分析](amortized.md)、[NP 完全性](../misc/np.md)
-
-## 教材出处
-
-教材：*算法导论*（CLRS，第三版中文版），第 5 章“概率分析和随机算法”§5.1–§5.4，PDF p.79–94。

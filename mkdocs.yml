@@ -68,6 +68,8 @@ nav:
           - math/real-analysis/lebl-function-sequences.md
           - math/real-analysis/lebl-integral.md
           - math/real-analysis/lebl-reals-sequences.md
+          - math/real-analysis/lp-fourier.md
+          - math/real-analysis/measure-integral.md
       - "常微分方程":
           - math/ode/index.md
           - math/ode/ode-first-order.md
@@ -105,9 +107,11 @@ nav:
           - math/probability/basics.md
           - math/probability/brownian.md
           - math/probability/continuous-markov.md
+          - math/probability/generating-functions.md
           - math/probability/markov-chain.md
           - math/probability/martingale.md
           - math/probability/poisson.md
+          - math/probability/random-walk.md
           - math/probability/stationary.md
       - "数学物理方法":
           - math/math-physics/index.md
@@ -187,10 +191,21 @@ nav:
       - "量子力学":
           - physics/qm/index.md
           - physics/qm/angular-momentum.md
+          - physics/qm/approximation-methods.md
           - physics/qm/cohen-spin.md
           - physics/qm/cohen-states.md
           - physics/qm/formalism.md
           - physics/qm/perturbation-scattering.md
+          - physics/qm/symmetry-conservation.md
+      - "经典力学":
+          - physics/mechanics/index.md
+          - physics/mechanics/analytical-mechanics.md
+          - physics/mechanics/rigid-body.md
+      - "电磁学":
+          - physics/electromagnetism/index.md
+          - physics/electromagnetism/electrostatics.md
+          - physics/electromagnetism/magnetostatics.md
+          - physics/electromagnetism/maxwell-waves.md
       - "电子电路":
           - electronics/index.md
           - "数字电路":
@@ -309,6 +324,7 @@ nav:
           - ml/d2l-cnn.md
           - ml/d2l-linear-mlp.md
           - ml/d2l-rnn-attention.md
+          - ml/deep-learning-training.md
           - ml/prince-generative.md
           - ml/prince-neural.md
       - "编译原理":

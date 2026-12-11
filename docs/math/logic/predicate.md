@@ -216,7 +216,3 @@ $$\neg\forall xA\simeq\exists x\neg A,\qquad \neg\exists xA\simeq\forall x\neg A
 - 本区目录：[数理逻辑](index.md)
 - 应用：[图论中的谓词刻画](../../graph/basics.md)（同构、连通性都是一阶语句）、[NP 完全性](../../misc/np.md)（一阶逻辑的可满足性问题不可判定）
 - 附录：[符号表](../../appendix/notation.md)
-
-## 教材出处
-
-教材：*数理逻辑*（214 页扫描版），第 2 章“谓词演算”，PDF p.69–112（2.1 谓词演算的建立、2.2 谓词演算的语义、2.3 $\mathrm{K}$ 的可靠性、2.4 $\mathrm{K}$ 的完全性）。

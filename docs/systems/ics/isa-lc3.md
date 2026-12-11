@@ -183,7 +183,3 @@ LC-3 的 15 条指令与操作码如下：
 - 先修：[冯·诺依曼模型](von-neumann.md)、[信息表示：补码、浮点与编码](representation.md)
 - 后续：[汇编语言与栈](assembly.md)、[数据结构与递归](data-structures.md)
 - 扩展：[进程与线程](../os/process.md)、[内存管理策略](../os/memory.md)
-
-## 教材出处
-
-教材：*Introduction to Computing Systems: From Bits & Gates to C/C++ & Beyond*（Patt & Patel，第 3 版），第 5 章“The LC-3”，PDF p.174–231。

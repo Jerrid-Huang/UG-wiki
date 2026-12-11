@@ -285,7 +285,3 @@ $$\phi(s)=y(b;s)-\beta=0 .$$
 - 后续：[数值积分与数值微分](numerical-integration.md)（Richardson 外推与步长控制）、[线性方程组直接解法](linear-systems-direct.md)（隐式方法每步解方程）
 - 同区：[非线性方程求根](nonlinear-equations.md)（隐式步的不动点迭代与打靶法的求根）、[函数逼近与最小二乘拟合](approximation.md)
 - 理论背景：[解析函数](../math-physics/analytic.md)、[数学物理方程与定解问题](../math-physics/pde-modeling.md)
-
-## 教材出处
-
-教材：*数值分析*（Kincaid–Cheney，中文版），第 8 章“常微分方程数值解”（解的存在性与唯一性、泰勒级数方法与欧拉法、龙格–库塔方法、亚当斯–巴什福斯与亚当斯–莫尔顿公式、线性多步法的分析、局部误差与整体误差及稳定性、刚性方程与绝对稳定性区域、边值问题与打靶法、有限差分法）。扫描版无文本层，只标注章号。

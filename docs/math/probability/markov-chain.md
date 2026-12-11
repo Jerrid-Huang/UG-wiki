@@ -219,7 +219,3 @@ $$\Pr\{X_0=i_0,\dots,X_n=i_n\}=p_{i_0}P_{i_0i_1}\cdots P_{i_{n-1}i_n}.$$
 - 先修：[随机过程引论](basics.md)、[Poisson 过程](poisson.md)
 - 后续：[连续时间 Markov 链与生灭过程](continuous-markov.md)、[鞅过程](martingale.md)
 - 对照：[平稳过程](stationary.md)
-
-## 教材出处
-
-教材：*随机过程*（第三版），第 3 章“Markov 过程”3.1–3.3 节，PDF p.38–55。

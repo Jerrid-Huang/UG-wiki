@@ -198,7 +198,3 @@
 - 后续：[网络安全](security.md)、[多媒体网络](multimedia.md)
 - 相邻：[网络层：控制平面](routing.md)、[TCP 与拥塞控制](tcp.md)
 - 索引：[计算机网络](index.md)、[术语表](../../appendix/glossary.md)
-
-## 教材出处
-
-教材：*计算机网络：自顶向下方法*（第七版），第 7 章“无线网络和移动网络”，PDF p.343–389。

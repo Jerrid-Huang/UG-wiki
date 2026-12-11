@@ -118,7 +118,3 @@
 - 同书：[整数数据结构与外部存储](morin-integer-external.md)
 - 对照：[二叉搜索树](bst.md)、[红黑树](red-black.md)、[散列表](hash.md)
 - 概率工具：[概率与随机过程](../math/probability/basics.md)
-
-## 教材出处
-
-教材：*Open Data Structures*（Pat Morin, 0.1Gβ 版），第 6 章「Skiplists」，PDF p.95–112；随机二叉搜索树的对照见第 9 章，PDF p.157–176。

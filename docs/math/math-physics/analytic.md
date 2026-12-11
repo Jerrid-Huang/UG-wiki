@@ -218,7 +218,3 @@ $$\Delta u=u_{xx}+u_{yy}=0,$$
 - 先修：[复数与平面点集](complex.md)
 - 后续：[复积分与 Cauchy 定理](integration.md)、[解析函数的级数表示](series.md)、[留数及其应用](residue.md)、[保形变换](conformal.md)
 - 应用：[数学物理方程与定解问题](pde-modeling.md)、[分离变量法](separation.md)
-
-## 教材出处
-
-教材：*数学物理方法*（严镇军，中国科学技术大学出版社），第 2 章“复变数函数”，PDF p.41–80。

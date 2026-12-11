@@ -250,7 +250,3 @@
 - [数值积分与数值微分](../numerical-analysis/numerical-integration.md)：把 Darboux 和换成可计算的求积公式与误差估计。
 - [复积分与 Cauchy 定理](../math-physics/integration.md)：实积分在复平面上的对应物，基本定理变成 Cauchy 积分公式。
 - [常微分方程](../ode/index.md)：基本定理把 $F'=f$ 的解写成积分，是一阶方程解的存在性入口。
-
-## 教材出处
-
-教材：*Basic Analysis I: Introduction to Real Analysis, Volume I*（Jiří Lebl，version 6.3，CC BY-NC-SA），第 5 章“The Riemann Integral”§5.1–5.3，PDF p.181–206。

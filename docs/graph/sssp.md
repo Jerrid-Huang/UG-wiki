@@ -203,7 +203,3 @@ Dijkstra 的复杂度取决于优先队列：二叉堆为 $O((V+E)\log V)$，斐
 - 先修：[图的表示与遍历](graph-basic.md)、[渐进记号与算法分析](../algo/asymptotics.md)
 - 后续：[全源最短路径](apsp.md)、[最小生成树](mst.md)、[动态规划](../algo/dp.md)
 - 理论延伸：[图的基本概念](basics.md)、[有向图](digraph.md)
-
-## 教材出处
-
-教材：*算法导论*（CLRS，中文版），第 24 章“单源最短路径”，PDF p.388–412。

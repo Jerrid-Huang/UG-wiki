@@ -256,7 +256,3 @@ $$1\ll\lg\lg n\ll\lg n\ll\sqrt{n}\ll n\ll n\lg n\ll n^2\ll n^3\ll 2^n\ll n!\ .$$
 - 后续：[递归式与主定理](recurrences.md)、[概率分析与随机化算法](probabilistic.md)、[摊还分析](amortized.md)
 - 应用：[简单排序与比较排序下界](elementary-sorting.md)、[分治法](divide-conquer.md)、[NP 完全性](../misc/np.md)
 - 数学背景：[符号表](../appendix/notation.md)、[集合与映射](../math/logic/preliminaries.md)
-
-## 教材出处
-
-教材：*算法导论*（CLRS，第三版中文版），第 1 章“算法在计算中的作用”、第 2 章“算法基础”、第 3 章“函数的增长”，PDF p.17–50。

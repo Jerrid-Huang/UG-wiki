@@ -26,7 +26,3 @@
 - **优化线**：[机器学习与最优化](../opt/intro.md) → [凸集](../opt/convex-sets.md) → [凸函数](../opt/convex-functions.md) → [最优性条件](../opt/optimality.md) → [对偶理论](../opt/duality.md) → [梯度下降法](../opt/gradient-descent.md) → [梯度类方法与加速](../opt/gradient-accelerated.md) → [牛顿法](../opt/newton.md) → [对偶算法](../opt/dual-algorithms.md) → [增广拉格朗日函数法](../opt/alm.md) → [交替方向乘子法](../opt/admm.md) → [随机优化算法](../opt/sgd.md) → [方差缩减与前沿](../opt/variance-reduction.md)。
 
 数学物理方法自成体系，从[复数与平面点集](math-physics/complex.md)读到[积分变换与 Green 函数](math-physics/integral-transform.md)；图论从[图的基本概念](../graph/basics.md)读到[无标度图](../graph/scale-free.md)，其算法部分（最短路、最小生成树、网络流）与[计算机](../cs/index.md)模块的算法页互为补充。
-
-## 教材来源
-
-数值线性代数（徐树方等）、数值分析（Kincaid & Cheney）、随机过程、数理逻辑（汪芳庭）、数学物理方法（严镇军）、图论导引（West）、优化理论基础（中科大讲义）。

@@ -236,7 +236,3 @@ $$\frac{\|\boldsymbol{x}-\hat{\boldsymbol{x}}\|}{\|\boldsymbol{x}\|}\le\operator
 - 先修：[向量范数与矩阵范数](norms.md)
 - 后续：[正交变换与 QR 分解](orthogonal-qr.md)、[最小二乘问题](least-squares.md)、[古典迭代法](classical-iteration.md)
 - 算法实现：[线性方程组直接解法](../numerical-analysis/linear-systems-direct.md)
-
-## 教材出处
-
-教材：*数值线性代数*（徐树方、高立、张平文，第二版，北京大学出版社），第 1–2 章。

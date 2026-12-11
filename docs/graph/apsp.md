@@ -255,7 +255,3 @@ Johnson 的关键收益是把负权图转化为非负图，从而能复用轻量
 - 先修：[单源最短路径](sssp.md)、[渐进记号与算法分析](../algo/asymptotics.md)
 - 后续：[网络流理论](network-flow.md)、[动态规划](../algo/dp.md)
 - 矩阵视角：[图矩阵与图空间](graph-matrix.md)、[图的表示与遍历](graph-basic.md)
-
-## 教材出处
-
-教材：*算法导论*（CLRS，中文版），第 25 章“所有结点对的最短路径问题”，PDF p.413–427。

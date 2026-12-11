@@ -213,7 +213,3 @@ $$r(A\cup B)+r(A\cap B)\le r(A)+r(B),$$
 - 先修：[动态规划](dp.md)（对比：不失忆的决策）、[分治法](divide-conquer.md)
 - 后续：[最小生成树](../graph/mst.md)（Kruskal 与 Prim）、[单源最短路径](../graph/sssp.md)（Dijkstra）
 - 相关：[摊还分析](amortized.md)、[NP 完全性](../misc/np.md)、[近似算法与随机算法](../misc/approximation.md)
-
-## 教材出处
-
-教材：*算法导论*（CLRS 中文版），第 16 章“贪心算法”，PDF p.251–271（16.1 活动选择问题 p.251–255，16.2 贪心算法原理 p.256–258，16.3 赫夫曼编码 p.259–263，16.4 拟阵和贪心算法 p.264–266，16.5 用拟阵求解任务调度问题 p.267–268）。

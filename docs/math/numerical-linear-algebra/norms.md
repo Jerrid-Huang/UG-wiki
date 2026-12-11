@@ -247,7 +247,3 @@ $$\rho(A)=\max_{1\le i\le n}|\lambda_i|$$
 - 先修：[误差分析与计算机算术](../numerical-analysis/error-arithmetic.md)
 - 后续：[高斯消去、LU 分解与灵敏度分析](gauss-lu.md)、[正交变换与 QR 分解](orthogonal-qr.md)、[古典迭代法](classical-iteration.md)、[Krylov 子空间方法与共轭梯度法](krylov-cg.md)
 - 相关：[特征值问题的数值方法](eigenvalue.md)、[奇异值分解与低秩逼近](svd.md)
-
-## 教材出处
-
-教材：*数值线性代数*（徐树方、高立、张平文，第二版，北京大学出版社），第 1 章。

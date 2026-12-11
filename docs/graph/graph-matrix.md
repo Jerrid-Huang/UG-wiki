@@ -214,7 +214,3 @@ $$\alpha(G)\leqslant \frac{\nu\cdot(-\lambda_{\min})}{d-\lambda_{\min}},$$
 - 先修：[图的基本概念](basics.md)、[树与生成树](trees.md)、[向量范数与矩阵范数](../math/numerical-linear-algebra/norms.md)
 - 后续：[无标度图与图计算](scale-free.md)、[网络流理论](network-flow.md)、[图的着色](coloring.md)
 - 算法：[最小生成树](mst.md)、[全源最短路径](apsp.md)
-
-## 教材出处
-
-教材：*图论导引*（West，中文版），第 10 章“图矩阵与图空间”，PDF p.224–259；Laplacian 谱与 Hoffman 界为标准补充内容。

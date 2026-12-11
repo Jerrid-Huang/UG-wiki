@@ -15,7 +15,3 @@
 [实数、序列与级数](lebl-reals-sequences.md) → [连续与导数](lebl-continuity-derivative.md) → [Riemann 积分](lebl-integral.md) → [函数列与度量空间](lebl-function-sequences.md)；[Hunter 的拓扑页](hunter-topology.md) 可与第二页并行读。
 
 数值计算视角见[数值分析](../numerical-analysis/index.md)；复分析的延伸见[数学物理方法](../math-physics/index.md)。
-
-## 教材来源
-
-Lebl, Basic Analysis I（版本 6.3，CC BY-NC-SA）；Hunter, An Introduction to Real Analysis（UC Davis 讲义）。

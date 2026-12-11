@@ -13,7 +13,3 @@
 [关系模型与查询](relational-model.md) → [存储引擎与索引](storage-index.md) → [事务、并发与新型架构](transactions-architectures.md)。
 
 底层数据结构（B 树、散列）见[数据结构](../../ds/index.md)；文件系统与 I/O 见[操作系统](../os/index.md)。
-
-## 教材来源
-
-Bailis, Hellerstein, Stonebraker (eds.), Readings in Database Systems, 5th ed.（redbook.io，免费）。

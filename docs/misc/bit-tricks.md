@@ -228,7 +228,3 @@ $$t=\left((a_j\gg d)\oplus a_{j+d}\right)\&\,\text{mask},\qquad a_{j+d}\leftarro
 - 先修：[渐进记号与算法分析](../algo/asymptotics.md)、[栈、队列、链表与根树](../ds/elementary-ds.md)
 - 后续：[动态规划](../algo/dp.md)（状态压缩）、[散列表](../ds/hash.md)（位混合）、[线性时间排序](../algo/linear-sorting.md)（按位分组）
 - 相关：[分治法](../algo/divide-conquer.md)（FFT 的位反转）、[数论算法](number-theory.md)（模运算与位运算）
-
-## 教材出处
-
-教材：*算法心得：高效算法的奥秘*（第 2 版），第 1–7 章（位运算基础、2 的幂边界、算术边界、位计数、搜索字、位与字节的排列），PDF 共 78 页；该书为扫描版、无文本层，故只标注章号，页码从略。

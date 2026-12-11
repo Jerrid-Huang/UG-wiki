@@ -220,9 +220,3 @@ $$\min\ r\quad\text{s.t.}\quad\|\boldsymbol{c}-\boldsymbol{p}_i\|_2\le r,\ i=1,2
 - 后续：[最优性条件](optimality.md)、[对偶理论](duality.md)
 - 算法：[梯度下降法](gradient-descent.md)、[牛顿法](newton.md)、[交替方向乘子法](admm.md)
 - 相关：[机器学习与最优化](intro.md)、[最小二乘问题](../math/numerical-linear-algebra/least-squares.md)、[向量与矩阵范数](../math/numerical-linear-algebra/norms.md)
-
-## 教材出处
-
-教材：*Convex Optimization*（Stephen Boyd & Lieven Vandenberghe，Cambridge University Press，2004），第 6–8 章（Part II Applications），PDF p.303–468。
-
-细目：范数逼近的 $\ell_\infty$ 与 $\ell_1$ 形式、罚函数逼近（含死区线性罚与 Huber 罚）见 6.1 节 PDF p.305–312；最小范数问题见 6.2 节 PDF p.316–319；鲁棒逼近的最坏情形分析见 6.4 节 PDF p.332–337；统计估计见第 7 章 PDF p.365–410；几何问题与极值体积椭球见第 8 章 PDF p.411–468。

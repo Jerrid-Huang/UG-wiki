@@ -210,7 +210,3 @@ UDP 检验和覆盖整个报文段与一个**伪首部**（pseudo-header，含�
 - 后续：[TCP 与拥塞控制](tcp.md)（累积确认、快速重传与拥塞控制的真实实现）、[网络层：数据平面](network-layer.md)
 - 相邻：[链路层与局域网](link.md)（CRC 与帧的差错检测）、[网络安全](security.md)（报文完整性与 MAC）
 - 算法背景：[滑动窗口与双指针](../../ds/elementary-ds.md)、[摊还分析](../../algo/amortized.md)
-
-## 教材出处
-
-教材：*计算机网络：自顶向下方法*（第七版，Kurose & Ross），第 3 章“传输层”第 3.1–3.4 节，PDF p.126–174。
