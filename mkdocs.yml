@@ -54,10 +54,10 @@ nav:
           - math/logic-formal/tfl.md
       - "线性代数":
           - math/linear-algebra/index.md
-          - math/linear-algebra/axler-determinant.md
-          - math/linear-algebra/axler-determinant-multilinear.md
           - math/linear-algebra/axler-determinant-definition.md
+          - math/linear-algebra/axler-determinant-multilinear.md
           - math/linear-algebra/axler-determinant-volume.md
+          - math/linear-algebra/axler-determinant.md
           - math/linear-algebra/axler-eigenvalues.md
           - math/linear-algebra/axler-inner-product.md
           - math/linear-algebra/axler-linear-maps.md
@@ -70,10 +70,10 @@ nav:
           - math/real-analysis/lebl-continuity-derivative.md
           - math/real-analysis/lebl-function-sequences.md
           - math/real-analysis/lebl-integral.md
-          - math/real-analysis/lebl-reals-sequences.md
-          - math/real-analysis/lebl-reals-sequences-supremum.md
           - math/real-analysis/lebl-reals-sequences-limits.md
           - math/real-analysis/lebl-reals-sequences-series.md
+          - math/real-analysis/lebl-reals-sequences-supremum.md
+          - math/real-analysis/lebl-reals-sequences.md
           - math/real-analysis/lp-fourier.md
           - math/real-analysis/measure-integral.md
       - "常微分方程":
@@ -102,9 +102,6 @@ nav:
       - "微积分":
           - math/calculus/index.md
           - math/calculus/single-variable-differential.md
-          - math/calculus/single-variable-differential-limits.md
-          - math/calculus/single-variable-differential-derivative.md
-          - math/calculus/single-variable-differential-taylor.md
           - math/calculus/single-variable-integral.md
           - math/calculus/space-analytic-geometry.md
           - math/calculus/multivariable-differential.md
@@ -114,10 +111,10 @@ nav:
           - math/numerical-analysis/index.md
           - math/numerical-analysis/approximation.md
           - math/numerical-analysis/error-arithmetic.md
-          - math/numerical-analysis/interpolation.md
-          - math/numerical-analysis/interpolation-lagrange-newton.md
-          - math/numerical-analysis/interpolation-hermite-spline.md
           - math/numerical-analysis/interpolation-error-runge.md
+          - math/numerical-analysis/interpolation-hermite-spline.md
+          - math/numerical-analysis/interpolation-lagrange-newton.md
+          - math/numerical-analysis/interpolation.md
           - math/numerical-analysis/linear-systems-direct.md
           - math/numerical-analysis/nonlinear-equations.md
           - math/numerical-analysis/numerical-integration.md
@@ -127,10 +124,10 @@ nav:
           - math/probability/basics.md
           - math/probability/brownian.md
           - math/probability/continuous-markov.md
-          - math/probability/foundations.md
           - math/probability/foundations-axioms.md
-          - math/probability/foundations-random-variables.md
           - math/probability/foundations-moments-limits.md
+          - math/probability/foundations-random-variables.md
+          - math/probability/foundations.md
           - math/probability/generating-functions.md
           - math/probability/markov-chain.md
           - math/probability/martingale.md
@@ -138,6 +135,13 @@ nav:
           - math/probability/random-walk.md
           - math/probability/stationary.md
           - math/probability/statistical-inference.md
+      - "统计推断":
+          - math/statistics/index.md
+          - math/statistics/asymptotic-theory.md
+          - math/statistics/estimation-mle.md
+          - math/statistics/hypothesis-testing.md
+          - math/statistics/interval-estimation.md
+          - math/statistics/sufficiency-crlb.md
       - "数学物理方法":
           - math/math-physics/index.md
           - "复变函数":
@@ -158,54 +162,21 @@ nav:
           - "导论与凸分析":
               - opt/intro.md
               - opt/convex-sets.md
-              - opt/convex-sets-basics.md
-              - opt/convex-sets-common.md
-              - opt/convex-sets-operations.md
               - opt/convex-functions.md
-              - opt/convex-functions-basics.md
-              - opt/convex-functions-operations.md
-              - opt/convex-functions-conjugate-quasiconvex.md
           - "最优性与对偶":
               - opt/optimality.md
               - opt/duality.md
-              - opt/duality-basics.md
-              - opt/duality-strong.md
-              - opt/duality-sensitivity.md
           - "一阶与二阶方法":
               - opt/gradient-descent.md
-              - opt/gradient-descent-stepsize.md
-              - opt/gradient-descent-convergence.md
-              - opt/gradient-descent-nonconvex.md
               - opt/gradient-accelerated.md
-              - opt/gradient-accelerated-subgradient.md
-              - opt/gradient-accelerated-proximal.md
-              - opt/gradient-accelerated-momentum.md
               - opt/newton.md
-              - opt/newton-classical.md
-              - opt/newton-damped-inexact.md
-              - opt/newton-quasinewton.md
           - "约束与分解算法":
               - opt/dual-algorithms.md
-              - opt/dual-algorithms-dual-problem.md
-              - opt/dual-algorithms-proximal.md
-              - opt/dual-algorithms-chambolle-pock.md
               - opt/alm.md
-              - opt/alm-penalty-multiplier.md
-              - opt/alm-general-constraints.md
-              - opt/alm-basis-pursuit-dual.md
               - opt/admm.md
-              - opt/admm-derivation.md
-              - opt/admm-convergence.md
-              - opt/admm-applications.md
           - "随机方法与前沿":
               - opt/sgd.md
-              - opt/sgd-sampling.md
-              - opt/sgd-momentum-adaptive.md
-              - opt/sgd-convergence.md
               - opt/variance-reduction.md
-              - opt/variance-reduction-sag-saga.md
-              - opt/variance-reduction-svrg.md
-              - opt/variance-reduction-nonconvex-adaptive.md
           - "凸优化经典（Boyd）":
               - opt/boyd-modeling.md
               - opt/boyd-interior-point.md
@@ -252,20 +223,11 @@ nav:
           - physics/qm/formalism.md
           - physics/qm/pictures.md
           - physics/qm/cohen-states.md
-          - physics/qm/cohen-states-vectors.md
-          - physics/qm/cohen-states-measurement.md
-          - physics/qm/cohen-states-stationary.md
           - physics/qm/angular-momentum.md
-          - physics/qm/angular-momentum-algebra.md
-          - physics/qm/angular-momentum-spherical-harmonics.md
-          - physics/qm/angular-momentum-coupling.md
           - physics/qm/cohen-spin.md
           - physics/qm/symmetry-conservation.md
           - physics/qm/approximation-methods.md
           - physics/qm/perturbation-scattering.md
-          - physics/qm/perturbation-scattering-stationary.md
-          - physics/qm/perturbation-scattering-variational.md
-          - physics/qm/perturbation-scattering-cross-section.md
           - physics/qm/dirac-equation.md
       - "热力学":
           - physics/thermal/index.md
@@ -284,9 +246,6 @@ nav:
           - physics/electromagnetism/electrostatics.md
           - physics/electromagnetism/magnetostatics.md
           - physics/electromagnetism/boundary-value.md
-          - physics/electromagnetism/boundary-value-formulation.md
-          - physics/electromagnetism/boundary-value-images-green.md
-          - physics/electromagnetism/boundary-value-separation-capacitance.md
           - physics/electromagnetism/multipoles-dielectrics.md
           - physics/electromagnetism/maxwell-waves.md
           - physics/electromagnetism/radiation.md
@@ -384,6 +343,12 @@ nav:
               - systems/ics/pointers.md
               - systems/ics/representation.md
               - systems/ics/von-neumann.md
+          - "计算机组成 (RISC-V)":
+              - systems/co/index.md
+              - systems/co/rv-arithmetic.md
+              - systems/co/rv-datapath.md
+              - systems/co/rv-isa.md
+              - systems/co/rv-pipeline.md
           - "操作系统":
               - systems/os/index.md
               - systems/os/case-studies.md

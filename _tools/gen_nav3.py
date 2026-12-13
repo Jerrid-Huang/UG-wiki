@@ -40,6 +40,7 @@ tree=[
    ("微积分",["math/calculus/index.md","math/calculus/single-variable-differential.md","math/calculus/single-variable-integral.md","math/calculus/space-analytic-geometry.md","math/calculus/multivariable-differential.md","math/calculus/multiple-integrals.md","math/calculus/series.md"]),
    ("数值分析",["math/numerical-analysis/index.md"]+files_of("math/numerical-analysis")),
    ("概率与随机过程",["math/probability/index.md"]+files_of("math/probability")),
+   ("统计推断",["math/statistics/index.md"]+files_of("math/statistics")),
    ("数学物理方法",["math/math-physics/index.md",
       ("复变函数",["math/math-physics/complex.md","math/math-physics/analytic.md","math/math-physics/integration.md","math/math-physics/series.md","math/math-physics/residue.md","math/math-physics/conformal.md","math/math-physics/laplace-transform.md"]),
       ("数学物理方程",["math/math-physics/pde-modeling.md","math/math-physics/separation.md","math/math-physics/special-functions.md","math/math-physics/integral-transform.md"])]),
@@ -83,6 +84,7 @@ tree=[
    ("计算系统",[
       "systems/index.md",
       ("计算机组成",["systems/ics/index.md"]+files_of("systems/ics")),
+      ("计算机组成 (RISC-V)",["systems/co/index.md"]+files_of("systems/co")),
       ("操作系统",["systems/os/index.md"]+files_of("systems/os")),
       ("计算机网络",["systems/network/index.md"]+files_of("systems/network")),
       ("数据库系统",["systems/db/index.md","systems/db/relational-model.md","systems/db/storage-index.md","systems/db/query-processing.md","systems/db/transactions-architectures.md","systems/db/distributed-data.md"]),
