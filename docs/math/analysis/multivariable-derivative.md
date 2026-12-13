@@ -38,7 +38,9 @@
 
 !!! abstract "定义 2.1（可微映射与微分）"
     设 $M\subseteq\mathbb{R}^n$ 是开集，$f:M\to\mathbb{R}^m$，$x_0\in M$。若存在 $A\in\mathcal{L}(\mathbb{R}^n,\mathbb{R}^m)$ 使
+    
     $$f(x_0+h)=f(x_0)+Ah+r(h),\qquad \lim_{h\to0}\lvert r(h)\rvert/\lvert h\rvert=0,$$
+    
     则称 $f$ 在 $x_0$ **可微**，$A$ 称为 $f$ 在 $x_0$ 的**微分**，记作 $df(x_0)$ 或 $df_{x_0}$；这样的 $A$ 唯一：若 $A,B$ 都可用，则 $(A-B)h=o(\lvert h\rvert)$，取 $h=tu$、$\lvert u\rvert=1$、$t\to0^+$ 得 $(A-B)u=0$。若 $f$ 在 $M$ 上处处可微且 $x\mapsto df(x)$ 连续，就称 $f$ 是 $C^1$ 映射。可微蕴含连续，因为 $\lvert f(x_0+h)-f(x_0)\rvert\le\lVert A\rVert\lvert h\rvert+\lvert r(h)\rvert\to0$。
 
 !!! abstract "定理 2.1（链式法则）"
@@ -93,7 +95,9 @@
 
 !!! abstract "定理 4.1（拟微分中值定理）"
     设 $M\subseteq\mathbb{R}^n$ 是开凸集，$f:M\to\mathbb{R}^m$ 在 $M$ 上可微。则对任意 $x,y\in M$ 有
+    
     $$\lvert f(y)-f(x)\rvert\le\sup_{0\le t\le1}\lVert df((1-t)x+ty)\rVert\cdot\lvert y-x\rvert.$$
+    
     特别地，若 $\lVert df(z)\rVert\le L$ 对一切 $z\in M$ 成立，则 $\lvert f(y)-f(x)\rvert\le L\lvert y-x\rvert$，即 $f$ 是以 $L$ 为常数的 Lipschitz 映射。
 
 ??? note "证明"
@@ -131,6 +135,7 @@
 
 !!! abstract "定理 5.1（逆映射定理）"
     设 $U\subseteq\mathbb{R}^n$ 是开集，$f:U\to\mathbb{R}^n$ 是 $C^1$ 映射，$x_0\in U$ 且 $df(x_0)$ 可逆。则存在 $x_0$ 的开邻域 $U_0\subseteq U$，使 $V=f(U_0)$ 是开集、$f|_{U_0}:U_0\to V$ 是双射，其逆 $g:V\to U_0$ 是 $C^1$ 映射且
+    
     $$dg(y)=\big(df(g(y))\big)^{-1},\qquad J_g(y)=\big(J_f(g(y))\big)^{-1}.$$
 
 ??? note "证明"

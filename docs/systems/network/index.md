@@ -22,3 +22,4 @@
 | [无线与移动网络](wireless.md) | 无线链路特征；802.11 WiFi；蜂窝网（4G/5G 初步）；移动性管理与切换；对上层协议的影响 |
 | [网络安全](security.md) | 对称/公钥密码；报文完整性与数字签名；端点鉴别；TLS；IPsec 与 VPN；防火墙与 IDS |
 | [多媒体网络](multimedia.md) | 多媒体应用分类；流式存储视频与 DASH；IP 语音；实时会话协议（RTP/SIP）；多媒体网络支持 |
+| [SDN 与 QUIC](sdn-quic.md) | 控制平面与数据平面分离、OpenFlow、QUIC 与 HTTP/3、现代拥塞控制 |

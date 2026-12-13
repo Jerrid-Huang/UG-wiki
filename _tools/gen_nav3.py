@@ -87,7 +87,7 @@ tree=[
       ("计算机组成 (RISC-V)",["systems/co/index.md"]+files_of("systems/co")),
       ("操作系统",["systems/os/index.md"]+files_of("systems/os")),
       ("计算机网络",["systems/network/index.md"]+files_of("systems/network")),
-      ("数据库系统",["systems/db/index.md","systems/db/relational-model.md","systems/db/storage-index.md","systems/db/query-processing.md","systems/db/transactions-architectures.md","systems/db/distributed-data.md"]),
+      ("数据库系统",["systems/db/index.md"]+files_of("systems/db")),
    ]),
    ("机器学习",["ml/index.md"]+files_of("ml")),
    ("编译原理",["compiler/index.md"]+files_of("compiler")),
