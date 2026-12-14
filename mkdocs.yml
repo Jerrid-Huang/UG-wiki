@@ -168,6 +168,17 @@ nav:
           - "区间估计": math/statistics/interval-estimation.md
           - "假设检验": math/statistics/hypothesis-testing.md
           - "大样本理论": math/statistics/asymptotic-theory.md
+      - "机器学习数学基础":
+          - math/ml-math/index.md
+          - "数学语言":
+              - "线性代数与矩阵分解": math/ml-math/linear-algebra.md
+              - "解析几何与几何变换": math/ml-math/analytic-geometry.md
+          - "微分与概率":
+              - "向量微积分与反向传播": math/ml-math/vector-calculus.md
+              - "概率、分布与推断": math/ml-math/probability-distributions.md
+          - "优化与模型":
+              - "机器学习的连续优化": math/ml-math/continuous-optimization.md
+              - "从数据到模型": math/ml-math/models-from-data.md
       - "最优化":
           - opt/index.md
           - "导论与凸分析":

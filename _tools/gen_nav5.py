@@ -3,13 +3,19 @@ ROOT='/home/uker/my/wiki'; DOCS=ROOT+'/docs'
 MODULES = [
  ("数学", ["math/logic","math/logic-formal","math/linear-algebra","math/real-analysis","math/analysis","math/calculus",
            "math/ode","math/numerical-linear-algebra","math/numerical-analysis","math/probability","math/math-physics",
-           "math/statistics","opt","graph"]),
+           "math/statistics","math/ml-math","opt","graph"]),
  ("物理", ["physics/quantum","physics/qm","physics/electromagnetism","physics/mechanics","physics/thermal","physics/circuits",
            "electronics","electronics/digital","electronics/analog"]),
  ("计算机", ["systems","systems/ics","systems/co","systems/db","systems/os","systems/network","ds","algo","misc","compiler","ml"]),
 ]
 # 需要分组的子模块：目录 -> [(组名, [文件名...])]
 GROUPS = {
+ "math/ml-math": [
+   ("数学语言", ["linear-algebra.md","analytic-geometry.md"]),
+   ("微分与概率", ["vector-calculus.md","probability-distributions.md"]),
+   ("优化与模型", ["continuous-optimization.md","models-from-data.md"]),
+ ],
+
  "opt": [
    ("导论与凸分析", ["intro.md","convex-sets.md","convex-sets-basics.md","convex-sets-common.md","convex-sets-operations.md",
                      "convex-functions.md","convex-functions-basics.md","convex-functions-operations.md","convex-functions-conjugate-quasiconvex.md"]),
