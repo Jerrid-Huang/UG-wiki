@@ -8,9 +8,9 @@
 | [高阶线性方程](ode-higher-order.md) | 常系数、特征方程、待定系数、共振、变参数法 |
 | [线性方程组](ode-systems.md) | 矩阵形式、特征值方法、相平面、稳定性 |
 | [Fourier 级数与偏微分方程](ode-fourier-pde.md) | Fourier 级数、热方程、波动方程、分离变量 |
-| [存在唯一性定理](ode-existence.md) | Picard 迭代、Lipschitz 条件、Peano 存在定理、延拓与最大解 |
+| [解的存在唯一性](ode-existence.md) | Picard 迭代、Lipschitz 条件、Peano 存在定理、延拓与最大解 |
 | [稳定性与相平面](ode-stability.md) | Lyapunov 稳定性、线性化判据、极限环、Poincaré–Bendixson |
-| [边值问题](ode-boundary-value.md) | Sturm–Liouville 理论、特征值展开、Green 函数、打靶法 |
+| [边值问题与 Sturm–Liouville](ode-boundary-value.md) | Sturm–Liouville 理论、特征值展开、Green 函数、打靶法 |
 
 ## 阅读顺序
 
