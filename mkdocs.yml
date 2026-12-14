@@ -379,6 +379,9 @@ nav:
           - "处理器：数据通路与控制器": systems/co/rv-datapath.md
           - "流水线处理器": systems/co/rv-pipeline.md
           - "层次化存储与缓存": systems/co/cache-hierarchy.md
+          - "虚拟存储、虚拟机与可靠存储": systems/co/virtual-memory.md
+          - "存储技术与 RAID": systems/co/storage-and-raid.md
+          - "并行处理器与领域定制体系结构": systems/co/parallel-architectures.md
       - "数据库系统":
           - systems/db/index.md
           - "关系模型与查询": systems/db/relational-model.md
