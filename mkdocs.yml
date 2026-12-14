@@ -485,6 +485,7 @@ nav:
           - "表示学习": ml/representation-learning.md
           - "生成模型": ml/bishop-generative.md
           - "生成模型与扩散": ml/prince-generative.md
+          - "语言模型：从 N 元语法到大模型": ml/language-models.md
           - "深度神经网络": ml/bishop-deep.md
           - "深度网络的训练：正则化、优化与归一化": ml/deep-learning-training.md
           - "深度学习的实践方法": ml/deep-practice.md
