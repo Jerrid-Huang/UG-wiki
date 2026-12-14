@@ -1,7 +1,7 @@
 import os, re
 ROOT='/home/uker/my/wiki'; DOCS=ROOT+'/docs'
 MODULES = [
- ("数学", ["math/logic","math/logic-formal","math/linear-algebra","math/real-analysis","math/analysis","math/calculus",
+ ("数学", ["math/logic","math/logic-formal","math/linear-algebra","math/real-analysis","math/functional-analysis","math/analysis","math/calculus",
            "math/ode","math/numerical-linear-algebra","math/numerical-analysis","math/probability","math/math-physics",
            "math/statistics","math/ml-math","opt","graph"]),
  ("物理", ["physics/quantum","physics/qm","physics/electromagnetism","physics/mechanics","physics/thermal","physics/circuits",

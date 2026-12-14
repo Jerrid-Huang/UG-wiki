@@ -1,10 +1,10 @@
 # 操作系统
 
-本区共 12 个知识点页面，按认知顺序排列。
+本区共 15 个知识点页面，按认知顺序排列。
 
 ## 阅读顺序
 
-前六页是并发主线（导论 → 结构 → 进程 → 调度 → 同步 → 死锁），后六页是存储主线（内存 → 虚拟内存 → 文件 → I/O → 保护 → 实例）。两条线可并行。
+前六页是并发主线（导论 → 结构 → 进程 → 调度 → 同步 → 死锁），后六页是存储主线（内存 → 虚拟内存 → 文件 → I/O → 保护 → 实例）。另有三页设备与虚拟化支线：移动与嵌入式、非易失内存、虚拟化与云。
 
 [操作系统导论与体系结构](intro.md) → [操作系统结构与服务](structure.md) → [进程与线程](process.md) → [进程调度](scheduling.md) → [同步与互斥](sync.md) → [死锁](deadlock.md) → [内存管理策略](memory.md) → [虚拟内存](virtual-memory.md) → [文件系统](filesystem.md) → [I/O 系统与大容量存储](io-storage.md) → [保护与安全](protection.md) → [Linux 与 Windows 实例及演化](case-studies.md)
 
@@ -24,3 +24,6 @@
 | [I/O 系统与大容量存储](io-storage.md) | I/O 硬件与驱动程序；中断与 DMA；磁盘调度（FCFS/SSTF/SCAN）；RAID；缓存与缓冲 |
 | [保护与安全](protection.md) | 访问矩阵与能力；认证与授权；加密与完整性；缓冲区溢出、恶意软件与防御 |
 | [Linux 与 Windows 实例及演化](case-studies.md) | Linux 内核结构与进程/内存/文件管理；Windows 体系结构；影响深远的操作系统 |
+| [移动与嵌入式操作系统](mobile-embedded.md) | 移动约束；Darwin（Mach+BSD）、ART AOT、binder、HAL、Bionic；无交换下的进程重要性回收与内存压缩；电源崩溃与唤醒锁；嵌入式实时调度与优先级反转（0~99/100~139 两档） |
+| [非易失内存与大容量存储](nvm-storage.md) | NVM 器件谱系；NAND 页/块与写前擦除；FTL、垃圾回收、磨损均衡、过度供应 20%；写放大 $W=1/(1-U)\le1/p$；掉电保护边界；日志提交点、fsck、写时复制快照；TRIM 与写悬崖 |
+| [虚拟化与云](virtualization-cloud.md) | 陷阱与模拟、二进制翻译；VT-x/EPT 等硬件辅助；VMM 类型 0/1/2；双级 CPU 调度与过度承诺；气球与页共享；实时迁移预拷贝；容器与虚拟机对比；SaaS/PaaS/IaaS |

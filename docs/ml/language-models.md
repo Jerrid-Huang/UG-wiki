@@ -13,13 +13,17 @@
 
 !!! abstract "定理 1.1（链式分解）"
     对任意 $T=w_1\cdots w_L$，
+    
     $$P(T)=\prod_{t=1}^{L}P(w_t\mid w_{1:t-1}),$$
+    
     其中约定 $P(w_1\mid w_{1:0})=P(w_1)$。
 
 ??? note "证明"
     **要证**：$P(w_1\cdots w_L)=\prod_{t=1}^{L}P(w_t\mid w_{1:t-1})$。
     对 $L$ 归纳。$L=1$ 时两边都是 $P(w_1)$。设结论对 $L-1$ 成立，由条件概率定义
+    
     $$P(w_{1:L})=P(w_{1:L-1})\,P(w_L\mid w_{1:L-1}),$$
+    
     代入归纳假设即得 $\prod_{t=1}^{L-1}P(w_t\mid w_{1:t-1})\cdot P(w_L\mid w_{1:L-1})=\prod_{t=1}^{L}P(w_t\mid w_{1:t-1})$。$\square$
 
 这条恒等式把「给整句打分」拆成「逐个词打分」，因此语言模型天然是一个**自回归生成器**：每步用已生成的前缀预测下一个词，采到词后再接回前缀继续。
@@ -30,9 +34,13 @@
 
 !!! abstract "定义 2.1（马尔可夫假设与 N 元语言模型）"
     设 $n\ge 1$。若对一切 $t$ 有
+    
     $$P(w_t\mid w_{1:t-1})\approx P(w_t\mid w_{t-n+1:t-1}),$$
+    
     则称该模型为 **$n$ 元（N-gram）语言模型**；$n=1,2,3$ 分别称为一元、二元、三元模型。用最大似然估计条件概率：
+    
     $$P(w_t\mid w_{t-n+1:t-1})=\frac{C(w_{t-n+1:t})}{C(w_{t-n+1:t-1})},$$
+    
     其中 $C(\cdot)$ 是词序列在语料中的出现次数。
 
 为使 $t<n$ 时上式有意义，在句首补 $n-1$ 个 `<bos>`（begin of sequence），句尾补 `<eos>`（end of sequence）。
@@ -45,7 +53,9 @@
     每个 $n$ 元组 $(w_{t-n+1},\dots,w_t)\in V^{n}$ 对应一个待估条件概率，共 $V_0^{n}$ 个；语料长度 $N$ 固定时，能被观察到的 $n$ 元组至多 $N$ 个，故 $N\ll V_0^{n}$ 时大量计数为零，链式乘积中出现因子 $0$。$\square$
 
 **平滑**（smoothing）就是给未见过的 $n$ 元组分配非零概率。最简的加一平滑（Laplace）为
+    
 $$P(w_t\mid w_{t-n+1:t-1})=\frac{C(w_{t-n+1:t})+1}{C(w_{t-n+1:t-1})+V_0},$$
+    
 更常用的是回退（back-off）、插值与 Kneser–Ney 折扣：把高 $n$ 元的计数按比例「打折」，折扣出来的概率质量分给低阶模型。
 
 !!! example "例 1（二元模型给句子打分）"
@@ -56,7 +66,9 @@ $$P(w_t\mid w_{t-n+1:t-1})=\frac{C(w_{t-n+1:t})+1}{C(w_{t-n+1:t-1})+V_0},$$
 ??? note "解答"
     先数计数：$C(\text{<bos> 我})=2$、$C(\text{我 爱})=2$、$C(\text{爱 自然})=2$、$C(\text{自然 语言})=1$、$C(\text{语言 <eos>})=1$；分母为各自前词的出现次数：$C(\text{<bos>})=3$、$C(\text{我})=2$、$C(\text{爱})=3$、$C(\text{自然})=2$、$C(\text{语言})=1$。
     逐项相乘：
+    
     $$P=\frac{2}{3}\cdot\frac{2}{2}\cdot\frac{2}{3}\cdot\frac{1}{2}\cdot\frac{1}{1}=\frac{2}{9}\approx0.222.$$
+    
     若对 $\text{自然 语言}$ 之后接 `<eos>` 的项改用加一平滑（$V_0$ 取 6），则最后一项变为 $\dfrac{1+1}{2+6}=\dfrac14$，整句概率降为 $\dfrac{2}{3}\cdot1\cdot\dfrac{2}{3}\cdot\dfrac12\cdot\dfrac14=\dfrac{1}{18}$。
 
 ## 3. 词元化与词向量
@@ -84,7 +96,9 @@ print([enc.decode_single_token_bytes(i) for i in enc.encode("OpenAI")])
 
 !!! abstract "定义 4.1（FFNNLM）"
     沿用 $n$ 元假设，输入定长历史 $w_{t-n+1:t-1}$，依次经过词向量层、隐含层、输出层：
+    
     $$\boldsymbol{x}=[\boldsymbol{v}_{w_{t-n+1}};\cdots;\boldsymbol{v}_{w_{t-1}}]\in\mathbb{R}^{(n-1)d},\qquad \boldsymbol{h}=f(\boldsymbol{W}^{\text{hid}}\boldsymbol{x}+\boldsymbol{b}^{\text{hid}}),\qquad \boldsymbol{y}=\operatorname{softmax}(\boldsymbol{W}^{\text{out}}\boldsymbol{h}+\boldsymbol{b}^{\text{out}}),$$
+    
     其中 $\boldsymbol{W}^{\text{hid}}\in\mathbb{R}^{m\times(n-1)d}$，$\boldsymbol{W}^{\text{out}}\in\mathbb{R}^{|V|\times m}$，$\boldsymbol{y}\in\mathbb{R}^{|V|}$ 即 $P(\cdot\mid w_{t-n+1:t-1})$。
 
 与前缀计数相比，FFNNLM 用 $\boldsymbol{v}_w$ 共享统计强度：相似的词有相似的向量，没见过的上下文也能插值出合理概率。但它的历史窗口仍被 $n$ 固定，长距离依赖用不上。
@@ -93,7 +107,9 @@ print([enc.decode_single_token_bytes(i) for i in enc.encode("OpenAI")])
 
 !!! abstract "定义 4.2（RNNLM）"
     以 $\boldsymbol{h}_0=\boldsymbol{0}$、$w_0=$`<bos>` 起步，每步读入前一个词与上一时刻状态：
+    
     $$\boldsymbol{x}_t=[\boldsymbol{v}_{w_{t-1}};\boldsymbol{h}_{t-1}],\qquad \boldsymbol{h}_t=\tanh(\boldsymbol{U}\boldsymbol{v}_{w_{t-1}}+\boldsymbol{V}\boldsymbol{h}_{t-1}+\boldsymbol{b}),\qquad \boldsymbol{y}_t=\operatorname{softmax}(\boldsymbol{W}^{\text{out}}\boldsymbol{h}_t),$$
+    
     其中 $\boldsymbol{U}\in\mathbb{R}^{m\times d}$、$\boldsymbol{V}\in\mathbb{R}^{m\times m}$。
 
 RNN 不再显式截断历史：信息被压缩进 $\boldsymbol{h}_t$，理论上可以覆盖任意长前缀。代价是串行计算（第 $t$ 步依赖第 $t-1$ 步）与长程梯度衰减，实践中用 LSTM/GRU 的门控缓解。
@@ -110,7 +126,9 @@ Transformer 用自注意力替代循环：每个位置都能直接读取全部�
 
 !!! abstract "定义 5.1（温度采样）"
     设模型在词表上的原始打分为 $x_i$，温度 $\tau>0$，则
+    
     $$\operatorname{softmax}(x_i/\tau)=\frac{\exp(x_i/\tau)}{\sum_j\exp(x_j/\tau)}.$$
+    
     $\tau\to0$ 时分布退化为 argmax（贪心），$\tau\to\infty$ 时趋于均匀分布。
 
 其余三种常用策略：**贪心搜索**每步取最大概率词（确定、易重复）；**Top-$k$** 只在概率最大的 $k$ 个词中采样；**Top-$p$**（核采样）只在累计概率不超过 $p$ 的最小词集合中采样。
@@ -130,6 +148,7 @@ Transformer 用自注意力替代循环：每个位置都能直接读取全部�
 
 !!! abstract "定义 6.1（困惑度）"
     设测试集含 $L$ 个词元，模型给出概率 $P(w_t\mid w_{1:t-1})$，则定义
+    
     $$\mathrm{PP}=\left(\prod_{t=1}^{L}P(w_t\mid w_{1:t-1})\right)^{-1/L}=\exp\left(-\frac{1}{L}\sum_{t=1}^{L}\ln P(w_t\mid w_{1:t-1})\right).$$
 
 !!! abstract "命题 6.1（均匀模型与最优模型）"
@@ -144,7 +163,9 @@ Transformer 用自注意力替代循环：每个位置都能直接读取全部�
 
 ??? note "解答"
     乘积 $=0.2\times0.3\times0.4\times0.5\times0.25=3\times10^{-3}$。
+    
     $$\mathrm{PP}=(3\times10^{-3})^{-1/5}=e^{\frac{1}{5}\ln(1/0.003)}=e^{1.162}\approx3.19.$$
+    
     等价地，困惑度 3.19 意味着模型的确定程度相当于在 3.19 个等概率候选里猜——远小于词表大小，说明模型确实学到了结构。
 
 真实使用中困惑度只是快速体检：书里也提醒，困惑度低并不总意味着下游任务更好，两者只是正相关。Permutation 之外，生成质量还要看人工评测、任务指标与安全性评估。

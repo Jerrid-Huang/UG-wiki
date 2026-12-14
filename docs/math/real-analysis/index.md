@@ -1,6 +1,6 @@
 # 实分析
 
-本区 11 个页面：Lebl《Basic Analysis I》七页（实数与序列的概览页加三个专题页、连续与导数、积分、函数列与度量空间），加 Hunter《An Introduction to Real Analysis》一页（R 的拓扑）。
+本区 14 个页面：Lebl《Basic Analysis I》七页（实数与序列的概览页加三个专题页、连续与导数、积分、函数列与度量空间），加 Hunter《An Introduction to Real Analysis》一页（R 的拓扑），再加周民强《实变函数论》三页（测度的构造、积分收敛定理、乘积测度与重积分）。
 
 | 页面 | 来源 | 主要内容 |
 | :--- | :--- | :--- |
@@ -14,6 +14,9 @@
 | [R 的拓扑与连续](hunter-topology.md) | Hunter 第 4–6 章 | 开闭集、紧性、连通性、连续函数的整体性质 |
 | [微分与积分](differentiation.md) | 极大函数与 Lebesgue 微分定理、有界变差与 Jordan 分解、绝对连续与微积分基本定理、Lebesgue 分解 | Lebl 第 6 章 + Stein 第 3 章 | 导数的积分、AC 与 FTC |
 | [测度与积分](measure-integral.md) | Lebesgue 测度、可测函数、积分的收敛定理、Fubini | Stein 第 1–2 章 | 测度论基础 |
+| [测度的构造](measure-construction.md) | 周民强 第 1–3 章 | 环与代数、外测度、Carathéodory 条件、测度扩张、Borel 集与可测函数 |
+| [积分收敛定理](convergence-theorems.md) | 周民强 第 3–4 章 | Levi 单调收敛、Fatou 引理、控制收敛、Vitali 收敛、Riesz 子列定理 |
+| [乘积测度与重积分](product-measure.md) | 周民强 第 4、6 章 | Fubini/Tonelli、截面测度、$L^p$ 空间与 Hölder/Minkowski |
 | [L^p 空间与 Fourier 变换](lp-fourier.md) | L^p 空间、Hölder 与 Minkowski、Fourier 变换在 L^2 上的延拓、Plancherel | Stein 第 4–6 章 | 泛函框架 |
 
 ## 阅读顺序

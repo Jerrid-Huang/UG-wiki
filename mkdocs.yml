@@ -83,7 +83,18 @@ nav:
           - "R 的拓扑与连续函数": math/real-analysis/hunter-topology.md
           - "微分与积分": math/real-analysis/differentiation.md
           - "测度与积分": math/real-analysis/measure-integral.md
+          - "测度的构造：从外测度到可测集": math/real-analysis/measure-construction.md
+          - "积分收敛定理：把极限搬进积分号": math/real-analysis/convergence-theorems.md
+          - "乘积测度与重积分": math/real-analysis/product-measure.md
           - "L^p 空间与 Fourier 变换": math/real-analysis/lp-fourier.md
+      - "泛函分析":
+          - math/functional-analysis/index.md
+          - "度量空间与完备化": math/functional-analysis/metric-complete.md
+          - "赋范线性空间与 Banach 空间": math/functional-analysis/banach-spaces.md
+          - "Hilbert 空间": math/functional-analysis/hilbert.md
+          - "Banach 空间三大定理": math/functional-analysis/banach-theorems.md
+          - "共轭空间、弱收敛与自反空间": math/functional-analysis/weak-convergence.md
+          - "紧算子与谱": math/functional-analysis/spectral.md
       - "数学分析（第三册）":
           - math/analysis/index.md
           - "实数理论": math/analysis/real-numbers.md
@@ -108,6 +119,9 @@ nav:
           - "高阶线性方程": math/ode/ode-higher-order.md
           - "线性方程组": math/ode/ode-systems.md
           - "Fourier 级数与偏微分方程": math/ode/ode-fourier-pde.md
+          - "解的存在唯一性": math/ode/ode-existence.md
+          - "稳定性与相平面": math/ode/ode-stability.md
+          - "边值问题与 Sturm–Liouville": math/ode/ode-boundary-value.md
       - "数值线性代数":
           - math/numerical-linear-algebra/index.md
           - "向量范数与矩阵范数": math/numerical-linear-algebra/norms.md
@@ -407,6 +421,9 @@ nav:
           - "I/O 系统与大容量存储": systems/os/io-storage.md
           - "保护与安全": systems/os/protection.md
           - "Linux 与 Windows 实例及演化": systems/os/case-studies.md
+          - "移动与嵌入式操作系统": systems/os/mobile-embedded.md
+          - "非易失内存与大容量存储": systems/os/nvm-storage.md
+          - "虚拟化与云": systems/os/virtualization-cloud.md
       - "计算机网络":
           - systems/network/index.md
           - "因特网与分层体系": systems/network/layers.md
