@@ -142,7 +142,7 @@
 
     $$H_f(\boldsymbol{x})=\nabla^2f(\boldsymbol{x})=\begin{pmatrix}\partial^2f/\partial x_1^2&\cdots&\partial^2f/\partial x_1\partial x_D\\ \vdots & & \vdots \\ \partial^2f/\partial x_D\partial x_1&\cdots&\partial^2f/\partial x_D^2\end{pmatrix}\in\mathbb{R}^{D\times D}$$
 
-    称为 $f$ 的 **Hessian**。当 $f\in C^2$ 时混合偏导可换序，$H_f$ 对称，因而有实特征值与正交特征向量组；$\boldsymbol{\delta}^\top H_f\boldsymbol{\delta}$ 是沿 $\boldsymbol{\delta}$ 的二阶变化率，正定、负定、不定分别对应局部碗、局部峰与鞍形。
+    称为 $f$ 的 **Hessian**。当 $f\in C^2$ 时混合偏导可换序，$H_f$ 对称，因而有实特征值与正交特征向量组；$\boldsymbol{\delta}^\top H_f\boldsymbol{\delta}$ 是沿 $\boldsymbol{\delta}$ 的二阶变化率，在驻点处，正定、负定、不定分别对应局部极小、局部极大与鞍点。
 
 !!! abstract "定理 4.1（一阶与二阶 Taylor 展开）"
     设 $f:\mathbb{R}^D\to\mathbb{R}$ 在 $\boldsymbol{x}_0$ 二阶连续可微，$\boldsymbol{\delta}=\boldsymbol{x}-\boldsymbol{x}_0$。则

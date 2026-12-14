@@ -110,7 +110,7 @@
 投影矩阵恰好是「特征值只有 $0$ 与 $1$」的对称矩阵。特征值描述线性映射沿某些方向只做伸缩，这些方向正是换基能把矩阵化简的地方；对称矩阵的特别之处在于这些方向可以取成两两正交的。
 
 !!! abstract "定义 4.1（特征值、代数重数与几何重数）"
-    $\lambda$ 是 $A\in\mathbb{R}^{n\times n}$ 的**特征值**，若存在 $\boldsymbol x\neq\boldsymbol 0$ 使 $A\boldsymbol x=\lambda\boldsymbol x$，$\boldsymbol x$ 称为**特征向量**；特征空间 $E_\lambda=\ker(A-\lambda I)$ 的维数称**几何重数**，$\lambda$ 在 $\det(A-\lambda I)$ 中的重数称**代数重数**。恒有 $1\le\dim E_\lambda\le$ 代数重数；$A$ 可对角化当且仅当它有 $n$ 个线性无关的特征向量，即每个特征值的两种重数相等。
+    $\lambda$ 是 $A\in\mathbb{R}^{n\times n}$ 的**特征值**，若存在 $\boldsymbol x\neq\boldsymbol 0$ 使 $A\boldsymbol x=\lambda\boldsymbol x$，$\boldsymbol x$ 称为**特征向量**；特征空间 $E_\lambda=\ker(A-\lambda I)$ 的维数称**几何重数**，$\lambda$ 在 $\det(A-\lambda I)$ 中的重数称**代数重数**。几何重数至少为 $1$，且总不超过代数重数；$A$ 可对角化当且仅当它有 $n$ 个线性无关的特征向量，即每个特征值的两种重数相等。
 
 !!! abstract "定理 4.1（谱定理）"
     设 $A\in\mathbb{R}^{n\times n}$ 对称，则存在由 $A$ 的特征向量组成的标准正交基，且所有特征值为实数。写成矩阵即
@@ -170,7 +170,7 @@
 
     **已知**：$\|A\|_2=\max_{\boldsymbol x\neq\boldsymbol 0}\|A\boldsymbol x\|/\|\boldsymbol x\|=\sigma_1$；秩–零化度定理 $\dim\ker B+\operatorname{rk}B=n$；$\{\boldsymbol u_i\}$、$\{\boldsymbol v_i\}$ 分别是标准正交组。
 
-    **第一步（差矩阵的谱范数）**：$A-\hat A_k=\sum_{i>k}\sigma_i\boldsymbol u_i\boldsymbol v_i^{\top}$ 把 $\boldsymbol v_i$（$i>k$）送成 $\sigma_i\boldsymbol u_i$、其余送成 $\boldsymbol 0$。对任意 $\boldsymbol x=\sum_ic_i\boldsymbol v_i$ 有 $\|(A-\hat A_k)\boldsymbol x\|^2=\sum_{i>k}\sigma_i^2c_i^2\le\sigma_{k+1}^2\|\boldsymbol x\|^2$，取 $\boldsymbol x=\boldsymbol v_{k+1}$ 取等，故 $\|A-\hat A_k\|_2=\sigma_{k+1}$。
+    **第一步（差矩阵的谱范数）**：$A-\hat A_k=\sum_{i>k}\sigma_i\boldsymbol u_i\boldsymbol v_i^{\top}$ 把 $\boldsymbol v_i$（$i>k$）送成 $\sigma_i\boldsymbol u_i$、其余送成 $\boldsymbol 0$。对任意 $\boldsymbol x=\sum_ic_i\boldsymbol v_i$ 有 $\|(A-\hat A_k)\boldsymbol x\|^2=\sum_{i>k}\sigma_i^2c_i^2\le\sigma_{k+1}^2\|\boldsymbol x\|^2$，在 $\boldsymbol x=\boldsymbol v_{k+1}$ 处取等，故 $\|A-\hat A_k\|_2=\sigma_{k+1}$。
 
     **第二步（没有更好的秩 $k$ 矩阵）**：反设 $\|A-B\|_2<\sigma_{k+1}$，取 $Z=\ker B\cap\operatorname{span}\{\boldsymbol v_1,\dots,\boldsymbol v_{k+1}\}$，则 $\dim Z\ge(n-k)+(k+1)-n=1$。取单位向量 $\boldsymbol x\in Z$：一方面 $\|A\boldsymbol x\|=\|(A-B)\boldsymbol x\|\le\|A-B\|_2<\sigma_{k+1}$，另一方面 $\boldsymbol x$ 落在前 $k+1$ 个右奇异向量上使 $\|A\boldsymbol x\|^2=\sum_{i\le k+1}\sigma_i^2c_i^2\ge\sigma_{k+1}^2$，矛盾。
 
@@ -180,7 +180,7 @@
 
 ## 6. 矩阵分解速览：LU、Cholesky、QR 与 SVD
 
-四种分解对应四种「$A$ 是什么」的判断，代价也差着常数到量级。记 $A\in\mathbb{R}^{m\times n}$ 且 $m\ge n$，主导运算量按乘加次数计：
+四种分解对应四种「$A$ 是什么」的判断，代价则相差常数倍到一个量级。记 $A\in\mathbb{R}^{m\times n}$ 且 $m\ge n$，主导运算量按乘加次数计：
 
 | 分解 | 适用条件 | 分解式 | 主导运算量 | 主要用途 |
 | :--- | :--- | :--- | :--- | :--- |
