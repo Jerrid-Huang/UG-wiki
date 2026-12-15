@@ -131,7 +131,7 @@ $$\left[\frac{\chi^2_{2Y,\alpha/2}}{2n},\ \frac{\chi^2_{2(Y+1),1-\alpha/2}}{2n}\
 
 需要注意，反转「最短接受域」未必给出区间。Sterne 对 $X\sim\mathrm{Binomial}(3,p)$ 按概率从大到小排序构造接受域，当 $1-\alpha=0.442$ 时，$x=0$ 对应的置信集是 $[0,0.305)\cup(0.362,0.366)$，不是区间。它说明离散情形不能照搬连续情形的排序直觉，也让 Clopper–Pearson 这种保守但形状正确的构造更有价值。
 
-精确区间保守且端点要解方程；样本量大时可改用 Wald 区间：二项为 $\hat p\pm z_{1-\alpha/2}\sqrt{\hat p(1-\hat p)/n}$，Poisson 为 $\hat\lambda\pm z_{1-\alpha/2}\sqrt{\hat\lambda/n}$（$\hat\lambda=\bar X$）。它们来自中心极限定理，但在 $np$ 较小或 $\hat p$ 接近 $0,1$ 时覆盖不足；Wilson 区间先令 $\tilde p=(x+z^2/2)/(n+z^2)$，再用 $\tilde p\pm z\sqrt{\tilde p(1-\tilde p)/(n+z^2)}$，小样本表现更好。
+精确区间保守且端点要解方程；样本量大时可改用 Wald 区间：二项为 $\hat p\pm z_{1-\alpha/2}\sqrt{\hat p(1-\hat p)/n}$，Poisson 为 $\hat\lambda\pm z_{1-\alpha/2}\sqrt{\hat\lambda/n}$（$\hat\lambda=\bar X$）。它们来自中心极限定理，但在 $np$ 较小或 $\hat p$ 接近 $0,1$ 时覆盖不足；Agresti–Coull 区间先令 $\tilde p=(x+z^2/2)/(n+z^2)$，再用 $\tilde p\pm z\sqrt{\tilde p(1-\tilde p)/(n+z^2)}$，小样本表现更好。
 
 ## 5. 贝叶斯可信区间与 bootstrap 区间
 
