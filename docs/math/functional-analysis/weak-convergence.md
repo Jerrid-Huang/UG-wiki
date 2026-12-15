@@ -32,19 +32,19 @@ $X^*$ 的元素是「观测器」：每个 $f$ 把 $x$ 读成一个数。Hilbert
 
     **第二步（取密度）**：Radon–Nikodym 定理给出 $g\in L^1$，使 $\nu(E)=\int_Eg\,d\mu$。对简单函数求和得 $F(f)=\int fg\,d\mu$，再由控制收敛定理推广到有界且支集有限的 $f$。
 
-    **第三步（$1<p<\infty$ 的范数估计）**：对 $t>0$ 令 $E_t=\{|g|>t\}$、$f=\chi_{E_t}|g|^{q-2}g$，则
+    **第三步（$1<p<\infty$ 的范数估计）**：先把 $g$ 截断为 $g_N=g\chi_{\{|g|\le N\}}$，对 $t>0$ 令 $E_t=\{t<|g|\le N\}$、$f=\chi_{E_t}|g|^{q-2}\overline{g}$，则 $f$ 有界，且
 
     $$\int_{E_t}|g|^qd\mu=F(f)\le\|F\|\Big(\int_{E_t}|g|^qd\mu\Big)^{1/p},$$
 
-    故 $\|g\|_{L^q(E_t)}\le\|F\|$；令 $t\to0$ 得 $\|g\|_q\le\|F\|$。
+    故 $\|g\|_{L^q(E_t)}\le\|F\|$；先令 $N\to\infty$、再令 $t\to0$，由单调收敛得 $\|g\|_q\le\|F\|$。
 
     **第四步（$p=1$ 的范数估计）**：此时 $q=\infty$。对 $\varepsilon>0$ 令 $A=\{|g|>\|F\|+\varepsilon\}$，取 $f=\chi_{E_t\cap A}\operatorname{sign}g$，得
 
     $$(\|F\|+\varepsilon)\mu(E_t\cap A)\le\|F\|\mu(E_t\cap A),$$
 
-    令 $t\to\infty$ 即得 $\mu(A)=0$，故 $\|g\|_\infty\le\|F\|$。
+    故 $\mu(E_t\cap A)=0$ 对一切 $t>0$ 成立；取 $t<\|F\|+\varepsilon$ 得 $\mu(A)=0$，从而 $\|g\|_\infty\le\|F\|$。
 
-    **第五步（延拓、等号与唯一）**：由简单函数的稠密性与 Hölder 不等式，$F(f)=\int fg\,d\mu$ 对一切 $f\in L^p$ 成立；Hölder 又给出 $\|F\|\le\|g\|_q$，故两者相等。若 $g,h$ 表示同一泛函，则 $\int f(g-h)=0$ 对一切 $f\in L^p$，取 $f=\operatorname{sign}(g-h)\chi_{\{|g-h|\le n\}}$ 并令 $n\to\infty$ 得 $g=h$。
+    **第五步（延拓、等号与唯一）**：由简单函数的稠密性与 Hölder 不等式，$F(f)=\int fg\,d\mu$ 对一切 $f\in L^p$ 成立；Hölder 又给出 $\|F\|\le\|g\|_q$，故两者相等。若 $g,h$ 表示同一泛函，则 $\int f(g-h)=0$ 对一切 $f\in L^p$，取 $f=\chi_{\{|g-h|\le n\}}\overline{\operatorname{sign}(g-h)}$ 并令 $n\to\infty$ 得 $g=h$。
 
     **结论**：$g\mapsto F_g$ 是 $L^q\to(L^p)^*$ 的等距同构。$\square$
 
@@ -83,7 +83,7 @@ $X^*$ 本身是 Banach 空间，可以再取对偶。$X$ 的每个点 $x$ 都给
 !!! abstract "定义 2.2（自反空间）"
     若自然映射 $T:X\to X^{**}$ 是满射，称 $X$ **自反**，并记 $X=X^{**}$（在等距同构意义下）。
 
-Hilbert 空间自反；$1<p<\infty$ 时 $L^p$ 自反。反例更能说明问题：$c_0^*=\ell^1$、$\ell^{1*}=\ell^\infty$，而常数列 $(1,1,\dots)\in\ell^\infty$ 不对应 $c_0$ 中的点，故 $c_0^{**}\ne c_0$；同理 $L^1$、$L^\infty$、$C[0,1]$ 都不自反。自反性对闭子空间遗传，这是下一节把弱紧性搬回单位球的入口。
+Hilbert 空间自反；$1<p<\infty$ 时 $L^p$ 自反。反例更能说明问题：$c_0^*=\ell^1$、$(\ell^1)^*=\ell^\infty$，而常数列 $(1,1,\dots)\in\ell^\infty$ 不对应 $c_0$ 中的点，故 $c_0^{**}\ne c_0$；同理 $L^1$、$L^\infty$、$C[0,1]$ 都不自反。自反性对闭子空间遗传，这是下一节把弱紧性搬回单位球的入口。
 
 !!! abstract "定理 2.2（Pettis）"
     设 $X$ 自反，$X_0$ 是 $X$ 的闭线性子空间，则 $X_0$ 自反。
@@ -272,7 +272,7 @@ Hilbert 空间与 $L^p$（$1<p<\infty$）的共同点是 $X=X^{**}$。这个代�
     故 $\|x_n\|_2=1/\sqrt2\not\to0$，不强收敛。此处 $\|0\|=0<\liminf\|x_n\|=1/\sqrt2$，与命题 3.1(iii) 一致。$\square$
 
 !!! example "例 1.2（$\ell^2$ 上的右推移：弱收敛而不强收敛）"
-    在 $\ell^2$ 上定义 $S_nx=(0,\dots,0,x_1,x_2,\dots)$（前 $n$ 位为零）。证明对每个 $x\in\ell^2$ 有 $S_nx\rightharpoonup0$，但 $S_nx$ 不强收敛到 $0$。
+    在实 $\ell^2$ 上定义 $S_nx=(0,\dots,0,x_1,x_2,\dots)$（前 $n$ 位为零）。证明对每个 $x\in\ell^2$ 有 $S_nx\rightharpoonup0$，但 $S_nx$ 不强收敛到 $0$。
 
 ??? note "解答"
     固定 $x\in\ell^2$，则 $\|S_nx\|=\|x\|$。对 $y=(y_k)\in\ell^2$，由 Cauchy–Schwarz 不等式
