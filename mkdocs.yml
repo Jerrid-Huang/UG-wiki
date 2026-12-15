@@ -177,10 +177,15 @@ nav:
               - "积分变换方法与 Green 函数": math/math-physics/integral-transform.md
       - "统计推断":
           - math/statistics/index.md
-          - "点估计：矩估计与最大似然": math/statistics/estimation-mle.md
-          - "充分统计量与 Cramér–Rao 下界": math/statistics/sufficiency-crlb.md
-          - "区间估计": math/statistics/interval-estimation.md
+          - "概率论回顾": math/statistics/probability-review.md
+          - "变换与期望": math/statistics/transformations-expectations.md
+          - "常见分布族": math/statistics/distribution-families.md
+          - "多维随机变量": math/statistics/multiple-random-variables.md
+          - "随机样本的性质": math/statistics/random-sample.md
+          - "数据简化原理（充分性、极小充分、辅助统计量、完备性与指数族）": math/statistics/sufficiency-crlb.md
+          - "点估计": math/statistics/estimation-mle.md
           - "假设检验": math/statistics/hypothesis-testing.md
+          - "区间估计": math/statistics/interval-estimation.md
           - "大样本理论": math/statistics/asymptotic-theory.md
       - "机器学习数学基础":
           - math/ml-math/index.md
