@@ -412,6 +412,11 @@ nav:
           - "数据库完整性与安全性": systems/db/integrity-security.md
           - "数据库设计与规范化": systems/db/design-normalization.md
           - "数据库恢复技术": systems/db/recovery.md
+          - "数据库系统概论": systems/db/db-overview.md
+          - "对象关系数据库": systems/db/object-relational.md
+          - "Oracle 数据库及编程": systems/db/oracle-programming.md
+          - "Oracle 数据库应用": systems/db/oracle-applications.md
+          - "现代数据库技术及发展": systems/db/modern-database.md
       - "操作系统":
           - systems/os/index.md
           - "操作系统导论与体系结构": systems/os/intro.md

@@ -1,218 +1,319 @@
 # 正交变换与 QR 分解
 
-正交变换不改变向量的 2 范数，因而不会放大舍入误差，是数值线性代数中最可靠的变换类。本页介绍 Householder 变换、Givens 变换与 Gram-Schmidt 正交化，证明 QR 分解的存在唯一性，并比较这些算法的数值稳定性。
+正交变换保持向量的 2 范数，因而不会放大舍入误差，是构造数值稳定算法的核心工具。本页从最小二乘问题出发，介绍 Householder 变换、Givens 变换与 Gram-Schmidt 正交化，建立 QR 分解的存在唯一性，并用正交变换法求解最小二乘问题。
 
 !!! tip "前置与后续"
-    前置：[向量范数与矩阵范数](norms.md)、[高斯消去、LU 分解与灵敏度分析](gauss-lu.md)。后续阅读：[最小二乘问题](least-squares.md)、[奇异值分解与低秩逼近](svd.md)；正交化的算法视角见[线性方程组直接解法](../numerical-analysis/linear-systems-direct.md)。
+    前置：[向量范数与矩阵范数](norms.md)、[高斯消去、LU 分解与灵敏度分析](gauss-lu.md)。后续阅读：[最小二乘问题](least-squares.md)、[奇异值分解与低秩逼近](svd.md)、[特征值问题的数值方法](eigenvalue.md)。
 
-## 1. 正交矩阵与正交变换
+## 1. 最小二乘问题与正交变换
 
-!!! abstract "定义 1.1（正交矩阵）"
-    设 $Q\in\mathbb{R}^{n\times n}$。若
+测量与拟合中常遇到方程个数多于未知数的超定方程组 $A\boldsymbol{x}=\boldsymbol{b}$。此时一般没有精确解，只能要求残向量 $\boldsymbol{r}(\boldsymbol{x})=\boldsymbol{b}-A\boldsymbol{x}$ 的 2 范数尽可能小。几何上，这就是把 $\boldsymbol{b}$ 正交投影到 $A$ 的列空间 $\mathcal{R}(A)$ 上。
 
-    $$Q^TQ=QQ^T=I,$$
+!!! abstract "定义 1.1（线性最小二乘问题）"
+    设 $A\in\mathbb{R}^{m\times n}$，$\boldsymbol{b}\in\mathbb{R}^m$。求 $\boldsymbol{x}\in\mathbb{R}^n$，使
 
-    则称 $Q$ 为**正交矩阵**（orthogonal matrix）。正交矩阵的列（或行）构成 $\mathbb{R}^n$ 的一组标准正交基。
+    $$\|\boldsymbol{b}-A\boldsymbol{x}\|_2=\min_{\boldsymbol{y}\in\mathbb{R}^n}\|\boldsymbol{b}-A\boldsymbol{y}\|_2.$$
 
-正交矩阵满足 $Q^{-1}=Q^T$，因此求逆不需要任何运算。若 $Q$ 还是对称的，则 $Q^2=I$，这种正交变换称为**对合**（involution），Householder 变换就是典型例子。正交矩阵的行列式只能为 $\pm 1$，因为 $\det(Q)^2=\det(Q^TQ)=1$。行列式为 $1$ 的正交矩阵对应旋转，为 $-1$ 的对应反射；Givens 变换是旋转，Householder 变换是反射，两者可以组合生成任意正交矩阵。
+    称此问题为**线性最小二乘问题**（linear least squares problem），$\boldsymbol{r}(\boldsymbol{x})=\boldsymbol{b}-A\boldsymbol{x}$ 称为**残向量**。
 
-正因为正交变换保持 2 范数，基于它的算法不会把误差放大；这也是正交三角化在数值线性代数中处于中心地位的根本原因。
+!!! abstract "定理 1.1（法方程组）"
+    $\boldsymbol{x}$ 是最小二乘问题的解，当且仅当
 
-!!! abstract "定理 1.1（正交变换保持内积与范数）"
-    设 $Q$ 是正交矩阵，则对任意 $\boldsymbol{x},\boldsymbol{y}\in\mathbb{R}^n$ 有
+    $$A^TA\boldsymbol{x}=A^T\boldsymbol{b}.$$
 
-    $$(Q\boldsymbol{x})^T(Q\boldsymbol{y})=\boldsymbol{x}^T\boldsymbol{y},\qquad \|Q\boldsymbol{x}\|_2=\|\boldsymbol{x}\|_2.$$
-
-    从而 $\|Q\|_2=1$，$\operatorname{cond}_2(Q)=1$。
+    若 $A$ 列满秩，则 $A^TA$ 对称正定，解唯一。
 
 ??? note "证明"
-    **要证**：对任意 $\boldsymbol{x},\boldsymbol{y}$ 有 $(Q\boldsymbol{x})^T(Q\boldsymbol{y})=\boldsymbol{x}^T\boldsymbol{y}$ 与 $\|Q\boldsymbol{x}\|_2=\|\boldsymbol{x}\|_2$，并由此得出 $\|Q\|_2=1$、$\operatorname{cond}_2(Q)=1$。
+    **要证**：$\boldsymbol{x}$ 是最小二乘问题的解，当且仅当 $A^TA\boldsymbol{x}=A^T\boldsymbol{b}$；且 $A$ 列满秩时解唯一。
 
-    由正交性 $Q^TQ=I$，直接计算
+    **已知**：$\boldsymbol{r}=\boldsymbol{b}-A\boldsymbol{x}$。
 
-    $$(Q\boldsymbol{x})^T(Q\boldsymbol{y})=\boldsymbol{x}^TQ^TQ\boldsymbol{y}=\boldsymbol{x}^T\boldsymbol{y}.$$
+    **第一步**：若 $\boldsymbol{x}$ 是解，则对任意 $\boldsymbol{h}\in\mathbb{R}^n$ 和实数 $t$，函数 $f(t)=\|\boldsymbol{b}-A(\boldsymbol{x}+t\boldsymbol{h})\|_2^2$ 在 $t=0$ 取极小，故 $f'(0)=-2\boldsymbol{h}^TA^T\boldsymbol{r}=0$。令 $\boldsymbol{h}$ 取遍标准基即得 $A^T\boldsymbol{r}=0$，即 $A^TA\boldsymbol{x}=A^T\boldsymbol{b}$。
 
-    取 $\boldsymbol{y}=\boldsymbol{x}$ 得 $\|Q\boldsymbol{x}\|_2^2=\|\boldsymbol{x}\|_2^2$，即 $\|Q\boldsymbol{x}\|_2=\|\boldsymbol{x}\|_2$。由定义 $\|Q\|_2=\max_{\|\boldsymbol{x}\|_2=1}\|Q\boldsymbol{x}\|_2=1$，又 $Q^{-1}=Q^T$ 也是正交矩阵，故 $\operatorname{cond}_2(Q)=\|Q\|_2\|Q^{-1}\|_2=1$。$\square$
+    **第二步**：反之，若 $A^T\boldsymbol{r}=0$，则对任意 $\boldsymbol{h}$，
 
-!!! example "例 1.1"
-    验证 $Q=\frac{1}{\sqrt{2}}\begin{pmatrix}1&1\\1&-1\end{pmatrix}$ 是正交矩阵，并求 $\operatorname{cond}_2(Q)$。
+    $$\|\boldsymbol{b}-A(\boldsymbol{x}+\boldsymbol{h})\|_2^2=\|\boldsymbol{r}-A\boldsymbol{h}\|_2^2=\|\boldsymbol{r}\|_2^2+\|A\boldsymbol{h}\|_2^2\ge\|\boldsymbol{r}\|_2^2,$$
 
-??? note "解答"
-    直接计算
+    故 $\boldsymbol{x}$ 是解。
 
-    $$Q^TQ=\frac{1}{2}\begin{pmatrix}1&1\\1&-1\end{pmatrix}\begin{pmatrix}1&1\\1&-1\end{pmatrix}=\begin{pmatrix}1&0\\0&1\end{pmatrix}.$$
+    **结论**：两条等价关系成立；当 $A$ 列满秩时 $A^TA$ 正定，法方程有唯一解，故最小二乘解唯一。 $\square$
 
-    故 $Q$ 正交。由定理 1.1，$\|Q\|_2=\|Q^{-1}\|_2=1$，所以 $\operatorname{cond}_2(Q)=1$。
+若直接形成法方程组再作 Cholesky 分解，条件数会被平方。最小二乘问题的条件数为 $\kappa_2(A)=\|A\|_2\|A^\dagger\|_2$，其中 $A^\dagger=(A^TA)^{-1}A^T$。
+
+!!! abstract "定理 1.2（法方程的条件数）"
+    设 $A$ 列满秩，则
+
+    $$\kappa_2(A^TA)=\kappa_2(A)^2.$$
+
+??? note "证明"
+    **要证**：$\kappa_2(A^TA)=\kappa_2(A)^2$。
+
+    **已知**：$A$ 列满秩，$A^\dagger=(A^TA)^{-1}A^T$，且 $\|A^TA\|_2=\|A\|_2^2$。
+
+    **第一步**：由 $A^\dagger(A^\dagger)^T=(A^TA)^{-1}$ 得 $\|(A^TA)^{-1}\|_2=\|A^\dagger(A^\dagger)^T\|_2=\|A^\dagger\|_2^2$。
+
+    **第二步**：于是
+
+    $$\kappa_2(A^TA)=\|A^TA\|_2\|(A^TA)^{-1}\|_2=\|A\|_2^2\|A^\dagger\|_2^2=\kappa_2(A)^2.$$
+
+    **结论**：$\kappa_2(A^TA)=\kappa_2(A)^2$。 $\square$
 
 ## 2. Householder 变换
 
-### 2.1 Householder 变换的定义与消元
+高斯变换可以用初等下三角阵把给定向量的若干分量化为零；其正交版本是 Householder 变换，它用一次镜像反射把向量变为沿第一个坐标轴的方向。
 
 !!! abstract "定义 2.1（Householder 变换）"
-    设 $\boldsymbol{v}\in\mathbb{R}^n$ 非零，定义
+    设 $\boldsymbol{w}\in\mathbb{R}^n$ 且 $\|\boldsymbol{w}\|_2=1$，定义
 
-    $$H=I-2\frac{\boldsymbol{v}\boldsymbol{v}^T}{\boldsymbol{v}^T\boldsymbol{v}}.$$
+    $$H=I-2\boldsymbol{w}\boldsymbol{w}^T.$$
 
-    称 $H$ 为 **Householder 变换**（Householder transformation），$\boldsymbol{v}$ 为**反射向量**。
+    称 $H$ 为**Householder 变换**（Householder transformation），也称初等反射矩阵或镜像变换。
 
-几何上，$H$ 把向量关于与 $\boldsymbol{v}$ 垂直的超平面作镜面反射。它满足 $H=H^T$ 与 $H^2=I$，因而是对称正交矩阵，且 $\det H=-1$。
+!!! abstract "定理 2.1（Householder 变换的性质）"
+    设 $H=I-2\boldsymbol{w}\boldsymbol{w}^T$ 且 $\|\boldsymbol{w}\|_2=1$，则：
 
-!!! abstract "定理 2.1（Householder 消元）"
-    设 $\boldsymbol{x}\in\mathbb{R}^n$，$\boldsymbol{x}\ne\boldsymbol{0}$，记 $\alpha=\|\boldsymbol{x}\|_2$，$\boldsymbol{e}_1=(1,0,\dots,0)^T$ 是第一个单位向量。取 $\boldsymbol{v}=\boldsymbol{x}+\alpha\boldsymbol{e}_1$（当 $x_1\ge 0$）或 $\boldsymbol{v}=\boldsymbol{x}-\alpha\boldsymbol{e}_1$（当 $x_1<0$），则相应的 Householder 矩阵 $H=I-2\boldsymbol{v}\boldsymbol{v}^T/(\boldsymbol{v}^T\boldsymbol{v})$ 满足
-
-    $$H\boldsymbol{x}=-\alpha\boldsymbol{e}_1\quad\text{或}\quad H\boldsymbol{x}=\alpha\boldsymbol{e}_1.$$
-
-    即一次 Householder 变换可把 $\boldsymbol{x}$ 除第一个分量外的所有分量消为零。
+    1. 对称性：$H^T=H$；
+    2. 正交性：$H^TH=I$；
+    3. 对合性：$H^2=I$；
+    4. 反射性：$H\boldsymbol{x}$ 是 $\boldsymbol{x}$ 关于 $\operatorname{span}\{\boldsymbol{w}\}^\perp$ 的镜像反射。
 
 ??? note "证明"
-    **要证**：当 $x_1\ge0$ 时，取 $\boldsymbol{v}=\boldsymbol{x}+\alpha\boldsymbol{e}_1$ 的 Householder 矩阵满足 $H\boldsymbol{x}=-\alpha\boldsymbol{e}_1$（$x_1<0$ 时取 $\boldsymbol{v}=\boldsymbol{x}-\alpha\boldsymbol{e}_1$，则 $H\boldsymbol{x}=\alpha\boldsymbol{e}_1$）。
+    **要证**：$H$ 对称、正交、对合，并且 $H\boldsymbol{x}$ 是 $\boldsymbol{x}$ 关于 $\operatorname{span}\{\boldsymbol{w}\}^\perp$ 的镜像反射。
 
-    只证 $x_1\ge 0$ 的情形，取 $\boldsymbol{v}=\boldsymbol{x}+\alpha\boldsymbol{e}_1$。由 $\|\boldsymbol{x}\|_2=\alpha$，
+    **已知**：$\|\boldsymbol{w}\|_2=1$，即 $\boldsymbol{w}^T\boldsymbol{w}=1$。
 
-    $$\boldsymbol{v}^T\boldsymbol{v}=\|\boldsymbol{x}\|^2+2\alpha x_1+\alpha^2=2\alpha(\alpha+x_1),$$
+    **第一步**：由 $(\boldsymbol{w}\boldsymbol{w}^T)^T=\boldsymbol{w}\boldsymbol{w}^T$ 得 $H^T=H$。
 
-    $$\boldsymbol{v}^T\boldsymbol{x}=\|\boldsymbol{x}\|^2+\alpha x_1=\alpha(\alpha+x_1).$$
+    **第二步**：由 $H^TH=H^2$ 以及 $\boldsymbol{w}^T\boldsymbol{w}=1$，
 
-    因此 $2\boldsymbol{v}^T\boldsymbol{x}/\boldsymbol{v}^T\boldsymbol{v}=1$，从而
+    $$H^2=(I-2\boldsymbol{w}\boldsymbol{w}^T)^2=I-4\boldsymbol{w}\boldsymbol{w}^T+4\boldsymbol{w}\boldsymbol{w}^T\boldsymbol{w}\boldsymbol{w}^T=I,$$
 
-    $$H\boldsymbol{x}=\boldsymbol{x}-\frac{2\boldsymbol{v}^T\boldsymbol{x}}{\boldsymbol{v}^T\boldsymbol{v}}\boldsymbol{v}=\boldsymbol{x}-\boldsymbol{v}=-\alpha\boldsymbol{e}_1.$$
+    故 $H$ 正交且对合。
 
-    另一情形同理。$\square$
+    **第三步**：把 $\boldsymbol{x}$ 写成 $\boldsymbol{x}=\boldsymbol{u}+\alpha\boldsymbol{w}$，其中 $\boldsymbol{u}\perp\boldsymbol{w}$，则 $H\boldsymbol{x}=\boldsymbol{u}-\alpha\boldsymbol{w}$，这正是关于 $\operatorname{span}\{\boldsymbol{w}\}^\perp$ 的镜像反射。
 
-选择 $\boldsymbol{v}=\boldsymbol{x}+\operatorname{sgn}(x_1)\|\boldsymbol{x}\|\boldsymbol{e}_1$ 是为了避免 $x_1$ 与 $\alpha$ 相消造成的精度损失；若 $x_1<0$ 仍取加号，$\boldsymbol{v}$ 的第一个分量可能接近于零，导致灾难性抵消。
+    **结论**：四条性质全部成立。 $\square$
 
-### 2.2 Householder QR 算法
+!!! abstract "定理 2.2（Householder 消元）"
+    设 $0\ne\boldsymbol{x}\in\mathbb{R}^n$，取 $\alpha=\pm\|\boldsymbol{x}\|_2$ 使 $\boldsymbol{x}-\alpha\boldsymbol{e}_1\ne\boldsymbol{0}$，并令
 
-对 $j=1,2,\dots,n$ 依次执行：
+    $$\boldsymbol{w}=\frac{\boldsymbol{x}-\alpha\boldsymbol{e}_1}{\|\boldsymbol{x}-\alpha\boldsymbol{e}_1\|_2}.$$
 
-1. 取当前矩阵第 $j$ 列的第 $j$ 至 $m$ 个分量组成向量 $\boldsymbol{x}$；
-2. 构造 Householder 矩阵 $H_j$，使 $H_j\boldsymbol{x}=\alpha\boldsymbol{e}_1$；
-3. 把 $H_j$ 作用到当前矩阵的第 $j$ 至 $m$ 行；
-4. 记录 $H_j$，供最后形成 $Q$ 使用。
+    则 $H=I-2\boldsymbol{w}\boldsymbol{w}^T$ 满足 $H\boldsymbol{x}=\alpha\boldsymbol{e}_1$。
 
-最终 $R$ 为上三角矩阵，$Q=H_1H_2\cdots H_n$ 的列正交，且 $A=QR$。由于每一步只更新右下角子块，Householder QR 的总运算量约为 $2mn^2-2n^3/3$。
+??? note "证明"
+    **要证**：$H\boldsymbol{x}=\alpha\boldsymbol{e}_1$。
 
-!!! example "例 2.1（消去向量尾部）"
-    求 Householder 变换把 $\boldsymbol{x}=(3,4,0)^T$ 变为 $\alpha\boldsymbol{e}_1$ 的形式。
+    **已知**：$\alpha^2=\|\boldsymbol{x}\|_2^2$，$\boldsymbol{v}=\boldsymbol{x}-\alpha\boldsymbol{e}_1\ne\boldsymbol{0}$，$\boldsymbol{w}=\boldsymbol{v}/\|\boldsymbol{v}\|_2$。
 
-??? note "解答"
-    $\alpha=\|\boldsymbol{x}\|_2=5$，取 $\boldsymbol{v}=\boldsymbol{x}+5\boldsymbol{e}_1=(8,4,0)^T$。于是
+    **第一步**：计算
 
-    $$H=I-2\frac{\boldsymbol{v}\boldsymbol{v}^T}{\boldsymbol{v}^T\boldsymbol{v}}=I-\frac{1}{40}\begin{pmatrix}64&32&0\\32&16&0\\0&0&0\end{pmatrix}=\begin{pmatrix}-0.6&-0.8&0\\-0.8&0.6&0\\0&0&1\end{pmatrix}.$$
+    $$\boldsymbol{v}^T\boldsymbol{x}=\|\boldsymbol{x}\|_2^2-\alpha x_1=\alpha(\alpha-x_1),$$
 
-    直接计算 $H\boldsymbol{x}=(-5,0,0)^T$，符合定理。
+    且
+
+    $$\|\boldsymbol{v}\|_2^2=\|\boldsymbol{x}\|_2^2-2\alpha x_1+\alpha^2=2\alpha(\alpha-x_1)=2\boldsymbol{v}^T\boldsymbol{x}.$$
+
+    **第二步**：于是
+
+    $$H\boldsymbol{x}=\boldsymbol{x}-2\frac{\boldsymbol{v}^T\boldsymbol{x}}{\|\boldsymbol{v}\|_2^2}\boldsymbol{v}=\boldsymbol{x}-\boldsymbol{v}=\alpha\boldsymbol{e}_1.$$
+
+    **结论**：$H\boldsymbol{x}=\alpha\boldsymbol{e}_1$。 $\square$
+
+为得到正的 $\alpha=\|\boldsymbol{x}\|_2$，应取 $\boldsymbol{v}=\boldsymbol{x}-\|\boldsymbol{x}\|_2\boldsymbol{e}_1$。但当 $x_1>0$ 且 $\boldsymbol{x}$ 接近 $\boldsymbol{e}_1$ 方向时，直接计算 $v_1=x_1-\|\boldsymbol{x}\|_2$ 会损失有效数字，应改用
+
+$$v_1=\frac{x_1^2-\|\boldsymbol{x}\|_2^2}{x_1+\|\boldsymbol{x}\|_2}=-\frac{x_2^2+\cdots+x_n^2}{x_1+\|\boldsymbol{x}\|_2}.$$
+
+实际计算时令 $H=I-\beta\boldsymbol{v}\boldsymbol{v}^T$，$\beta=2/(\boldsymbol{v}^T\boldsymbol{v})$，无需单位化 $\boldsymbol{w}$；为避免上溢、下溢，可先按 $\|\boldsymbol{x}\|_\infty$ 缩放 $\boldsymbol{x}$，再构造 $\boldsymbol{v}$。
 
 ## 3. Givens 变换
 
-### 3.1 平面旋转
+当只需消去向量的一个分量时，Givens 变换只作用于两个坐标；左乘（右乘）矩阵只改变两行（两列），因而运算量小、能保持稀疏性，适合稀疏矩阵与并行计算。
 
 !!! abstract "定义 3.1（Givens 变换）"
-    设 $1\le i<k\le n$，$c^2+s^2=1$。在单位矩阵的第 $i$、$k$ 行与第 $i$、$k$ 列交叉位置填入
+    设 $1\le i<k\le n$，$c=\cos\theta$，$s=\sin\theta$。定义
 
-    $$G(i,k)=\begin{pmatrix}c&s\\-s&c\end{pmatrix},$$
+    $$G(i,k,\theta)=I+s(\boldsymbol{e}_i\boldsymbol{e}_k^T-\boldsymbol{e}_k\boldsymbol{e}_i^T)+(c-1)(\boldsymbol{e}_i\boldsymbol{e}_i^T+\boldsymbol{e}_k\boldsymbol{e}_k^T).$$
 
-    其余位置与单位矩阵相同，称 $G(i,k)$ 为 **Givens 变换**（Givens transformation）或**平面旋转**（plane rotation）。
+    称 $G(i,k,\theta)$ 为**Givens 变换**（Givens transformation），也称平面旋转。
 
-Givens 变换只作用于两个坐标，其余分量不变，因此适合稀疏矩阵和并行计算。对向量 $\boldsymbol{x}$，为把第 $k$ 个分量消为零，取
+它只改变第 $i$、$k$ 个坐标，其余坐标不变；在 $(i,k)$ 坐标平面上的 $2\times2$ 子块为 $\begin{pmatrix}c&s\\-s&c\end{pmatrix}$，由此可知 $G$ 是正交矩阵。
 
-$$c=\frac{x_i}{\sqrt{x_i^2+x_k^2}},\qquad s=\frac{x_k}{\sqrt{x_i^2+x_k^2}}.$$
+!!! abstract "定理 3.1（Givens 消元）"
+    设 $\boldsymbol{x}\in\mathbb{R}^n$ 且 $x_i^2+x_k^2\ne0$，取
 
-则 $(G\boldsymbol{x})_i=\sqrt{x_i^2+x_k^2}$，$(G\boldsymbol{x})_k=0$。每次旋转只引入 $O(1)$ 个运算，但逐列消元的总运算量仍为 $O(n^3)$ 量级。
+    $$c=\frac{x_i}{\sqrt{x_i^2+x_k^2}},\qquad s=\frac{x_k}{\sqrt{x_i^2+x_k^2}}.$$
 
-### 3.2 Givens QR 的消元顺序
-
-按列从左到右处理：对第 $j$ 列，依次用 $G(j,k)$（$k=j+1,\dots,m$）把对角线以下的元素消为零。每消去一个元素只需计算 $c,s$ 并更新两行，因而特别适合按行分块并行，也适合只消去少数非零元的稀疏情形。
-
-## 4. Gram-Schmidt 正交化与 QR 分解
-
-**Gram-Schmidt 正交化**（Gram-Schmidt orthogonalization）把线性无关的列向量 $\boldsymbol{a}_1,\dots,\boldsymbol{a}_n$ 逐列化为标准正交向量：
-
-$$\boldsymbol{q}_j=\frac{\boldsymbol{a}_j-\sum_{i=1}^{j-1}(\boldsymbol{q}_i^T\boldsymbol{a}_j)\boldsymbol{q}_i}{\|\boldsymbol{a}_j-\sum_{i=1}^{j-1}(\boldsymbol{q}_i^T\boldsymbol{a}_j)\boldsymbol{q}_i\|_2}.$$
-
-把每步的系数 $r_{ij}=\boldsymbol{q}_i^T\boldsymbol{a}_j$ 与 $r_{jj}$ 收集起来，就得到 $A=QR$。实际计算中按列更新的顺序不同，分为**经典 Gram-Schmidt**（CGS）与**修正 Gram-Schmidt**（MGS）；后者先算 $\boldsymbol{q}_1$ 并从后续所有列中减去其分量，再处理 $\boldsymbol{q}_2$，数值上更稳定。
-
-CGS 与 MGS 的数学公式完全相同，差别在于舍入误差的累积方式：CGS 先算全部内积再统一相减，误差在投影系数中累积；MGS 每得到一个新正交向量就立即从剩余列中扣除其分量，使后续内积的计算基于已更新的列，正交性误差通常小一个数量级。
-
-!!! abstract "定理 4.1（QR 分解的存在唯一性）"
-    设 $A\in\mathbb{R}^{m\times n}$（$m\ge n$）列满秩，则存在列正交（即 $Q^TQ=I_n$）的 $Q\in\mathbb{R}^{m\times n}$ 与对角元全正的上三角矩阵 $R\in\mathbb{R}^{n\times n}$，使
-
-    $$A=QR.$$
-
-    若规定 $R$ 的对角元为正，则分解是唯一的。
+    则由定义 3.1 构造的 $G$ 满足 $(G\boldsymbol{x})_i=\sqrt{x_i^2+x_k^2}$，$(G\boldsymbol{x})_k=0$。
 
 ??? note "证明"
-    **要证**：列满秩的 $A$ 可写成 $A=QR$，其中 $Q$ 列正交、$R$ 是对角元全正的上三角阵；且在 $R$ 对角元为正的约束下 $Q$ 与 $R$ 都是唯一的。
+    **要证**：$(G\boldsymbol{x})_i=\sqrt{x_i^2+x_k^2}$，$(G\boldsymbol{x})_k=0$。
 
-    存在性由 Gram-Schmidt 过程给出：对 $A$ 的列向量依次正交化并单位化，得到 $\boldsymbol{q}_1,\dots,\boldsymbol{q}_n$；把 $\boldsymbol{a}_j$ 用 $\boldsymbol{q}_1,\dots,\boldsymbol{q}_j$ 展开，系数即 $r_{ij}$（$i\le j$），且 $r_{jj}=\|\boldsymbol{a}_j-\sum_{i<j}r_{ij}\boldsymbol{q}_i\|_2>0$。于是 $A=QR$。
+    **已知**：$c^2+s^2=1$，$r=\sqrt{x_i^2+x_k^2}$，$y=G\boldsymbol{x}$。
 
-    唯一性：若 $Q_1R_1=Q_2R_2$，则 $Q_2^TQ_1=R_2R_1^{-1}$。左端是正交矩阵，右端是上三角矩阵；上三角的正交矩阵必为对角矩阵，且对角元为 $\pm 1$。由 $R_1,R_2$ 对角元均为正，得 $R_2R_1^{-1}=I$，从而 $R_1=R_2$、$Q_1=Q_2$。$\square$
+    **第一步**：由定义 3.1，$y_i=cx_i+sx_k$，$y_k=-sx_i+cx_k$，其余分量不变。
 
-!!! example "例 4.1（Gram-Schmidt 求 QR）"
-    设 $A=(\boldsymbol{a}_1,\boldsymbol{a}_2,\boldsymbol{a}_3)$，其中 $\boldsymbol{a}_1=(1,1,0)^T$，$\boldsymbol{a}_2=(1,0,1)^T$，$\boldsymbol{a}_3=(0,1,1)^T$，求 QR 分解。
+    **第二步**：代入 $c,x$ 的表达式得
 
-??? note "解答"
-    $\boldsymbol{q}_1=(1,1,0)^T/\sqrt{2}$。计算
+    $$y_i=\frac{x_i^2+x_k^2}{r}=r,\qquad y_k=\frac{-x_kx_i+x_ix_k}{r}=0.$$
 
-    $$\boldsymbol{v}_2=\boldsymbol{a}_2-(\boldsymbol{q}_1^T\boldsymbol{a}_2)\boldsymbol{q}_1=\left(\tfrac12,-\tfrac12,1\right)^T,\qquad \boldsymbol{q}_2=\frac{1}{\sqrt{6}}(1,-1,2)^T.$$
+    **结论**：定理结论成立。 $\square$
 
-    类似地 $\boldsymbol{v}_3=(-\tfrac23,\tfrac23,\tfrac23)^T$，$\boldsymbol{q}_3=\frac{1}{\sqrt{3}}(-1,1,1)^T$。因此
+直接按定义计算 $c,s$ 可能发生上溢，通常按如下方式稳定计算：若 $b=0$ 取 $c=1,s=0$；若 $|b|>|a|$，令 $\tau=a/b$，$s=1/\sqrt{1+\tau^2}$，$c=s\tau$；否则令 $\tau=b/a$，$c=1/\sqrt{1+\tau^2}$，$s=c\tau$。于是 $ca+sb=\pm\sqrt{a^2+b^2}$，$-sa+cb=0$。
 
-    $$Q=\begin{pmatrix}\frac{1}{\sqrt2}&\frac{1}{\sqrt6}&-\frac{1}{\sqrt3}\\[2pt]\frac{1}{\sqrt2}&-\frac{1}{\sqrt6}&\frac{1}{\sqrt3}\\[2pt]0&\frac{2}{\sqrt6}&\frac{1}{\sqrt3}\end{pmatrix},\qquad R=\begin{pmatrix}\sqrt2&\frac{1}{\sqrt2}&\frac{1}{\sqrt2}\\0&\sqrt{\frac32}&\frac{1}{\sqrt6}\\0&0&\frac{2}{\sqrt3}\end{pmatrix}.$$
+## 4. QR 分解定理与 Householder 算法
 
-## 5. 数值稳定性比较
+2 范数在正交变换下不变，所以如果能把 $A$ 用正交矩阵化为上三角形式，最小二乘问题就会容易许多。这样的分解称为 QR 分解。
 
-三种正交化方法的舍入误差行为差别很大。判断标准是：计算得到的 $\hat Q$ 与 $\hat R$ 是否精确满足某个扰动矩阵的分解 $A+\delta A=\hat Q\hat R$，且 $\|\delta A\|$ 是否与机器精度同阶。
+!!! abstract "定理 4.1（QR 分解定理）"
+    设 $A\in\mathbb{R}^{m\times n}$ 且 $m\ge n$。则存在正交矩阵 $Q\in\mathbb{R}^{m\times m}$ 与对角元非负的上三角矩阵 $R\in\mathbb{R}^{n\times n}$，使
 
-!!! abstract "定理 5.1（Householder QR 的向后稳定性）"
-    用 Householder 变换计算 $A=QR$（$A\in\mathbb{R}^{m\times n}$ 列满秩），所得 $\hat Q,\hat R$ 满足
+    $$A=Q\begin{pmatrix}R\\\boldsymbol{0}\end{pmatrix}.$$
 
-    $$A+\delta A=\hat Q\hat R,\qquad \|\delta A\|_2\le c\,n^2u\,\|A\|_2,$$
-
-    其中 $u$ 是机器精度，$c$ 是与 $m,n$ 无关的常数。因此 Householder QR 是**向后稳定**的。
+    当 $m=n$ 且 $A$ 非奇异时，此分解唯一。
 
 ??? note "证明"
-    **要证**：Householder QR 算出的因子满足 $A+\delta A=\hat Q\hat R$，且 $\|\delta A\|_2\le c\,n^2u\,\|A\|_2$，其中 $c$ 与 $m,n$ 无关。
+    **要证**：QR 分解存在；当 $m=n$ 且 $A$ 非奇异时分解唯一。
 
-    每一步 Householder 变换只涉及正交变换与一次外积更新。正交变换不放大 2 范数，而更新第 $j$ 列时的舍入误差可归结为该列的一个扰动，其 2 范数不超过 $c_1 n u$ 乘以该列范数。逐列累积 $n$ 步，得到总扰动 $\|\delta A\|_2\le c\,n^2u\|A\|_2$。由于每一步都是正交变换，误差不会像消去法那样被增长因子放大，故结论成立。$\square$
+    **已知**：$A$ 的列向量为 $\boldsymbol{a}_1,\dots,\boldsymbol{a}_n$；定理 2.2 保证可用 Householder 变换把任意非零向量化为其 2 范数乘以 $\boldsymbol{e}_1$。
 
-相比之下，经典 Gram-Schmidt 在 $A$ 条件数很大时会严重丢失正交性：$\|\hat Q^T\hat Q-I\|_2$ 可达 $\operatorname{cond}(A)$ 的量级；修正 Gram-Schmidt 有明显改善，但在极端病态时仍可能失效。另一条常见途径是解正规方程 $A^TA\boldsymbol{x}=A^T\boldsymbol{b}$，它把条件数平方为 $\operatorname{cond}(A)^2$，因此当 $\operatorname{cond}(A)$ 较大时极不可取。Householder QR 以约 $2mn^2-2n^3/3$ 次运算换取稳定，是求解最小二乘问题的标准方法。
+    **第一步**（存在性）：对 $n$ 归纳。$n=1$ 时由定理 2.2 直接成立。设命题对 $n-1$ 成立，取正交矩阵 $Q_1$ 使 $Q_1^T\boldsymbol{a}_1=\|\boldsymbol{a}_1\|_2\boldsymbol{e}_1$，则
 
-实际选择可归纳为：$A$ 稠密且条件数可能较大时首选 Householder QR；矩阵稀疏或需要并行时用 Givens QR；迭代求解大型最小二乘问题常用 MGS 或其变体；CGS 只适合教学与极良态问题。所有正交化方法都优于显式形成并求解正规方程，后者在 $\operatorname{cond}(A)>10^4$ 时通常已不可信。
+    $$Q_1^TA=\begin{pmatrix}\|\boldsymbol{a}_1\|_2&\boldsymbol{v}^T\\\boldsymbol{0}&A_1\end{pmatrix}.$$
 
-后向稳定性只说明算法等价于对 $A$ 的小扰动做精确 QR，并不直接保证最小二乘解的误差小；解的精度还取决于 $\operatorname{cond}(A)$。
+    对 $(m-1)\times(n-1)$ 矩阵 $A_1$ 应用归纳假设，设 $A_1=Q_2\begin{pmatrix}R_2\\\boldsymbol{0}\end{pmatrix}$，令
 
-对接近秩亏的矩阵，普通 QR 无法可靠判断数值秩，此时应使用列主元 QR（rank-revealing QR）或 SVD。
+    $$Q=Q_1\begin{pmatrix}1&\boldsymbol{0}^T\\\boldsymbol{0}&Q_2\end{pmatrix},\qquad R=\begin{pmatrix}\|\boldsymbol{a}_1\|_2&\boldsymbol{v}^T\\\boldsymbol{0}&R_2\end{pmatrix},$$
+
+    则 $A=Q\binom{R}{\boldsymbol{0}}$，且 $Q$ 正交、$R$ 的对角元非负。
+
+    **第二步**（唯一性）：设 $m=n$、$A$ 非奇异且 $A=QR=\tilde Q\tilde R$，则 $\tilde Q^TQ=\tilde RR^{-1}$ 既是正交矩阵又是对角元为正的上三角矩阵。正交的上三角矩阵只能是对角元为 $\pm1$ 的对角阵，再由正性得 $\tilde Q^TQ=I$，故 $Q=\tilde Q$、$R=\tilde R$。
+
+    **结论**：分解存在，且所给条件下唯一。 $\square$
+
+Householder QR 算法逐列把 $A$ 约化为上三角。设已完成 $k-1$ 步，$A_k=H_{k-1}\cdots H_1A$ 的前 $k-1$ 列已具有上三角形式；取 $A_k$ 第 $k$ 列从第 $k$ 行到第 $m$ 行的分量 $\boldsymbol{u}_k$，由定理 2.2 构造 $(m-k+1)$ 阶 $\tilde H_k$ 使 $\tilde H_k\boldsymbol{u}_k=r_{kk}\boldsymbol{e}_1$，令 $H_k=\operatorname{diag}(I_{k-1},\tilde H_k)$，更新 $A_{k+1}=H_kA_k$。做 $n$ 步后 $R=A_{11}^{(n)}$，$Q=H_1\cdots H_n$，且 $R$ 的对角元非负。
+
+实现时不必显式形成 $Q$：对 $j=1,\dots,n$，计算 $[v,\beta]=\operatorname{house}(A(j:m,j))$，更新 $A(j:m,j:n)\leftarrow(I-\beta vv^T)A(j:m,j:n)$，把 $v$ 的后 $m-j$ 个分量存入 $A(j+1:m,j)$，把 $\beta$ 存入辅助数组。总运算量约为 $2n^2(m-n/3)$。
+
+## 5. Gram-Schmidt 正交化
+
+QR 分解也可由 Gram-Schmidt 正交化得到：逐列减去在已有正交向量上的投影，再单位化。
+
+!!! abstract "定理 5.1（修正 Gram-Schmidt 与 QR 分解）"
+    设 $A=(\boldsymbol{a}_1,\dots,\boldsymbol{a}_n)$ 列满秩。对 $j=1,\dots,n$ 依次令
+
+    $$\boldsymbol{a}_j^{(1)}=\boldsymbol{a}_j,\quad r_{ij}=\boldsymbol{q}_i^T\boldsymbol{a}_j^{(i)},\quad \boldsymbol{a}_j^{(i+1)}=\boldsymbol{a}_j^{(i)}-r_{ij}\boldsymbol{q}_i\quad(i<j),$$
+
+    $$r_{jj}=\|\boldsymbol{a}_j^{(j)}\|_2,\qquad \boldsymbol{q}_j=\frac{\boldsymbol{a}_j^{(j)}}{r_{jj}}.$$
+
+    则 $Q=(\boldsymbol{q}_1,\dots,\boldsymbol{q}_n)$ 列正交，$R=(r_{ij})$ 是对角元为正的上三角阵，且 $A=QR$。
+
+??? note "证明"
+    **要证**：$Q$ 列正交、$R$ 上三角且对角元为正，并且 $A=QR$。
+
+    **已知**：$A$ 列满秩，故每一步 $\boldsymbol{a}_j^{(j)}\ne\boldsymbol{0}$，$r_{jj}>0$。
+
+    **第一步**：对 $i<j$，利用 $r_{ij}=\boldsymbol{q}_i^T\boldsymbol{a}_j^{(i)}$ 以及已有 $\boldsymbol{q}_i^T\boldsymbol{q}_l=\delta_{il}$，得 $\boldsymbol{q}_i^T\boldsymbol{a}_j^{(j)}=0$。因此 $\{\boldsymbol{q}_1,\dots,\boldsymbol{q}_n\}$ 标准正交。
+
+    **第二步**：把更新式逐个展开，得 $\boldsymbol{a}_j=\sum_{i=1}^{j-1}r_{ij}\boldsymbol{q}_i+r_{jj}\boldsymbol{q}_j$，其中 $r_{jj}>0$。写成矩阵形式即 $A=QR$，且 $R$ 上三角。
+
+    **结论**：结论成立。 $\square$
+
+经典 Gram-Schmidt（CGS）先用原向量一次性算出全部内积 $r_{ij}$ 再相减；修正 Gram-Schmidt（MGS）每得到 $\boldsymbol{q}_i$ 就立即从后续列中减去其分量。两者代数上等价，但 MGS 的数值稳定性更好；当 $A$ 条件数很大时，两者得到的 $\hat Q$ 仍可能明显偏离正交，因此实际求解时更常用 Householder QR 或 Givens QR。
+
+## 6. 正交变换法求解最小二乘与数值比较
+
+有了 QR 分解，最小二乘问题就化为一个上三角方程组。
+
+!!! abstract "定理 6.1（正交变换法）"
+    设 $A\in\mathbb{R}^{m\times n}$ 列满秩，有 QR 分解 $A=Q\begin{pmatrix}R\\\boldsymbol{0}\end{pmatrix}$。把 $Q$ 分块为 $(Q_1\ Q_2)$，其中 $Q_1$ 为前 $n$ 列，并令
+
+    $$Q^T\boldsymbol{b}=\begin{pmatrix}\boldsymbol{c}_1\\\boldsymbol{c}_2\end{pmatrix},\qquad \boldsymbol{c}_1=Q_1^T\boldsymbol{b}.$$
+
+    则最小二乘问题的解是 $R\boldsymbol{x}=\boldsymbol{c}_1$ 的唯一解，最小残差范数为 $\|\boldsymbol{c}_2\|_2$。
+
+??? note "证明"
+    **要证**：$\boldsymbol{x}=R^{-1}\boldsymbol{c}_1$ 是最小二乘解，且最小残差范数为 $\|\boldsymbol{c}_2\|_2$。
+
+    **已知**：$Q$ 正交，$Q^TA=\begin{pmatrix}R\\\boldsymbol{0}\end{pmatrix}$，$Q^T\boldsymbol{b}=\begin{pmatrix}\boldsymbol{c}_1\\\boldsymbol{c}_2\end{pmatrix}$，$R$ 非奇异。
+
+    **第一步**：由正交不变性，
+
+    $$\|A\boldsymbol{x}-\boldsymbol{b}\|_2^2=\|Q^TA\boldsymbol{x}-Q^T\boldsymbol{b}\|_2^2=\|R\boldsymbol{x}-\boldsymbol{c}_1\|_2^2+\|\boldsymbol{c}_2\|_2^2.$$
+
+    **第二步**：第二项与 $\boldsymbol{x}$ 无关，故极小化当且仅当 $R\boldsymbol{x}=\boldsymbol{c}_1$；此时残差平方为 $\|\boldsymbol{c}_2\|_2^2$。
+
+    **结论**：$R\boldsymbol{x}=\boldsymbol{c}_1$ 的解即最小二乘解，最小残差范数为 $\|\boldsymbol{c}_2\|_2$。 $\square$
+
+求解步骤为：(1) 计算 $A$ 的 QR 分解；(2) 计算 $\boldsymbol{c}_1=Q_1^T\boldsymbol{b}$；(3) 回代求解上三角方程组 $R\boldsymbol{x}=\boldsymbol{c}_1$。残差范数可直接由 $\|\boldsymbol{c}_2\|_2$ 得到。
+
+Householder 变换满足 $\|H-\hat H\|_2=O(u)$，Givens 变换满足 $\hat c=c(1+O(u))$、$\hat s=s(1+O(u))$，其中 $u$ 为机器精度。Householder QR 的运算量约为 $2n^2(m-n/3)$；Givens QR 约为它的两倍，但在稀疏情形中灵活使用 Givens 变换可显著减少运算量。
+
+考虑模型 $A=USV^T$，其中 $\kappa(A)=\kappa$，取 $\boldsymbol{b}$ 使精确最小二乘解为 $\boldsymbol{x}_*=(1,\sqrt3)^T$、残差 $\|\boldsymbol{r}(\boldsymbol{x}_*)\|_2=\sqrt6\approx2.449$，这些量与 $\kappa$ 无关。分别用 Cholesky 解正则化方程（NC）、列主元 Gauss 解正则化方程（NG）和正交变换法（QR）计算，解的误差如下：
+
+| 方法 | $\kappa=10^5$ | $\kappa=10^7$ | $\kappa=10^9$ |
+| --- | --- | --- | --- |
+| NC | $0.000000$ | $0.001955$ | $2.000651$ |
+| NG | $0.000000$ | $0.001955$ | $2.000651$ |
+| QR | $0.000000$ | $0.000000$ | $0.000000$ |
+
+表中每项为 $\|\tilde{\boldsymbol{x}}-\boldsymbol{x}_*\|_2$。当 $\kappa=10^9$ 时，NC 与 NG 处的残差为 3.742，而 QR 保持 2.449；可见正交变换法对条件数不敏感，而正则化方程的条件数平方是精度损失的主要原因。对接近秩亏的矩阵，普通 QR 无法可靠判定数值秩，应使用列主元 QR 或 SVD。
 
 ## 例题
 
-!!! example "例 6.1（Householder QR 一列）"
-    设 $A=\begin{pmatrix}3&1\\4&2\\0&1\end{pmatrix}$。用一次 Householder 变换把第一列化为 $(5,0,0)^T$，写出变换后的矩阵。
+!!! example "例 6.1（Householder 消元）"
+    设 $\boldsymbol{x}=(3,4,0)^T$，求 Householder 变换 $H$ 使 $H\boldsymbol{x}=5\boldsymbol{e}_1$。
 
 ??? note "解答"
-    第一列 $\boldsymbol{x}=(3,4,0)^T$，由例 2.1 的 $H$，
+    $\|\boldsymbol{x}\|_2=5$。按定理 2.2 取 $\alpha=5$，$\boldsymbol{v}=\boldsymbol{x}-5\boldsymbol{e}_1=(-2,4,0)^T$，$\boldsymbol{v}^T\boldsymbol{v}=20$。由 $H=I-\frac{2}{\boldsymbol{v}^T\boldsymbol{v}}\boldsymbol{v}\boldsymbol{v}^T$ 得
 
-    $$HA=\begin{pmatrix}-0.6&-0.8&0\\-0.8&0.6&0\\0&0&1\end{pmatrix}\begin{pmatrix}3&1\\4&2\\0&1\end{pmatrix}=\begin{pmatrix}-5&-2.2\\0&0.4\\0&1\end{pmatrix}.$$
+    $$H=I-\frac{1}{10}\begin{pmatrix}4&-8&0\\-8&16&0\\0&0&0\end{pmatrix}=\begin{pmatrix}0.6&0.8&0\\0.8&-0.6&0\\0&0&1\end{pmatrix}.$$
 
-    第一列已变为 $(-5,0,0)^T$，再对右下角子块继续做 Householder 变换即可完成 QR 分解。
+    直接验证 $H\boldsymbol{x}=(5,0,0)^T$。若改取 $\alpha=-5$，则 $\boldsymbol{v}=\boldsymbol{x}+5\boldsymbol{e}_1=(8,4,0)^T$，对应 $H\boldsymbol{x}=(-5,0,0)^T$。
+
+!!! example "例 6.2（Householder QR 分解）"
+    设 $A=\begin{pmatrix}3&3\\4&4\\0&1\end{pmatrix}$，用 Householder 变换求其 QR 分解。
+
+??? note "解答"
+    由例 6.1 的 $H_1$，
+
+    $$H_1A=\begin{pmatrix}0.6&0.8&0\\0.8&-0.6&0\\0&0&1\end{pmatrix}\begin{pmatrix}3&3\\4&4\\0&1\end{pmatrix}=\begin{pmatrix}5&5\\0&0\\0&1\end{pmatrix}.$$
+
+    对右下角子块中的向量 $(0,1)^T$ 再作 Householder 变换，得 $\tilde H_2=\begin{pmatrix}0&1\\1&0\end{pmatrix}$。令 $H_2=\operatorname{diag}(1,\tilde H_2)$，则
+
+    $$H_2H_1A=\begin{pmatrix}5&5\\0&1\\0&0\end{pmatrix},\qquad Q=H_1H_2=\begin{pmatrix}0.6&0&0.8\\0.8&0&-0.6\\0&1&0\end{pmatrix},\qquad R=\begin{pmatrix}5&5\\0&1\end{pmatrix}.$$
+
+    且 $A=Q\binom{R}{0}$。
+
+!!! example "例 6.3（Givens 消元）"
+    用 Givens 变换消去 $\boldsymbol{x}=(0,3,4)^T$ 的第 3 个分量。
+
+??? note "解答"
+    取 $i=2,k=3$，$r=\sqrt{3^2+4^2}=5$，$c=3/5$，$s=4/5$。则
+
+    $$G(2,3,\theta)=\begin{pmatrix}1&0&0\\0&3/5&4/5\\0&-4/5&3/5\end{pmatrix},\qquad G\boldsymbol{x}=\begin{pmatrix}0\\5\\0\end{pmatrix}.$$
 
 ## 习题
 
-1. 证明：若 $Q$ 是正交矩阵，则 $\|QA\|_2=\|A\|_2$、$\|QA\|_F=\|A\|_F$。
-2. 设 $\boldsymbol{x}=(1,2,2)^T$，求 Householder 向量 $\boldsymbol{v}$ 与矩阵 $H$，使 $H\boldsymbol{x}=\pm\|\boldsymbol{x}\|_2\boldsymbol{e}_1$。
-3. 用 Givens 变换消去 $\boldsymbol{x}=(3,4)^T$ 的第二个分量，写出旋转矩阵并验证结果。
-4. 说明为什么用正规方程求解最小二乘问题会损失精度，而 QR 方法不会。
+1. 设 $\boldsymbol{x}=(1,0,4,6,3,4)^T$，求 Householder 变换 $H$ 和 $\alpha>0$，使 $H\boldsymbol{x}=(1,\alpha,4,6,0,0)^T$。
+2. 确定 $c=\cos\theta$ 与 $s=\sin\theta$，使 $\begin{pmatrix}c&s\\-s&c\end{pmatrix}\begin{pmatrix}5\\12\end{pmatrix}=\alpha\begin{pmatrix}1\\1\end{pmatrix}$，其中 $\alpha\in\mathbb{R}$。
+3. 设 $A\in\mathbb{R}^{m\times n}$，且存在 $X\in\mathbb{R}^{n\times m}$，使对每个 $\boldsymbol{b}\in\mathbb{R}^m$，$\boldsymbol{x}=X\boldsymbol{b}$ 都极小化 $\|A\boldsymbol{x}-\boldsymbol{b}\|_2$。证明 $AXA=A$ 且 $(AX)^T=AX$。
 
 ??? note "习题答案"
-    **1.** $\|QA\boldsymbol{x}\|_2=\|A\boldsymbol{x}\|_2$ 对一切 $\boldsymbol{x}$ 成立，故 $\|QA\|_2=\max_{\|\boldsymbol{x}\|=1}\|QA\boldsymbol{x}\|_2=\|A\|_2$。Frobenius 范数在正交变换下不变，因为 $\|QA\|_F^2=\operatorname{tr}(A^TQ^TQA)=\operatorname{tr}(A^TA)=\|A\|_F^2$。
+    **1.** $\|\boldsymbol{x}\|_2^2=1+16+36+9+16=78$，故 $\alpha=5$。令 $\boldsymbol{y}=(1,5,4,6,0,0)^T$，$\boldsymbol{v}=\boldsymbol{x}-\boldsymbol{y}=(0,-5,0,0,3,4)^T$，则 $\|\boldsymbol{v}\|_2^2=50$，取
 
-    **2.** $\|\boldsymbol{x}\|_2=3$，取 $x_1\ge 0$ 对应的 $\boldsymbol{v}=\boldsymbol{x}+3\boldsymbol{e}_1=(4,2,2)^T$，$\boldsymbol{v}^T\boldsymbol{v}=24$，$H=I-\frac{1}{12}\boldsymbol{v}\boldsymbol{v}^T$。由定理 2.1，$H\boldsymbol{x}=-\|\boldsymbol{x}\|_2\boldsymbol{e}_1=(-3,0,0)^T$；若改取 $\boldsymbol{v}=\boldsymbol{x}-3\boldsymbol{e}_1=(-2,2,2)^T$，则 $H\boldsymbol{x}=(3,0,0)^T$。
+    $$H=I-\frac{2}{\boldsymbol{v}^T\boldsymbol{v}}\boldsymbol{v}\boldsymbol{v}^T=I-\frac{1}{25}\boldsymbol{v}\boldsymbol{v}^T,$$
 
-    **3.** $c=3/5$，$s=4/5$，$G=\begin{pmatrix}3/5&4/5\\-4/5&3/5\end{pmatrix}$，$G\boldsymbol{x}=(5,0)^T$。
+    由 $\|\boldsymbol{x}\|_2=\|\boldsymbol{y}\|_2$ 可得 $H\boldsymbol{x}=\boldsymbol{x}-\boldsymbol{v}=\boldsymbol{y}$。
 
-    **4.** 正规方程的系数矩阵为 $A^TA$，其条件数是 $\operatorname{cond}(A)^2$，右端扰动与舍入误差都被平方放大；QR 方法只涉及正交变换，条件数为 $\operatorname{cond}(A)$，且 Householder QR 向后稳定。
+    **2.** 由 $5c+12s=\alpha$ 与 $-5s+12c=\alpha$ 得 $17s=7c$。取 $c=17/\sqrt{338}$，$s=7/\sqrt{338}$，则
+
+    $$\alpha=\frac{5\cdot17+12\cdot7}{\sqrt{338}}=\frac{169}{\sqrt{338}}=\frac{13}{\sqrt2}.$$
+
+    **3.** 对任意 $\boldsymbol{b}$，残差 $\boldsymbol{b}-AX\boldsymbol{b}$ 与 $\mathcal{R}(A)$ 正交，故 $A^T(\boldsymbol{b}-AX\boldsymbol{b})=0$，即 $A^TAX=A^T$。令 $\boldsymbol{b}=A\boldsymbol{y}$，得 $A^T(AXA\boldsymbol{y}-A\boldsymbol{y})=0$；而 $AXA\boldsymbol{y}-A\boldsymbol{y}\in\mathcal{R}(A)$ 且与 $\mathcal{R}(A)$ 正交，故为零，于是 $AXA=A$。又 $AX\boldsymbol{b}$ 是 $\boldsymbol{b}$ 在 $\mathcal{R}(A)$ 上的正交投影，正交投影矩阵对称，故 $(AX)^T=AX$。
 
 ## 相关页面
 
 - 先修：[向量范数与矩阵范数](norms.md)、[高斯消去、LU 分解与灵敏度分析](gauss-lu.md)
-- 后续：[最小二乘问题](least-squares.md)、[奇异值分解与低秩逼近](svd.md)
-- 相关：[特征值问题的数值方法](eigenvalue.md)（QR 算法）、[线性方程组直接解法](../numerical-analysis/linear-systems-direct.md)
+- 后续：[最小二乘问题](least-squares.md)、[奇异值分解与低秩逼近](svd.md)、[特征值问题的数值方法](eigenvalue.md)（QR 算法）
+- 相关：[线性方程组直接解法](../numerical-analysis/linear-systems-direct.md)
