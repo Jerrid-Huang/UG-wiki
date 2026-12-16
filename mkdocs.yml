@@ -175,6 +175,16 @@ nav:
               - "分离变量法": math/math-physics/separation.md
               - "特殊函数": math/math-physics/special-functions.md
               - "积分变换方法与 Green 函数": math/math-physics/integral-transform.md
+      - "复变函数":
+          - math/complex-analysis/index.md
+          - "复数与复变函数": math/complex-analysis/complex-numbers.md
+          - "全纯函数与 Cauchy–Riemann 方程": math/complex-analysis/holomorphic.md
+          - "全纯函数的积分表示": math/complex-analysis/cauchy-integral.md
+          - "Taylor 展开、辐角原理与最大模": math/complex-analysis/taylor.md
+          - "Laurent 展开与残数定理": math/complex-analysis/laurent-residue.md
+          - "全纯开拓与整函数构造": math/complex-analysis/continuation.md
+          - "共形映射与 Riemann 映射定理": math/complex-analysis/conformal.md
+          - "调和函数与多复变": math/complex-analysis/harmonic.md
       - "统计推断":
           - math/statistics/index.md
           - "概率论回顾": math/statistics/probability-review.md
