@@ -3,7 +3,7 @@ ROOT='/home/uker/my/wiki'; DOCS=ROOT+'/docs'
 MODULES = [
  ("数学", ["math/logic","math/logic-formal","math/linear-algebra","math/real-analysis","math/functional-analysis","math/analysis","math/calculus",
            "math/ode","math/numerical-linear-algebra","math/numerical-analysis","math/probability","math/math-physics","math/complex-analysis",
-           "math/statistics","math/ml-math","opt","graph"]),
+           "math/statistics","math/ml-math","opt","graph","or"]),
  ("物理", ["physics/quantum","physics/qm","physics/electromagnetism","physics/mechanics","physics/thermal","physics/circuits",
            "electronics","electronics/digital","electronics/analog"]),
  ("计算机", ["systems","systems/ics","systems/co","systems/db","systems/os","systems/network","ds","algo","misc","compiler","ml"]),

@@ -292,6 +292,20 @@ nav:
               - "单源最短路径": graph/sssp.md
               - "全源最短路径": graph/apsp.md
               - "最小生成树": graph/mst.md
+      - "运筹学":
+          - or/index.md
+          - "线性规划": or/linear-programming.md
+          - "对偶理论与敏感性分析": or/lp-duality.md
+          - "运输问题": or/transportation.md
+          - "目标规划": or/goal-programming.md
+          - "整数规划": or/integer-programming.md
+          - "非线性规划": or/nonlinear-programming.md
+          - "动态规划（多阶段决策）": or/dynamic-programming-or.md
+          - "网络计划": or/network-planning.md
+          - "排队论": or/queueing.md
+          - "存储论": or/inventory.md
+          - "对策论": or/game-theory.md
+          - "决策分析": or/decision-analysis.md
   - "物理":
       - physics/index.md
       - "量子物理":
