@@ -110,7 +110,7 @@
 
 演绎定理的一个常用副产品是**三段论**（传递律），也就是下面的定理；它把演绎定理的用法演示得最清楚：只需把“假设”逐层剥掉。
 
-!!! abstract "定理 3.3（三段论）"
+!!! abstract "定理 3.2（三段论）"
     对任意公式 $A,B,C$，$\vdash(A\to B)\to\bigl((B\to C)\to(A\to C)\bigr)$。
 
 ??? note "证明（三段论）"
@@ -134,7 +134,7 @@
 
 ### 3.2 反证律与归谬律
 
-!!! abstract "定理 3.2（反证律与归谬律）"
+!!! abstract "定理 3.3（反证律与归谬律）"
     **反证律**：若 $\Gamma\cup\{\neg A\}\vdash B$ 且 $\Gamma\cup\{\neg A\}\vdash\neg B$，则 $\Gamma\vdash A$。
 
     **归谬律**：若 $\Gamma\cup\{A\}\vdash B$ 且 $\Gamma\cup\{A\}\vdash\neg B$，则 $\Gamma\vdash\neg A$。
@@ -223,7 +223,7 @@
 ??? note "证明"
     **要证**：$\Gamma\models A$ 蕴含 $\Gamma\vdash A$；等价地（取逆否）证：若 $\Gamma\nvdash A$，则存在赋值 $v$ 使 $\Gamma$ 全真而 $v(A)=0$。
 
-    **已知**：反证律（定理 3.2，本页的语义证明）；公理模式 (A1)(A3) 与规则 MP（定义 2.2，第三步的 (ii) 要用）；公式集与命题变元集可数（[预备知识](preliminaries.md) §3）；公式上的结构归纳（§2.1）；赋值规则（定理 4.1）。
+    **已知**：反证律（定理 3.3，本页的语义证明）；公理模式 (A1)(A3) 与规则 MP（定义 2.2，第三步的 (ii) 要用）；公式集与命题变元集可数（[预备知识](preliminaries.md) §3）；公式上的结构归纳（§2.1）；赋值规则（定理 4.1）。
 
     **第一步（把 $\neg A$ 挂进假设集，得到相容集）**：称 $\Gamma$ **相容**（consistent），若不存在 $B$ 使 $\Gamma\vdash B$ 且 $\Gamma\vdash\neg B$。若 $\Gamma\cup\{\neg A\}$ 不相容，则有 $B$ 使 $\Gamma\cup\{\neg A\}\vdash B$ 且 $\Gamma\cup\{\neg A\}\vdash\neg B$，由反证律得 $\Gamma\vdash A$，与 $\Gamma\nvdash A$ 矛盾。故 $\Gamma\cup\{\neg A\}$ 相容。这一步把“$A$ 不可证”翻译成“$\neg A$ 可以安全地加进假设集”——后面要造的赋值就是这组假设的模型。
 
@@ -280,7 +280,7 @@ $$\neg A\simeq A\uparrow A,\qquad A\to B\simeq A\uparrow(B\uparrow B).$$
 ??? note "解答"
     用归谬律：在 $\Gamma\cup\{A\}$ 下，由 $A$ 与 $A\to B$ 经 MP 得 $B$，又 $\Gamma$ 给出 $\neg B$，于是得到一对矛盾 $B,\neg B$。
 
-    故 $\Gamma\cup\{A\}\vdash B$ 且 $\Gamma\cup\{A\}\vdash\neg B$，由归谬律（定理 3.2）得 $\Gamma\vdash\neg A$。这正是“否定后件”推理（modus tollens）。$\square$
+    故 $\Gamma\cup\{A\}\vdash B$ 且 $\Gamma\cup\{A\}\vdash\neg B$，由归谬律（定理 3.3）得 $\Gamma\vdash\neg A$。这正是“否定后件”推理（modus tollens）。$\square$
 
 ## 习题
 

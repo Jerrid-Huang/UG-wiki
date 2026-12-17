@@ -12,14 +12,15 @@
 $\mathrm{K}$ 的语言里没有等号，“$x$ 与 $y$ 是同一个个体”这件事无法表达。加上等号最简单：把 $=$ 作为二元谓词符号，再补两条公理模式，就得到**带等词的谓词演算** $\mathrm{K}_=$。
 
 !!! abstract "定义 1.1（等词公理与 $\mathrm{K}_=$）"
-    $\mathrm{K}_=$ 的语言在 $\mathrm{K}$ 的语言上增加二元谓词符号 $=$，写成 $t_1=t_2$，并增加两条公理模式（$A$ 是任意公式，$y$ 对 $A$ 中的 $x$ 可代入）：
+    $\mathrm{K}_=$ 的语言在 $\mathrm{K}$ 的语言上增加二元谓词符号 $\approx$，写成 $t_1\approx t_2$。在带等词的谓词演算中，以下三种形式的公式称为**等词公理**（$t,t_1,\dots,t_n,u$ 是任意项，$1\le k\le n$）：
 
-    - (E1) $\forall x\,(x=x)$；
-    - (E2) $\forall x\forall y\,\bigl(x=y\to(A(x)\to A(y))\bigr)$，其中 $A(y)$ 是把 $A(x)$ 中 $x$ 的某些自由出现替换为 $y$ 所得的公式。
+    - (E1) $t\approx t$；
+    - (E2) $t_k\approx u\to\bigl(f^n_i(t_1,\dots,t_k,\dots,t_n)\approx f^n_i(t_1,\dots,u,\dots,t_n)\bigr)$；
+    - (E3) $t_k\approx u\to\bigl(R^n_i(t_1,\dots,t_k,\dots,t_n)\to R^n_i(t_1,\dots,u,\dots,t_n)\bigr)$。
 
-    推理规则仍是 MP 与 Gen。$\mathrm{K}_=$ 的一个**正规解释**（normal interpretation）是要求 $I(=)$ 恰好是论域上的相等关系的解释。
+    所有等词公理组成的集记为 $E$。推理规则仍是 MP 与 Gen。若一个解释中 $\approx$ 恰好解释为论域上的相等，则所有等词公理在该解释中恒真；但等词公理不强迫 $\approx$ 解释为相等。
 
-(E2) 说的是“相等的个体不可区分”：凡对 $x$ 成立的，对与 $x$ 相等的 $y$ 也成立。它把等号与所有其他符号绑在一起——由它可推出 $s=t\to f(s)=f(t)$、$s=t\to(P(s)\leftrightarrow P(t))$ 等一整套替换性质。
+三条等词公理分别给出反身性与两个方向的替换性质：相等的个体不可区分，凡对 $x$ 成立的，对与 $x$ 相等的 $y$ 也成立。它们把等号与所有其他符号绑在一起——由它们可推出 $s=t\to f(s)=f(t)$、$s=t\to(P(s)\leftrightarrow P(t))$ 等一整套替换性质。
 
 !!! abstract "定理 1.1（等词替换定理）"
     对任意项 $s,t$ 与公式 $A$，若 $A'$ 是把 $A$ 中若干处 $s$ 替换为 $t$ 所得的公式，则 $\vdash_{\mathrm{K}_=}s=t\to(A\to A')$。
@@ -27,19 +28,19 @@ $\mathrm{K}$ 的语言里没有等号，“$x$ 与 $y$ 是同一个个体”这�
 ??? note "证明"
     **要证**：对任意项 $s,t$ 与公式 $A$，若 $A'$ 是把 $A$ 中若干处 $s$ 替换为 $t$ 所得的公式，则 $\vdash_{\mathrm{K}_=}s=t\to(A\to A')$。
 
-    **已知**：(E1)(E2) 两条等词公理模式（定义 1.1）；(K4) $\forall xA\to A(u)$（$u$ 对 $A$ 中的 $x$ 可代入）、(K5) 与规则 MP、Gen（[谓词演算](predicate.md) 定义 2.1）；命题演算的重言式都是 $\mathrm{K}_=$ 的定理（[命题演算](propositional.md) 定理 5.2）；演绎定理（[谓词演算](predicate.md) §2：证明中不对前提的自由变元用 Gen 时可用）。
+    **已知**：(E1)–(E3) 等词公理模式（定义 1.1）；(K4) $\forall xA\to A(u)$（$u$ 对 $A$ 中的 $x$ 可代入）、(K5) 与规则 MP、Gen（[谓词演算](predicate.md) 定义 2.1）；命题演算的重言式都是 $\mathrm{K}_=$ 的定理（[命题演算](propositional.md) 定理 5.2）；演绎定理（[谓词演算](predicate.md) §2：证明中不对前提的自由变元用 Gen 时可用）。
 
     **第一步（把目标化成归纳命题）**：记 $H:=s=t$。$s,t$ 可能含自由变元，所以 $H$ 未必是闭式；用演绎定理时要取它的限制形式——只要证明中不对 $H$ 的自由变元使用 Gen，就可以从 $H\vdash A\to A'$ 脱去 $H$ 得到 $\vdash s=t\to(A\to A')$。下面唯一用到 Gen 的第六步只作用于一个不出现在 $s,t$ 中的新变元 $z'$，条件正满足。于是只需对 $A$ 的结构归纳证 $H\vdash A\to A'$；公式由原子公式经 $\neg$、$\to$、$\forall$ 生成，四类情形覆盖全部公式。
 
     **第二步（归纳假设取双向）**：归纳假设要同时包含 $H\vdash A\to A'$ 与 $H\vdash A'\to A$ 两个方向。原因是替换在 $\neg$ 下会换向：从 $B\to B'$ 推不出 $\neg B\to\neg B'$，推得出来的是 $\neg B'\to\neg B$；两个方向都留下，归纳才递推得下去。
 
-    **第三步（原子公式）**：设 $A=P(u_1,\dots,u_n)$，$A'$ 只把第 $i$ 个项换成 $t$（此时该位置上的项就是 $s$），其余项不动。取 (E2) 的实例，其中 $A(x)$ 取 $P(u_1,\dots,x,\dots,u_n)$，并预先把 $x,y$ 换名为不出现在 $s,t,u_1,\dots,u_n$ 中的变元，以保证 $s,t$ 对 $x,y$ 可代入：
+    **第三步（原子公式）**：设 $A=P(u_1,\dots,u_n)$，$A'$ 只把第 $i$ 个项换成 $t$（此时该位置上的项就是 $s$），其余项不动。取 (E3) 的实例，其中 $A(x)$ 取 $P(u_1,\dots,x,\dots,u_n)$，并预先把 $x,y$ 换名为不出现在 $s,t,u_1,\dots,u_n$ 中的变元，以保证 $s,t$ 对 $x,y$ 可代入：
 
     $$\forall x\forall y\bigl(x=y\to(P(u_1,\dots,x,\dots,u_n)\to P(u_1,\dots,y,\dots,u_n))\bigr).$$
 
     对 $x$ 用一次 (K4)（$x:=s$），再对 $y$ 用一次 (K4)（$y:=t$），得 $s=t\to\bigl(A\to A'\bigr)$，这正是 $H\vdash A\to A'$。把 $s,t$ 互换重复一遍，得 $H\vdash A'\to A$。
 
-    **第四步（$\neg$ 的情形）**：设 $A=\neg B$、$A'=\neg B'$，其中 $B'$ 由 $B$ 换 $s$ 为 $t$ 得到。归纳假设给出 $H\vdash B'\to B$；用假言易位 $\vdash(B'\to B)\to(\neg B\to\neg B')$ 与 MP 得 $H\vdash A\to A'$。由 $H\vdash B\to B'$ 同法得 $H\vdash A'\to A$。（假言易位由 (A1) 与归谬律得到：先由 $\neg B$ 与 (A1) 的实例 $\neg B\to(B'\to\neg B)$ 得 $B'\to\neg B$，与 $B'\to B$ 一起代入归谬律（[命题演算](propositional.md) 定理 3.2）得 $\neg B'$，再用命题演算的演绎定理两次。）
+    **第四步（$\neg$ 的情形）**：设 $A=\neg B$、$A'=\neg B'$，其中 $B'$ 由 $B$ 换 $s$ 为 $t$ 得到。归纳假设给出 $H\vdash B'\to B$；用假言易位 $\vdash(B'\to B)\to(\neg B\to\neg B')$ 与 MP 得 $H\vdash A\to A'$。由 $H\vdash B\to B'$ 同法得 $H\vdash A'\to A$。（假言易位由 (A1) 与归谬律得到：先由 $\neg B$ 与 (A1) 的实例 $\neg B\to(B'\to\neg B)$ 得 $B'\to\neg B$，与 $B'\to B$ 一起代入归谬律（[命题演算](propositional.md) 定理 3.3）得 $\neg B'$，再用命题演算的演绎定理两次。）
 
     **第五步（$\to$ 的情形）**：设 $A=B\to C$、$A'=B'\to C'$，其中 $B'$、$C'$ 分别由 $B,C$ 换 $s$ 为 $t$ 得到。归纳假设给出 $H\vdash B'\to B$ 与 $H\vdash C\to C'$。下面这条是重言式——设 $B'\to B$、$C\to C'$、$B\to C$、$B'$ 全真，则三次 MP 得 $C'$ 真：
 
@@ -61,9 +62,9 @@ $\mathrm{K}$ 的语言里没有等号，“$x$ 与 $y$ 是同一个个体”这�
 
     **结论**：对一切公式 $A$ 都有 $H\vdash A\to A'$，且证明中只对 $s,t$ 之外的新变元用过 Gen，故由演绎定理脱去假设 $H$，得 $\vdash_{\mathrm{K}_=}s=t\to(A\to A')$。$\square$
 
-### 1.2 为什么必须要求正规解释
+### 1.2 等词公理的模型
 
-等词公理只约束了 $=$ 的“行为”，并不强迫它在解释中真的是相等：取 $D=\{0,1\}$，把 $I(=)$ 解释为恒真的二元关系（任何两个个体都“相等”），则 (E1)(E2) 在该解释中为真，但 $\mathbf{0}=\mathbf{1}$ 也被满足。这种解释称为**非正规**的。$\mathrm{K}_=$ 的可靠性与完全性都是就正规解释陈述的：$\Gamma\vdash A$ 当且仅当 $A$ 在 $\Gamma$ 的一切正规模型中为真。
+等词公理只约束 $\approx$ 的“行为”，并不强迫它在解释中真的是相等：取 $D=\{0,1\}$，把 $I(\approx)$ 解释为恒真的二元关系（任何两个个体都“相等”），则 (E1)–(E3) 在该解释中为真；在 $\mathbb{Z}$ 上把 $\approx$ 解释为“同奇偶”，等词公理也恒真。但若 $\approx$ 解释为相等，则该解释必是 $E$ 的模型（命题 1）；反之，$E$ 的任何模型里 $\approx$ 所解释的二元关系必是等价关系（命题 3）。所以可靠性与完全性只对把 $\approx$ 解释为相等的解释（正规解释）使用：$\Gamma\vdash A$ 当且仅当 $A$ 在 $\Gamma$ 的一切正规模型中为真。
 
 ## 2. 形式算术 KN
 
@@ -83,7 +84,7 @@ $\mathrm{K}$ 的语言里没有等号，“$x$ 与 $y$ 是同一个个体”这�
 
 于是凡是 Peano 公理能推出的算术事实，$\mathrm{KN}$ 都能证明；反过来，$\mathrm{KN}$ 的每个定理在标准模型中都为真（可靠性）。这里的**标准模型**（standard model）是把 $\mathbf{0}$ 解释为 $0$、$S$ 解释为后继、$+$ 与 $\cdot$ 解释为通常加法乘法的那个解释；此外 $\mathrm{KN}$ 还有**非标准模型**，它们的论域里含有“无穷大”的个体，第四章的许多反例都出自这里。
 
-两者的差别只在“能证多少”：$\mathrm{KN}$ 能证明全部具体的算术等式，比如 $\overline{17}\cdot\overline{23}=\overline{391}$，因为这只是有限次使用 (N3)–(N6) 与等词替换。但“$\mathrm{KN}$ 能证明一切在标准模型中为真的闭式”这一愿望并不成立，这正是第 4 章不完备性定理的内容。
+两者的差别只在“能证多少”：$\mathrm{KN}$ 能证明全部具体的算术等式，比如 $\overline{17}\cdot\overline{23}=\overline{391}$，因为这只是有限次使用 (N3)–(N6) 与等词替换。但“$\mathrm{KN}$ 能证明一切在标准模型中为真的闭式”这一愿望并不成立，这正是[不完备性定理](incompleteness.md)的内容。
 
 !!! example "例 2.1（$\overline{1}+\overline{1}=\overline{2}$ 的证明）"
     在 $\mathrm{KN}$ 中证明 $\overline{1}+\overline{1}=\overline{2}$，体会公理如何“计算”。
@@ -173,11 +174,21 @@ $\mathrm{K}$ 的语言里没有等号，“$x$ 与 $y$ 是同一个个体”这�
 
     $$A(\vec n,y):=A_R(\vec n,y)\land\forall z\,(z<y\to\neg A_R(\vec n,z)).$$
 
-    对固定的 $\vec n$，$R$ 的可表示性给出 $\mathrm{KN}\vdash A_R(\vec n,\overline{m})$，且对每个 $z<m$ 给出 $\mathrm{KN}\vdash\neg A_R(\vec n,\overline z)$；把前 $m$ 个否定式合并成“$z<\overline m$ 时 $\neg A_R$”，用的是 (N1)(N2)(N7) 导出的序性质（本页未逐条展开，见教材 3.6）。**正向**：若 $A(\vec n,y)$，则 $y<\overline m$ 时把上面合并的“$z<\overline m$ 时 $\neg A_R$”取 $z:=y$ 得 $\neg A_R(\vec n,y)$，与第一个合取项冲突；$y>\overline m$ 时由第二个合取项得 $\neg A_R(\vec n,\overline m)$，与 $\mathrm{KN}\vdash A_R(\vec n,\overline m)$ 冲突；故只能 $y=\overline m$。**反向**：$y=\overline m$ 时两个合取项都成立。把 $y$ 与 $\overline m$ 的三种位置关系写成公式并对 $y$ 量化，仍由 (N7) 保证。
+    对固定的 $\vec n$，$R$ 的可表示性给出 $\mathrm{KN}\vdash A_R(\vec n,\overline{m})$，且对每个 $z<m$ 给出 $\mathrm{KN}\vdash\neg A_R(\vec n,\overline z)$；把前 $m$ 个否定式合并成“$z<\overline m$ 时 $\neg A_R$”，用的是 (N1)(N2)(N7) 导出的序性质（本页未逐条展开，见 §6）。**正向**：若 $A(\vec n,y)$，则 $y<\overline m$ 时把上面合并的“$z<\overline m$ 时 $\neg A_R$”取 $z:=y$ 得 $\neg A_R(\vec n,y)$，与第一个合取项冲突；$y>\overline m$ 时由第二个合取项得 $\neg A_R(\vec n,\overline m)$，与 $\mathrm{KN}\vdash A_R(\vec n,\overline m)$ 冲突；故只能 $y=\overline m$。**反向**：$y=\overline m$ 时两个合取项都成立。把 $y$ 与 $\overline m$ 的三种位置关系写成公式并对 $y$ 量化，仍由 (N7) 保证。
 
     **结论**：初始函数、复合、原始递归、μ 算子四类都已可表示，故每个处处有定义的递归函数都在 $\mathrm{KN}$ 中可表示；把上述等价式中的 $y$ 换成对 $R$ 的判定式，同一归纳给出每个递归关系都可表示。$\square$
 
-定理 5.1 的逆命题也成立：凡在 $\mathrm{KN}$ 中可表示的函数都是递归函数。理由是“$\mathrm{KN}$ 的证明可以被机械地枚举与检查”，于是“$\mathrm{KN}\vdash A(\overline{n},y)$”本身是一个能行可判定的关系，据此可以写出计算 $f$ 的递归过程。这两条合起来就是**可表示函数类 = 递归函数类**。
+!!! abstract "定理 5.2（可表示函数的递归性）"
+    若 $f:\mathbb{N}^k\to\mathbb{N}$ 在 $\mathrm{KN}$ 中可表示，则 $f$ 是递归函数（$\mathrm{REP}\subseteq\mathrm{REC}$）。
+
+??? note "证明"
+    **要证**：凡在 $\mathrm{KN}$ 中可表示的（全）函数 $f$ 都是递归函数。
+
+    **已知**：可表示的定义 3.1；$\mathrm{KN}$ 的证明可以机械地枚举与检查（§6 的 Gödel 数）；递归函数的定义 4.1。
+
+    **第一步（把可表示性变成搜索）**：设 $f$ 用公式 $A(\vec x,y)$ 表示。对给定的 $\vec n$，逐一枚举 $m$ 并检查 $\mathrm{KN}\vdash A(\overline n,\overline m)$ 是否成立；由定义 3.1 的 $\forall y$ 等价式，这个检查恰在 $m=f(\vec n)$ 时成功，且只有一个 $m$ 成功。检查一条候选证明是有界的机械过程，故 $f$ 可经递归方式算出。
+
+    **结论**：在 $\mathrm{KN}$ 中可表示的函数必为递归函数；与定理 5.1 合起来即**可表示函数类 = 递归函数类**。$\square$
 
 ## 6. Gödel 数与唯一读法引理
 
@@ -188,7 +199,7 @@ $\mathrm{K}$ 的语言里没有等号，“$x$ 与 $y$ 是同一个个体”这�
 
     其中 $c(a)$ 是符号 $a$ 的编号，$p_k$ 是第 $k$ 个素数。公式、公式序列（即证明）都按此编码，公式 $A$ 的 Gödel 数记作 $\ulcorner A\urcorner$。
 
-Gödel 编码把“关于公式的命题”变成了“关于自然数的命题”：例如“$n$ 是某个公式的 Gödel 数”“$n$ 编码的序列是一个证明”“这个证明的末项是 $m$”都成了自然数上的关系。这一步是第 4 章自指构造的前提——只有先能谈论自己，形式系统才可能说出“我不可证”。
+Gödel 编码把“关于公式的命题”变成了“关于自然数的命题”：例如“$n$ 是某个公式的 Gödel 数”“$n$ 编码的序列是一个证明”“这个证明的末项是 $m$”都成了自然数上的关系。这一步是[不完备性定理](incompleteness.md) 自指构造的前提——只有先能谈论自己，形式系统才可能说出“我不可证”。
 
 实际使用时更常用的是**序列编码**：对有限序列 $a_1,\dots,a_k$ 记 $\langle a_1,\dots,a_k\rangle=2^{a_1+1}3^{a_2+1}\cdots p_k^{a_k+1}$，指数加 $1$ 是为了让 $0$ 也能被编码。序列编码与单个符号的编号叠置，就得到“公式的 Gödel 数”“证明的 Gödel 数”，而第 $i$ 项可以由分解直接取出，这使“证明的第 $i$ 行”这样的概念也能在 $\mathrm{KN}$ 中表达。
 
@@ -209,6 +220,19 @@ Gödel 编码把“关于公式的命题”变成了“关于自然数的命题�
     **第四步（“$n$ 是证明的 Gödel 数”是原始递归的）**：$n$ 编码一个公式序列 $\langle A_1,\dots,A_m\rangle$。对 $i=1,\dots,m$ 依次判断：$A_i$ 是公理（公理模式匹配只看公式的形状，是有限步的判定），或存在 $j,l<i$ 使 $A_l=(A_j\to A_i)$（MP）。“存在 $j,l<i$”是对 $i$ 的有界搜索，外层是对 $i$ 的有界循环；所有界都由 $n$（即 $m$ 与各项的长度）递归地算出。故该关系也是原始递归的。
 
     **结论**：Gödel 数至多对应一个符号串且可能行恢复；“是公式”“是证明”两个关系都只用有界循环定义，从而是原始递归关系。$\square$
+
+!!! abstract "定理 6.2（过程值递归）"
+    设 $h$ 是 $k+2$ 元递归函数，$f$ 满足过程值递归条件 $f(\vec n,n)=h\bigl(\vec n,n,f^{\sharp}(\vec n,n)\bigr)$，其中 $f^{\sharp}(\vec n,n)=\prod_{x<n}p_x^{f(\vec n,x)}$。则 $f$ 是递归函数。
+
+??? note "证明（过程值递归）"
+    **要证**：满足过程值递归条件的 $f$ 是递归函数。
+
+    **已知**：$h$ 递归；递归函数的定义 4.1；$f^\sharp(\vec n,0)=1$，$f^\sharp(\vec n,n+1)=f^\sharp(\vec n,n)\cdot p_n^{h(\vec n,n,f^\sharp(\vec n,n))}$。
+
+    **第一步**：对 $n$ 作原始递归可算出 $f^\sharp$，故 $f^\sharp$ 是递归函数。**第二步**：$f(\vec n,n)=h(\vec n,n,f^\sharp(\vec n,n))$ 是递归函数的复合，故 $f$ 递归。$\square$
+
+!!! abstract "定理 6.3（$K_N$ 的递归性质）"
+    设 $g$ 为 Gödel 配数。变元集 $\mathrm{VS}$、项集 $\mathrm{TM}$、公式集 $\mathrm{FM}$、逻辑公理集 $\mathrm{LA}$、算术公理集 $\mathrm{PA}$ 及 $\mathrm{AX}=\mathrm{LA}\cup\mathrm{PA}$ 的 Gödel 数集都是递归集；$\mathrm{Sub}$ 与 $\mathrm{Num}$ 是递归函数；$\mathrm{PF}$（证明的 Gödel 数集）与 $\mathrm{PRF}$（证明关系）也是递归的。
 
 ## 例题
 

@@ -47,7 +47,7 @@ $\omega$-一致性比一致性更强：它排除“系统一致地否认每个�
 ## 2. Gödel 第一不完备性定理
 
 !!! abstract "定理 2.1（Gödel 第一不完备性定理）"
-    设 $\mathrm{KN}$ 是 $\omega$-一致的。则存在闭式 $G$ 使 $\mathrm{KN}\nvdash G$ 且 $\mathrm{KN}\nvdash\neg G$。即：$\mathrm{KN}$ 既不能证明 $G$，也不能反驳 $G$。
+    设 $\mathrm{N}$ 是 $\mathrm{KN}$ 的算术公理集。则 (i) 若 $\mathrm{N}$ 无矛盾，则 $\mathrm{N}\nvdash G$；(ii) 若 $\mathrm{N}$ $\omega$-无矛盾，则 $\mathrm{N}\nvdash\neg G$。特别地，若 $\mathrm{N}$ 是 $\omega$-无矛盾的，则 $G$ 是 $\mathrm{N}$ 的不可判定闭式：$\mathrm{KN}\nvdash G$ 且 $\mathrm{KN}\nvdash\neg G$。
 
 ??? note "证明"
     **要证**：$G$ 与 $\neg G$ 在 $\mathrm{KN}$ 中均不可证，其中 $A(x):=\neg\mathrm{Prov}(x)$、$G$ 是定理 1.1 给出的闭式。
@@ -79,22 +79,22 @@ $\omega$-一致性比一致性更强：它排除“系统一致地否认每个�
 ## 3. Gödel–Rosser 定理与第二不完备性定理
 
 !!! abstract "定理 3.1（Gödel–Rosser 定理）"
-    设 $\mathrm{KN}$ 一致。则存在闭式 $R$ 使 $\mathrm{KN}\nvdash R$ 且 $\mathrm{KN}\nvdash\neg R$。换言之，只需一致性就足以推出不完备。
+    设 $\mathrm{N}$ 是 $\mathrm{KN}$ 的算术公理集。$\mathrm{N}$ 的任何递归无矛盾扩张 $\mathrm{N}^*$ 都不完备：若 $\mathrm{N}^*\supseteq\mathrm{N}$ 无矛盾，且 $\mathrm{PA}^*$ 是 $\mathrm{N}^*$ 中全部公理的 Gödel 数集且为递归集，则存在 $\mathrm{KN}$ 的闭式 $R$ 使 $\mathrm{N}^*\nvdash R$ 且 $\mathrm{N}^*\nvdash\neg R$。取 $\mathrm{N}^*=\mathrm{N}$ 即得：若 $\mathrm{KN}$ 一致，则存在闭式 $R$ 使 $\mathrm{KN}\nvdash R$ 且 $\mathrm{KN}\nvdash\neg R$。
 
 ??? note "证明"
     **要证**：只用 $\mathrm{KN}$ 的一致性，Rosser 句 $R$ 与 $\neg R$ 均不可证。
 
     取**Rosser 句** $R$ 使
 
-    $$\mathrm{KN}\vdash R\leftrightarrow\forall x\Bigl(\mathrm{Prf}(x,\ulcorner R\urcorner)\to\exists y\bigl(y<x\land\mathrm{Prf}(y,\ulcorner\neg R\urcorner)\bigr)\Bigr),$$
+    $$\mathrm{KN}\vdash R\leftrightarrow\forall x\Bigl(\mathrm{Prf}(x,\ulcorner R\urcorner)\to\exists y\bigl(y\le x\land\mathrm{Prf}(y,\ulcorner\neg R\urcorner)\bigr)\Bigr),$$
 
-    即“对 $R$ 的每个证明，都存在一个更小的 $\neg R$ 的证明”。
+    即“对 $R$ 的每个证明，都存在一个编号不大于它的 $\neg R$ 的证明”。
 
-    设 $\mathrm{KN}\vdash R$，取它最小的证明编号 $m$。由 $R$ 可推出 $\exists y\bigl(y<\overline m\land\mathrm{Prf}(y,\ulcorner\neg R\urcorner)\bigr)$；由于 $m$ 最小、且 $\neg R$ 不可证（否则与一致性冲突），可逐项验证 $y<\overline m$ 的每个数都不满足 $\mathrm{Prf}(y,\ulcorner\neg R\urcorner)$，于是 $\mathrm{KN}\vdash\neg\exists y\bigl(y<\overline m\land\mathrm{Prf}(y,\ulcorner\neg R\urcorner)\bigr)$，矛盾。
+    设 $\mathrm{KN}\vdash R$，取它最小的证明编号 $m$。由 $R$ 可推出 $\exists y\bigl(y\le\overline m\land\mathrm{Prf}(y,\ulcorner\neg R\urcorner)\bigr)$；由于 $m$ 最小、且 $\neg R$ 不可证（否则与一致性冲突），可逐项验证 $y<\overline m$ 的每个数都不满足 $\mathrm{Prf}(y,\ulcorner\neg R\urcorner)$，于是 $\mathrm{KN}\vdash\neg\exists y\bigl(y\le\overline m\land\mathrm{Prf}(y,\ulcorner\neg R\urcorner)\bigr)$，矛盾。
 
     对称地，设 $\mathrm{KN}\vdash\neg R$。由一致性，$R$ 不可证，故对每个 $k$ 都有 $\mathrm{KN}\vdash\neg\mathrm{Prf}(\overline k,\ulcorner R\urcorner)$。而 $\neg R$ 等价于
 
-    $$\exists x\Bigl(\mathrm{Prf}(x,\ulcorner R\urcorner)\land\forall y\bigl(y<x\to\neg\mathrm{Prf}(y,\ulcorner\neg R\urcorner)\bigr)\Bigr),$$
+    $$\exists x\Bigl(\mathrm{Prf}(x,\ulcorner R\urcorner)\land\forall y\bigl(y\le x\to\neg\mathrm{Prf}(y,\ulcorner\neg R\urcorner)\bigr)\Bigr),$$
 
     逐项验证又给出对每个 $k$ 有 $\mathrm{KN}\vdash\neg\mathrm{Prf}(\overline k,\ulcorner R\urcorner)$，故整个存在式可被反驳，与 $\mathrm{KN}\vdash\neg R$ 冲突。两个方向都不可能，故 $R$ 与 $\neg R$ 在 $\mathrm{KN}$ 中都不可证。$\square$
 
@@ -119,6 +119,8 @@ Rosser 技巧的要点是**把两个证明都变成可比较的对象**：Gödel
 第二定理的通俗读法是：**一个足够强的系统无法证明自己的一致性**。这也解释了 Hilbert 纲领为何失败——想用“有穷方法”证明算术一致性，而任何能在 $\mathrm{KN}$ 内部形式化的有穷论证，都会成为一个可证语句，从而与第二定理冲突。
 
 值得注意的是，$\mathrm{Con}(\mathrm{KN})$ 本身是一个 $\Pi_1$ 语句：它说的是“不存在矛盾证明”。$\Pi_1$ 语句如果为假，就一定可以被反驳（因为可以给出一个具体的反例证明）；所以“$\mathrm{Con}$ 不可证”意味着系统无法排除“存在一个够不到的矛盾证明”这一可能。把一个更强的系统（如 $\mathrm{KN}+\mathrm{Con}(\mathrm{KN})$）拿来，它能证明 $\mathrm{Con}(\mathrm{KN})$，但自己的 $\mathrm{Con}$ 又证不了——这个过程可以无限延续，正是“层级”的由来。
+
+至于“无矛盾性不可证”的另一种易证形式：取 $\mathrm{pr}(x_1)=\exists x_2\,\mathrm{prf}(x_1,x_2)$ 及与之对偶的 $\mathrm{pr}^*(x_1)$，令 $\mathrm{con}_{\mathcal N}:=\forall x_1\neg(\mathrm{pr}(x_1)\land\mathrm{pr}^*(x_1))$，则 $\mathcal N$ 无矛盾时 $\mathcal N\nvdash\mathrm{con}_{\mathcal N}$。它的证明只用第一可推性条件（$\mathcal N\vdash q\Rightarrow\mathcal N\vdash\mathrm{pr}(\ulcorner q\urcorner)$），不必把 D1–D3 全部形式化。
 
 ## 4. Church 论题与不可判定性
 
@@ -165,6 +167,23 @@ Rosser 技巧的要点是**把两个证明都变成可比较的对象**：Gödel
 - 全体真算术语句之集不在任何 $\Sigma_n$ 中，比整个算术层级都高（Tarski）。
 
 这一层级刻画出“可计算性”的边界：越往上量词越多，集合越复杂。Gödel 第一定理说 $\mathrm{Th}(\mathrm{KN})$ 是 $\Sigma_1$ 的；而**全体真算术语句之集不是一个算术集**（Tarski 不可定义性定理）——真与可证之间的鸿沟，比任何有限层的量词都要深。
+
+!!! abstract "定理 5.1（Tarski 不可定义性定理）"
+    记 $\mathrm{TR}=\{\ulcorner A\urcorner: A \text{ 是 } \mathrm{KN} \text{ 的闭式且 } |A|_{\mathbb{N}}=1\}$。则 $\mathrm{TR}$ 不是算术集。
+
+??? note "证明"
+    **要证**：不存在 $\mathrm{KN}$ 的公式 $p(x_1)$ 使 $n\in\mathrm{TR}\Leftrightarrow|p(\overline n)|_{\mathbb N}=1$。
+
+    **已知**：算术可定义（定义 5.1）；$\mathrm{Sub}$、$\mathrm{Num}$ 是递归函数（[形式算术与递归函数](formal-arithmetic.md) §6）；递归函数的可表示性（[形式算术与递归函数](formal-arithmetic.md) 定理 5.1）。
+
+    **第一步（反设可定义）**：若 $\mathrm{TR}$ 是算术集，设它由 $p(x_1)$ 定义。令 $f(n)=\mathrm{Sub}(2^{17},\mathrm{Num}(n),n)$，则对 $n=\ulcorner q(x_1)\urcorner$ 有 $f(n)=\ulcorner q(\overline n)\urcorner$；$f$ 递归，故用公式 $s(x_1,y)$ 可表示。
+
+    **第二步（造说谎者句）**：令 $r(x_1):=\forall y\,(s(x_1,y)\to\neg p(y))$，$m:=\ulcorner r(x_1)\urcorner$，$k:=f(m)=\ulcorner r(\overline m)\urcorner$。由可表示性，$\mathrm{KN}\vdash s(\overline m,\overline k)$ 且 $\mathrm{KN}\vdash s(\overline m,t)\to t=\overline k$，于是
+    $|r(\overline m)|_{\mathbb N}=1\iff \forall n\,|s(\overline m,\overline n)\to\neg p(\overline n)|_{\mathbb N}=1\iff |p(\overline k)|_{\mathbb N}=0\iff k\notin\mathrm{TR}\iff |r(\overline m)|_{\mathbb N}=0.$
+
+    **第三步（矛盾）**：这条等价链的一头是 $|r(\overline m)|_{\mathbb N}=1$，另一头是 $|r(\overline m)|_{\mathbb N}=0$，矛盾；故假设错误。
+
+    **结论**：$\mathrm{TR}$ 不是算术集，即算术真不可在 $\mathrm{KN}$ 中算术定义。$\square$
 
 Turing 用另一种方式刻画同一批函数：**Turing 机**（Turing machine）由一条无穷带、一个读写头与有限条指令组成，一步一步改写带上的符号。Turing 论题断言：凡能行可计算者，都能被 Turing 机计算。**停机问题**（halting problem）不可判定——不存在算法判断任意程序在任意输入上是否终止。这与定理 4.1 是同一件事的两种说法，因为“程序 $e$ 在输入 $n$ 上停机”本身就是 r.e. 而不可判定的。
 

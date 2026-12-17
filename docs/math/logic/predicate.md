@@ -83,7 +83,7 @@ Gen 本身不能取消。没有 Gen，(K4) 只能从 $\forall xA$ 往下得到�
 
 一个直接的推论是：**闭式在给定解释下的真值与赋值无关**，因此可以写 $I\models A$，并称 $A$ 在 $I$ 中为真。这一点是“解释”这个概念好用的根本原因——同一条闭式在不同解释下可以有完全不同的真假，而逻辑只保留在所有解释下都为真的那些。若对一切解释 $I$ 都有 $I\models A$，称 $A$ 为**有效式**（valid formula）；若对一切使 $\Gamma$ 全真的 $(I,\sigma)$ 都有 $\models_{I,\sigma}A$，称 $A$ 是 $\Gamma$ 的**语义推论**（semantic consequence），记作 $\Gamma\models A$。
 
-解释的灵活性使一阶语言可以刻画具体的数学结构。例如群的语言取 $\{e,\cdot,{}^{-1}\}$，把“结合律 $\forall x\forall y\forall z\,(x\cdot y)\cdot z=x\cdot(y\cdot z)$”“单位元 $\forall x\,(e\cdot x=x)$”“逆元 $\forall x\,(x^{-1}\cdot x=e)$”三条闭式写出来，一个解释满足它们就恰好是一个群。这正是第 3 章构造形式算术 $\mathrm{KN}$ 的模板：写出一组闭式，一个解释满足它们就是一个这样的结构。
+解释的灵活性使一阶语言可以刻画具体的数学结构。例如群的语言取 $\{e,\cdot,{}^{-1}\}$，把“结合律 $\forall x\forall y\forall z\,(x\cdot y)\cdot z=x\cdot(y\cdot z)$”“单位元 $\forall x\,(e\cdot x=x)$”“逆元 $\forall x\,(x^{-1}\cdot x=e)$”三条闭式写出来，一个解释满足它们就恰好是一个群。这正是[形式算术与递归函数](formal-arithmetic.md) 构造形式算术 $\mathrm{KN}$ 的模板：写出一组闭式，一个解释满足它们就是一个这样的结构。
 
 !!! example "例 3.1（在一个具体解释中求真值）"
     取 $D=\{0,1,2\}$，$I(c)=0$，$I(f)$ 为后继（$2$ 的后继取 $0$），$I(P)$ 把偶数映为 $1$。判断闭式 $\forall x\bigl(P(x)\to P(f(x))\bigr)$ 在该解释中是否为真。

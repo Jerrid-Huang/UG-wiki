@@ -1,0 +1,122 @@
+[
+ {
+  "book": "shuli-luoji",
+  "total": 214
+ },
+ {
+  "book": "casella-inference",
+  "total": 628
+ },
+ {
+  "book": "fx-complex",
+  "total": 173
+ },
+ {
+  "book": "analog-dai",
+  "total": 297
+ },
+ {
+  "book": "ds-yan2e",
+  "total": 281
+ },
+ {
+  "book": "pku-math",
+  "total": 261
+ },
+ {
+  "book": "db-oracle",
+  "total": 349
+ },
+ {
+  "book": "or-cn",
+  "total": 394
+ },
+ {
+  "book": "os-stallings",
+  "total": 478
+ },
+ {
+  "book": "or-ops",
+  "total": 561
+ },
+ {
+  "book": "ds-yan2c",
+  "total": 345
+ },
+ {
+  "book": "net-tan6",
+  "total": 706
+ },
+ {
+  "book": "mech-theory1",
+  "total": 617
+ },
+ {
+  "book": "linalg-lijing",
+  "total": 462
+ },
+ {
+  "book": "analysis-ustc-up",
+  "total": 516
+ },
+ {
+  "book": "analysis-ustc-down",
+  "total": 458
+ },
+ {
+  "book": "analog-liu",
+  "total": 380
+ },
+ {
+  "book": "atomic-zhu",
+  "total": 432
+ },
+ {
+  "book": "calculus-intro",
+  "total": 423
+ },
+ {
+  "book": "modern-physics",
+  "total": 474
+ },
+ {
+  "book": "em-ye",
+  "total": 456
+ },
+ {
+  "book": "qm-intro",
+  "total": 267
+ },
+ {
+  "book": "mech-intro",
+  "total": 383
+ },
+ {
+  "book": "linalg-wang",
+  "total": 192
+ },
+ {
+  "book": "complex-stein",
+  "total": 397
+ },
+ {
+  "book": "signals-systems",
+  "total": 714
+ },
+ {
+  "book": "optics-zhao",
+  "total": 513
+ },
+ {
+  "book": "optics-wang",
+  "total": 417
+ },
+ {
+  "book": "optics-wu",
+  "total": 284
+ },
+ {
+  "book": "mechanics-upper",
+  "total": 421
+ }
+]
