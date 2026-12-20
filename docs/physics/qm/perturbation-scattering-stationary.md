@@ -99,6 +99,8 @@
 
     **结论**：简并微扰归结为有限维矩阵 $W$ 的对角化；子空间内的矩阵元给一阶分裂，子空间外的耦合给二阶分裂。$\square$
 
+实际计算中，一阶分裂由久期方程 $\det(W^{(1)}-E^{(1)}I)=0$ 给出，其中 $W^{(1)}_{\alpha\beta}=\langle\alpha|H_1|\beta\rangle$；零级态就是 $W^{(1)}$ 的本征矢。若 $W^{(1)}=0$，才需要把二阶项也纳入有效矩阵并再次对角化。
+
 ## 例题
 
 !!! example "例 1（四次微扰对谐振子基态的一阶修正）"
@@ -128,6 +130,40 @@
     $$W=\lambda^2 P H_1Q\frac{1}{E_D-H_0}QH_1P=-\frac{\lambda^2M^2}{\Delta}\begin{pmatrix}1&1\\1&1\end{pmatrix}.$$
 
     本征值为 $0$ 与 $-2\lambda^2M^2/\Delta$，本征态分别为 $(|1\rangle-|2\rangle)/\sqrt2$ 与 $(|1\rangle+|2\rangle)/\sqrt2$。反对称态不与激发态耦合，能量保持 $0$；对称态被推到负能量，简并因此解除。精确解也给出一个严格为零的本征值，这是该三能级模型的特殊之处。
+
+!!! example "例 3（二维无限深势阱第一激发态的一阶分裂）"
+    粒子质量 $\mu$ 在二维无限深势阱 $0<x<a$、$0<y<a$ 中运动，未微扰能量与波函数为
+
+    $$E_{n_xn_y}=\frac{\pi^2\hbar^2}{2\mu a^2}(n_x^2+n_y^2),\qquad \psi_{n_xn_y}(x,y)=\frac2a\sin\frac{n_x\pi x}{a}\sin\frac{n_y\pi y}{a}.$$
+
+    加上微扰 $H'=\lambda xy$（$\lambda\ll1$）。求第一激发态（$(n_x,n_y)=(1,2)$ 与 $(2,1)$ 二重简并）的一阶能量分裂。
+
+??? note "解答"
+    未微扰能级 $E_{12}^{(0)}=E_{21}^{(0)}=\frac{5\pi^2\hbar^2}{2\mu a^2}$。在简并子空间 $\{|12\rangle,|21\rangle\}$ 内计算 $W^{(1)}$ 矩阵元。对角元
+
+    $$W_{11}^{(1)}=W_{22}^{(1)}=\frac{4\lambda}{a^2}\int_0^a x\sin^2\frac{\pi x}{a}\,\mathrm dx\int_0^a y\sin^2\frac{2\pi y}{a}\,\mathrm dy=\frac{\lambda a^2}{4}.$$
+
+    非对角元用到
+
+    $$\int_0^a x\sin\frac{\pi x}{a}\sin\frac{2\pi x}{a}\,\mathrm dx=-\frac{8a^2}{9\pi^2},$$
+
+    故
+
+    $$W_{12}^{(1)}=W_{21}^{(1)}=\frac{4\lambda}{a^2}\left(-\frac{8a^2}{9\pi^2}\right)^2=\frac{256\lambda a^2}{81\pi^4}.$$
+
+    久期方程
+
+    $$\det\begin{pmatrix}\lambda a^2/4-E^{(1)}&256\lambda a^2/(81\pi^4)\\256\lambda a^2/(81\pi^4)&\lambda a^2/4-E^{(1)}\end{pmatrix}=0$$
+
+    给出
+
+    $$E^{(1)}_{\pm}=\frac{\lambda a^2}{4}\pm\frac{256\lambda a^2}{81\pi^4}.$$
+
+    于是
+
+    $$E_\pm=\frac{5\pi^2\hbar^2}{2\mu a^2}+\frac{\lambda a^2}{4}\pm\frac{256\lambda a^2}{81\pi^4},$$
+
+    本征态为 $(\psi_{12}\pm\psi_{21})/\sqrt2$。微扰在 $(1,2)$ 与 $(2,1)$ 之间耦合，二者能量相同，一阶就解除简并；分裂量为 $2\cdot256\lambda a^2/(81\pi^4)$。
 
 ## 习题
 

@@ -1,29 +1,34 @@
 # 模拟电路
 
-本区共 18 个知识点页面，按认知顺序排列。
+本区共 23 个知识点页面，按认知顺序排列。
 
 ## 阅读顺序
 
-器件（半导体、二极管、BJT、MOSFET）→ 单管放大 → 频率响应 → 系统函数与频域指标 → 差分放大 → 反馈 → 运放 → 运放应用与误差 → 有源滤波与稳定性 → 信号产生与电源 → 调谐放大。反馈是分水岭：读懂反馈，运放与振荡器都是推论。
+电路分析基础（线性电路回顾）→ 器件（半导体、二极管、BJT、MOSFET）→ 单管放大（基本放大、FET 放大）→ 频率响应 → 系统函数与频域指标 → 电流源与有源负载 → 差分放大 → 反馈 → 运放（理想、内部、应用）→ 模拟乘法器 → 仪用放大与误差 → 有源滤波与稳定性 → 信号产生与电源 → 调谐放大。反馈是分水岭：读懂反馈，运放与振荡器都是推论。
 
-[半导体基础与 PN 结](semiconductor.md) → [二极管及其应用电路](diode.md) → [整流与滤波电路](rectifier-filter.md) → [双极型晶体管](bjt.md) → [场效应管](mosfet.md) → [基本放大电路](amplifier-basics.md) → [频率响应与多级放大](frequency-response.md) → [系统函数与频率响应](system-functions.md) → [差分放大电路](differential-amplifier.md) → [反馈放大电路](feedback.md) → [运算放大电路](opamp.md) → [集成运放应用电路](opamp-applications.md) → [仪用放大与运放误差](opamp-errors.md) → [有源滤波电路](active-filters.md) → [频率补偿与稳定性](opamp-compensation.md) → [信号产生电路](oscillators.md) → [功率放大与直流稳压电源](power-supply.md) → [小信号调谐放大器](tuned-amplifier.md)
+[线性电路基础回顾](linear-circuit-review.md) → [半导体基础与 PN 结](semiconductor.md) → [二极管及其应用电路](diode.md) → [整流与滤波电路](rectifier-filter.md) → [双极型晶体管](bjt.md) → [场效应管](mosfet.md) → [基本放大电路](amplifier-basics.md) → [场效应管放大电路](fet-amplifier.md) → [频率响应与多级放大](frequency-response.md) → [系统函数与频率响应](system-functions.md) → [电流源与有源负载](current-sources.md) → [差分放大电路](differential-amplifier.md) → [反馈放大电路](feedback.md) → [运算放大电路](opamp.md) → [集成运放内部电路](integrated-opamp.md) → [集成运放应用电路](opamp-applications.md) → [模拟乘法器](analog-multiplier.md) → [仪用放大与运放误差](opamp-errors.md) → [有源滤波电路](active-filters.md) → [频率补偿与稳定性](opamp-compensation.md) → [信号产生电路](oscillators.md) → [功率放大与直流稳压电源](power-supply.md) → [小信号调谐放大器](tuned-amplifier.md)
 
 ## 本区页面
 
 | 页面 | 主要内容 |
 | :--- | :--- |
+| [线性电路基础回顾](linear-circuit-review.md) | 参考方向与 KCL/KVL；等效单口网络与电源模型；叠加、代文宁、诺顿定理；密勒与置换定理；一阶 RC 三种响应；相量与阻抗；双口 Y/h 参数与复频域模型 |
 | [半导体基础与 PN 结](semiconductor.md) | 本征/杂质半导体；漂移与扩散；PN 结形成与伏安特性；势垒电容与扩散电容；击穿 |
 | [二极管及其应用电路](diode.md) | 理想模型、恒压降模型、小信号模型；整流与滤波；稳压二极管；限幅与钳位电路 |
 | [整流与滤波电路](rectifier-filter.md) | 半波/全波/桥式整流、电容滤波与纹波估算、二极管选型、倍压整流 |
 | [双极型晶体管](bjt.md) | 结构与载流子运动；电流放大系数；输入/输出特性曲线；三个工作区；温度影响 |
 | [场效应管](mosfet.md) | JFET 与 MOSFET 结构与特性；转移特性与输出特性；开启电压与夹断；开关应用 |
 | [基本放大电路](amplifier-basics.md) | 共射/共集/共基组态；直流通路与交流通路；图解法；小信号等效模型；增益、输入/输出电阻 |
+| [场效应管放大电路](fet-amplifier.md) | 分压偏置与自偏压；小信号模型与跨导；共源、共漏、共栅三种组态；Q 点与输出摆幅设计；与 BJT 组态对照 |
 | [频率响应与多级放大](frequency-response.md) | BJT 高频小信号模型；单管频率响应；波特图；多级放大电路；增益带宽积 |
 | [系统函数与频率响应](system-functions.md) | 系统函数与零极点；正弦稳态与伯德图渐近线；复极点对与谐振峰；阶跃响应、上升时间、斜降与欠阻尼上冲 |
+| [电流源与有源负载](current-sources.md) | 基本/比例/微电流/精密/威尔逊电流源；有源负载与共射增益；直流电平移动；集成运放偏置网络实例 |
 | [差分放大电路](differential-amplifier.md) | 四种输入输出接法、共模与差模、CMRR、恒流源偏置与有源负载、失调与温漂 |
 | [反馈放大电路](feedback.md) | 反馈类型与判别；负反馈对增益、输入输出电阻、带宽、失真的影响；深度负反馈计算；稳定性与相位裕度 |
 | [运算放大电路](opamp.md) | 理想运放与虚短虚断；比例、加减、积分微分运算；有源滤波；比较器与非线性应用 |
+| [集成运放内部电路](integrated-opamp.md) | IC 工艺约束；输入级、中间级、输出级与偏置电路；共集-共基差动级；保护与补偿；主要参数与典型值；开环特性与低频模型 |
 | [集成运放应用电路](opamp-applications.md) | 对数/反对数与温度补偿；乘除运算与四运放乘除器；模拟计算；二极管-电阻折线函数；V-I 变换、全通移相与精密整流 |
+| [模拟乘法器](analog-multiplier.md) | 增益系数与工作象限；对数-反对数与可变跨导；单片乘法器与参数；除法/方根/均方根/函数发生；调幅、检波、鉴相、变频 |
 | [仪用放大与运放误差](opamp-errors.md) | 基本差动电路与 CMRR；同相并联结构；三运放仪用放大器；有限增益/输入电阻误差；失调电压与偏置电流误差 |
 | [有源滤波电路](active-filters.md) | 一阶/二阶有源滤波、Sallen–Key 拓扑、Q 值与截止频率、Butterworth 与 Chebyshev 逼近 |
 | [频率补偿与稳定性](opamp-compensation.md) | 环路增益与相位/增益裕度、主极点与极点分离、RC 与密勒补偿、右半平面零点与调零电阻、单位增益稳定判据 |

@@ -281,3 +281,4 @@ $M$ 连通当且仅当既开又闭的子集只有 $\varnothing$ 与 $M$；在 $\
 - [非线性方程求根](../numerical-analysis/nonlinear-equations.md)：不动点迭代与收敛阶，正是压缩映射原理（定理 5.1）的算法版本。
 - [测度与积分](../real-analysis/measure-integral.md)：$L^1$ 度量下 $C[a,b]$ 的不完备性，其完备化就是 Lebesgue 可积函数空间。
 - [符号表](../../appendix/notation.md)：$\mathbb{R}^n$、$\sup$、开球与集合运算的记号约定。
+- [迭代与混沌](iteration-chaos.md) 与 [数列极限理论](sequence-limits.md)：压缩映射原理的离散动力系统应用，以及子列、Cauchy 性与紧性的数列原型。

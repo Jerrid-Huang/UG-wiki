@@ -289,3 +289,4 @@ $P_U$ 是线性算子、自伴且幂等（$P_U^2=P_U$），又 $\langle P_Uv,v\r
 - 谱结构：[特征值与上三角化](axler-eigenvalues.md)、[特征值问题的数值方法](../numerical-linear-algebra/eigenvalue.md)
 - 正定性与二次型：[凸函数](../../opt/convex-functions.md)；范数的数值视角：[向量范数与矩阵范数](../numerical-linear-algebra/norms.md)
 - 术语：[术语表（中英对照）](../../appendix/glossary.md)
+- 矩阵与空间专题：[正交矩阵与 QR 分解](orthogonal-matrix-qr.md)、[欧氏空间与酉空间](euclidean-unitary-space.md)

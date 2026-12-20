@@ -8,6 +8,7 @@ for f in sorted(glob.glob(DOCS+'/**/*.md', recursive=True)):
     if os.path.basename(f) in ('index.md','guide.md','about.md','all-pages.md'): continue
     t=open(f,encoding='utf-8').read()
     t=re.sub(pat,'',t,flags=re.S)
+    t=re.sub(r'`[^`]*`','',t)
     md_blocks = t.count('$$')//2
     hp = os.path.join(SITE, rel.replace('.md','/index.html'))
     if not os.path.exists(hp): mism.append((rel,'NO HTML')); continue

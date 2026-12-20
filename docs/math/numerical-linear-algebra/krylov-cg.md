@@ -17,7 +17,9 @@
     **已知**：$A=A^T\succ0$，$\varphi$ 如上定义。
     **第一步**：求驻点。由 $\nabla\varphi(\boldsymbol{x})=2(A\boldsymbol{x}-\boldsymbol{b})$，极小点必满足 $A\boldsymbol{x}_*=\boldsymbol{b}$。
     **第二步**：验证解必为极小点。若 $A\boldsymbol{x}_*=\boldsymbol{b}$，对任意 $\boldsymbol{y}\in\mathbb{R}^n$ 有
+
     $$\varphi(\boldsymbol{x}_*+\boldsymbol{y})=\varphi(\boldsymbol{x}_*)+\boldsymbol{y}^TA\boldsymbol{y}\ge\varphi(\boldsymbol{x}_*).$$
+
     **结论**：两个方向都成立，故命题得证。 $\square$
 
 给定下降方向 $\boldsymbol{p}_k$，从 $\boldsymbol{x}_k$ 沿直线 $\boldsymbol{x}_k+\alpha\boldsymbol{p}_k$ 作精确线搜索。记 $\boldsymbol{r}_k=\boldsymbol{b}-A\boldsymbol{x}_k$，则
@@ -32,25 +34,31 @@ $$\alpha_k=\frac{\boldsymbol{r}_k^T\boldsymbol{r}_k}{\boldsymbol{r}_k^TA\boldsym
 
 !!! abstract "引理 1.1（多项式算子的 $A$ 范数估计）"
     设 $A$ 的特征值为 $0<\lambda_1\le\cdots\le\lambda_n$，$P$ 为多项式。则对任意 $\boldsymbol{x}\in\mathbb{R}^n$，
+
     $$\|P(A)\boldsymbol{x}\|_A\le\max_{1\le i\le n}|P(\lambda_i)|\,\|\boldsymbol{x}\|_A.$$
 
 ??? note "证明"
     **要证**：对任意多项式 $P$ 与 $\boldsymbol{x}\in\mathbb{R}^n$，有 $\|P(A)\boldsymbol{x}\|_A\le\max_i|P(\lambda_i)|\|\boldsymbol{x}\|_A$。
     **已知**：$A$ 对称正定，特征值 $\lambda_i$ 对应的特征向量 $\boldsymbol{y}_i$ 构成标准正交基。
     **第一步**：写 $\boldsymbol{x}=\sum_{i=1}^n\beta_i\boldsymbol{y}_i$。由 $P(A)\boldsymbol{y}_i=P(\lambda_i)\boldsymbol{y}_i$ 及 $\boldsymbol{y}_i^TA\boldsymbol{y}_j=\lambda_i\delta_{ij}$，得
+
     $$\|P(A)\boldsymbol{x}\|_A^2=\sum_{i=1}^n\lambda_i\beta_i^2P^2(\lambda_i).$$
+
     **第二步**：放缩得 $\sum_{i=1}^n\lambda_i\beta_i^2P^2(\lambda_i)\le\max_iP^2(\lambda_i)\sum_{i=1}^n\lambda_i\beta_i^2=\max_iP^2(\lambda_i)\|\boldsymbol{x}\|_A^2$。
     **结论**：两边开方即得 $\|P(A)\boldsymbol{x}\|_A\le\max_i|P(\lambda_i)|\|\boldsymbol{x}\|_A$。 $\square$
 
 !!! abstract "定理 1.2（最速下降法的收敛性）"
     设 $A$ 的特征值为 $0<\lambda_1\le\cdots\le\lambda_n$，$\boldsymbol{x}_*=A^{-1}\boldsymbol{b}$。则最速下降法满足
+
     $$\|\boldsymbol{x}_k-\boldsymbol{x}_*\|_A\le\left(\frac{\lambda_n-\lambda_1}{\lambda_n+\lambda_1}\right)^k\|\boldsymbol{x}_0-\boldsymbol{x}_*\|_A.$$
 
 ??? note "证明"
     **要证**：上式对一切 $k\ge0$ 成立。
     **已知**：$A$ 对称正定，$\boldsymbol{e}_k=\boldsymbol{x}_k-\boldsymbol{x}_*$，$\boldsymbol{r}_k=-A\boldsymbol{e}_k$。
     **第一步**：由精确线搜索，对任意 $\alpha\in\mathbb{R}$ 有 $\varphi(\boldsymbol{x}_k)\le\varphi(\boldsymbol{x}_{k-1}+\alpha\boldsymbol{r}_{k-1})$。利用恒等式
+
     $$\varphi(\boldsymbol{x})+\boldsymbol{x}_*^TA\boldsymbol{x}_*=\|\boldsymbol{x}-\boldsymbol{x}_*\|_A^2,$$
+
     得 $\|\boldsymbol{e}_k\|_A^2\le\|(I-\alpha A)\boldsymbol{e}_{k-1}\|_A^2$。
     **第二步**：由引理 1.1，取 $P(t)=1-\alpha t$，得 $\|\boldsymbol{e}_k\|_A\le\max_i|1-\alpha\lambda_i|\|\boldsymbol{e}_{k-1}\|_A$。取 $\alpha=2/(\lambda_1+\lambda_n)$，则 $\max_i|1-\alpha\lambda_i|\le\max_{[\lambda_1,\lambda_n]}|1-\alpha t|=(\lambda_n-\lambda_1)/(\lambda_n+\lambda_1)$。
     **结论**：递推 $k$ 次即得所述估计。 $\square$
@@ -63,16 +71,22 @@ $$\alpha_k=\frac{\boldsymbol{r}_k^T\boldsymbol{r}_k}{\boldsymbol{r}_k^TA\boldsym
 
 !!! abstract "引理 2.1（二维极小化与共轭方向）"
     设 $\boldsymbol{r}_k=\boldsymbol{b}-A\boldsymbol{x}_k\ne\boldsymbol{0}$，$\boldsymbol{p}_{k-1}$ 为已有方向且 $\boldsymbol{r}_k^T\boldsymbol{p}_{k-1}=0$。在平面
+
     $$\Pi=\{\boldsymbol{x}_k+\xi\boldsymbol{r}_k+\eta\boldsymbol{p}_{k-1}:\xi,\eta\in\mathbb{R}\}$$
+
     上极小化 $\varphi$，则极小点 $\widetilde{\boldsymbol{x}}=\boldsymbol{x}_k+\xi_0\boldsymbol{r}_k+\eta_0\boldsymbol{p}_{k-1}$ 满足 $\xi_0\ne0$，且
+
     $$\boldsymbol{p}_k=\frac1{\xi_0}(\widetilde{\boldsymbol{x}}-\boldsymbol{x}_k)=\boldsymbol{r}_k+\beta_{k-1}\boldsymbol{p}_{k-1},\qquad \beta_{k-1}=-\frac{\boldsymbol{r}_k^TA\boldsymbol{p}_{k-1}}{\boldsymbol{p}_{k-1}^TA\boldsymbol{p}_{k-1}}$$
+
     与 $\boldsymbol{p}_{k-1}$ 关于 $A$ 共轭。
 
 ??? note "证明"
     **要证**：平面上的极小点唯一且 $\xi_0\ne0$，按上式取 $\boldsymbol{p}_k$ 时 $\boldsymbol{p}_k^TA\boldsymbol{p}_{k-1}=0$。
     **已知**：$A\succ0$，$\boldsymbol{r}_k\ne0$，$\boldsymbol{r}_k^T\boldsymbol{p}_{k-1}=0$。
     **第一步**：记 $\psi(\xi,\eta)=\varphi(\boldsymbol{x}_k+\xi\boldsymbol{r}_k+\eta\boldsymbol{p}_{k-1})$。求偏导并令其为零，得
+
     $$\xi_0\boldsymbol{r}_k^TA\boldsymbol{r}_k+\eta_0\boldsymbol{r}_k^TA\boldsymbol{p}_{k-1}=\boldsymbol{r}_k^T\boldsymbol{r}_k,\qquad \xi_0\boldsymbol{r}_k^TA\boldsymbol{p}_{k-1}+\eta_0\boldsymbol{p}_{k-1}^TA\boldsymbol{p}_{k-1}=0.$$
+
     **第二步**：若 $\xi_0=0$，第二式给出 $\eta_0=0$，第一式就变成 $0=\boldsymbol{r}_k^T\boldsymbol{r}_k>0$，矛盾，故 $\xi_0\ne0$。又 $\boldsymbol{r}_k$ 与 $\boldsymbol{p}_{k-1}$ 不能共线（否则由 $\boldsymbol{r}_k^T\boldsymbol{p}_{k-1}=0$ 得 $\boldsymbol{r}_k=0$），故 $\psi$ 的 Hessian 正定，驻点唯一且为极小点。由第二式得 $\eta_0/\xi_0=-\boldsymbol{r}_k^TA\boldsymbol{p}_{k-1}/(\boldsymbol{p}_{k-1}^TA\boldsymbol{p}_{k-1})$。
     **第三步**：取 $\boldsymbol{p}_k=(\widetilde{\boldsymbol{x}}-\boldsymbol{x}_k)/\xi_0$ 即得所给表达式；于是 $\boldsymbol{p}_k^TA\boldsymbol{p}_{k-1}=\boldsymbol{r}_k^TA\boldsymbol{p}_{k-1}+\beta_{k-1}\boldsymbol{p}_{k-1}^TA\boldsymbol{p}_{k-1}=0$，且 $\boldsymbol{p}_k^T\boldsymbol{r}_k=\boldsymbol{r}_k^T\boldsymbol{r}_k>0$，故 $\boldsymbol{p}_k$ 是下降方向。
     **结论**：引理成立。 $\square$
@@ -108,16 +122,22 @@ $$\alpha_k=\frac{\boldsymbol{r}_k^T\boldsymbol{r}_k}{\boldsymbol{p}_k^TA\boldsym
 
 !!! abstract "定理 2.2（Krylov 子空间上的极小化性质）"
     设 CG 运行到第 $k$ 步，$\boldsymbol{x}_*=A^{-1}\boldsymbol{b}$。则
+
     $$\|\boldsymbol{x}_k-\boldsymbol{x}_*\|_A=\min\{\|\boldsymbol{x}-\boldsymbol{x}_*\|_A:\boldsymbol{x}\in\boldsymbol{x}_0+\mathcal{K}_k(A,\boldsymbol{r}_0)\},$$
+
     等价地，$\varphi(\boldsymbol{x}_k)=\min\{\varphi(\boldsymbol{x}):\boldsymbol{x}\in\boldsymbol{x}_0+\mathcal{K}_k(A,\boldsymbol{r}_0)\}$。
 
 ??? note "证明"
     **要证**：上述两个极小化等式成立。
     **已知**：$A$ 对称正定，CG 在 $l$ 步终止（$\boldsymbol{r}_l=\boldsymbol{0}$）；若 $k\ge l$ 则 $\boldsymbol{x}_k=\boldsymbol{x}_*$，结论显然，以下设 $k<l$。
     **第一步**：由 $\boldsymbol{x}_k=\boldsymbol{x}_0+\sum_{i=0}^{k-1}\alpha_i\boldsymbol{p}_i$ 及定理 2.1(4)，仿射空间 $\boldsymbol{x}_0+\mathcal{K}_k(A,\boldsymbol{r}_0)$ 中的任意元素可写成 $\boldsymbol{x}=\boldsymbol{x}_0+\sum_{i=0}^{k-1}\gamma_i\boldsymbol{p}_i$，于是
+
     $$\boldsymbol{x}_*-\boldsymbol{x}=\sum_{i=0}^{k-1}(\alpha_i-\gamma_i)\boldsymbol{p}_i+\sum_{i=k}^{l-1}\alpha_i\boldsymbol{p}_i.$$
+
     **第二步**：由 $\boldsymbol{p}_i$ 两两 $A$ 共轭，右侧两组向量在 $A$ 内积下正交，故
+
     $$\|\boldsymbol{x}_*-\boldsymbol{x}\|_A^2=\left\|\sum_{i=0}^{k-1}(\alpha_i-\gamma_i)\boldsymbol{p}_i\right\|_A^2+\|\boldsymbol{x}_*-\boldsymbol{x}_k\|_A^2\ge\|\boldsymbol{x}_*-\boldsymbol{x}_k\|_A^2.$$
+
     **结论**：取 $\boldsymbol{x}$ 遍及仿射空间，下界在 $\boldsymbol{x}=\boldsymbol{x}_k$ 处取到；再由恒等式 $\varphi(\boldsymbol{x})+\boldsymbol{x}_*^TA\boldsymbol{x}_*=\|\boldsymbol{x}-\boldsymbol{x}_*\|_A^2$，两种极小化等价。 $\square$
 
 定理 2.1 说明理论上 CG 是直接法，至多 $n$ 步可精确求解；定理 2.2 则说明它是 Krylov 子空间上的最优投影方法。实际计算中舍入误差会破坏正交性，且 $n$ 往往很大，因此通常把 CG 当作迭代法使用。
@@ -143,15 +163,20 @@ CG 作为实用迭代法的优点有三：系数矩阵只通过 $\boldsymbol{p}\
 
 !!! abstract "定理 3.2（共轭梯度法的误差估计）"
     设 $\kappa_2=\|A\|_2\|A^{-1}\|_2=\lambda_n/\lambda_1$。CG 满足
+
     $$\|\boldsymbol{x}_k-\boldsymbol{x}_*\|_A\le2\left(\frac{\sqrt{\kappa_2}-1}{\sqrt{\kappa_2}+1}\right)^k\|\boldsymbol{x}_0-\boldsymbol{x}_*\|_A.$$
 
 ??? note "证明"
     **要证**：上述误差估计对一切 $k$ 成立。
     **已知**：$A$ 对称正定，特征值 $0<a=\lambda_1\le\cdots\le\lambda_n=b$，$\kappa_2=b/a$。
     **第一步**：任取 $\boldsymbol{x}=\boldsymbol{x}_0+\sum_{j=0}^{k-1}a_jA^j\boldsymbol{r}_0\in\boldsymbol{x}_0+\mathcal{K}_k(A,\boldsymbol{r}_0)$，令 $Q_k(t)=1-\sum_{j=0}^{k-1}a_jt^{j+1}$，则 $Q_k(0)=1$ 且
+
     $$\boldsymbol{x}_*-\boldsymbol{x}=A^{-1}Q_k(A)\boldsymbol{r}_0=Q_k(A)(\boldsymbol{x}_*-\boldsymbol{x}_0).$$
+
     由定理 2.2 与引理 1.1（其中 $\mathcal{P}_k$ 是满足 $P_k(0)=1$ 且次数不超过 $k$ 的实系数多项式全体），得
+
     $$\|\boldsymbol{x}_*-\boldsymbol{x}_k\|_A\le\min_{P_k\in\mathcal{P}_k}\max_{a\le\lambda\le b}|P_k(\lambda)|\|\boldsymbol{x}_*-\boldsymbol{x}_0\|_A.$$
+
     **第二步**：取 $P_k(t)=T_k\!\left(\frac{b+a-2t}{b-a}\right)\big/T_k\!\left(\frac{b+a}{b-a}\right)$，其中 $T_k$ 为第一类 Chebyshev 多项式。它在 $[a,b]$ 上满足 $|T_k|\le1$，故最大值为 $1/T_k\!\left(\frac{b+a}{b-a}\right)$。
     **第三步**：令 $q=(\sqrt{\kappa_2}-1)/(\sqrt{\kappa_2}+1)$，则 $\frac{b+a}{b-a}=\frac12(q+q^{-1})$，于是 $T_k\!\left(\frac{b+a}{b-a}\right)=\frac12(q^k+q^{-k})\ge\frac12q^{-k}$，从而该最大值不超过 $2q^k$。
     **结论**：合并以上各步即得估计。 $\square$
@@ -169,15 +194,20 @@ $$\widetilde A=C^{-1}AC^{-1},\qquad \widetilde{\boldsymbol{x}}=C\boldsymbol{x},\
 
 !!! abstract "定理 4.1（预优共轭梯度法的迭代格式）"
     设 $C$ 对称正定，$M=C^2$。对 $\widetilde A=C^{-1}AC^{-1}$、$\widetilde{\boldsymbol{x}}=C\boldsymbol{x}$、$\widetilde{\boldsymbol{b}}=C^{-1}\boldsymbol{b}$ 应用 CG，并记 $\widetilde{\boldsymbol{x}}_k=C\boldsymbol{x}_k$、$\widetilde{\boldsymbol{r}}_k=C^{-1}\boldsymbol{r}_k$、$\widetilde{\boldsymbol{p}}_k=C\boldsymbol{p}_k$，则迭代等价于
+
     $$\boldsymbol{w}_k=A\boldsymbol{p}_k,\quad \alpha_k=\frac{\rho_k}{\boldsymbol{p}_k^T\boldsymbol{w}_k},\quad \boldsymbol{x}_{k+1}=\boldsymbol{x}_k+\alpha_k\boldsymbol{p}_k,\quad \boldsymbol{r}_{k+1}=\boldsymbol{r}_k-\alpha_k\boldsymbol{w}_k,$$
+
     $$\boldsymbol{z}_{k+1}=M^{-1}\boldsymbol{r}_{k+1},\quad \rho_{k+1}=\boldsymbol{r}_{k+1}^T\boldsymbol{z}_{k+1},\quad \beta_k=\frac{\rho_{k+1}}{\rho_k},\quad \boldsymbol{p}_{k+1}=\boldsymbol{z}_{k+1}+\beta_k\boldsymbol{p}_k,$$
+
     初值 $\boldsymbol{r}_0=\boldsymbol{b}-A\boldsymbol{x}_0$、$\boldsymbol{z}_0=M^{-1}\boldsymbol{r}_0$、$\rho_0=\boldsymbol{r}_0^T\boldsymbol{z}_0$、$\boldsymbol{p}_0=\boldsymbol{z}_0$。
 
 ??? note "证明"
     **要证**：变换后的 CG 迭代可只用 $A$ 与 $M=C^2$ 表示，且公式如上。
     **已知**：$A,C$ 对称正定，$M=C^2$，$\widetilde{\boldsymbol{r}}_k=\widetilde{\boldsymbol{b}}-\widetilde A\widetilde{\boldsymbol{x}}_k=C^{-1}\boldsymbol{r}_k$。
     **第一步**：变换后 CG 的步长与残差递推为
+
     $$\widetilde\alpha_k=\frac{\widetilde{\boldsymbol{r}}_k^T\widetilde{\boldsymbol{r}}_k}{\widetilde{\boldsymbol{p}}_k^T\widetilde A\widetilde{\boldsymbol{p}}_k},\quad \widetilde{\boldsymbol{x}}_{k+1}=\widetilde{\boldsymbol{x}}_k+\widetilde\alpha_k\widetilde{\boldsymbol{p}}_k,\quad \widetilde{\boldsymbol{r}}_{k+1}=\widetilde{\boldsymbol{r}}_k-\widetilde\alpha_k\widetilde A\widetilde{\boldsymbol{p}}_k.$$
+
     **第二步**：代入变量代换。$\widetilde{\boldsymbol{p}}_k^T\widetilde A\widetilde{\boldsymbol{p}}_k=\boldsymbol{p}_k^TA\boldsymbol{p}_k$，$\widetilde{\boldsymbol{r}}_k^T\widetilde{\boldsymbol{r}}_k=\boldsymbol{r}_k^TM^{-1}\boldsymbol{r}_k=\boldsymbol{r}_k^T\boldsymbol{z}_k=\rho_k$，而 $\widetilde A\widetilde{\boldsymbol{p}}_k=C^{-1}A\boldsymbol{p}_k$；对 $\widetilde{\boldsymbol{r}}_{k+1}$ 的递推左乘 $C$、对 $\widetilde{\boldsymbol{x}}_{k+1}$ 的递推左乘 $C^{-1}$，得 $\boldsymbol{r}_{k+1}=\boldsymbol{r}_k-\widetilde\alpha_kA\boldsymbol{p}_k$、$\boldsymbol{x}_{k+1}=\boldsymbol{x}_k+\widetilde\alpha_k\boldsymbol{p}_k$，故 $\alpha_k=\widetilde\alpha_k=\rho_k/(\boldsymbol{p}_k^T\boldsymbol{w}_k)$。
     **第三步**：方向递推 $\widetilde{\boldsymbol{p}}_{k+1}=\widetilde{\boldsymbol{r}}_{k+1}+\widetilde\beta_k\widetilde{\boldsymbol{p}}_k$ 两边左乘 $C^{-1}$，用 $C^{-2}=M^{-1}$ 得 $\boldsymbol{p}_{k+1}=M^{-1}\boldsymbol{r}_{k+1}+\widetilde\beta_k\boldsymbol{p}_k=\boldsymbol{z}_{k+1}+\beta_k\boldsymbol{p}_k$，其中 $\beta_k=\widetilde\beta_k=\rho_{k+1}/\rho_k$。
     **结论**：所得格式即定理所列。 $\square$
@@ -215,9 +245,13 @@ $$\boldsymbol{r}_k=\boldsymbol{b}-A\boldsymbol{x}_k\perp\mathcal{K}_k(A,\boldsym
 
 ??? note "解答"
     $\boldsymbol{r}_0=\boldsymbol{p}_0=(1,1)^T$，$\alpha_0=2/11$，$\boldsymbol{x}_1=(2/11,2/11)^T$，$\boldsymbol{r}_1=(9/11,-9/11)^T$。
+
     $$\beta_0=\frac{\boldsymbol{r}_1^T\boldsymbol{r}_1}{\boldsymbol{r}_0^T\boldsymbol{r}_0}=\frac{162/121}{2}=\frac{81}{121},\qquad \boldsymbol{p}_1=\boldsymbol{r}_1+\beta_0\boldsymbol{p}_0=\left(\frac{180}{121},-\frac{18}{121}\right)^T.$$
+
     由 $\alpha_1=\boldsymbol{r}_1^T\boldsymbol{r}_1/(\boldsymbol{p}_1^TA\boldsymbol{p}_1)=11/20$，得
+
     $$\boldsymbol{x}_2=\boldsymbol{x}_1+\alpha_1\boldsymbol{p}_1=(1,0.1)^T=\boldsymbol{x}_*.$$
+
     二维问题两步精确，符合定理 2.1 的有限终止结论。
 
 !!! example "例 6.3（对角预优的效果）"
@@ -225,7 +259,9 @@ $$\boldsymbol{r}_k=\boldsymbol{b}-A\boldsymbol{x}_k\perp\mathcal{K}_k(A,\boldsym
 
 ??? note "解答"
     $\boldsymbol{r}_0=(1,1)^T$，$\boldsymbol{z}_0=M^{-1}\boldsymbol{r}_0=(1,0.01)^T$，$\rho_0=\boldsymbol{r}_0^T\boldsymbol{z}_0=1.01$，$\boldsymbol{p}_0=\boldsymbol{z}_0$。于是 $\boldsymbol{w}_0=A\boldsymbol{p}_0=(1,1)^T$，
+
     $$\alpha_0=\frac{\rho_0}{\boldsymbol{p}_0^T\boldsymbol{w}_0}=\frac{1.01}{1+0.01}=1,\qquad \boldsymbol{x}_1=\boldsymbol{x}_0+\alpha_0\boldsymbol{p}_0=(1,0.01)^T=\boldsymbol{x}_*.$$
+
     因为 $M^{-1}A=I$，预优后一次迭代即终止；不加预优时 $\operatorname{cond}_2(A)=100$，CG 的收敛因子为 $(\sqrt{100}-1)/(\sqrt{100}+1)=9/11$，速度慢得多。
 
 ## 习题
@@ -236,7 +272,9 @@ $$\boldsymbol{r}_k=\boldsymbol{b}-A\boldsymbol{x}_k\perp\mathcal{K}_k(A,\boldsym
 
 ??? note "习题答案"
     **1.** 由 $A\boldsymbol{x}_*=\boldsymbol{b}$ 得 $\boldsymbol{x}_*^TA\boldsymbol{x}_*=\boldsymbol{b}^T\boldsymbol{x}_*$，展开
+
     $$\varphi(\boldsymbol{x})+\boldsymbol{x}_*^TA\boldsymbol{x}_*=\boldsymbol{x}^TA\boldsymbol{x}-2\boldsymbol{b}^T\boldsymbol{x}+\boldsymbol{x}_*^TA\boldsymbol{x}_*=\|\boldsymbol{x}-\boldsymbol{x}_*\|_A^2.$$
+
     **2.** 设 $\sum_{i=1}^k c_i\boldsymbol{p}_i=\boldsymbol{0}$。两边左乘 $\boldsymbol{p}_j^TA$ 得 $c_j\boldsymbol{p}_j^TA\boldsymbol{p}_j=0$；由 $A$ 正定且 $\boldsymbol{p}_j\ne\boldsymbol{0}$ 知 $\boldsymbol{p}_j^TA\boldsymbol{p}_j>0$，故 $c_j=0$。对每个 $j$ 如此，全部系数为零，故线性无关。
     **3.** 设 $A$ 的不同特征值为 $\mu_1,\dots,\mu_l$，取 $P_l(t)=\prod_{i=1}^l(1-t/\mu_i)$，则 $P_l(0)=1$ 且 $P_l(A)=0$。将定理 2.2 的多项式刻画用于 $P_l$，得 $\|\boldsymbol{x}_l-\boldsymbol{x}_*\|_A\le\|P_l(A)(\boldsymbol{x}_0-\boldsymbol{x}_*)\|_A=0$，故 $\boldsymbol{x}_l=\boldsymbol{x}_*$。
 

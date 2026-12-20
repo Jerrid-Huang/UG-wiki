@@ -27,6 +27,15 @@
 | [多线性形式、交错形式与置换](../math/linear-algebra/axler-determinant-multilinear.md) | — | 线性代数 |
 | [行列式的定义与性质](../math/linear-algebra/axler-determinant-definition.md) | — | 线性代数 |
 | [体积、可逆性与特征多项式](../math/linear-algebra/axler-determinant-volume.md) | — | 线性代数 |
+| [多项式与代数基础](../math/linear-algebra/polynomials-basics.md) | — | 线性代数 |
+| [矩阵运算与行列式计算](../math/linear-algebra/matrix-operations-determinants.md) | — | 线性代数 |
+| [线性方程组、消元与矩阵的相抵](../math/linear-algebra/linear-systems-equivalence.md) | — | 线性代数 |
+| [线性变换、基变换与对偶空间](../math/linear-algebra/linear-transformations-matrix.md) | — | 线性代数 |
+| [λ-矩阵、最小多项式与 Jordan 标准形](../math/linear-algebra/jordan-lambda-matrix.md) | — | 线性代数 |
+| [正交矩阵与 QR 分解](../math/linear-algebra/orthogonal-matrix-qr.md) | — | 线性代数 |
+| [二次型、合同变换与惯性定理](../math/linear-algebra/quadratic-forms-inertia.md) | — | 线性代数 |
+| [欧氏空间与酉空间](../math/linear-algebra/euclidean-unitary-space.md) | — | 线性代数 |
+| [双线性函数、辛形式与 Hermite 型](../math/linear-algebra/bilinear-forms.md) | — | 线性代数 |
 | [模与代数结构](../math/linear-algebra/roman-modules.md) | — | 线性代数 |
 | [张量积与双线性型](../math/linear-algebra/roman-tensor.md) | — | 线性代数 |
 | [实数、序列与级数](../math/real-analysis/lebl-reals-sequences.md) | — | 实分析 |
@@ -49,11 +58,22 @@
 | [Banach 空间三大定理](../math/functional-analysis/banach-theorems.md) | — | 泛函分析 |
 | [共轭空间、弱收敛与自反空间](../math/functional-analysis/weak-convergence.md) | — | 泛函分析 |
 | [紧算子与谱](../math/functional-analysis/spectral.md) | — | 泛函分析 |
-| [实数理论](../math/analysis/real-numbers.md) | — | 数学分析（第三册） |
-| [连续性与收敛性](../math/analysis/continuity-convergence.md) | — | 数学分析（第三册） |
-| [度量空间上的连续函数](../math/analysis/metric-spaces.md) | — | 数学分析（第三册） |
-| [映射的微分](../math/analysis/multivariable-derivative.md) | — | 数学分析（第三册） |
-| [Riemann 积分与重积分](../math/analysis/riemann-integral.md) | — | 数学分析（第三册） |
+| [实数理论](../math/analysis/real-numbers.md) | — | 数学分析 |
+| [数列极限理论](../math/analysis/sequence-limits.md) | — | 数学分析 |
+| [函数极限与连续函数](../math/analysis/function-limits-continuity.md) | — | 数学分析 |
+| [连续性与收敛性](../math/analysis/continuity-convergence.md) | — | 数学分析 |
+| [度量空间上的连续函数](../math/analysis/metric-spaces.md) | — | 数学分析 |
+| [迭代与混沌](../math/analysis/iteration-chaos.md) | — | 数学分析 |
+| [不定积分技巧](../math/analysis/indefinite-integrals.md) | — | 数学分析 |
+| [Riemann 积分与重积分](../math/analysis/riemann-integral.md) | — | 数学分析 |
+| [定积分的应用](../math/analysis/integral-applications.md) | — | 数学分析 |
+| [反常积分](../math/analysis/improper-integrals.md) | — | 数学分析 |
+| [含参量积分与 Gamma 函数](../math/analysis/parameter-integrals.md) | — | 数学分析 |
+| [数项级数理论](../math/analysis/series-of-numbers.md) | — | 数学分析 |
+| [函数列与函数项级数](../math/analysis/function-series.md) | — | 数学分析 |
+| [幂级数与 Taylor 级数](../math/analysis/power-series-functions.md) | — | 数学分析 |
+| [Fourier 分析](../math/analysis/fourier-analysis.md) | — | 数学分析 |
+| [映射的微分](../math/analysis/multivariable-derivative.md) | — | 数学分析 |
 | [一元函数微分学](../math/calculus/single-variable-differential.md) | — | 微积分 |
 | [极限与连续](../math/calculus/single-variable-differential-limits.md) | — | 微积分 |
 | [导数与中值定理](../math/calculus/single-variable-differential-derivative.md) | — | 微积分 |
@@ -62,7 +82,9 @@
 | [空间解析几何与向量代数](../math/calculus/space-analytic-geometry.md) | — | 微积分 |
 | [多元函数微分学](../math/calculus/multivariable-differential.md) | — | 微积分 |
 | [重积分与场论公式](../math/calculus/multiple-integrals.md) | — | 微积分 |
+| [向量场与微分形式](../math/calculus/vector-fields-forms.md) | — | 微积分 |
 | [无穷级数与傅里叶展开](../math/calculus/series.md) | — | 微积分 |
+| [Bernstein 多项式与 Bézier 曲线](../math/calculus/bernstein-bezier.md) | — | 微积分 |
 | [一阶方程](../math/ode/ode-first-order.md) | — | 常微分方程 |
 | [高阶线性方程](../math/ode/ode-higher-order.md) | — | 常微分方程 |
 | [线性方程组](../math/ode/ode-systems.md) | — | 常微分方程 |
@@ -119,12 +141,17 @@
 | [Taylor 展开、辐角原理与最大模](../math/complex-analysis/taylor.md) | — | 复变函数 |
 | [Laurent 展开与残数定理](../math/complex-analysis/laurent-residue.md) | — | 复变函数 |
 | [Weierstrass 因子分解与 Mittag–Leffler 定理](../math/complex-analysis/weierstrass-factorization.md) | — | 复变函数 |
+| [整函数的增长、Jensen 公式与 Hadamard 分解](../math/complex-analysis/entire-growth.md) | — | 复变函数 |
 | [全纯开拓与整函数构造](../math/complex-analysis/continuation.md) | — | 复变函数 |
 | [共形映射与 Riemann 映射定理](../math/complex-analysis/conformal.md) | — | 复变函数 |
 | [Riemann 映射定理与单值化](../math/complex-analysis/riemann-mapping.md) | — | 复变函数 |
 | [Picard 定理与微分几何方法](../math/complex-analysis/picard-theorems.md) | — | 复变函数 |
 | [调和函数与多复变](../math/complex-analysis/harmonic.md) | — | 复变函数 |
 | [多复变函数浅引](../math/complex-analysis/several-complex-variables.md) | — | 复变函数 |
+| [Fourier 变换与 Paley–Wiener 定理](../math/complex-analysis/fourier-transform.md) | — | 复变函数 |
+| [Gamma 函数与 Riemann Zeta 函数](../math/complex-analysis/gamma-zeta.md) | — | 复变函数 |
+| [Zeta 函数的零点与素数定理](../math/complex-analysis/prime-number-theorem.md) | — | 复变函数 |
+| [椭圆函数与 Theta 函数](../math/complex-analysis/elliptic-theta.md) | — | 复变函数 |
 | [概率论回顾](../math/statistics/probability-review.md) | — | 统计推断 |
 | [变换与期望](../math/statistics/transformations-expectations.md) | — | 统计推断 |
 | [常见分布族](../math/statistics/distribution-families.md) | — | 统计推断 |
@@ -207,12 +234,17 @@
 | [全源最短路径](../graph/apsp.md) | Floyd–Warshall | 图论算法 |
 | [最小生成树](../graph/mst.md) | 割性质与环性质 | 图论算法 |
 | [线性规划](../or/linear-programming.md) | — | 运筹学 |
+| [单纯形表的计算与修正单纯形法](../or/simplex-tableau.md) | — | 运筹学 |
 | [对偶理论与敏感性分析](../or/lp-duality.md) | — | 运筹学 |
 | [运输问题](../or/transportation.md) | — | 运筹学 |
 | [目标规划](../or/goal-programming.md) | — | 运筹学 |
+| [多目标决策](../or/multiobjective.md) | — | 运筹学 |
 | [整数规划](../or/integer-programming.md) | — | 运筹学 |
 | [非线性规划](../or/nonlinear-programming.md) | — | 运筹学 |
+| [无约束优化方法](../or/unconstrained-optimization.md) | — | 运筹学 |
+| [二次规划与可行方向法](../or/quadratic-programming.md) | — | 运筹学 |
 | [动态规划（多阶段决策）](../or/dynamic-programming-or.md) | — | 运筹学 |
+| [动态规划应用举例](../or/dp-applications.md) | — | 运筹学 |
 | [网络计划](../or/network-planning.md) | — | 运筹学 |
 | [排队论](../or/queueing.md) | — | 运筹学 |
 | [存储论](../or/inventory.md) | — | 运筹学 |
@@ -223,6 +255,55 @@
 
 | 页面 | 主要内容 | 小节 |
 | :--- | :--- | :--- |
+| [点的运动学与刚体运动学](../physics/mechanics/kinematics.md) | — | 经典力学 |
+| [刚体静力学：力系简化与平衡](../physics/mechanics/statics.md) | — | 经典力学 |
+| [动力学基本定理：动量、动量矩与动能](../physics/mechanics/dynamics-theorems.md) | — | 经典力学 |
+| [达朗贝尔原理与动静法](../physics/mechanics/d-alembert.md) | — | 经典力学 |
+| [虚位移原理与分析静力学](../physics/mechanics/virtual-work.md) | — | 经典力学 |
+| [刚体运动学与定点转动](../physics/mechanics/rigid-body.md) | — | 经典力学 |
+| [拉格朗日力学与哈密顿正则形式](../physics/mechanics/analytical-mechanics.md) | — | 经典力学 |
+| [碰撞理论](../physics/mechanics/collision.md) | — | 经典力学 |
+| [非惯性系动力学](../physics/mechanics/non-inertial.md) | — | 经典力学 |
+| [变质量体动力学与陀螺近似理论](../physics/mechanics/variable-mass-gyroscope.md) | — | 经典力学 |
+| [小振动与简正模](../physics/mechanics/oscillations.md) | — | 经典力学 |
+| [中心力场与开普勒问题](../physics/mechanics/central-force.md) | — | 经典力学 |
+| [流体力学](../physics/mechanics/fluid-mechanics.md) | — | 经典力学 |
+| [几何光学与光度学](../physics/optics/geometric-optics.md) | — | 光学 |
+| [光的电磁理论与叠加](../physics/optics/electromagnetic-waves.md) | — | 光学 |
+| [光的干涉](../physics/optics/interference.md) | — | 光学 |
+| [光的衍射](../physics/optics/diffraction.md) | — | 光学 |
+| [偏振与双折射](../physics/optics/polarization.md) | — | 光学 |
+| [傅里叶变换光学与传递函数](../physics/optics/fourier-optics.md) | — | 光学 |
+| [全息术](../physics/optics/holography.md) | — | 光学 |
+| [光的吸收、色散与散射](../physics/optics/absorption-dispersion-scattering.md) | — | 光学 |
+| [激光与光的量子性](../physics/optics/lasers-quantum-light.md) | — | 光学 |
+| [非线性光学](../physics/optics/nonlinear-optics.md) | — | 光学 |
+| [静电场：库仑定律、高斯定理与电势](../physics/electromagnetism/electrostatics.md) | — | 电磁学 |
+| [导体、电容与静电场能量](../physics/electromagnetism/conductors-capacitors-energy.md) | — | 电磁学 |
+| [稳恒电流与电路](../physics/electromagnetism/steady-current-circuits.md) | — | 电磁学 |
+| [稳恒电流与磁场：毕奥-萨伐尔定律、安培环路定理与电磁感应](../physics/electromagnetism/magnetostatics.md) | — | 电磁学 |
+| [磁介质、磁性材料与磁场能量](../physics/electromagnetism/magnetic-media-energy.md) | — | 电磁学 |
+| [电磁感应与暂态过程](../physics/electromagnetism/induction-transients.md) | — | 电磁学 |
+| [交流电路与电力输送](../physics/electromagnetism/ac-circuits-power.md) | — | 电磁学 |
+| [麦克斯韦方程组与电磁波：位移电流、平面波与能量输运](../physics/electromagnetism/maxwell-waves.md) | — | 电磁学 |
+| [静电场的边值问题：唯一性与镜像法](../physics/electromagnetism/boundary-value.md) | — | 电磁学 |
+| [边值问题的表述：三类边界条件与唯一性定理](../physics/electromagnetism/boundary-value-formulation.md) | — | 电磁学 |
+| [镜像法与 Green 函数](../physics/electromagnetism/boundary-value-images-green.md) | — | 电磁学 |
+| [分离变量与电容矩阵](../physics/electromagnetism/boundary-value-separation-capacitance.md) | — | 电磁学 |
+| [运动电荷的场：推迟势、辐射与辐射阻尼](../physics/electromagnetism/moving-charges-fields.md) | — | 电磁学 |
+| [多极展开、电介质与宏观电磁场](../physics/electromagnetism/multipoles-dielectrics.md) | — | 电磁学 |
+| [电磁辐射：推迟势、多极辐射与辐射反作用](../physics/electromagnetism/radiation.md) | — | 电磁学 |
+| [狭义相对论电动力学](../physics/electromagnetism/relativistic-ed.md) | — | 电磁学 |
+| [波导与谐振腔](../physics/electromagnetism/waveguides.md) | — | 电磁学 |
+| [原子模型的发展](../physics/modern/atomic-models.md) | — | 原子与近代物理 |
+| [单电子原子与光谱](../physics/modern/one-electron-atoms.md) | — | 原子与近代物理 |
+| [电子自旋与原子能级的精细结构](../physics/modern/fine-structure.md) | — | 原子与近代物理 |
+| [Zeeman 效应与 Stark 效应](../physics/modern/zeeman-stark.md) | — | 原子与近代物理 |
+| [X 射线谱与 Moseley 定律](../physics/modern/x-rays.md) | — | 原子与近代物理 |
+| [双原子分子的结构与光谱](../physics/modern/molecular-spectra.md) | — | 原子与近代物理 |
+| [原子核物理](../physics/modern/nuclear-physics.md) | — | 原子与近代物理 |
+| [粒子物理与标准模型](../physics/modern/particle-physics.md) | — | 原子与近代物理 |
+| [固体物理初步](../physics/modern/solid-state.md) | — | 原子与近代物理 |
 | [光的特性：几何光学、干涉、衍射与偏振](../physics/quantum/light.md) | 粒子说与波动说 | 量子物理 |
 | [波粒二象性与不确定关系](../physics/quantum/wave-particle.md) | 德布罗意物质波 | 量子物理 |
 | [量子论的起源：黑体辐射、光电效应与原子模型](../physics/quantum/origins.md) | 黑体辐射与 Planck 假设 | 量子物理 |
@@ -235,6 +316,7 @@
 | [量子技术：通信、计算与测量](../physics/quantum/quantum-tech.md) | 量子密钥分发（BB84） | 量子物理 |
 | [原子物理](../physics/quantum/atomic-physics.md) | — | 量子物理 |
 | [形式体系与态矢量](../physics/qm/formalism.md) | — | 量子力学 |
+| [对称性与守恒律](../physics/qm/symmetry-conservation.md) | — | 量子力学 |
 | [角动量与对称性](../physics/qm/angular-momentum.md) | — | 量子力学 |
 | [角动量代数与本征谱](../physics/qm/angular-momentum-algebra.md) | — | 量子力学 |
 | [球谐函数与转动对称性](../physics/qm/angular-momentum-spherical-harmonics.md) | — | 量子力学 |
@@ -243,35 +325,29 @@
 | [定态微扰：非简并与简并](../physics/qm/perturbation-scattering-stationary.md) | — | 量子力学 |
 | [变分法](../physics/qm/perturbation-scattering-variational.md) | — | 量子力学 |
 | [散射截面与分波分析](../physics/qm/perturbation-scattering-cross-section.md) | — | 量子力学 |
+| [近似方法：变分法、WKB 与绝热近似](../physics/qm/approximation-methods.md) | — | 量子力学 |
+| [全同粒子与交换对称](../physics/qm/identical-particles.md) | — | 量子力学 |
+| [含时微扰与量子跃迁](../physics/qm/time-dependent-perturbation.md) | — | 量子力学 |
+| [密度泛函理论](../physics/qm/density-functional-theory.md) | — | 量子力学 |
+| [表象、绘景与矩阵力学](../physics/qm/pictures.md) | — | 量子力学 |
 | [态、表象与测量](../physics/qm/cohen-states.md) | — | 量子力学 |
 | [态矢量与表象](../physics/qm/cohen-states-vectors.md) | — | 量子力学 |
 | [测量与不确定关系](../physics/qm/cohen-states-measurement.md) | — | 量子力学 |
 | [一维定态与能谱](../physics/qm/cohen-states-stationary.md) | — | 量子力学 |
 | [角动量与自旋](../physics/qm/cohen-spin.md) | — | 量子力学 |
-| [近似方法：变分法、WKB 与绝热近似](../physics/qm/approximation-methods.md) | — | 量子力学 |
 | [相对论性电子方程与自旋](../physics/qm/dirac-equation.md) | — | 量子力学 |
-| [表象、绘景与矩阵力学](../physics/qm/pictures.md) | — | 量子力学 |
-| [对称性与守恒律](../physics/qm/symmetry-conservation.md) | — | 量子力学 |
-| [静电场：库仑定律、高斯定理与电势](../physics/electromagnetism/electrostatics.md) | — | 电磁学 |
-| [稳恒电流与磁场：毕奥-萨伐尔定律、安培环路定理与电磁感应](../physics/electromagnetism/magnetostatics.md) | — | 电磁学 |
-| [麦克斯韦方程组与电磁波：位移电流、平面波与能量输运](../physics/electromagnetism/maxwell-waves.md) | — | 电磁学 |
-| [静电场的边值问题：唯一性与镜像法](../physics/electromagnetism/boundary-value.md) | — | 电磁学 |
-| [边值问题的表述：三类边界条件与唯一性定理](../physics/electromagnetism/boundary-value-formulation.md) | — | 电磁学 |
-| [镜像法与 Green 函数](../physics/electromagnetism/boundary-value-images-green.md) | — | 电磁学 |
-| [分离变量与电容矩阵](../physics/electromagnetism/boundary-value-separation-capacitance.md) | — | 电磁学 |
-| [运动电荷的场：推迟势、辐射与辐射阻尼](../physics/electromagnetism/moving-charges-fields.md) | — | 电磁学 |
-| [多极展开、电介质与宏观电磁场](../physics/electromagnetism/multipoles-dielectrics.md) | — | 电磁学 |
-| [电磁辐射：推迟势、多极辐射与辐射反作用](../physics/electromagnetism/radiation.md) | — | 电磁学 |
-| [狭义相对论电动力学](../physics/electromagnetism/relativistic-ed.md) | — | 电磁学 |
-| [波导与谐振腔](../physics/electromagnetism/waveguides.md) | — | 电磁学 |
-| [中心力场与开普勒问题](../physics/mechanics/central-force.md) | — | 经典力学 |
-| [小振动与简正模](../physics/mechanics/oscillations.md) | — | 经典力学 |
-| [刚体运动学与定点转动](../physics/mechanics/rigid-body.md) | — | 经典力学 |
-| [拉格朗日力学与哈密顿正则形式](../physics/mechanics/analytical-mechanics.md) | — | 经典力学 |
-| [流体力学](../physics/mechanics/fluid-mechanics.md) | — | 经典力学 |
 | [热力学定律与循环](../physics/thermal/thermodynamics-laws.md) | — | 热学 |
 | [气体动理论与统计分布](../physics/thermal/kinetic-theory.md) | — | 热学 |
 | [输运过程与相变](../physics/thermal/transport-phase.md) | — | 热学 |
+| [信号与系统基本概念](../physics/signals/basic-concepts.md) | — | 信号与系统 |
+| [LTI 系统与卷积](../physics/signals/lti-convolution.md) | — | 信号与系统 |
+| [周期信号的傅里叶级数](../physics/signals/fourier-series.md) | — | 信号与系统 |
+| [连续时间傅里叶变换](../physics/signals/ctft.md) | — | 信号与系统 |
+| [离散时间傅里叶变换](../physics/signals/dtft.md) | — | 信号与系统 |
+| [采样与重建](../physics/signals/sampling.md) | — | 信号与系统 |
+| [拉普拉斯变换](../physics/signals/laplace.md) | — | 信号与系统 |
+| [z 变换](../physics/signals/z-transform.md) | — | 信号与系统 |
+| [线性反馈系统与状态空间](../physics/signals/feedback.md) | — | 信号与系统 |
 | [电阻电路与网络定理](../physics/circuits/resistive-networks.md) | — | 电路理论 |
 | [一阶与二阶电路的暂态分析](../physics/circuits/transient-analysis.md) | — | 电路理论 |
 | [正弦稳态与相量法](../physics/circuits/ac-phasors.md) | — | 电路理论 |
@@ -288,18 +364,23 @@
 | [半导体存储器与可编程逻辑](../electronics/digital/memory.md) | ROM、RAM、Flash | 数字电路 |
 | [数模与模数转换](../electronics/digital/adc-dac.md) | DAC（权电阻、倒 T 形网络） | 数字电路 |
 | [硬件描述语言与数字系统设计](../electronics/digital/hdl.md) | Verilog 基础语法 | 数字电路 |
+| [线性电路基础回顾](../electronics/analog/linear-circuit-review.md) | — | 模拟电路 |
 | [半导体基础与 PN 结](../electronics/analog/semiconductor.md) | 本征/杂质半导体 | 模拟电路 |
 | [二极管及其应用电路](../electronics/analog/diode.md) | 理想模型、恒压降模型、小信号模型 | 模拟电路 |
 | [整流与滤波电路](../electronics/analog/rectifier-filter.md) | — | 模拟电路 |
 | [双极型晶体管](../electronics/analog/bjt.md) | 结构与载流子运动 | 模拟电路 |
 | [场效应管](../electronics/analog/mosfet.md) | JFET 与 MOSFET 结构与特性 | 模拟电路 |
 | [基本放大电路](../electronics/analog/amplifier-basics.md) | 共射/共集/共基组态 | 模拟电路 |
+| [场效应管放大电路](../electronics/analog/fet-amplifier.md) | — | 模拟电路 |
 | [频率响应与多级放大](../electronics/analog/frequency-response.md) | BJT 高频小信号模型 | 模拟电路 |
 | [系统函数与频率响应](../electronics/analog/system-functions.md) | — | 模拟电路 |
+| [电流源与有源负载](../electronics/analog/current-sources.md) | — | 模拟电路 |
 | [差分放大电路](../electronics/analog/differential-amplifier.md) | — | 模拟电路 |
 | [反馈放大电路](../electronics/analog/feedback.md) | 反馈类型与判别 | 模拟电路 |
 | [运算放大电路](../electronics/analog/opamp.md) | 理想运放与虚短虚断 | 模拟电路 |
+| [集成运放内部电路](../electronics/analog/integrated-opamp.md) | — | 模拟电路 |
 | [集成运放应用电路](../electronics/analog/opamp-applications.md) | — | 模拟电路 |
+| [模拟乘法器](../electronics/analog/analog-multiplier.md) | — | 模拟电路 |
 | [仪用放大与运放误差](../electronics/analog/opamp-errors.md) | — | 模拟电路 |
 | [有源滤波电路](../electronics/analog/active-filters.md) | — | 模拟电路 |
 | [频率补偿与稳定性](../electronics/analog/opamp-compensation.md) | — | 模拟电路 |
@@ -342,16 +423,21 @@
 | [Oracle 数据库应用](../systems/db/oracle-applications.md) | — | 数据库系统 |
 | [现代数据库技术及发展](../systems/db/modern-database.md) | — | 数据库系统 |
 | [操作系统导论与体系结构](../systems/os/intro.md) | 编译程序的组成与阶段 | 操作系统 |
+| [计算机系统概述](../systems/os/computer-system.md) | — | 操作系统 |
 | [操作系统结构与服务](../systems/os/structure.md) | 系统服务与系统调用 | 操作系统 |
 | [进程与线程](../systems/os/process.md) | PCB 与进程状态 | 操作系统 |
 | [进程调度](../systems/os/scheduling.md) | 调度准则 | 操作系统 |
+| [多处理器与实时调度](../systems/os/multiprocessor-realtime.md) | — | 操作系统 |
 | [同步与互斥](../systems/os/sync.md) | 临界区问题 | 操作系统 |
 | [死锁](../systems/os/deadlock.md) | 死锁的四个必要条件 | 操作系统 |
 | [内存管理策略](../systems/os/memory.md) | ROM、RAM、Flash | 操作系统 |
 | [虚拟内存](../systems/os/virtual-memory.md) | 请求调页 | 操作系统 |
 | [文件系统](../systems/os/filesystem.md) | 文件与目录结构 | 操作系统 |
+| [文件管理：组织、访问与共享](../systems/os/file-management.md) | — | 操作系统 |
 | [I/O 系统与大容量存储](../systems/os/io-storage.md) | I/O 硬件与驱动程序 | 操作系统 |
+| [I/O 管理与磁盘调度](../systems/os/io-disk.md) | — | 操作系统 |
 | [保护与安全](../systems/os/protection.md) | 访问矩阵与能力 | 操作系统 |
+| [操作系统安全与加固](../systems/os/security-hardening.md) | — | 操作系统 |
 | [Linux 与 Windows 实例及演化](../systems/os/case-studies.md) | Linux 内核结构与进程/内存/文件管理 | 操作系统 |
 | [移动与嵌入式操作系统](../systems/os/mobile-embedded.md) | — | 操作系统 |
 | [非易失内存与大容量存储](../systems/os/nvm-storage.md) | — | 操作系统 |
@@ -362,17 +448,25 @@
 | [TCP 与拥塞控制](../systems/network/tcp.md) | TCP 报文段结构与连接管理 | 计算机网络 |
 | [网络层：数据平面](../systems/network/network-layer.md) | 路由器结构与转发 | 计算机网络 |
 | [网络层：控制平面](../systems/network/routing.md) | 链路状态与距离向量算法 | 计算机网络 |
+| [网络层协议：IP、MPLS 与多播](../systems/network/internetworking.md) | — | 计算机网络 |
+| [物理层：信号、介质与交换](../systems/network/physical-layer.md) | — | 计算机网络 |
+| [数据链路层：成帧、差错控制与滑动窗口](../systems/network/data-link-layer.md) | — | 计算机网络 |
+| [介质访问控制：信道分配、多址接入与交换](../systems/network/mac-sublayer.md) | — | 计算机网络 |
 | [链路层与局域网](../systems/network/link.md) | 差错检测与纠正 | 计算机网络 |
 | [无线与移动网络](../systems/network/wireless.md) | 无线链路特征 | 计算机网络 |
 | [网络安全](../systems/network/security.md) | 对称/公钥密码 | 计算机网络 |
 | [多媒体网络](../systems/network/multimedia.md) | 多媒体应用分类 | 计算机网络 |
 | [软件定义网络与 QUIC](../systems/network/sdn-quic.md) | — | 计算机网络 |
 | [栈、队列、链表与根树](../ds/elementary-ds.md) | 数组与链表实现 | 数据结构 |
+| [线性表的顺序与链式实现](../ds/linear-list.md) | — | 数据结构 |
+| [栈与队列的应用](../ds/stack-queue-apps.md) | — | 数据结构 |
 | [数组与广义表](../ds/array-generalized-list.md) | — | 数据结构 |
 | [串与模式匹配](../ds/string-matching.md) | — | 数据结构 |
 | [树与二叉树](../ds/tree-binary.md) | — | 数据结构 |
 | [图的存储与遍历](../ds/graph-storage-traversal.md) | — | 数据结构 |
 | [内部排序](../ds/internal-sorting.md) | — | 数据结构 |
+| [外部排序](../ds/external-sorting.md) | — | 数据结构 |
+| [静态查找：顺序、折半、分块与次优树](../ds/static-search.md) | — | 数据结构 |
 | [散列表](../ds/hash.md) | 直接寻址 | 数据结构 |
 | [二叉搜索树与平衡树](../ds/bst.md) | 查询/插入/删除 | 数据结构 |
 | [红黑树](../ds/red-black.md) | 红黑性质 | 数据结构 |
@@ -381,6 +475,7 @@
 | [不相交集合（并查集）](../ds/dsu.md) | 不相交集合的链表实现 | 数据结构 |
 | [跳表](../ds/morin-skiplist.md) | — | 数据结构 |
 | [整数结构与外存搜索：二进制 trie 与 B 树](../ds/morin-integer-external.md) | — | 数据结构 |
+| [动态存储管理](../ds/dynamic-memory.md) | — | 数据结构 |
 | [渐进记号与算法分析](../algo/asymptotics.md) | Θ、O、Ω、o、ω 的定义与运算 | 复杂度与分析方法 |
 | [递归式与主定理](../algo/recurrences.md) | 代入法、递归树法 | 复杂度与分析方法 |
 | [概率分析与随机化算法](../algo/probabilistic.md) | 指示器随机变量 | 复杂度与分析方法 |
@@ -440,4 +535,4 @@
 | [术语表（中英对照）](glossary.md) | 按字母/主题排列的核心术语中英文对照与一句话解释 | — |
 | [学习路线图](roadmap.md) | 按先修关系的依赖图与三条推荐路线（数学/系统/电路） | — |
 
-共 413 个页面。
+共 508 个页面。

@@ -290,7 +290,7 @@ G-S 迭代可写成 $\boldsymbol{x}^{(k+1)}=\boldsymbol{x}^{(k)}+\Delta\boldsymb
 1. 设 $B\in\mathbb{R}^{n\times n}$ 满足 $\rho(B)=0$。证明：对任意 $\boldsymbol{g}$ 与初值，迭代 $\boldsymbol{x}^{(k+1)}=B\boldsymbol{x}^{(k)}+\boldsymbol{g}$ 最多迭代 $n$ 次就得到精确解。
 2. 验证：对
 
-   $$A_1=\begin{pmatrix}2&-1&1\\1&1&1\\1&1&-2\end{pmatrix},\qquad A_2=\begin{pmatrix}1&2&-2\\1&1&1\\2&2&1\end{pmatrix},$$
+   $A_1=\begin{pmatrix}2&-1&1\\1&1&1\\1&1&-2\end{pmatrix},\qquad A_2=\begin{pmatrix}1&2&-2\\1&1&1\\2&2&1\end{pmatrix},$
 
    $A_1$ 的 Jacobi 迭代发散而 G-S 收敛；$A_2$ 的 Jacobi 迭代收敛而 G-S 发散。
 3. 对 Jacobi 迭代引入参数 $\omega>0$，得 JOR 迭代 $\boldsymbol{x}^{(k+1)}=(I-\omega D^{-1}A)\boldsymbol{x}^{(k)}+\omega D^{-1}\boldsymbol{b}$。证明：若 Jacobi 迭代收敛，则 $0<\omega\le1$ 时 JOR 迭代收敛。

@@ -11,12 +11,16 @@
 
 !!! abstract "定义 1.1（多圆柱与全纯函数）"
     设 $w=(w_1,w_2)\in\mathbb C^2$，$r>0$。称
+
     $$D^2(w,r)=\{z=(z_1,z_2):|z_1-w_1|<r,\ |z_2-w_2|<r\}$$
+
     为以 $w$ 为中心、半径 $r$ 的**双圆柱**（多圆柱），其**特征边界**为 $\partial_0D^2(w,r)=\{z:|z_1-w_1|=r,\ |z_2-w_2|=r\}$。称 $f$ 在域 $\Omega\subset\mathbb C^2$ 上**全纯**，若每点邻域内存在收敛的多重幂级数表示 $f(z)=\sum_{j,k\ge0}a_{jk}(z_1-w_1)^j(z_2-w_2)^k$；若 $F=(f_1,f_2)$ 的两个分量都全纯，则称 $F$ 为**全纯映射**。固定其余变量时，全纯函数对每个变量分别全纯；反过来在多复变中分别全纯也是全纯（Hartogs 定理）。
 
 !!! abstract "定理 1.1（双圆柱上的 Cauchy 积分公式）"
     设 $f$ 在 $\overline{D^2(w,r)}$ 的邻域上全纯，则对任意 $z\in D^2(w,r)$，
+
     $$f(z)=\frac{1}{(2\pi i)^2}\int_{|\zeta_1-w_1|=r}\int_{|\zeta_2-w_2|=r}\frac{f(\zeta_1,\zeta_2)}{(\zeta_1-z_1)(\zeta_2-z_2)}\,d\zeta_1d\zeta_2.$$
+
     积分沿特征边界 $\partial_0D^2(w,r)$ 进行。
 
 ??? note "证明"
@@ -25,10 +29,13 @@
     **已知**：单变量 Cauchy 积分公式；$f$ 在闭双圆柱的邻域全纯。
 
     **第一步**：固定 $|\zeta_2-w_2|=r$。函数 $\zeta_1\mapsto f(\zeta_1,\zeta_2)$ 在 $|z_1-w_1|<r$ 附近全纯，故由单变量 Cauchy 公式，
+
     $$f(z_1,\zeta_2)=\frac{1}{2\pi i}\int_{|\zeta_1-w_1|=r}\frac{f(\zeta_1,\zeta_2)}{\zeta_1-z_1}\,d\zeta_1.$$
 
     **第二步**：固定 $z_1$，对 $z_2\mapsto f(z_1,z_2)$ 再用单变量 Cauchy 公式：
+
     $$f(z_1,z_2)=\frac{1}{2\pi i}\int_{|\zeta_2-w_2|=r}\frac{f(z_1,\zeta_2)}{\zeta_2-z_2}\,d\zeta_2.$$
+
     把第一步代入并交换积分次序（被积函数在紧集上连续，由 Fubini 定理允许）即得所求二重积分。
 
     **第三步**：积分区域正是特征边界 $\partial_0D^2(w,r)$，故公式成立。
@@ -37,7 +44,9 @@
 
 !!! abstract "定理 1.2（Taylor 展开与 Cauchy 不等式）"
     设 $f$ 在 $\overline{D^2(w,r)}$ 的邻域上全纯，$M=\max_{\partial_0D^2(w,r)}|f|$。则 $f$ 在 $D^2(w,r)$ 内有 Taylor 展开
+
     $$f(z)=\sum_{j,k=0}^{\infty}a_{jk}(z_1-w_1)^j(z_2-w_2)^k,\qquad a_{jk}=\frac{1}{j!k!}\frac{\partial^{j+k}f}{\partial z_1^j\partial z_2^k}(w),$$
+
     且 $|a_{jk}|\le M/r^{j+k}$；这个级数在 $\overline{D^2(w,r)}$ 上绝对一致收敛。
 
 ??? note "证明"
@@ -46,12 +55,17 @@
     **已知**：定理 1.1；几何级数展开 $\dfrac{1}{\zeta-z}=\sum_{j\ge0}\dfrac{(z-w)^j}{(\zeta-w)^{j+1}}$。
 
     **第一步**：取 $0<r'<r$。当 $z\in D^2(w,r')$ 时，由几何级数展开并对两个核分别展开：
+
     $$\frac{1}{(\zeta_1-z_1)(\zeta_2-z_2)}=\sum_{j,k\ge0}\frac{(z_1-w_1)^j(z_2-w_2)^k}{(\zeta_1-w_1)^{j+1}(\zeta_2-w_2)^{k+1}}.$$
+
     代入定理 1.1 的积分。由于 $|\zeta_i-w_i|=r$ 上展开式一致收敛，可逐项积分，得到 $f(z)=\sum_{j,k}a_{jk}(z_1-w_1)^j(z_2-w_2)^k$，其中
+
     $$a_{jk}=\frac{1}{(2\pi i)^2}\int_{\partial_0D^2(w,r)}\frac{f(\zeta_1,\zeta_2)}{(\zeta_1-w_1)^{j+1}(\zeta_2-w_2)^{k+1}}\,d\zeta_1d\zeta_2.$$
 
     **第二步**：对上式取绝对值，利用 $|f|\le M$ 与圆周长度 $2\pi r$：
+
     $$|a_{jk}|\le\frac{1}{(2\pi)^2}\cdot M\cdot\frac{(2\pi r)^2}{r^{j+k+2}}=\frac{M}{r^{j+k}}.$$
+
     在 $w$ 处逐项求导即得系数公式 $a_{jk}=\partial_1^j\partial_2^kf(w)/(j!k!)$。
 
     **第三步**：由于 $f$ 在 $\overline{D^2(w,r)}$ 的某个邻域上全纯，存在 $R>r$ 使 $f$ 在 $\overline{D^2(w,R)}$ 上全纯。把第一步与第二步中的 $r$ 换成 $R$，得 $|a_{jk}|\le M_R/R^{j+k}$，于是在 $\overline{D^2(w,r)}$ 上 $|a_{jk}|r^{j+k}\le M_R(r/R)^{j+k}$。由 $\sum_{j,k}(r/R)^{j+k}<\infty$，级数在 $\overline{D^2(w,r)}$ 上绝对一致收敛。
@@ -73,6 +87,7 @@
     **已知**：$U$ 有界；$f(U)\subset U$；$f(P)=P$、$J_f(P)=I_2$；$\mathbb C^2$ 中的 Montel 定理与 Weierstrass 定理（见本页第 1 节）。
 
     **第一步**：平移坐标可设 $P=0$。在 $0$ 处展开 $f(z)=z+A_m(z)+O(|z|^{m+1})$，其中 $A_m=(A_m^{(1)},A_m^{(2)})$ 是第一项不恒为零的 $m$ 次齐次多项式，$m\ge2$；若不存在这样的项则 $f\equiv z$。记 $f^1=f$、$f^{j+1}=f\circ f^j$，比较 Taylor 展开得
+
     $$f^j(z)=z+jA_m(z)+O(|z|^{m+1})\qquad(j\ge1).$$
 
     **第二步**：由 $U$ 有界，$f^j(U)\subset U$，故 $\{f^j\}$ 在 $U$ 上内闭一致有界，由 Montel 定理为正规族；取子列 $f^{j_l}$ 内闭一致收敛于全纯函数 $F$。
@@ -90,7 +105,9 @@
     **已知**：$U$ 有界圆型；$f\in\operatorname{Aut}(U)$、$f(0)=0$；定理 2.1。
 
     **第一步**：对任意 $\theta\in\mathbb R$，令 $\rho_\theta(z)=e^{i\theta}z$。由圆型性，$\rho_\theta\in\operatorname{Aut}(U)$。令
+
     $$g=\rho_{-\theta}\circ f^{-1}\circ\rho_\theta\circ f.$$
+
     则 $g(U)=U$、$g(0)=0$，且在 $0$ 处 $J_g(0)=e^{-i\theta}I\cdot J_{f^{-1}}(0)\cdot e^{i\theta}I\cdot J_f(0)=I_2$。由定理 2.1，$g=\mathrm{id}$，即 $f\circ\rho_\theta=\rho_\theta\circ f$。
 
     **第二步**：把 $f$ 在 $0$ 附近展开为齐次多项式之和 $f(z)=\sum_{m\ge0}F_m(z)$。由 $f(e^{i\theta}z)=e^{i\theta}f(z)$，比较 $m$ 次项得 $e^{im\theta}F_m(z)=e^{i\theta}F_m(z)$ 对一切 $\theta$ 成立。若 $m\ne1$，这迫使 $F_m\equiv0$，故 $f(z)=F_1(z)=J_f(0)z$ 在 $0$ 的某邻域内成立。
@@ -105,8 +122,11 @@
 
 !!! abstract "定理 3.1（双圆柱的自同构群）"
     $\operatorname{Aut}(D^2)$ 由下列两类映射的全部组成：
+
     $$(z_1,z_2)\mapsto\left(e^{i\theta_1}\frac{z_1-a_1}{1-\bar a_1z_1},\ e^{i\theta_2}\frac{z_2-a_2}{1-\bar a_2z_2}\right),$$
+
     $$(z_1,z_2)\mapsto\left(e^{i\theta_1}\frac{z_2-a_1}{1-\bar a_1z_2},\ e^{i\theta_2}\frac{z_1-a_2}{1-\bar a_2z_1}\right),$$
+
     其中 $a_1,a_2\in D=\{|z|<1\}$，$\theta_1,\theta_2\in\mathbb R$。
 
 ??? note "证明"
@@ -115,11 +135,15 @@
     **已知**：定理 2.2；单变量圆盘的自同构群；线性映射把 $D^2$ 映到自身的条件。
 
     **第一步**：上述映射的每个坐标都是单变量圆盘自同构或坐标交换，显然是 $D^2$ 的双全纯自同构。反之，设 $\varphi\in\operatorname{Aut}(D^2)$，记 $\alpha=\varphi(0)=(\alpha_1,\alpha_2)$，令
+
     $$\psi(z)=\left(\frac{z_1-\alpha_1}{1-\bar\alpha_1z_1},\ \frac{z_2-\alpha_2}{1-\bar\alpha_2z_2}\right),$$
+
     则 $\psi\in\operatorname{Aut}(D^2)$，且 $g=\psi\circ\varphi$ 是 $D^2$ 上固定 $0$ 的自同构。由定理 2.2，$g(z)=Az$，其中 $A$ 为 $2\times2$ 常矩阵。
 
     **第二步**：记 $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$。由于 $g$ 与 $g^{-1}$ 都把 $D^2$ 双射到自身，坐标线性函数 $az_1+bz_2$ 在 $D^2$ 上的像必须是单位圆盘 $D$，而它在 $D^2$ 上的像是以 $|a|+|b|$ 为半径的圆盘，故 $|a|+|b|=1$；同理 $|c|+|d|=1$。对 $A^{-1}=\frac{1}{\Delta}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$（$\Delta=ad-bc$）用同样论证，得其两行的 $\ell^1$ 和也为 $1$，即
+
     $$|\Delta|=|b|+|d|,\qquad |\Delta|=|a|+|c|.$$
+
     两式相加得 $|\Delta|=1$。又 $1=|\Delta|\le|a||d|+|b||c|\le(|a|+|b|)(|c|+|d|)=1$，故等号处处成立；由此只能有 $(|a|,|d|)=(1,1)$、$b=c=0$，或 $(|a|,|d|)=(0,0)$、$|b|=|c|=1$。
 
     **第三步**：于是 $A$ 或为对角酉矩阵 $\operatorname{diag}(e^{i\theta_1},e^{i\theta_2})$，或为反对角酉矩阵 $\begin{pmatrix}0&e^{i\theta_1}\\ e^{i\theta_2}&0\end{pmatrix}$。由 $\varphi=\psi^{-1}\circ g$ 直接解出 $\varphi$ 的两类形式：对角情形给出第一类，反对角情形给出第二类（其中 $a_j$ 与 $\alpha_j$、$\theta_j$ 的对应由单变量圆盘自同构反解得到）。
@@ -128,8 +152,11 @@
 
 !!! abstract "定理 3.2（单位球的自同构群）"
     对 $a\in D$ 定义
+
     $$\varphi_a(z_1,z_2)=\left(\frac{z_1-a}{1-\bar az_1},\ \frac{\sqrt{1-|a|^2}\,z_2}{1-\bar az_1}\right).$$
+
     则 $\varphi_a\in\operatorname{Aut}(B^2)$、$\varphi_a(a,0)=0$、$\varphi_a^{-1}=\varphi_{-a}$。记 $U(2)$ 为二阶酉群，$U(z)=Uz$。若 $g\in\operatorname{Aut}(B^2)$ 且 $g(0)=0$，则 $g\in U(2)$；一般地，每个 $f\in\operatorname{Aut}(B^2)$ 都可写成
+
     $$f=U_1\circ\varphi_a\circ U_2,\qquad U_1,U_2\in U(2),\ a\in D.$$
 
 ??? note "证明"
@@ -138,13 +165,17 @@
     **已知**：定理 2.2（Cartan 线性化）；直接计算。
 
     **第一步**：对 $z\in B^2$ 直接计算：
+
     $$|1-\bar az_1|^2-\left(|z_1-a|^2+(1-|a|^2)|z_2|^2\right)=(1-|a|^2)(1-|z_1|^2-|z_2|^2)>0,$$
+
     故 $\varphi_a$ 把 $B^2$ 映入自身；同理 $\varphi_{-a}\circ\varphi_a=\mathrm{id}$，且 $\varphi_a$ 全纯，故 $\varphi_a\in\operatorname{Aut}(B^2)$。
 
     **第二步**：设 $g\in\operatorname{Aut}(B^2)$ 且 $g(0)=0$。$B^2$ 是有界圆型域，由定理 2.2，$g(z)=Az$ 为线性映射。又 $g$ 把 $B^2$ 双射到自身，故 $A$ 把单位球面映到单位球面，即 $|Az|^2=|z|^2$ 对一切 $z$ 成立（齐次性即可从球面推广到全空间），因此 $A^*A=I_2$，$A\in U(2)$。
 
     **第三步**：设 $f\in\operatorname{Aut}(B^2)$，$\alpha=f(0)$。取酉变换 $U$ 使 $U\alpha=(|\alpha|,0)$，并令 $g=\varphi_{|\alpha|}\circ U\circ f$。则 $g(0)=\varphi_{|\alpha|}(|\alpha|,0)=0$，由第二步 $g=V\in U(2)$。于是
+
     $$f=U^{-1}\circ\varphi_{|\alpha|}^{-1}\circ V=U^{-1}\circ\varphi_{-|\alpha|}\circ V,$$
+
     正是两个酉变换与一个 $\varphi$ 的复合。
 
     **结论**：定理成立。$\square$
@@ -182,7 +213,9 @@ $D^2$ 与 $B^2$ 作为实四维域是拓扑同胚的，但 Poincaré 定理说�
 
 !!! abstract "定理 5.1（Reinhardt 域上的 Laurent 展开）"
     设 $R\subset\mathbb C^2$ 为 Reinhardt 域，$f\in H(R)$。则 $f$ 在 $R$ 上有唯一 Laurent 展开
+
     $$f(z)=\sum_{j,k\in\mathbb Z}a_{jk}z_1^jz_2^k,$$
+
     且该级数在 $R$ 的任一紧集上一致收敛。
 
 ??? note "证明"
@@ -191,7 +224,9 @@ $D^2$ 与 $B^2$ 作为实四维域是拓扑同胚的，但 Poincaré 定理说�
     **已知**：单变量 Laurent 定理；$R$ 为 Reinhardt 域。
 
     **第一步**：任取 $w=(w_1,w_2)\in R$，取 $\varepsilon>0$ 使
+
     $$\Omega(w,\varepsilon)=\{z:|w_1|-\varepsilon<|z_1|<|w_1|+\varepsilon,\ |w_2|-\varepsilon<|z_2|<|w_2|+\varepsilon\}\subset R$$
+
     （当 $|w_i|<\varepsilon$ 时把相应的左端理解为 $0$，即在含 $0$ 的变量上用 Taylor 展开）。在 $\Omega(w,\varepsilon)$ 上先后对两个变量应用单变量 Laurent 定理，得 $f(z)=\sum_{j,k\in\mathbb Z}a_{jk}(w)z_1^jz_2^k$ 内闭一致收敛。
 
     **第二步**：若 $w'\in\Omega(w,\varepsilon)$，由 Laurent 系数唯一性（在 $w_1,w_2\ne0$ 时用圆周积分）得 $a_{jk}(w')=a_{jk}(w)$。于是 $a_{jk}$ 在 $R$ 上局部常值；由 $R$ 连通，$a_{jk}$ 是与 $w$ 无关的常数。
@@ -202,8 +237,11 @@ $D^2$ 与 $B^2$ 作为实四维域是拓扑同胚的，但 Poincaré 定理说�
 
 !!! abstract "定理 5.2（Reinhardt 域上的 Hartogs 开拓定理）"
     设 $R\subset\mathbb C^2$ 为 Reinhardt 域，且 $R$ 既含有满足 $z_1=0$ 的点，又含有满足 $z_2=0$ 的点。则任意 $f\in H(R)$ 有 Taylor 展开
+
     $$f(z)=\sum_{j,k\ge0}a_{jk}z_1^jz_2^k,$$
+
     并且可全纯开拓到
+
     $$R'=\{(\rho_1z_1,\rho_2z_2):(z_1,z_2)\in R,\ 0\le\rho_1,\rho_2\le1\}.$$
 
 ??? note "证明"
@@ -214,7 +252,9 @@ $D^2$ 与 $B^2$ 作为实四维域是拓扑同胚的，但 Poincaré 定理说�
     **第一步**：由定理 5.1，$f(z)=\sum_{j,k\in\mathbb Z}a_{jk}z_1^jz_2^k$。由于 $R$ 含有点 $(0,z_2^0)$（由 $R$ 为开集可取 $z_2^0\ne0$），若某个 $j<0$ 有 $a_{jk}\ne0$，则当 $z_1\to0$ 时通项含 $|z_1|^j$ 而发散，不可能在 $(0,z_2^0)$ 的邻域内一致收敛。故 $j<0$ 时 $a_{jk}=0$；同理 $k<0$ 时 $a_{jk}=0$。于是 $f$ 的展开只含非负次幂。
 
     **第二步**：任取 $z\in R$ 与 $0\le\rho_1,\rho_2\le1$，令 $w=(\rho_1z_1,\rho_2z_2)$。取 $z'\in R$ 充分接近 $z$，使 $|z'_j|>|z_j|$（$R$ 为开集，可以做到）。由于 Taylor 级数在 $z'$ 处绝对收敛，且对 $w'$ 落在 $w$ 的充分小邻域内有 $|w'_j|\le|z'_j|$，故
+
     $$\sum_{j,k\ge0}|a_{jk}|\,|w'_1|^j|w'_2|^k\le\sum_{j,k\ge0}|a_{jk}|\,|z'_1|^j|z'_2|^k<\infty.$$
+
     因此该级数在 $w$ 的邻域内绝对一致收敛，其和 $F(w)$ 全纯，且当 $w\in R$ 时 $F(w)=f(w)$。
 
     **结论**：$f$ 全纯开拓到 $R'$。$\square$
@@ -233,7 +273,9 @@ $D^2$ 与 $B^2$ 作为实四维域是拓扑同胚的，但 Poincaré 定理说�
 
 ??? note "解答"
     $f$ 的 Taylor 展开只有 $a_{1,2}=1$ 一项，其余系数为零。由定理 1.2，取 $r<1$，$M=\max_{\partial_0D^2(0,r)}|z_1z_2^2|=r^3$，Cauchy 不等式给出 $|a_{j,k}|\le r^3/r^{j+k}$；对 $(j,k)=(1,2)$ 右端为 $1$，与 $a_{1,2}=1$ 相符。积分公式直接给出
+
     $$a_{j,k}=\frac{1}{(2\pi i)^2}\int_{\partial_0D^2(0,r)}\frac{\zeta_1\zeta_2^2}{\zeta_1^{j+1}\zeta_2^{k+1}}\,d\zeta_1d\zeta_2,$$
+
     只有当 $j=1$、$k=2$ 时积分非零，值为 $1$。
 
 !!! example "例 1.2"
@@ -247,7 +289,9 @@ $D^2$ 与 $B^2$ 作为实四维域是拓扑同胚的，但 Poincaré 定理说�
 
 ??? note "解答"
     $\mathbb C^2\setminus\{0\}$ 是 Reinhardt 域，且含有 $z_1=0$、$z_2\ne0$ 的点与 $z_2=0$、$z_1\ne0$ 的点。由定理 5.2，$f$ 有 Taylor 展开 $f(z)=\sum_{j,k\ge0}a_{jk}z_1^jz_2^k$，并可开拓到
+
     $$R'=\{(\rho_1z_1,\rho_2z_2):z\ne0,\ 0\le\rho_1,\rho_2\le1\}=\mathbb C^2,$$
+
     因为原点可取 $\rho_1=\rho_2=0$，其余点取 $\rho_1=\rho_2=1$。
 
 ## 习题

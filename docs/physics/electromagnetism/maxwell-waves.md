@@ -1,6 +1,6 @@
 # 麦克斯韦方程组与电磁波：位移电流、平面波与能量输运
 
-静电场与稳恒磁场各自满足高斯定理与环流定理，但只要电荷或电流随时间变化，安培环路定理就与电荷守恒冲突。本页说明麦克斯韦如何用位移电流修补这一冲突，得到统一的方程组，再由方程组导出电磁波，讨论平面波的性质与能量的输运。
+静电场与稳恒磁场各自满足高斯定理与环流定理，但只要电荷或电流随时间变化，安培环路定理就与电荷守恒冲突。本页说明麦克斯韦如何用位移电流修补这一冲突，得到统一的方程组，再由方程组导出电磁波，讨论平面波的性质、能量的输运，以及导体对电磁波的衰减与波谱划分。
 
 !!! tip "前置与后续"
     - 前置：[静电场：库仑定律、高斯定理与电势](electrostatics.md)、[稳恒电流与磁场：毕奥-萨伐尔定律、安培环路定理与电磁感应](magnetostatics.md)
@@ -182,6 +182,59 @@
 
     **结论**：$|\boldsymbol S|=cu$，平面波以波速搬运能量。$\square$
 
+## 6. 导体中的电磁波与电磁波谱
+
+导体内部自由电荷密度为零（净电荷只能停留在表面），电流服从 $\boldsymbol j=\sigma\boldsymbol E$。把这条本构关系代进麦克斯韦方程，散度方程仍给出 $\nabla\cdot\boldsymbol D=0$，而安培-麦克斯韦定律多出传导电流项，最终电场与磁场都满足有阻尼的波动方程。阻尼项描述焦耳热：电磁波进入导体后能量不断转化为热，振幅随传播深度指数衰减。
+
+!!! abstract "定义 6.1（导体中的波动方程）"
+    均匀各向同性导体（电导率 $\sigma$、电容率 $\varepsilon$、磁导率 $\mu$）中，$\boldsymbol E$、$\boldsymbol B$ 的每个直角分量 $u$ 满足
+
+    $$\nabla^2 u-\mu\varepsilon\frac{\partial^2u}{\partial t^2}-\mu\sigma\frac{\partial u}{\partial t}=0 .$$
+
+    当 $\sigma=0$ 时退化为无耗介质的波动方程；$\mu\sigma\,\partial_t u$ 为电阻阻尼项。
+
+!!! abstract "定理 6.1（良导体中的穿透深度）"
+    良导体满足 $\sigma/(\omega\varepsilon)\gg1$。频率为 $\omega$ 的平面波沿 $z$ 传播时振幅按 $e^{-z/\delta}$ 衰减，
+
+    $$\delta=\frac1\beta=\sqrt{\frac{2}{\omega\mu\sigma}},$$
+
+    称为**穿透深度**（penetration depth）。一般情形下令 $\Psi=\Psi_0e^{-\beta z}e^{i(\alpha z-\omega t)}$，衰减常数与相移常数为
+
+    $$\alpha=\omega\sqrt{\frac{\mu\varepsilon}{2}}\sqrt{\sqrt{1+\left(\frac{\sigma}{\omega\varepsilon}\right)^2}+1},\qquad \beta=\omega\sqrt{\frac{\mu\varepsilon}{2}}\sqrt{\sqrt{1+\left(\frac{\sigma}{\omega\varepsilon}\right)^2}-1},$$
+
+    良导体中 $\alpha\approx\beta\approx\sqrt{\omega\mu\sigma/2}$，相速度为 $v=\omega/\alpha$。
+
+??? note "证明"
+    **要证**：良导体中平面波振幅按 $e^{-z/\delta}$ 衰减，且 $\delta=\sqrt{2/(\omega\mu\sigma)}$。
+
+    **已知**：(1) 导体中的波动方程（定义 6.1）；(2) 良导体条件 $\sigma/(\omega\varepsilon)\gg1$；(3) 单色平面波试探解 $\Psi=\Psi_0e^{-\beta z}e^{i(\alpha z-\omega t)}$，其中 $\alpha,\beta$ 为正实数。
+
+    **第一步**（代入方程）：记 $q=\beta-i\alpha$，则 $\partial_z^2\Psi=q^2\Psi$、$\partial_t\Psi=-i\omega\Psi$、$\partial_t^2\Psi=-\omega^2\Psi$，代入 (1) 得 $q^2+\mu\varepsilon\omega^2+i\mu\sigma\omega=0$。
+
+    **第二步**（分离实虚部）：展开 $q^2=\beta^2-\alpha^2-2i\alpha\beta$，分别令实部与虚部为零，得 $\alpha^2-\beta^2=\mu\varepsilon\omega^2$ 与 $2\alpha\beta=\mu\sigma\omega$。
+
+    **第三步**（良导体近似）：由 (2)，$\mu\sigma\omega\gg\mu\varepsilon\omega^2$，于是 $\alpha^2-\beta^2$ 相比 $2\alpha\beta$ 可忽略，即 $\alpha\approx\beta$；代入 $2\alpha\beta=\mu\sigma\omega$ 得 $2\beta^2\approx\mu\sigma\omega$，故 $\beta\approx\sqrt{\mu\sigma\omega/2}$。
+
+    **第四步**（读衰减长度）：振幅因子为 $e^{-\beta z}$，它降到 $1/e$ 的深度 $\delta=1/\beta=\sqrt{2/(\omega\mu\sigma)}$。
+
+    **结论**：良导体中波幅按 $e^{-z/\delta}$ 指数衰减，$\delta=\sqrt{2/(\omega\mu\sigma)}$。$\square$
+
+对铜（$\sigma\approx5.8\times10^7\ \mathrm{S/m}$，$\mu\approx\mu_0$），工频 $50\ \mathrm{Hz}$ 时 $\delta\approx9.3\ \mathrm{mm}$，故电力线路中的电磁场只分布在导线表面附近；这也是趋肤效应的场论来源（见[电磁感应与暂态过程](induction-transients.md)）。随着频率升高，$\delta\propto\omega^{-1/2}$ 越来越小，高频电流被挤到表面薄层内，微波加热、金属屏蔽与同轴线的衰减都在此基础上理解。注意良导体中电场与磁场不再同相，每一组正交分量之比也不等于实波阻抗——这与自由空间平面波有本质区别。
+
+真空中的电磁波满足 $\lambda\nu=c$。按波长从长到短，已知电磁波覆盖：
+
+| 波段 | 典型波长范围 | 主要产生机制与应用 |
+| :--- | :--- | :--- |
+| 无线电波 | $10^{-4}\sim10^{6}\ \mathrm{m}$ | 天线中振荡电流；通信、广播 |
+| 微波 | $1\ \mathrm{mm}\sim1\ \mathrm{m}$ | 微波器件；雷达、卫星通信、微波加热 |
+| 红外线 | $760\ \mathrm{nm}\sim0.7\ \mathrm{mm}$ | 分子振动转动、热辐射；热成像、遥感 |
+| 可见光 | $400\sim760\ \mathrm{nm}$ | 原子外层电子跃迁；视觉、照明 |
+| 紫外线 | $5\sim400\ \mathrm{nm}$ | 原子外层电子跃迁；杀菌、荧光 |
+| X 射线 | $0.01\sim20\ \mathrm{nm}$ | 原子内层电子跃迁与韧致辐射；透视、衍射、能谱 |
+| $\gamma$ 射线 | 短于 X 射线 | 原子核跃迁与核反应；核谱、放疗 |
+
+可见光只占全部波谱的极窄一段。微波具有似光性、穿透性与大信息容量；红外线的热效应显著，一切物体都在辐射红外线；紫外线有明显的生物作用；X 射线穿透力强，可用于人体与金属部件检查及晶体结构分析。各波段的界限是人为约定的，物理机制在相邻波段之间连续过渡。
+
 ## 例题
 
 !!! example "例 1.1（平面波的磁场与能流）"
@@ -227,6 +280,12 @@
 
 - [静电场：库仑定律、高斯定理与电势](electrostatics.md)：高斯定理、电势与电容器储能。
 
+- [电磁感应与暂态过程](induction-transients.md)：涡旋电场、趋肤效应与似稳电路。
+
+- [电磁辐射](radiation.md)：推迟势、多极辐射与辐射反作用。
+
+- [波导与谐振腔](waveguides.md)：导行电磁波、模式与截止频率。
+
 - [稳恒电流与磁场](magnetostatics.md)：毕奥-萨伐尔定律、安培环路定理与电磁感应。
 
 - [光的特性](../quantum/light.md)：光作为电磁波的干涉、衍射与偏振。
@@ -234,4 +293,3 @@
 - [波粒二象性与不确定关系](../quantum/wave-particle.md)：光电效应如何突破经典电磁理论。
 
 - [数学物理方程与定解问题](../../math/math-physics/pde-modeling.md)：波动方程与平面波解。
-

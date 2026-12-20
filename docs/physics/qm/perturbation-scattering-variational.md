@@ -85,6 +85,44 @@ $E[\phi]$ 就是 $H$ 在归一化后的试探态上的期望值。变分法的�
 
 与微扰的分工可以这样说：微扰需要小参数，给出的是近似值，本身没有误差方向的保证；变分不需要小参数，给出的是可靠的上界，但必须先猜一个试探函数。两者的交集是：把未微扰基态当作试探态，变分立刻给出微扰的一阶能量，见习题 3。
 
+## 5. 线性 Ritz 法与基组
+
+参数变分只调少数参数；更系统的做法是把试探态限制在一个有限维基底子空间里。把
+
+$$|\phi\rangle=\sum_{i=1}^M c_i|\chi_i\rangle$$
+
+代入能量泛函，$E[\phi]$ 变成系数 $c$ 的函数；对 $c_i$ 取驻值就得到矩阵本征值问题。基函数不必正交，因而同时出现哈密顿矩阵 $H$ 与重叠矩阵 $S$。
+
+!!! abstract "定理 5.1（线性 Ritz 方程）"
+    设 $S_{ij}=\langle\chi_i|\chi_j\rangle$，$H_{ij}=\langle\chi_i|H|\chi_j\rangle$，$c$ 为非零列向量。则
+
+    $$E[\phi]=\frac{c^\dagger Hc}{c^\dagger Sc},$$
+
+    其驻值由广义本征方程
+
+    $$Hc=ESc$$
+
+    给出。当 $\{\chi_i\}$ 线性无关时 $S$ 正定，广义本征值全为实数，且最小本征值不小于基态能量 $E_0$。
+
+??? note "推导"
+    **要证**：把 $|\phi\rangle=\sum_i c_i|\chi_i\rangle$ 代入 $E[\phi]$，由驻值条件得到 $Hc=ESc$。
+
+    **已知**：$S_{ij}=\langle\chi_i|\chi_j\rangle$，$H_{ij}=\langle\chi_i|H|\chi_j\rangle$；$S$ 正定；$c\ne0$。
+
+    **第一步（写成矩阵）**：分子 $\langle\phi|H|\phi\rangle=c^\dagger Hc$，分母 $\langle\phi|\phi\rangle=c^\dagger Sc$，故 $E=c^\dagger Hc/c^\dagger Sc$。
+
+    **第二步（变分）**：对 $c^\dagger$ 作变分并令 $\delta E=0$，等价于
+
+    $$\delta\big(c^\dagger Hc-E\,c^\dagger Sc\big)=\delta c^\dagger(Hc-ESc)=0.$$
+
+    对任意 $\delta c^\dagger$ 成立，故 $Hc=ESc$。
+
+    **第三步（实性与上界）**：$S$ 正定，令 $d=S^{1/2}c$，方程化为 $(S^{-1/2}HS^{-1/2})d=Ed$；中间矩阵厄米，本征值全为实数。任一 $|\phi\rangle$ 都是合法试探态，由定理 2.1 得 $E[\phi]\ge E_0$，故最小本征值也不小于 $E_0$。
+
+    **结论**：线性变分归结为广义矩阵本征值问题；基底越大，最小本征值越接近 $E_0$。$\square$
+
+在量子化学与固体计算中，常用原子轨道、高斯函数或平面波作基组；基组越大，变分上界越紧，但计算量也越大。激发态的处理要更小心：把试探态限制在与已知低能态正交的子空间里，才能对第一激发态给出上界；若只对能量取驻值而不约束正交性，变分结果可能落到基态。这正是 Ritz 法主要用于基态、激发态需额外正交化的原因。
+
 ## 例题
 
 !!! example "例 1（无限深势阱的三角试探函数）"
@@ -104,6 +142,30 @@ $E[\phi]$ 就是 $H$ 在归一化后的试探态上的期望值。变分法的�
     $$E[\phi]=\frac{\hbar^2}{2m}\cdot\frac{L^3/3}{L^5/30}=\frac{5\hbar^2}{mL^2}.$$
 
     它与精确值之比为 $5/(\pi^2/2)=10/\pi^2\simeq1.013$：上界只比真值高约 $1.3\%$，与定理 2.1 的方向一致。
+
+!!! example "例 2（高斯试探函数估计氢原子基态能量）"
+    取氢原子试探波函数 $\psi(r)=e^{-\lambda r^2}$（$\lambda>0$，未归一化），求基态能量上界并对 $\lambda$ 极小化。精确基态能量为 $-e^2/(2a_0)$，其中 $a_0=\hbar^2/(me^2)$。
+
+??? note "解答"
+    归一化积分
+
+    $$\int|\psi|^2\,\mathrm d^3r=4\pi\int_0^\infty r^2e^{-2\lambda r^2}\,\mathrm dr=\left(\frac{\pi}{2\lambda}\right)^{3/2}.$$
+
+    动能：$\psi$ 是三个一维高斯的乘积，$\langle p^2\rangle=3\hbar^2\lambda$，故 $\langle T\rangle=3\hbar^2\lambda/(2m)$；也可直接算 $\int|\nabla\psi|^2$ 得到同一结果。
+
+    势能：由 $\int_0^\infty r e^{-2\lambda r^2}\,\mathrm dr=1/(4\lambda)$，
+
+    $$\langle1/r\rangle=\frac{4\pi}{\langle\psi|\psi\rangle}\int_0^\infty r e^{-2\lambda r^2}\,\mathrm dr=2\sqrt{\frac{2\lambda}{\pi}},$$
+
+    故 $\langle V\rangle=-e^2\langle1/r\rangle=-2e^2\sqrt{2\lambda/\pi}$。于是
+
+    $$E(\lambda)=\frac{3\hbar^2\lambda}{2m}-2e^2\sqrt{\frac{2\lambda}{\pi}}.$$
+
+    令 $dE/d\lambda=0$，得
+
+    $$\lambda_*=\frac{8}{9\pi a_0^2},\qquad E_{\min}=-\frac{4e^2}{3\pi a_0}\simeq-0.4244\frac{e^2}{a_0}.$$
+
+    精确值为 $-0.5e^2/a_0$，变分上界高约 $15\%$；误差来自高斯函数在 $r\to\infty$ 衰减过快，缺少精确基态的指数尾巴。
 
 ## 习题
 

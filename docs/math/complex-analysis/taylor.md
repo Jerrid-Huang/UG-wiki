@@ -215,6 +215,17 @@ $$\log(1+z)=\sum_{n=1}^\infty\frac{(-1)^{n-1}z^n}{n},\qquad (1+z)^\alpha=\sum_{n
 
     **结论**：$p$ 在 $\mathbb C$ 中恰有 $n$ 个零点。$\square$
 
+!!! abstract "定理 4.3（开映射定理）"
+    设 $D$ 是域，$f\in H(D)$ 且非常数。则 $f$ 把 $D$ 中的开集映为开集。
+
+??? note "证明"
+    **要证**：对任意开集 $U\subset D$，$f(U)$ 是开集。
+    **已知**：$f$ 在 $D$ 上全纯且非常数；非恒为零的全纯函数零点孤立（唯一性定理）；Rouché 定理。
+    **第一步**：任取 $a\in D$，记 $w_0=f(a)$。因 $f-w_0$ 的零点孤立，可取 $r>0$ 使闭圆盘 $\overline{B(a,r)}\subset D$ 且 $f(z)\ne w_0$ 于圆周 $|z-a|=r$。令 $\varepsilon=\min_{|z-a|=r}|f(z)-w_0|>0$。
+    **第二步**：对任意 $|w-w_0|<\varepsilon$，在圆周 $|z-a|=r$ 上有 $|(w-w_0)|<\varepsilon\le|f(z)-w_0|$。把 Rouché 定理用于 $F(z)=f(z)-w_0$ 与 $G(z)=w_0-w$：在圆周上 $|G|<|F|$，故 $F$ 与 $F+G=f-w$ 在圆盘内的零点数相同。$F$ 在 $a$ 处有零点，故 $f-w$ 在 $B(a,r)$ 内有零点。
+    **第三步**：于是 $B(w_0,\varepsilon)\subset f(B(a,r))\subset f(U)$。因 $a$ 任意，$f(U)$ 是开集。
+    **结论**：$f$ 是开映射。$\square$
+
 ## 5. 最大模原理与 Schwarz 引理
 
 模的最大值不能在内部达到，这是全纯函数刚性的又一表现；它直接推出 Schwarz 引理，后者约束单位圆盘到自身的全纯映射。

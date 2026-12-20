@@ -1,28 +1,41 @@
-# 数学分析（第三册）
+# 数学分析
 
-本区把分析学的基础重新走一遍：先把实数本身造出来，再依次建立极限、连续、可微与可积。五页页面按依赖关系排列，前一页的结论是后一页的出发条件，因此建议顺序阅读；若只关心某一块，也可以先看每页开头的「前置与后续」。
+本区 16 个页面把分析学的基础重新走一遍：先在实数上建立极限、连续与收敛，再展开不定积分、定积分应用、反常积分与含参量积分，随后进入数项级数、函数项级数、幂级数与 Fourier 分析，最后回到多元微分、Riemann 积分与重积分。各页按依赖关系排列，前一页的结论常是后一页的已知条件；每页开头的「前置与后续」给出可选的局部路线。
 
 ## 子模块概览
 
-三层之间是逐级加码的关系：每一层都把上一层的结论当作黑箱使用，只在下一次需要更细的结构时才回头打开它。
-
-- **基础层：** [实数理论](real-numbers.md) 用有理数 Cauchy 列的等价类构造 $\mathbb{R}$，并证明完备性、确界原理与区间套，最后把 $\mathbb{R}$ 整理成拓扑对象（开集、闭集、紧集）。这一页是全区的公共底座。
-- **连续层：** [连续性与收敛性](continuity-convergence.md) 把极限语言用到函数上，区分连续与一致连续，并讨论函数列的逐点收敛与一致收敛；[度量空间上的连续函数](metric-spaces.md) 则把「距离」抽象出来，让紧性与完备性的整套论证脱离数轴。
-- **微分与积分层：** [映射的微分](multivariable-derivative.md) 把导数理解为最佳线性逼近，得到复合、反函数与 Taylor 公式；[Riemann 积分与重积分](riemann-integral.md) 建立可积性判据与重积分换元，把一元的面积计算推广到高维。
+- **基础与极限层：** [实数理论](real-numbers.md)、[数列极限理论](sequence-limits.md)、[函数极限与连续函数](function-limits-continuity.md)、[连续性与收敛性](continuity-convergence.md)、[度量空间上的连续函数](metric-spaces.md)、[迭代与混沌](iteration-chaos.md)。这一层把 $\varepsilon$-$N$、$\varepsilon$-$\delta$ 与紧性、完备性、上下极限做扎实。
+- **积分层：** [不定积分技巧](indefinite-integrals.md)、[Riemann 积分与重积分](riemann-integral.md)、[定积分的应用](integral-applications.md)、[反常积分](improper-integrals.md)、[含参量积分与 Gamma 函数](parameter-integrals.md)。从原函数的计算与微元法出发，走到收敛判别、一致收敛与多元积分。
+- **级数与变换层：** [数项级数理论](series-of-numbers.md)、[函数列与函数项级数](function-series.md)、[幂级数与 Taylor 级数](power-series-functions.md)、[Fourier 分析](fourier-analysis.md)。从数项级数的精细判别到一致收敛，再到幂级数与 Fourier 展开。
+- **多元与微分层：** [映射的微分](multivariable-derivative.md) 把导数理解为最佳线性逼近，得到复合、反函数与隐函数定理以及 Taylor 公式。
 
 ## 本区页面
 
 | 页面 | 主要内容 | 读它之前应先会 |
 | :--- | :--- | :--- |
 | [实数理论](real-numbers.md) | 有理数的不完备性；Cauchy 列与等价类构造实数；正性与序、稠密性；Cauchy 收敛准则；确界原理与区间套；开集、闭集、聚点；Heine–Borel 紧性 | 集合运算、等价关系、有理数的序与绝对值 |
+| [数列极限理论](sequence-limits.md) | 子列与 Bolzano–Weierstrass；单调有界原理与 $e$；Cauchy 收敛准则；上、下极限；Stolz 定理 | 数列极限的 $\varepsilon$-$N$ 定义、确界原理 |
+| [函数极限与连续函数](function-limits-continuity.md) | 函数极限的 Heine 刻画与 Cauchy 准则；函数上下极限；振幅与间断点；闭区间连续函数的整体性质；Cantor 定理；单调函数与反例 | 极限语言、区间套与确界 |
 | [连续性与收敛性](continuity-convergence.md) | 极限与连续的等价条件；一致连续；连续函数在闭区间上的有界性、最值与介值性；单调函数；数项级数与函数列、函数项级数的一致收敛 | 数列极限的 $\varepsilon$-$N$ 语言、上确界 |
+| [迭代与混沌](iteration-chaos.md) | 迭代、周期点与周期轨；压缩映射；周期 3 蕴涵任意周期；Sharkovsky 序；Li–Yorke 混沌 | 闭区间连续函数性质、压缩映射原理 |
 | [度量空间上的连续函数](metric-spaces.md) | 度量空间与开球；紧性与序列紧性；完备化；连续映射的整体性质；一致收敛与极限函数的连续性 | 开集、闭集、紧性、一致收敛 |
 | [映射的微分](multivariable-derivative.md) | 导数作为线性映射；偏导数与可微性；复合与链式法则；反函数与隐函数定理；高阶导数与 Taylor 公式 | 线性映射与矩阵、单变量导数、连续性 |
+| [不定积分技巧](indefinite-integrals.md) | 原函数与 Darboux 性质；换元、分部与递推；有理函数的部分分式积分；万能代换与 Euler 代换；Chebyshev 判别 | 导数、中值定理、基本积分表 |
 | [Riemann 积分与重积分](riemann-integral.md) | 可积的充要条件与 Darboux 判据；积分性质与中值定理；多重积分与累次积分；重积分换元公式 | 上、下确界、一致连续、多元微分 |
+| [定积分的应用](integral-applications.md) | 平面面积、体积、弧长与旋转曲面面积；物理应用；面积原理；Wallis 与 Stirling 公式 | Riemann 积分、换元与分部积分 |
+| [反常积分](improper-integrals.md) | 无穷积分与瑕积分；比较、Dirichlet 与 Abel 判别；反常重积分；Cauchy 主值 | 极限、积分判别、数项级数判别法 |
+| [含参量积分与 Gamma 函数](parameter-integrals.md) | 含参常义积分；一致收敛与极限交换；Gamma 函数；Beta 函数；Dirichlet 积分 | 一致收敛、反常积分、Fubini 定理 |
+| [数项级数理论](series-of-numbers.md) | 收敛与结合律；正项级数判别；Kummer、Raabe、Gauss 判别；Dirichlet/Abel；Riemann 重排；乘积与无穷乘积 | Cauchy 准则、极限与比较 |
+| [函数列与函数项级数](function-series.md) | 一致收敛判别；和函数性质；Bernstein 多项式与 Weierstrass 逼近；处处连续处处不可微函数；Peano 曲线 | 一致收敛、闭区间连续函数性质 |
+| [幂级数与 Taylor 级数](power-series-functions.md) | Abel 定理与和函数性质；Taylor 级数与解析性；二项式级数；生成函数与组合计数 | 一致收敛、幂级数收敛半径、Taylor 公式 |
+| [Fourier 分析](fourier-analysis.md) | Fourier 系数与 Riemann–Lebesgue 引理；Dini 判别与局部化；Fejér 定理；Bessel/Parseval；Fourier 积分与变换 | 级数一致收敛、Riemann 积分、三角级数展开 |
 
 ## 阅读顺序
 
-[实数理论](real-numbers.md) → [连续性与收敛性](continuity-convergence.md) → [映射的微分](multivariable-derivative.md) → [Riemann 积分与重积分](riemann-integral.md)；[度量空间上的连续函数](metric-spaces.md) 可在读完连续性页之后随时插入，它把前四页里「用数轴做出来的」结论重写一遍，读它可以检验自己是否只记住了公式而没有抓住结构。
+- **极限与连续线：** [实数理论](real-numbers.md) → [数列极限理论](sequence-limits.md) → [函数极限与连续函数](function-limits-continuity.md) → [连续性与收敛性](continuity-convergence.md) → [度量空间上的连续函数](metric-spaces.md)；[迭代与混沌](iteration-chaos.md) 可在读完函数极限与连续函数后插入。
+- **积分线：** [不定积分技巧](indefinite-integrals.md) → [Riemann 积分与重积分](riemann-integral.md) → [定积分的应用](integral-applications.md) → [反常积分](improper-integrals.md) → [含参量积分与 Gamma 函数](parameter-integrals.md)。
+- **级数与 Fourier 线：** [数项级数理论](series-of-numbers.md) → [函数列与函数项级数](function-series.md) → [幂级数与 Taylor 级数](power-series-functions.md) → [Fourier 分析](fourier-analysis.md)。
+- **多元微分：** [映射的微分](multivariable-derivative.md) 可在极限与连续线之后独立阅读，并为 [Riemann 积分与重积分](riemann-integral.md) 的重积分换元作准备。
 
 ## 使用建议
 
@@ -34,7 +47,7 @@
 
 ## 每页的共同骨架
 
-五个页面用同一套写法，读的时候可以按骨架定位信息：
+这些页面用同一套写法，读的时候可以按骨架定位信息：
 
 - 先有一段动机，说明这一节要解决的问题为什么必须解决，以及直觉上该往哪里走。
 - 然后是编号的定义、命题与定理，编号按「节号.序号」编排，正文里的引用都指向这些编号。

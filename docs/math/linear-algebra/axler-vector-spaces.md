@@ -268,3 +268,4 @@ $$(0,0,0)=(0,1,0)+(0,0,1)+(0,-1,-1)$$
 - 后续：[线性映射与矩阵](axler-linear-maps.md)、[特征值与上三角化](axler-eigenvalues.md)
 - 数值视角：[向量范数与矩阵范数](../numerical-linear-algebra/norms.md)、[高斯消去、LU 分解与灵敏度分析](../numerical-linear-algebra/gauss-lu.md)
 - 其他：[凸集](../../opt/convex-sets.md)、[符号表](../../appendix/notation.md)
+- 矩阵与空间专题：[线性变换、基变换与对偶空间](linear-transformations-matrix.md)、[线性方程组、消元与矩阵的相抵](linear-systems-equivalence.md)

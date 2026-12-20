@@ -3,7 +3,7 @@
 $\mathbb{Q}$ 里四则运算与大小比较都齐备，也能谈「越来越接近」，但有一件事做不到：逼近 $\sqrt2$ 的有理数列没有有理极限。本页把「越来越接近」本身当成数，用有理数 Cauchy 列的等价类造出 $\mathbb{R}$，证明它完备、有确界，最后用邻域的语言把它整理成拓扑：开集、闭集与紧集。
 
 !!! tip "前置与后续"
-    前置：[预备知识：集合、Peano 公理与可数集](../logic/preliminaries.md) 中的集合运算、等价关系与可数性，以及有理数的序与绝对值。后续：本页的极限与邻域语言直接支撑[数列极限与完备性](../real-analysis/lebl-reals-sequences-limits.md) 与 [R 的拓扑与连续](../real-analysis/hunter-topology.md)；本区其余四页的入口见[本区索引](index.md)。
+    前置：[预备知识：集合、Peano 公理与可数集](../logic/preliminaries.md) 中的集合运算、等价关系与可数性，以及有理数的序与绝对值。后续：本页的极限与邻域语言直接支撑[数列极限与完备性](../real-analysis/lebl-reals-sequences-limits.md) 与 [R 的拓扑与连续](../real-analysis/hunter-topology.md)；本区其余页面的入口见[本区索引](index.md)。
 
 ## 1. 有理数的不完备与 Cauchy 列
 
@@ -265,4 +265,5 @@ $\mathbb{Q}$ 里四则运算与大小比较都齐备，也能谈「越来越接�
 - [度量空间上的连续函数](metric-spaces.md)：把本页第 5、6 节的邻域、紧性与完备性搬到一般度量空间。
 - [向量范数与矩阵范数](../numerical-linear-algebra/norms.md)：三角不等式与邻域语言在有限维的推广，紧性则换成有限维的有界闭等价。
 - [预备知识：集合、Peano 公理与可数集](../logic/preliminaries.md)：本页用到的集合运算、等价关系与可数性。
-- [本区索引](index.md)：本区五页的定位与阅读顺序。
+- [数列极限理论](sequence-limits.md) 与 [函数极限与连续函数](function-limits-continuity.md)：把本页的确界、区间套与完备性展开为数列极限、上下极限与闭区间连续函数理论。
+- [本区索引](index.md)：本区十六页的定位与阅读顺序。

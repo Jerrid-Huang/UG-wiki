@@ -155,3 +155,4 @@ Lagrange 余项带一个未知的 $\xi$，适合估误差；算 $x\to x_0$ 的�
 - [无穷级数与傅里叶展开](series.md)：把 Taylor 多项式推到无穷项后的收敛半径与展开。
 - [多元函数微分学](multivariable-differential.md)：把 Taylor 公式换成 Hessian 与二次型。
 - [数值分析](../numerical-analysis/approximation.md)：用多项式逼近函数时的误差估计与最佳逼近。
+- 幂级数与 Taylor 级数的严格理论见 [幂级数与 Taylor 级数](../analysis/power-series-functions.md)。

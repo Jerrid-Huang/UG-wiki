@@ -180,3 +180,4 @@
 - [实数系与数列](../real-analysis/lebl-reals-sequences.md)：确界原理与实数完备性，本页整体性质的证明都从这里取工具。
 - [连续性与导数](../real-analysis/lebl-continuity-derivative.md)：连续、可导与单调性的更一般处理。
 - [多元函数微分学](multivariable-differential.md)：把这里的极限换成二重极限、把连续换成多变量连续。
+- 极限与连续函数的严格理论见 [数列极限理论](../analysis/sequence-limits.md)、[函数极限与连续函数](../analysis/function-limits-continuity.md)。

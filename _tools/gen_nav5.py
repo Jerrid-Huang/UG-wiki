@@ -4,8 +4,8 @@ MODULES = [
  ("数学", ["math/logic","math/logic-formal","math/linear-algebra","math/real-analysis","math/functional-analysis","math/analysis","math/calculus",
            "math/ode","math/numerical-linear-algebra","math/numerical-analysis","math/probability","math/math-physics","math/complex-analysis",
            "math/statistics","math/ml-math","opt","graph","or"]),
- ("物理", ["physics/quantum","physics/qm","physics/electromagnetism","physics/mechanics","physics/thermal","physics/circuits",
-           "electronics","electronics/digital","electronics/analog"]),
+ ("物理", ["physics/mechanics","physics/optics","physics/electromagnetism","physics/modern","physics/quantum","physics/qm",
+           "physics/thermal","physics/signals","physics/circuits","electronics","electronics/digital","electronics/analog"]),
  ("计算机", ["systems","systems/ics","systems/co","systems/db","systems/os","systems/network","ds","algo","misc","compiler","ml"]),
 ]
 # 需要分组的子模块：目录 -> [(组名, [文件名...])]

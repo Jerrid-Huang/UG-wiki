@@ -233,10 +233,12 @@
 !!! abstract "定理 6.1（磁场能量密度）"
     载流回路建立磁场时电源做的功以磁场能储存，$W=\frac12LI^2$；这部分能量可写成能量密度的体积分
 
-    $$W=\int_V\frac{B^2}{2\mu_0}\,dV=\int_V\frac12\boldsymbol B\cdot\boldsymbol H\,dV .$$
+    $$W=\int_V\frac12\boldsymbol B\cdot\boldsymbol H\,dV ,$$
+
+    真空中 $\boldsymbol B=\mu_0\boldsymbol H$，上式退化为 $\int_V\frac{B^2}{2\mu_0}\,dV$。
 
 ??? note "证明"
-    **要证**：$W=\frac12LI^2$ 等于 $\int_V\frac{B^2}{2\mu_0}dV$（以无限长直螺线管为例，再推广）。
+    **要证**：$W=\frac12LI^2$ 等于 $\int_V\frac12\boldsymbol B\cdot\boldsymbol H\,dV$（以无限长直螺线管为例，再推广）。
 
     **已知**：(1) 自感电动势 $\mathcal E_L=-L\,dI/dt$（定义 6.1）；(2) 长直螺线管的磁场 $B=\mu_0nI$（定理 3.2）；(3) 磁链 $\Psi=N\Phi$（定义 6.1）。
 
@@ -244,11 +246,11 @@
 
     **第二步**（螺线管的自感）：设体积 $V=Sl$、总匝数 $N=nl$，磁链 $\Psi=NBS=nl\cdot\mu_0nI\cdot S=\mu_0n^2VI$，故 $L=\Psi/I=\mu_0n^2V$。
 
-    **第三步**（换成场量）：$W=\frac12\mu_0n^2VI^2$，而 $B=\mu_0nI$ 给出 $n^2I^2=B^2/\mu_0^2$，代入得 $W=\dfrac{B^2}{2\mu_0}V$。
+    **第三步**（换成场量）：$W=\frac12\mu_0n^2VI^2$，而 $H=nI$、$B=\mu_0H$，故 $\mu_0n^2I^2=BH$，代入得 $W=\dfrac12BHV$。
 
-    **第四步**（一般情形）：把 $\boldsymbol B=\nabla\times\boldsymbol A$ 代入并用分部积分，可得 $\dfrac{1}{2\mu_0}\int B^2\,dV=\dfrac12\int\boldsymbol j\cdot\boldsymbol A\,dV$，后者正是第一节中电源维持电流所做的功 $\frac12LI^2$，故上式对任意稳恒电流分布成立。
+    **第四步**（一般情形）：把 $\boldsymbol B=\nabla\times\boldsymbol A$ 代入并用分部积分，可得 $\dfrac12\int\boldsymbol B\cdot\boldsymbol H\,dV=\dfrac12\int\boldsymbol j\cdot\boldsymbol A\,dV$（线性介质中），后者正是电源维持电流所做的功 $\frac12LI^2$，故上式对任意稳恒电流分布成立。
 
-    **结论**：磁场能量以密度 $\dfrac{B^2}{2\mu_0}$ 分布于磁场中。$\square$
+    **结论**：磁场能量以密度 $\frac12\boldsymbol B\cdot\boldsymbol H$ 分布于磁场中；真空中即 $\dfrac{B^2}{2\mu_0}$。$\square$
 
 ## 例题
 
@@ -295,9 +297,16 @@
 
 - [静电场：库仑定律、高斯定理与电势](electrostatics.md)：场的通量与环流、导体与介质、电容与静电能。
 
+- [稳恒电流与电路](steady-current-circuits.md)：电流密度、欧姆定律、电源与电动势、基尔霍夫定律与 RC 暂态。
+
+- [磁介质、磁性材料与磁场能量](magnetic-media-energy.md)：磁化规律、磁路与磁屏蔽、磁场能量密度。
+
+- [电磁感应与暂态过程](induction-transients.md)：法拉第定律、动生与感生电动势、互感自感与 RLC 暂态。
+
+- [交流电路与电力输送](ac-circuits-power.md)：相量法、复阻抗、功率因数、变压器与高压输电。
+
 - [麦克斯韦方程组与电磁波](maxwell-waves.md)：位移电流、涡旋电场与电磁波方程。
 
 - [数学物理方程与定解问题](../../math/math-physics/pde-modeling.md)：波动方程与定解问题的提法。
 
 - [光的特性](../quantum/light.md)：光作为电磁波的干涉与衍射。
-

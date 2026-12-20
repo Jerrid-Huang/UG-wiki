@@ -261,6 +261,7 @@ $$\lambda_j=c_j-\sum_{i=1}^m c_ia_{ij}=c_j-c_B^TB^{-1}P_j$$
 
 - [运筹学总览](index.md)
 - [对偶理论与敏感性分析](lp-duality.md)（影子价格与敏感性分析）
+- [单纯形表的计算与修正单纯形法](simplex-tableau.md)（表格迭代、人工变量与矩阵描述）
 - [运输问题](transportation.md)（运输表与表上作业法）
 - [整数规划](integer-programming.md)（下料等问题的整数约束）
 - [凸优化建模](../opt/boyd-modeling.md)（更一般的凸优化建模）

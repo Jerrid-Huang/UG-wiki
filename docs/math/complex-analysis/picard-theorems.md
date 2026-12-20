@@ -7,18 +7,25 @@
 
 ## 1. 度量、曲率与三个模型域
 
-把 $ho(z)|dz|$ 看作平面上的长度元素，就能用微分几何的语言描述全纯映射的伸缩性。曲率衡量度量弯曲的程度，而全纯映射拉回度量时曲率保持不变；这一点使 Schwarz 引理推广为曲率形式的 Ahlfors–Schwarz 引理。
+把 $
+ho(z)|dz|$ 看作平面上的长度元素，就能用微分几何的语言描述全纯映射的伸缩性。曲率衡量度量弯曲的程度，而全纯映射拉回度量时曲率保持不变；这一点使 Schwarz 引理推广为曲率形式的 Ahlfors–Schwarz 引理。
 
 !!! abstract "定义 1.1（度量与曲率）"
     设 $\Omega\subset\mathbb C$ 为域，$\rho\in C^2(\Omega)$ 且 $\rho>0$。称
+
     $$ds^2=\rho(z)^2|dz|^2$$
+
     为 $\Omega$ 上的度量，两点间距离为 $d(z_1,z_2)=\inf_\gamma\int_\gamma\rho(z)|dz|$，其中 $\gamma$ 取遍连接两点的曲线。定义曲率
+
     $$K(z,\rho)=-\frac{\Delta\log\rho(z)}{\rho(z)^2},\qquad \Delta=4\frac{\partial^2}{\partial z\partial\bar z}=\frac{\partial^2}{\partial x^2}+\frac{\partial^2}{\partial y^2}.$$
+
     这里的 $K$ 与微分几何中该度量的 Gauss 曲率一致。
 
 !!! abstract "定理 1.1（三个模型度量）"
     在 $\mathbb C$、单位圆盘 $D=\{|z|<1\}$ 与 $\mathbb C^*$ 上分别取
+
     $$\rho_E(z)=1,\qquad \lambda(z)=\frac{2}{1-|z|^2},\qquad \sigma(z)=\frac{2}{1+|z|^2}.$$
+
     则相应的曲率为 $K(\cdot,\rho_E)=0$、$K(\cdot,\lambda)=-1$、$K(\cdot,\sigma)=+1$，分别称为抛物、双曲与球（椭圆）度量。
 
 ??? note "证明"
@@ -36,6 +43,7 @@
 
 !!! abstract "定理 1.2（曲率在共形拉回下不变）"
     设 $f:\Omega_1\to\Omega_2$ 全纯且 $f'\ne0$，$\rho$ 为 $\Omega_2$ 上的度量。令 $f^*\rho(z)=\rho(f(z))|f'(z)|$，则 $f^*\rho$ 是 $\Omega_1$ 上的度量，且
+
     $$K(z,f^*\rho)=K(f(z),\rho).$$
 
 ??? note "证明"
@@ -44,12 +52,15 @@
     **已知**：$f'\ne0$，$\log|f'|$ 局部是调和函数的实部，故 $\Delta\log|f'|=0$；链式法则。
 
     **第一步**：设 $w=f(z)$，记 $\Delta_w$ 为 $w$ 平面上的 Laplace 算子。由链式法则，
+
     $$\Delta_z\log(\rho\circ f)=|f'(z)|^2(\Delta_w\log\rho)(f(z)).$$
 
     **第二步**：因 $\Delta_z\log|f'(z)|=0$，
+
     $$\Delta_z\log(f^*\rho)=\Delta_z\log(\rho\circ f)=|f'(z)|^2(\Delta_w\log\rho)(f(z)).$$
 
     **第三步**：又 $(f^*\rho)^2=|f'|^2(\rho\circ f)^2$，故
+
     $$K(z,f^*\rho)=-\frac{|f'|^2(\Delta_w\log\rho)\circ f}{|f'|^2(\rho\circ f)^2}=K(f(z),\rho).$$
 
     **结论**：曲率在共形拉回下不变。$\square$
@@ -60,6 +71,7 @@
 
 !!! abstract "定理 2.1（Ahlfors–Schwarz 引理）"
     设 $0<\alpha<\infty$，$f:D(0,\alpha)\to U$ 全纯，$U$ 上度量 $\rho$ 满足 $K(w,\rho)\le-B<0$（$w\in U$），其中 $B>0$。则对一切 $z\in D(0,\alpha)$，
+
     $$f^*\rho(z)\le\frac{2\alpha}{\sqrt B\,(\alpha^2-|z|^2)},\qquad f^*\rho(z)=\rho(f(z))|f'(z)|.$$
 
 ??? note "证明"
@@ -70,7 +82,9 @@
     **第一步**：固定 $0<r<\alpha$。因 $f(\overline{D(0,r)})$ 是 $U$ 中的紧集，$f^*\rho$ 在 $\overline{D(0,r)}$ 上有界；而当 $|z|\to r$ 时 $\mu_r(z)\to\infty$。令 $v=f^*\rho/\mu_r$，则 $v$ 在 $\overline{D(0,r)}$ 上连续、非负、在边界上趋于 $0$，故在某个 $\tau\in D(0,r)$ 处取得最大值。若最大值为 $0$ 则结论已成立；否则 $f^*\rho(\tau)>0$，且最大值点处 $\Delta\log v(\tau)\le0$。
 
     **第二步**：由定理 1.2，$K(\tau,f^*\rho)=K(f(\tau),\rho)\le-B$。于是
+
     $$\Delta\log v(\tau)=\Delta\log(f^*\rho)(\tau)-\Delta\log\mu_r(\tau)= -K(\tau,f^*\rho)(f^*\rho(\tau))^2-B\mu_r(\tau)^2\ge B\big[(f^*\rho(\tau))^2-\mu_r(\tau)^2\big].$$
+
     左端非正，故 $f^*\rho(\tau)\le\mu_r(\tau)$，即 $v\le1$ 于 $D(0,r)$。
 
     **第三步**：因此对 $|z|<r$ 有 $f^*\rho(z)\le2r/(\sqrt B(r^2-|z|^2))$。令 $r\to\alpha$，即得所述不等式。
@@ -86,7 +100,9 @@
     **已知**：定理 2.1；$\rho>0$。
 
     **第一步**：任取 $\alpha>0$。$f$ 把 $D(0,\alpha)$ 映入 $U$，由定理 2.1，对 $|z|<\alpha$ 有
+
     $$f^*\rho(z)\le\frac{2\alpha}{\sqrt B(\alpha^2-|z|^2)}.$$
+
     固定 $z\in\mathbb C$，令 $\alpha\to\infty$，右端趋于 $0$，故 $f^*\rho(z)=0$。
 
     **第二步**：$f^*\rho(z)=\rho(f(z))|f'(z)|$，而 $\rho>0$，故 $f'(z)=0$ 对一切 $z$ 成立，$f$ 为常数。
@@ -101,16 +117,20 @@
 
 !!! abstract "定理 3.1（$\mathbb C\setminus\{0,1\}$ 上的负曲率度量）"
     在 $\Omega_0=\mathbb C\setminus\{0,1\}$ 上令
+
     $$\mu(z)=|z|^{-5/6}|z-1|^{-5/6}\bigl(1+|z|^{1/3}\bigr)^{1/2}\bigl(1+|z-1|^{1/3}\bigr)^{1/2}.$$
+
     则存在常数 $B>0$，使 $K(z,\mu)\le-B$ 对一切 $z\in\Omega_0$ 成立。
 
 ??? note "证明"
     **要证**：存在 $B>0$，使 $K(z,\mu)\le-B$ 在 $\Omega_0$ 上成立。
 
     **已知**：直接求导得（记 $r=|z|$，$s=|z-1|$）
+
     $$\Delta\log\mu=\frac{1}{18}\left[\frac{r^{-5/3}}{(1+r^{1/3})^2}+\frac{s^{-5/3}}{(1+s^{1/3})^2}\right].$$
 
     **第一步**：由 $K=-\Delta\log\mu/\mu^2$ 及 $\mu^2=r^{-5/3}s^{-5/3}(1+r^{1/3})(1+s^{1/3})$ 得
+
     $$K(z,\mu)=-\frac{1}{18}\left[\frac{s^{5/3}}{(1+r^{1/3})^3(1+s^{1/3})}+\frac{r^{5/3}}{(1+r^{1/3})(1+s^{1/3})^3}\right]<0.$$
 
     **第二步**：计算三个边界处的极限。当 $z\to0$ 时 $r\to0$、$s\to1$，方括号中第一项趋于 $1/2$、第二项趋于 $0$，故 $K(z,\mu)\to-1/36$；同理 $z\to1$ 时 $K(z,\mu)\to-1/36$。当 $z\to\infty$ 时 $r,s\to\infty$ 且 $r/s\to1$，方括号两项均趋于 $+\infty$，故 $K(z,\mu)\to-\infty$。
@@ -141,11 +161,14 @@
 
 !!! abstract "定义 4.1（球面距离与亚纯正规族）"
     在 $\mathbb C^*=\mathbb C\cup\{\infty\}$ 上取球面度量 $\sigma(w)=\dfrac{2}{1+|w|^2}$，相应距离为
+
     $$d(z,w)=2\arctan\left|\frac{z-w}{1+\bar w z}\right|\qquad(z,w\in\mathbb C),$$
+
     含 $\infty$ 时取极限。设 $\mathcal F$ 是域 $\Omega$ 上的亚纯函数族。若 $\mathcal F$ 中任一序列都有子列在 $\Omega$ 的任意紧集上按球面距离一致收敛到 $\Omega$ 上的亚纯函数（极限可取恒为 $\infty$），则称 $\mathcal F$ 为**正规族**。
 
 !!! abstract "定理 4.1（Marty 判别法）"
     域 $\Omega$ 上的亚纯函数族 $\mathcal F$ 为正规族，当且仅当对每个紧集 $K\subset\Omega$，存在常数 $M_K$，使
+
     $$\frac{2|f'(z)|}{1+|f(z)|^2}\le M_K\qquad(z\in K,\ f\in\mathcal F).$$
 
 ??? note "证明"
@@ -156,7 +179,9 @@
     **第一步（必要性）**：假设 $\mathcal F$ 正规但球面导数在某个紧集 $E$ 上不一致有界。取子列 $f_n$ 使 $\max_E f_n^*\sigma$ 无界，再由正规性取子列在球面距离下内闭一致收敛于亚纯函数 $g$。$E$ 上每点有闭圆盘，在其中 $g$ 或 $1/g$ 全纯；由 Weierstrass 定理，在更小的圆盘上 $f_n^*\sigma$ 或 $(1/f_n)^*\sigma$ 一致收敛于连续函数，因而有界；注意 $(1/f_n)^*\sigma=f_n^*\sigma$。用有限覆盖得到 $f_n^*\sigma$ 在 $E$ 上有界，矛盾。
 
     **第二步（充分性）**：若 $f^*\sigma\le M_K$ 于紧集 $K$ 上，则对连接 $z_1,z_2\in K$ 的曲线 $\gamma$，
+
     $$d(f(z_1),f(z_2))\le\int_\gamma f^*\sigma\,|dz|\le M_K\cdot\operatorname{length}(\gamma),$$
+
     故 $\mathcal F$ 在 $K$ 上按球面距离等度连续；结合球面的紧性，由 Arzelà–Ascoli 定理及对角线法，任一序列有子列内闭一致收敛（球面距离）到亚纯函数，故 $\mathcal F$ 正规。
 
     **结论**：Marty 判别法成立。$\square$
@@ -172,10 +197,13 @@
     **第一步**：作分式线性变换把 $P,Q,R$ 分别送到 $0,1,\infty$。它把族中每个函数变为不取 $0,1,\infty$ 的函数，因而是全纯且不取 $0,1$ 的函数。分式线性变换是 $\mathbb C^*$ 的同胚，保持内闭一致收敛性，故只需证明取值于 $\mathbb C\setminus\{0,1\}$ 的全纯函数全纯族 $\mathcal G$ 正规。
 
     **第二步**：在 $\Omega_0=\mathbb C\setminus\{0,1\}$ 上取定理 3.1 的度量 $\mu$，并令 $\nu=\sqrt B\,\mu$，则 $K(\cdot,\nu)\le-1$。对 $g\in\mathcal G$ 与任一圆盘 $D(z_0,\alpha)\Subset\Omega$，由定理 2.1 得
+
     $$g^*\nu(z)\le\frac{2\alpha}{\alpha^2-|z-z_0|^2}\qquad(z\in D(z_0,\alpha)).$$
 
     **第三步**：在 $\Omega_0$ 上比较 $\sigma$ 与 $\nu$：当 $w\to0,1,\infty$ 时 $\sigma(w)/\nu(w)\to0$，且在 $\Omega_0$ 上连续，故存在常数 $M>0$ 使 $\sigma\le M\nu$。于是
+
     $$g^*\sigma(z)=\sigma(g(z))|g'(z)|\le M\nu(g(z))|g'(z)|=Mg^*\nu(z),$$
+
     它在 $\Omega$ 的每个紧集上一致有界（用有限个 $D(z_0,\alpha)$ 覆盖）。由 Marty 判别法，$\mathcal G$ 正规，从而 $\mathcal F$ 正规。
 
     **结论**：定理成立。$\square$
@@ -204,6 +232,7 @@
 
 !!! abstract "定理 5.1（Schottky 定理）"
     设 $f(z)=\sum_{n=0}^{\infty}a_nz^n$ 在 $D(0,r)$ 内全纯且不取 $0,1$。则对每个 $0<\theta<1$，存在只依赖于 $a_0$ 与 $\theta$ 的常数 $M(a_0,\theta)$，使
+
     $$|f(z)|\le M(a_0,\theta)\qquad(|z|\le\theta r).$$
 
 !!! abstract "定理 5.2（Bloch 定理）"
@@ -221,6 +250,7 @@
 
 ??? note "解答"
     $\Delta\log1=0$，故 $K(z,\rho_E)=0$。对 $\sigma=2/(1+|z|^2)$，有 $\Delta\log\sigma=-4/(1+|z|^2)^2$，而 $\sigma^2=4/(1+|z|^2)^2$，故 $K=+1$。由球极投影，球面距离为
+
     $$d(z,w)=2\arctan\left|\frac{z-w}{1+\bar w z}\right|.$$
 
 !!! example "例 1.2"
@@ -234,21 +264,27 @@
 
 ??? note "解答"
     $z=0$ 是 $e^{1/z}$ 的本性奇点。对任意 $w\ne0$，方程 $e^{1/z}=w$ 等价于 $1/z=\log w+2\pi i k$（$k\in\mathbb Z$），故
+
     $$z_k=\frac{1}{\log w+2\pi i k}\to0\qquad(k\to\pm\infty),$$
+
     所以每个 $w\ne0$ 都在 $0$ 的任意邻域内被取无穷多次；值 $0$ 永远取不到，正是唯一的例外值。
 
 ## 习题
 
 1. 证明：$\cosh z$ 与 $\sinh z$ 能取所有的复数值。
 2. 利用 Ahlfors–Schwarz 引理（定理 2.1），取 $\alpha=1$、$B=1$、$\rho=\lambda$，证明 Schwarz–Pick 不等式：若 $f:D\to D$ 全纯，则
+
     $$\frac{|f'(z)|}{1-|f(z)|^2}\le\frac{1}{1-|z|^2}\qquad(z\in D).$$
+
 3. 用推广的 Liouville 定理证明 Picard 小定理：若整函数 $f$ 只取 $\mathbb C\setminus\{0,1\}$ 中的值，则 $f$ 为常数。
 
 ??? note "习题答案"
     **1.** 对任意 $w\in\mathbb C$，$\cosh z=w$ 等价于 $(e^z)^2-2we^z+1=0$，其根为 $w\pm\sqrt{w^2-1}$，两根乘积为 $1$，故均不为 $0$；取对数即可得 $z$。$\sinh z=w$ 等价于 $(e^z)^2-2we^z-1=0$，两根乘积为 $-1$，同样均不为 $0$，故也有解。
 
     **2.** 由定理 2.1，$f^*\lambda(z)=\lambda(f(z))|f'(z)|\le\lambda(z)$，即
+
     $$\frac{2|f'(z)|}{1-|f(z)|^2}\le\frac{2}{1-|z|^2},$$
+
     约去 $2$ 即得 Schwarz–Pick 不等式。
 
     **3.** 由定理 3.1，$\mathbb C\setminus\{0,1\}$ 上存在曲率有严格负上界的度量 $\mu$。$f$ 把 $\mathbb C$ 映入 $\mathbb C\setminus\{0,1\}$，由定理 2.2 得 $f$ 为常数。

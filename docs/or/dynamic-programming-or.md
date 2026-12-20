@@ -233,6 +233,7 @@ $$R_t(x_t)=\sup_{q_t\ge0}\mathbf{E}\left\{\phi(q_t\mid D_t)+R_{t+1}\bigl(\max\{x
 
 ## 相关页面
 
+- [动态规划应用举例](dp-applications.md)：可靠性、两机排序、设备更新与货郎担。
 - [运筹学索引](index.md)：本区全部页面与阅读顺序。
 - [动态规划](../algo/dp.md)：最优子结构、状态设计、填表与复杂度。
 - [最优化](../opt/index.md)：静态规划（线性与非线性）及控制论背景。

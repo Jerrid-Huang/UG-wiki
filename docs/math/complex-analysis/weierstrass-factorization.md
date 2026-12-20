@@ -30,7 +30,9 @@
 
 !!! abstract "定理 1.2（复平面与 Riemann 球面的全纯自同构群）"
     记 $\operatorname{Aut}(\mathbb C)$ 为 $\mathbb C$ 的全纯自同构群，$\operatorname{Aut}(\mathbb C^*)$ 为扩充复平面 $\mathbb C^*=\mathbb C\cup\{\infty\}$ 的亚纯自同构群。则
+
     $$\operatorname{Aut}(\mathbb C)=\{az+b:a,b\in\mathbb C,\ a\ne0\},\qquad \operatorname{Aut}(\mathbb C^*)=\left\{z\mapsto\frac{az+b}{cz+d}:a,b,c,d\in\mathbb C,\ ad-bc\ne0\right\}.$$
+
     后一个群与 $\mathrm{SL}(2,\mathbb C)$ 相差一个非零数量因子同构，由平移、伸缩与反演 $z\mapsto1/z$ 生成。
 
 ??? note "证明"
@@ -53,6 +55,7 @@
 
 !!! abstract "引理 2.1（收敛因子的对数估计）"
     令 $E_n(w)=(1-w)\exp\left(\sum_{k=1}^{n-1}\frac{w^k}{k}\right)$（$n\ge1$，空和为 $0$）。当 $|w|\le\frac12$ 时，取满足 $\log E_n(0)=0$ 的对数分支，有
+
     $$\left|\log E_n(w)\right|\le2|w|^n.$$
 
 ??? note "证明"
@@ -61,17 +64,22 @@
     **已知**：$|w|<1$ 时 $\log(1-w)=-\sum_{k=1}^{\infty}w^k/k$；$|w|\le1/2$。
 
     **第一步**：由 $E_n(0)=1$，取 $\log E_n(w)=\log(1-w)+\sum_{k=1}^{n-1}w^k/k$，代入 $\log(1-w)$ 的幂级数得
+
     $$\log E_n(w)=-\sum_{k=n}^{\infty}\frac{w^k}{k}.$$
 
     **第二步**：当 $|w|\le1/2$ 时
+
     $$\left|\log E_n(w)\right|\le|w|^n\sum_{j=0}^{\infty}\frac{|w|^j}{n+j}\le|w|^n\sum_{j=0}^{\infty}2^{-j}=2|w|^n.$$
 
     **结论**：估计成立。$\square$
 
 !!! abstract "定理 2.1（Weierstrass 因子分解定理）"
     设 $f$ 为不恒为零的整函数，$0$ 是 $f$ 的 $m$ 阶零点（$m\ge0$），其余零点为
+
     $$0<|a_1|\le|a_2|\le\cdots,\qquad \lim_{n\to\infty}|a_n|=\infty,$$
+
     重零点按重数重复列出。则存在整函数 $h$，使
+
     $$f(z)=z^m e^{h(z)}\prod_{n=1}^{\infty}E_n\!\left(\frac{z}{a_n}\right).$$
 
 ??? note "证明"
@@ -80,7 +88,9 @@
     **已知**：引理 2.1；$\lim_{n\to\infty}|a_n|=\infty$；$\mathbb C$ 单连通，无零点的整函数可写为 $e^{\text{整函数}}$。
 
     **第一步**：令 $g(z)=\prod_{n=1}^{\infty}E_n(z/a_n)$。任取 $R>0$，取 $N$ 使 $n\ge N$ 时 $|a_n|>2R$。当 $|z|\le R$、$n\ge N$ 时 $|z/a_n|\le1/2$，由引理 2.1 得
+
     $$\sum_{n=N}^{\infty}\left|\log E_n\!\left(\frac{z}{a_n}\right)\right|\le2\sum_{n=N}^{\infty}\left(\frac{R}{|a_n|}\right)^n\le2\sum_{n=N}^{\infty}2^{-n}<\infty.$$
+
     故 $\sum_{n=N}^{\infty}\log E_n(z/a_n)$ 在 $|z|\le R$ 上一致收敛，从而乘积在 $|z|\le R$ 上去掉有限项后一致收敛于非零全纯函数；去掉有限项不改变内闭一致收敛性，故 $g$ 为整函数。每个 $E_n(w)$ 仅以 $w=1$ 为单零点，而尾部因子无零点，故 $g$ 的零点恰为 $a_n$，重数等于其在序列中出现的次数。
 
     **第二步**：令 $H(z)=\dfrac{f(z)}{z^m g(z)}$。$z^m$ 与 $g$ 的零点及其重数恰与 $f$ 相同，故 $H$ 在 $0$ 及各 $a_n$ 处有可去奇点，延拓后为无零点整函数。
@@ -102,10 +112,13 @@
     **已知**：$\{a_n\}$ 无聚点；每个 $\varphi_n$ 在 $a_n$ 外全纯；Weierstrass 一致收敛定理。
 
     **第一步**：取 $\varepsilon_n>0$ 使 $\sum_{n=1}^{\infty}\varepsilon_n<\infty$。若 $0$ 是某个 $a_{n_0}$，把对应项 $\varphi_{n_0}$ 单独保留；对其余 $a_n\ne0$，$\varphi_n$ 在 $|z|<|a_n|$ 内全纯，取其 Taylor 展开的足够多阶部分和 $P_n$，使
+
     $$\left|\varphi_n(z)-P_n(z)\right|<\varepsilon_n\qquad\left(|z|\le\frac{|a_n|}{2}\right).$$
 
     **第二步**：令
+
     $$g(z)=\varphi_{n_0}(z)+\sum_{n\ne n_0}\big(\varphi_n(z)-P_n(z)\big)$$
+
     （若 $0$ 不是极点则去掉第一项）。对任意 $R>0$，当 $n$ 充分大时 $|a_n|>2R$，于是在 $|z|\le R$ 上 $|\varphi_n-P_n|\le\varepsilon_n$，且 $P_n$ 全纯，故级数在 $|z|<R$ 上除有限个极点外内闭一致收敛。由 Weierstrass 定理，$g$ 在 $\{a_n\}$ 外全纯，且在 $a_n$ 附近 $g-\varphi_n$ 全纯。
 
     **第三步**：于是 $g$ 在每个 $a_n$ 处有主部 $\varphi_n$；若 $z\notin\{a_n\}$，取 $R>|z|$ 即知 $g$ 在 $z$ 附近全纯，故 $g$ 的极点集恰为 $\{a_n\}$。
@@ -135,6 +148,7 @@
 
 !!! abstract "定理 4.1（插值定理）"
     设 $\{z_j\}$ 为 $\mathbb C$ 中无聚点的点集，$n_j\ge1$，$a_{j,k}\in\mathbb C$（$0\le k\le n_j-1$）。则存在整函数 $g$，使
+
     $$g^{(k)}(z_j)=k!\,a_{j,k}\qquad(j\ge1,\ 0\le k\le n_j-1).$$
 
 ??? note "证明"
@@ -143,13 +157,17 @@
     **已知**：定理 2.1（Weierstrass 因子分解）；事实 4.1；$\{z_j\}$ 无聚点。
 
     **第一步**：由定理 2.1 取整函数 $f$，使 $f$ 在 $z_j$ 处恰有 $n_j$ 阶零点。因 $\{z_j\}$ 离散，可取 $\varepsilon_j>0$ 使圆盘 $D(z_j,2\varepsilon_j)$ 两两不交。取 $\varphi_j\in C_c^\infty(D(z_j,2\varepsilon_j))$，使 $\varphi_j\equiv1$ 于 $\overline{D(z_j,\varepsilon_j)}$。令
+
     $$u(z)=\sum_{j\ge1}P_j(z)\varphi_j(z).$$
+
     因支集两两不交，该和在每点附近只有有限项非零，且 $u\in C^\infty(\mathbb C)$。
 
     **第二步**：令 $h(z)=\sum_{j\ge1}P_j(z)\,\partial\varphi_j/\partial\bar z$。在 $\overline{D(z_j,\varepsilon_j)}$ 上 $\varphi_j\equiv1$，故 $h\equiv0$；于是按 $0$ 延拓 $h/f$ 于各 $z_j$ 后得到 $C^\infty(\mathbb C)$ 函数（$f$ 的 $n_j$ 阶零点抵消 $h$ 的奇性）。由事实 4.1，取 $v\in C^\infty(\mathbb C)$ 解 $\partial v/\partial\bar z=h/f$。
 
     **第三步**：令 $g=u-fv$。则
+
     $$\frac{\partial g}{\partial\bar z}=\frac{\partial u}{\partial\bar z}-\frac{\partial(fv)}{\partial\bar z}=h-f\cdot\frac{h}{f}=0,$$
+
     故 $g$ 为整函数。在 $D(z_j,\varepsilon_j)$ 上 $\varphi_j\equiv1$，故 $u=P_j$，且 $h/f=0$ 导出 $v$ 全纯；于是 $g=P_j-fv$，而 $fv$ 由于 $f$ 的 $n_j$ 阶零点其 Taylor 展开从 $n_j$ 次项开始。故 $g$ 与 $P_j$ 在 $z_j$ 处的前 $n_j$ 项相同。
 
     **结论**：$g^{(k)}(z_j)=k!a_{j,k}$（$0\le k<n_j$），插值定理成立。$\square$
@@ -161,7 +179,9 @@
 
 ??? note "解答"
     取
+
     $$f(z)=\prod_{n=1}^{\infty}\left(1-\frac{z}{n^2}\right).$$
+
     由于 $\sum_{n=1}^{\infty}1/n^2<\infty$，对任意紧集 $K$，当 $n$ 充分大时 $|z/n^2|\le1/2$ 一致成立，且 $\sum|z/n^2|$ 在 $K$ 上一致收敛，故乘积在 $K$ 上一致收敛于整函数。每个因子仅以 $z=n^2$ 为零点且为单零点，各 $n^2$ 互异，故 $f$ 的零点恰为全体正整数平方，均为单零点。
 
 !!! example "例 1.2"
@@ -169,7 +189,9 @@
 
 ??? note "解答"
     取
+
     $$f(z)=\sum_{n\in\mathbb Z}\frac{1}{(z-n)^2}.$$
+
     对任意不包含整数的紧集 $K$，取 $R$ 使 $K\subset\{|z|<R\}$。当 $|n|>2R$ 时，$z\in K$ 满足 $|z-n|\ge|n|/2$，故通项绝对值不超过 $4/n^2$；由 $\sum_{|n|>2R}1/n^2<\infty$ 及 Weierstrass 定理，级数在 $K$ 上一致收敛于全纯函数。在 $n$ 附近，除第 $n$ 项外各项全纯，故 $f$ 在 $n$ 处的主部恰为 $1/(z-n)^2$，无其他极点。
 
 !!! example "例 1.3"
@@ -177,7 +199,9 @@
 
 ??? note "解答"
     由插值定理（定理 4.1），取 $z_1=0$、$n_1=2$，$a_{1,0}=1$、$a_{1,1}=0$；取 $z_2=1$、$n_2=2$，$a_{2,0}=0$、$a_{2,1}=-1$，即知这样的整函数存在。直接验证多项式
+
     $$g(z)=z^3-2z^2+1$$
+
     满足 $g(0)=1$、$g'(0)=0$、$g(1)=0$、$g'(1)=3-4=-1$，故它就是一个解。
 
 ## 习题
@@ -190,11 +214,15 @@
     **1.** 因 $f$ 无零点，$h=f'/f$ 是整函数。由 $\mathbb C$ 单连通，$h$ 有原函数 $H$。则 $(fe^{-H})'=e^{-H}(f'-H'f)=0$，故 $fe^{-H}\equiv C\ne0$。取 $c$ 使 $e^c=C$，令 $h=H+c$，即得 $f=e^h$。
 
     **2.** 取
+
     $$f(z)=\prod_{n=1}^{\infty}\left(1-\frac{z}{n!}\right).$$
+
     由 $\sum_{n=1}^{\infty}1/n!<\infty$，对任意紧集 $K$，当 $n$ 充分大时 $|z/n!|\le1/2$，且 $\sum_{n}|z/n!|$ 在 $K$ 上一致收敛；故由无穷乘积判别法与 Weierstrass 定理，该乘积内闭一致收敛于整函数，零点恰为各 $n!$，且均为单零点。
 
     **3.** 取点列 $z_j=j$、$n_j=2$、$a_{j,0}=(-1)^j$、$a_{j,1}=0$，由定理 4.1 即得存在这样的整函数。一个显式解是
+
     $$g(z)=\cos(\pi z),$$
+
     因为 $g(n)=(-1)^n$ 且 $g'(z)=-\pi\sin(\pi z)$，故 $g'(n)=0$。
 
 ## 相关页面

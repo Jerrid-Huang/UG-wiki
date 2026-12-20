@@ -274,3 +274,4 @@
 - 后续：[内积空间与谱定理](axler-inner-product.md)
 - 相关：[特征值与上三角化](axler-eigenvalues.md)
 - 相关：[凸函数](../../opt/convex-functions.md)
+- 双线性型与二次型：[双线性函数、辛形式与 Hermite 型](bilinear-forms.md)、[二次型、合同变换与惯性定理](quadratic-forms-inertia.md)

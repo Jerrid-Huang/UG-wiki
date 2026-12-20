@@ -44,13 +44,18 @@
 
 !!! abstract "定义 2.1（Dirichlet 问题与 Poisson 核）"
     给定圆周上的逐段连续函数 $u$，求圆盘内的有界调和函数 $U$，使 $U$ 在 $u$ 的连续点处趋于 $u$，称为**Dirichlet 问题**。圆盘 $B(0,R)$ 的 **Poisson 核**为
+
     $$P(a,Re^{\mathrm i\phi})=\frac{1}{2\pi}\frac{R^2-|a|^2}{|Re^{\mathrm i\phi}-a|^2}.$$
+
     它满足 $P>0$、$\int_0^{2\pi}P(a,Re^{\mathrm i\phi})\,d\phi=1$，且 $P(\cdot,Re^{\mathrm i\phi})$ 在 $B(0,R)$ 内调和。
 
 !!! abstract "定理 2.1（Poisson 积分公式）"
     若 $u$ 在 $B(0,R)$ 中调和、在闭圆盘上连续，则对 $a\in B(0,R)$，
+
     $$u(a)=\int_0^{2\pi}P(a,Re^{\mathrm i\phi})u(Re^{\mathrm i\phi})\,d\phi.$$
+
     若 $u$ 在上半平面有界调和、在实轴上连续且在 $\pm\infty$ 处有有限极限，则对 $z_0=x_0+\mathrm iy_0$（$y_0>0$），
+
     $$u(z_0)=\frac1\pi\int_{-\infty}^{\infty}\frac{y_0}{(t-x_0)^2+y_0^2}\,u(t)\,dt.$$
 
 ??? note "证明"
@@ -63,13 +68,28 @@
 !!! abstract "定理 2.2（圆盘上的 Dirichlet 问题）"
     若 $\varphi$ 是圆周 $|z|=R$ 上的连续函数，则 $U=P[\varphi]$ 是 $B(0,R)$ 中调和、在闭圆盘上连续且以 $\varphi$ 为边值的函数；在有界调和函数类中这个解唯一。对逐段连续边值，结论在边值的连续点处仍成立。
 
+!!! abstract "定理 2.3（带状域上的 Dirichlet 问题）"
+    设 $\Omega=\{z\in\mathbb C:0<\operatorname{Im}z<1\}$，$f_0,f_1$ 是 $\mathbb R$ 上连续且在无穷远趋于 $0$ 的函数。则 $\Omega$ 内存在唯一有界调和函数 $u$，使 $u(x,0^+)=f_0(x)$、$u(x,1^-)=f_1(x)$，且
+
+    $$u(x,y)=\frac{\sin\pi y}{2}\left[\int_{-\infty}^{\infty}\frac{f_0(x-t)}{\cosh\pi t-\cos\pi y}\,dt+\int_{-\infty}^{\infty}\frac{f_1(x-t)}{\cosh\pi t+\cos\pi y}\,dt\right].$$
+
+??? note "证明"
+    **要证**：上述带状域 Dirichlet 问题有唯一有界解，且解由所示卷积公式给出。
+    **已知**：圆盘上的 Poisson 公式与有界调和函数的最大模原理；映射 $G(z)=\dfrac{i-e^{\pi z}}{i+e^{\pi z}}$ 把 $\Omega$ 共形映到单位圆盘，并把 $y=0$ 与 $y=1$ 两条边界分别映到圆周的上、下半圆；全纯映射与调和函数的复合仍调和。
+    **第一步（化归到圆盘）**：把边界数据经 $G$ 搬到圆周上，在圆周与实轴、直线 $\operatorname{Im}z=1$ 对应的两个连接点处补 $0$，得到圆周上的连续函数 $\varphi$。由圆盘上的 Dirichlet 问题，存在唯一有界调和函数 $U$ 以 $\varphi$ 为边值。
+    **第二步（拉回）**：令 $u(z)=U(G(z))$。由于 $G$ 全纯，$u$ 在 $\Omega$ 内调和；$U(P)$ 的边界值与 $f_0,f_1$ 一致，故 $u$ 在两条边界上分别趋于 $f_0,f_1$；两解之差为有界调和函数且在边界上为零，由最大模原理为零，故唯一。
+    **第三步（计算核）**：把圆盘的 Poisson 积分经 $w=G(z)$ 换元到 $\Omega$。直接计算 $re^{i\theta}=G(x+iy)$ 后，圆盘 Poisson 核在两条边界的贡献分别化为 $\dfrac{\sin\pi y}{2}\dfrac{1}{\cosh\pi t\mp\cos\pi y}$，相加即得所示公式。
+    **结论**：定理成立。$\square$
+
 ## 3. 次调和函数
 
 如果把“等于圆周平均”放宽为“不超过圆周平均”，就得到比调和函数更宽的一类函数；它保留了极值原理，并且与全纯函数的模直接相关。
 
 !!! abstract "定义 3.1（次调和函数）"
     设 $u:D\to\mathbb R\cup\{-\infty\}$，$u\not\equiv-\infty$，且 $u$ 上半连续（即 $\limsup_{z\to a}u(z)\le u(a)$）。若对任意满足 $\overline{B}(a,r)\subset D$ 的闭圆盘，
+
     $$u(a)\le\frac1{2\pi}\int_0^{2\pi}u(a+re^{\mathrm i\theta})\,d\theta,$$
+
     则称 $u$ 为 $D$ 上的**次调和函数**。
 
 !!! abstract "定理 3.1（次调和函数的极值原理）"
@@ -105,7 +125,9 @@
 
 !!! abstract "定理 4.1（多圆柱上的 Cauchy 积分公式）"
     设 $P(a,r)\Subset\Omega$，$f\in H(\Omega)$。则对任意 $z\in P(a,r)$，
+
     $$f(z)=\frac{1}{(2\pi\mathrm i)^n}\int_{|\zeta_1-a_1|=r_1}\cdots\int_{|\zeta_n-a_n|=r_n}\frac{f(\zeta_1,\dots,\zeta_n)\,d\zeta_1\cdots d\zeta_n}{(\zeta_1-z_1)\cdots(\zeta_n-z_n)}.$$
+
     积分只取在特征边界 $\partial_0P=\{\zeta:|\zeta_j-a_j|=r_j\}$ 上。
 
 ??? note "证明"
@@ -116,7 +138,9 @@
     **结论**：Cauchy 积分公式成立。$\square$
 
 把 $\frac{1}{\zeta_j-z_j}$ 展开成几何级数并代入上式，可得 $f$ 在 $P(a,r)$ 内的幂级数展开与 Cauchy 估计（$r^\alpha=r_1^{\alpha_1}\cdots r_n^{\alpha_n}$）
+
 $$|(D^\alpha f)(a)|\le \frac{\alpha!\,M}{r^\alpha},\qquad M=\max_{\partial_0P}|f|,\quad D^\alpha f=\frac{\partial^{|\alpha|}f}{\partial z_1^{\alpha_1}\cdots\partial z_n^{\alpha_n}}.$$
+
 固定其余变量时每个变量全纯，因而满足 Cauchy–Riemann 方程 $\partial f/\partial\bar z_j=0$；反过来，Hartogs 定理表明分别全纯即全纯。内闭一致收敛的全纯函数列极限仍全纯（Weierstrass 定理）。
 
 ## 5. Reinhardt 域上的展开与 Hartogs 现象
@@ -128,7 +152,9 @@ $$|(D^\alpha f)(a)|\le \frac{\alpha!\,M}{r^\alpha},\qquad M=\max_{\partial_0P}|f
 
 !!! abstract "定理 5.1（Reinhardt 域上的 Laurent 展开）"
     设 $\Omega$ 是 Reinhardt 域，$f\in H(\Omega)$，则 $f$ 有唯一的 Laurent 展开
+
     $$f(z)=\sum_{\alpha\in\mathbb Z^n}a_\alpha z^\alpha,\qquad z^\alpha=z_1^{\alpha_1}\cdots z_n^{\alpha_n},$$
+
     它在 $\Omega$ 中内闭一致收敛。
 
 ??? note "证明"
@@ -140,6 +166,7 @@ $$|(D^\alpha f)(a)|\le \frac{\alpha!\,M}{r^\alpha},\qquad M=\max_{\partial_0P}|f
 
 !!! abstract "定理 5.2（Hartogs 开拓定理）"
     设 $\Omega\subset\mathbb C^n$ 是 Reinhardt 域，且对每个 $j$ 都存在 $z\in\Omega$ 使 $z_j=0$。则每个 $f\in H(\Omega)$ 都有幂级数展开 $f(z)=\sum_{\alpha\in\mathbb N^n}a_\alpha z^\alpha$，并可全纯开拓到
+
     $$\Omega'=\{\lambda\cdot z:z\in\Omega,\ 0\le\lambda_j\le1\}.$$
 
 ??? note "证明"
@@ -162,7 +189,9 @@ $$|(D^\alpha f)(a)|\le \frac{\alpha!\,M}{r^\alpha},\qquad M=\max_{\partial_0P}|f
 
 !!! abstract "定义 6.1（全纯映射与复 Jacobian）"
     若 $F=(f_1,\dots,f_n):\Omega\to\mathbb C^n$ 的每个分量都是全纯函数，则称 $F$ 为**全纯映射**。它在 $z\in\Omega$ 处的导数（复 Jacobian）为
+
     $$F'(z)=\begin{pmatrix}\frac{\partial f_1}{\partial z_1}&\cdots&\frac{\partial f_1}{\partial z_n}\\ \vdots&&\vdots\\ \frac{\partial f_n}{\partial z_1}&\cdots&\frac{\partial f_n}{\partial z_n}\end{pmatrix},$$
+
     满足 $F(z+h)-F(z)=F'(z)h+o(|h|)$，且对复合映射 $H=G\circ F$ 有 $H'(z)=G'(F(z))F'(z)$。
 
 !!! abstract "定理 6.1（Cartan 唯一性定理）"
@@ -190,9 +219,13 @@ $$|(D^\alpha f)(a)|\le \frac{\alpha!\,M}{r^\alpha},\qquad M=\max_{\partial_0P}|f
 
 !!! abstract "定理 6.3（单位球的全纯自同构）"
     记 $\langle z,a\rangle=\sum_{j=1}^nz_j\bar a_j$，并对 $a\ne0$ 令 $P_az=\frac{\langle z,a\rangle}{|a|^2}a$、$Q_az=z-P_az$（$a=0$ 时令 $P_0=0$）。则
+
     $$\varphi_a(z)=\frac{a-P_az-\sqrt{1-|a|^2}\,Q_az}{1-\langle z,a\rangle}$$
+
     是 $B^n$ 的全纯自同构，满足 $\varphi_a(0)=a$、$\varphi_a(a)=0$、$\varphi_a^{-1}=\varphi_a$，且
+
     $$1-|\varphi_a(z)|^2=\frac{(1-|a|^2)(1-|z|^2)}{|1-\langle z,a\rangle|^2}.$$
+
     $B^n$ 的每个全纯自同构都可唯一写成 $z\mapsto U\varphi_a(z)$（$U$ 为酉矩阵，$a=\Phi^{-1}(0)$）；特别地，$B^n$ 是可递域。
 
 公式中的恒等式直接计算可得；分类由先将 $\Phi\circ\varphi_a$ 化为固定原点的自同构，再用定理 6.2 与范数比较得到线性部分为酉矩阵。可递性即任取 $a,b$，映射 $\varphi_b\circ\varphi_a$ 把 $a$ 送到 $b$。

@@ -297,3 +297,4 @@ Fourier 级数的部分和不是正核的加权平均：Dirichlet 核 $D_n$ 在�
 - [无穷级数与傅里叶展开](../calculus/series.md)：比较判别、绝对收敛与条件收敛、Fourier 系数与 Parseval 等式的计算版本。
 - [函数列与度量空间](../real-analysis/lebl-function-sequences.md)：度量空间中一致收敛与极限交换的统一处理，Cauchy 列与完备性的抽象版本。
 - [Fourier 级数与偏微分方程](../ode/ode-fourier-pde.md)：把本页的收敛定理直接用于分离变量。
+- [函数极限与连续函数](function-limits-continuity.md)、[函数列与函数项级数](function-series.md)、[Fourier 分析](fourier-analysis.md)：本页的连续、一致收敛与 Dirichlet 核在这三页中继续展开。

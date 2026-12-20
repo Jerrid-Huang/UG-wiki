@@ -49,6 +49,7 @@ Montel 定理把“是否存在极值映射”转化为紧性论证。证明的�
 
 !!! abstract "定理 3.1（Riemann 映射定理）"
     设 $G\subset\mathbb{C}$ 是单连通域且 $G\ne\mathbb{C}$，$a\in G$。则存在唯一的双全纯映射 $f:G\to\mathbb{D}$，满足
+
     $$f(a)=0,\qquad f'(a)>0.$$
 
 ??? note "证明"
@@ -59,11 +60,15 @@ Montel 定理把“是否存在极值映射”转化为紧性论证。证明的�
     **第一步（化为有界域）**：取 $b\notin G$。因 $G$ 单连通且 $z-b$ 在 $G$ 上无零点，可取 $g(z)=\sqrt{z-b}$ 的单值全纯分支。若 $g(z_1)=-g(z_2)$，两边平方得 $z_1=z_2$，于是 $g(z_2)^2=0$，与 $g$ 无零点矛盾，故 $g(G)$ 与 $-g(G)$ 不相交。由开映射，$B(g(a),\delta)\subset g(G)$，从而 $B(-g(a),\delta)\subset\mathbb{C}\setminus g(G)$。令 $\varphi(z)=1/(g(z)+g(a))$，则当 $z\in G$ 时 $|g(z)+g(a)|\ge\delta$，故 $\varphi$ 单叶全纯且 $|\varphi(z)|\le 1/\delta$，像域有界。
 
     **第二步（极值存在）**：经复合 $\varphi$ 并乘以适当的单位复数，不妨设 $G$ 有界且 $G\subset B(0,R)$。此时 $f_0(z)=(z-a)/(2R)$ 属于
+
     $$\mathcal{F}=\{f\in H(G): f\ \text{单叶},\ f(a)=0,\ f'(a)>0,\ f(G)\subset\mathbb{D}\}.$$
+
     取 $r>0$ 使 $B(a,r)\subset G$，由 Cauchy 估计 $f'(a)\le 1/r$，故 $M=\sup_{f\in\mathcal{F}}f'(a)<\infty$。取 $f_n\in\mathcal{F}$ 使 $f_n'(a)\to M$。$\mathcal{F}$ 在 $\mathbb{D}$ 中取值，故内闭一致有界；由定理 2.2 取子列内闭一致收敛于全纯函数 $f_*$。由 Weierstrass 定理 $f_*'(a)=M>0$，又 $f_*$ 非常值且为单叶函数的一致极限，由 Hurwitz 定理它仍单叶；最大模原理给出 $|f_*|<1$，故 $f_*\in\mathcal{F}$。
 
     **第三步（满射性）**：若 $f_*(G)\ne\mathbb{D}$，取 $u_0\in\mathbb{D}\setminus f_*(G)$。令 $v=\psi_{u_0}(u)=(u-u_0)/(1-\bar u_0u)$，它在 $f_*(G)$ 上无零点；因 $f_*(G)$ 单连通，可取 $s=\sqrt{v}$ 的单值全纯分支。再把 $s$ 经圆盘自同构送回原点并适当旋转，与 $f_*$ 复合得到 $\tilde f\in\mathcal{F}$，其导数满足
+
     $$\tilde f'(a)=\frac{1+|u_0|}{2\sqrt{|u_0|}}\,M>M,$$
+
     与 $M$ 的极大性矛盾。故 $f_*(G)=\mathbb{D}$。
 
     **第四步（唯一性）**：若 $g$ 也满足条件，则 $h=f_*\circ g^{-1}$ 是 $\mathbb{D}$ 的双全纯自映射且 $h(0)=0$，故 $h(w)=\mathrm{e}^{\mathrm{i}\theta}w$。由 $h'(0)=f_*'(a)/g'(a)>0$ 得 $\mathrm{e}^{\mathrm{i}\theta}=1$，从而 $h=\mathrm{id}$，即 $f_*=g$。
@@ -137,6 +142,7 @@ Riemann 映射定理只保证映射存在，并不给出解析表达式。当 $G
 
 !!! abstract "引理 5.2（顶角处的局部形式）"
     设域 $\Omega$ 在 $w_0$ 处的边界由两条夹角为 $\alpha\pi$（$0<\alpha<2$）的直线段构成。若双全纯映射 $f:\mathbb{H}\to\Omega$ 连续到实轴且把 $x_0\in\mathbb{R}$ 映为 $w_0$，则 $x_0$ 附近有
+
     $$f(z)=w_0+(z-x_0)^\alpha\{c_0+c_1(z-x_0)+\cdots\},\qquad c_0\ne0.$$
 
 ??? note "证明"
@@ -147,6 +153,7 @@ Riemann 映射定理只保证映射存在，并不给出解析表达式。当 $G
     **第一步**：在 $w_0$ 附近取单值全纯分支 $\eta=(w-w_0)^{1/\alpha}$，它把两条边界线的夹角 $\alpha\pi$ 展成 $\pi$。于是 $\eta\circ f$ 把 $x_0$ 附近的上半圆盘映为半平面，并在相应的边界线段上取实值。
 
     **第二步**：由 Schwarz 对称原理，$\eta\circ f$ 可全纯延拓到 $x_0$ 的邻域，且 $(\eta\circ f)(x_0)=0$，故在 $x_0$ 附近
+
     $$\eta(f(z))=b_1(z-x_0)+b_2(z-x_0)^2+\cdots,\qquad b_1\ne0.$$
 
     **第三步**：取 $\alpha$ 次幂得 $f(z)=w_0+[\eta(f(z))]^\alpha=w_0+(z-x_0)^\alpha g(z)$，其中 $g(x_0)=b_1^\alpha\ne0$，把 $g$ 在 $x_0$ 处展开即得所要形式。
@@ -155,7 +162,9 @@ Riemann 映射定理只保证映射存在，并不给出解析表达式。当 $G
 
 !!! abstract "定理 5.1（Schwarz–Christoffel 公式）"
     设 $G$ 是有界多角形域，$f:\mathbb{H}\to G$ 双全纯并连续延拓到闭半平面，把 $\mathbb{R}\cup\{\infty\}$ 一一地映为 $\partial G$。若 $G$ 在顶点 $w_k$ 处的顶角为 $\alpha_k\pi$（$0<\alpha_k<2$），$a_k=f^{-1}(w_k)\in\mathbb{R}$，则
+
     $$f(z)=C\int_{z_0}^{z}\prod_{k=1}^{n}(\zeta-a_k)^{\alpha_k-1}\,d\zeta+C_1,$$
+
     其中 $z_0\in\mathbb{H}$，$C\ne0$ 与 $C_1$ 为常数，且 $\sum_{k=1}^n\alpha_k=n-2$。
 
 ??? note "证明"
@@ -166,10 +175,13 @@ Riemann 映射定理只保证映射存在，并不给出解析表达式。当 $G
     **第一步（对称开拓）**：$f$ 把每个区间 $(a_k,a_{k+1})$（下标按模 $n$ 理解，包含经过 $\infty$ 的区间）映为边 $w_kw_{k+1}$，由 Schwarz 对称原理可跨过该区间全纯开拓到下半平面，记为 $f_k$。$f_k$ 把下半平面映为 $G$ 关于边 $w_kw_{k+1}$ 的对称域。相邻的两个开拓由反射复合联系，存在常数 $\lambda_k$ 与 $\mu_k$ 使 $f_k=\lambda_k f_{k+1}+\mu_k$，且 $|\lambda_k|=1$。于是 $f_k''/f_k'=f_{k+1}''/f_{k+1}'$。
 
     **第二步（构造 $g=f''/f'$）**：这些比值在上下半平面拼接成 $\mathbb{C}\setminus\{a_1,\dots,a_n\}$ 上的亚纯函数 $g$。由引理 5.2，在 $a_k$ 附近 $f(z)=w_k+(z-a_k)^{\alpha_k}h_k(z)$（$h_k(a_k)\ne0$），求导得 $f'(z)=(z-a_k)^{\alpha_k-1}q_k(z)$（$q_k(a_k)\ne0$），故
+
     $$g(z)=\frac{f''(z)}{f'(z)}=\frac{\alpha_k-1}{z-a_k}+\text{全纯项},$$
+
     即 $a_k$ 是 $g$ 的一阶极点，留数为 $\alpha_k-1$。另一方面，$\infty$ 对应边界上的非顶点，$f$ 在 $\infty$ 处全纯且 $f(z)=b_0+b_m z^{-m}+\cdots$，从而 $g(z)\to0$（$z\to\infty$）。
 
     **第三步（确定 $g$）**：函数 $g(z)-\sum_{k=1}^{n}\frac{\alpha_k-1}{z-a_k}$ 在 $\mathbb{C}$ 上全纯且在 $\infty$ 处趋于 $0$，故恒为零。于是
+
     $$\frac{f''(z)}{f'(z)}=\sum_{k=1}^{n}\frac{\alpha_k-1}{z-a_k}.$$
 
     **第四步（积分）**：在单连通的 $\mathbb{H}$ 上积分并取指数，得 $f'(z)=C\prod_{k=1}^{n}(z-a_k)^{\alpha_k-1}$，再沿从 $z_0$ 到 $z$ 的路径积分即得所求公式。角条件 $\sum\alpha_k=n-2$ 保证 $f$ 在无穷远处有有限极限。
@@ -188,7 +200,9 @@ Riemann 映射定理只保证映射存在，并不给出解析表达式。当 $G
 
 ??? note "解答"
     由 Riemann 映射定理，满足条件的映射唯一。取分式线性函数
+
     $$f(z)=\mathrm{i}\,\frac{z-\mathrm{i}}{z+\mathrm{i}}.$$
+
     当 $z\in\mathbb{H}$ 时 $|z-\mathrm{i}|<|z+\mathrm{i}|$，故 $|f(z)|<1$；它把 $\mathbb{H}$ 一一地映为 $\mathbb{D}$，且 $f(\mathrm{i})=0$。求导得 $f'(z)=-2/(z+\mathrm{i})^2$，于是 $f'(\mathrm{i})=-2/(2\mathrm{i})^2=1/2>0$。故所求映射就是 $f$。
 
 !!! example "例 6.2"
@@ -202,7 +216,9 @@ Riemann 映射定理只保证映射存在，并不给出解析表达式。当 $G
 
 ??? note "解答"
     $G$ 可看作顶点 $w_1=-\pi/2,w_2=\pi/2,w_3=\infty$ 的三角形，顶角分别为 $\alpha_1=\alpha_2=1/2$、$\alpha_3=0$。取原像 $a_1=-1,a_2=1,a_3=\infty$，由定理 5.1 与 5.2
+
     $$f(z)=C\int_0^z(\zeta+1)^{-1/2}(\zeta-1)^{-1/2}\,d\zeta+C_1.$$
+
     被积函数为 $1/\sqrt{\zeta^2-1}$ 的一个分支，其一个原函数为 $-\mathrm{i}\arcsin\zeta$；由边界条件 $f(\pm1)=\pm\pi/2$ 得 $C=\mathrm{i}$、$C_1=0$，故 $f(z)=\arcsin z$。
 
 ## 习题

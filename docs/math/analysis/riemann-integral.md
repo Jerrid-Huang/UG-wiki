@@ -245,3 +245,4 @@ Jordan 测度只有有限可加性，这条局限要记住：单位正方形内�
 - [度量空间上的连续函数](metric-spaces.md)：紧集上连续必一致连续、开覆盖的有限性，是振幅判别第三步的关键。
 - [重积分与场论公式](../calculus/multiple-integrals.md)：二重、三重积分与 Green、Gauss、Stokes 公式，是本页公式的计算版本。
 - [测度与积分](../real-analysis/measure-integral.md)：把 Jordan 测度换成 Lebesgue 测度之后的理论，振幅判别（定理 3.1）正是 Lebesgue 判据的原型。
+- [不定积分技巧](indefinite-integrals.md)、[定积分的应用](integral-applications.md)、[反常积分](improper-integrals.md)、[含参量积分与 Gamma 函数](parameter-integrals.md)：本页积分理论在一元原函数、几何物理应用、收敛判别与含参量积分中的展开。

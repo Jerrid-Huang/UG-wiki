@@ -244,3 +244,4 @@ $\nabla\cdot\boldsymbol{F}$ 是**通量体密度**：它等于无穷小闭曲面
 - 本区索引：[微积分](index.md)
 - 后续：[数学物理方程与定解问题](../math-physics/pde-modeling.md)
 - 应用：[麦克斯韦方程组与电磁波](../../physics/electromagnetism/maxwell-waves.md)
+- 微分形式、外微分与广义 Stokes 公式见 [向量场与微分形式](vector-fields-forms.md)。

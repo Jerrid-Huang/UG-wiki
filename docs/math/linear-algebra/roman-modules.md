@@ -231,3 +231,4 @@ PID 上还有一条基本事实：自由模的子模仍自由，且其秩不超�
 - 相关：[预备知识：集合、Peano 公理与可数集](../logic/preliminaries.md)
 - 相关：[数论算法](../../misc/number-theory.md)
 - 相关：[向量范数与矩阵范数](../numerical-linear-algebra/norms.md)
+- 矩阵与空间专题：[多项式与代数基础](polynomials-basics.md)、[λ-矩阵、最小多项式与 Jordan 标准形](jordan-lambda-matrix.md)

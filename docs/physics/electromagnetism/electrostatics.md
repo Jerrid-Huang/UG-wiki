@@ -277,6 +277,10 @@
 
 - [稳恒电流与磁场](magnetostatics.md)：电流、毕奥-萨伐尔定律与安培环路定理。
 
+- [导体、电容与静电场能量](conductors-capacitors-energy.md)：导体表面电荷与静电屏蔽、典型电容器、电介质极化与静电场能量。
+
+- [稳恒电流与电路](steady-current-circuits.md)：由静电势过渡到稳恒电流、电动势与 RC 暂态。
+
 - [麦克斯韦方程组与电磁波](maxwell-waves.md)：位移电流如何修补安培环路定理，以及电磁波的传播。
 
 - [数学物理方程与定解问题](../../math/math-physics/pde-modeling.md)：泊松方程与拉普拉斯方程的分离变量解法。
@@ -284,4 +288,3 @@
 - [光的特性](../quantum/light.md)：光作为电磁波的干涉、衍射与偏振。
 
 - [半导体与 PN 结](../../electronics/analog/semiconductor.md)：PN 结中的内建电场与耗尽层。
-

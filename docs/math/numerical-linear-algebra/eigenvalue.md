@@ -28,7 +28,9 @@ Gerschgorin 圆盘给出特征值位置的廉价界，也可用于检查 QR 迭�
 
 !!! abstract "定义 2.1（幂法）"
     取初始向量 $\boldsymbol{u}_0\ne\boldsymbol{0}$（通常令 $\|\boldsymbol{u}_0\|_\infty=1$），迭代
+
     $$\boldsymbol{y}_k=A\boldsymbol{u}_{k-1},\qquad \mu_k=\zeta_j^{(k)},\qquad \boldsymbol{u}_k=\boldsymbol{y}_k/\mu_k,$$
+
     其中 $\zeta_j^{(k)}$ 是 $\boldsymbol{y}_k$ 的模最大分量。
 
 !!! abstract "定理 2.1（幂法的收敛性）"
@@ -73,7 +75,9 @@ QR 迭代把 $A$ 逐步正交相似于上三角阵；直接对一般矩阵每步
     **第一步**：$A^m=X\Lambda^mLU=X(I+E_m)\Lambda^mU$，其中 $I+E_m=\Lambda^mL\Lambda^{-m}$。由于 $i>j$ 时 $|\lambda_i|<|\lambda_j|$，$(E_m)_{ij}=l_{ij}(\lambda_i/\lambda_j)^m\to0$，故 $E_m\to0$。
 
     **第二步**：写 $X=QR$（$R$ 上三角且对角元为正），则 $A^m=Q(I+RE_mR^{-1})(R\Lambda^mU)$。令 $I+RE_mR^{-1}=\widehat Q_m\widehat R_m$ 为其对角元为正的 QR 分解，则 $\widehat Q_m\to I$、$\widehat R_m\to I$。追踪 $A^m$ 两种 QR 分解中对角元符号的差异，由 $A^m=\widetilde Q_m\widetilde R_m$ 的唯一性得
+
     $$A_m=D_2^*(D_1^*)^m\widehat Q_m^*(R\Lambda R^{-1})\widehat Q_mD_1^mD_2,$$
+
     其中 $D_1=\operatorname{diag}(\lambda_i/|\lambda_i|)$，$D_2=\operatorname{diag}(u_{ii}/|u_{ii}|)$，$u_{ii}$ 为 $U$ 的对角元。
 
     **第三步**：$R\Lambda R^{-1}$ 为上三角阵，故 $\widehat Q_m^*(R\Lambda R^{-1})\widehat Q_m$ 的下三角元趋于零，乘上模为 $1$ 的对角元因子后仍有 $A_m$ 的对角线以下元素趋于零。$A_m$ 的第 $i$ 个对角元趋于 $(|u_{ii}|/u_{ii})(|\lambda_i|/\lambda_i)^m\lambda_i(\lambda_i/|\lambda_i|)^m(u_{ii}/|u_{ii}|)=\lambda_i$。
@@ -126,6 +130,7 @@ $$|h_{i,i-1}|\le(|h_{ii}|+|h_{i-1,i-1}|)\mathbf{u}$$
 
 !!! abstract "定理 5.1（对称矩阵的谱分解与极小极大原理）"
     若 $A\in\mathbb{R}^{n\times n}$ 对称，则存在正交矩阵 $Q$ 使 $Q^TAQ=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$。若 $\lambda_1\ge\cdots\ge\lambda_n$，则
+
     $$\lambda_i=\max_{\dim\mathcal{X}=i}\min_{\boldsymbol{x}\in\mathcal{X}\setminus\{0\}}\frac{\boldsymbol{x}^TA\boldsymbol{x}}{\boldsymbol{x}^T\boldsymbol{x}}=\min_{\dim\mathcal{X}=n-i+1}\max_{\boldsymbol{x}\in\mathcal{X}\setminus\{0\}}\frac{\boldsymbol{x}^TA\boldsymbol{x}}{\boldsymbol{x}^T\boldsymbol{x}}.$$
 
 若 $A$ 对称且有上 Hessenberg 分解 $Q^TAQ=T$，则 $T$ 必为对称三对角阵。利用 $\widetilde H_kA_{k-1}\widetilde H_k=A_{k-1}-vw^T-wv^T$（$u=\beta A_{k-1}v$，$w=u-\frac12\beta(v^Tu)v$），三对角化代价约为 $4n^3/3$，累积 $Q$ 另加 $4n^3/3$。对三对角阵做单个移位的隐式 QR 迭代，最常用 **Wilkinson 位移**：对尾部 $2\times2$ 块 $\begin{pmatrix}\alpha_{n-1}&\beta_{n-1}\\ \beta_{n-1}&\alpha_n\end{pmatrix}$，取
@@ -136,7 +141,9 @@ $$\mu=\alpha_n+\delta-\operatorname{sgn}(\delta)\sqrt{\delta^2+\beta_{n-1}^2},\q
 
 !!! abstract "引理 5.1（Jacobi 旋转角的确定）"
     对 $p<q$，令 $J(p,q,\theta)=I+(\cos\theta-1)(\boldsymbol{e}_p\boldsymbol{e}_p^T+\boldsymbol{e}_q\boldsymbol{e}_q^T)+\sin\theta(\boldsymbol{e}_p\boldsymbol{e}_q^T-\boldsymbol{e}_q\boldsymbol{e}_p^T)$。记 $c=\cos\theta$、$s=\sin\theta$，取 $t=\tan\theta$ 为 $t^2+2\tau t-1=0$ 中绝对值较小的根（约定 $\operatorname{sgn}(0)=1$；若 $\alpha_{pq}=0$ 则取 $c=1,s=0$），其中 $\tau=(\alpha_{qq}-\alpha_{pp})/(2\alpha_{pq})$，即
+
     $$t=\frac{\operatorname{sgn}(\tau)}{|\tau|+\sqrt{1+\tau^2}},\qquad c=\frac{1}{\sqrt{1+t^2}},\qquad s=tc,$$
+
     则 $B=J^TAJ$ 的 $(p,q)$ 元为零，且 $|\theta|\le\pi/4$、$|t|\le1$。
 
 !!! abstract "定理 5.2（经典 Jacobi 方法的收敛性）"
@@ -148,12 +155,15 @@ $$\mu=\alpha_n+\delta-\operatorname{sgn}(\delta)\sqrt{\delta^2+\beta_{n-1}^2},\q
     **已知**：$E(A)=(\|A\|_F^2-\sum_i\alpha_{ii}^2)^{1/2}$；一次 Jacobi 旋转满足 $E(B)^2=E(A)^2-2\alpha_{pq}^2$；每步消去模最大的非对角元；令 $N=\frac12n(n-1)$。
 
     **第一步**：因 $E(A_{k-1})^2\le n(n-1)(\alpha_{pq}^{(k-1)})^2=2N(\alpha_{pq}^{(k-1)})^2$，故
+
     $$E(A_k)^2\le\Big(1-\frac1N\Big)E(A_{k-1})^2\longrightarrow0.$$
 
     **第二步**：设互异特征值的最小间距为 $\delta$，取 $\varepsilon<\delta/4$，当 $k_0$ 充分大时 $E(A_{k_0})<\varepsilon$。对 $A_{k_0}$ 与其对角阵 $D_{k_0}$ 用下一节的 Weyl 定理，存在特征值排列使 $|\lambda_i-\alpha_{ii}^{(k_0)}|\le\|A_{k_0}-D_{k_0}\|_2\le E(A_{k_0})<\varepsilon$。
 
     **第三步**：由 $|t|\le1$ 及 $t^2(\alpha_{qq}-\alpha_{pp})=t(1-t^2)\alpha_{pq}$ 得 $\alpha_{pp}^{(k+1)}=\alpha_{pp}^{(k)}-t\alpha_{pq}^{(k)}$、$\alpha_{qq}^{(k+1)}=\alpha_{qq}^{(k)}+t\alpha_{pq}^{(k)}$。对 $\lambda_j\ne\lambda_p$，
+
     $$|\alpha_{pp}^{(k_0+1)}-\lambda_j|\ge|\lambda_p-\lambda_j|-|\alpha_{pp}^{(k_0)}-\lambda_p|-|t||\alpha_{pq}^{(k_0)}|\ge\delta-\varepsilon-\varepsilon>2\varepsilon.$$
+
     而 $A_{k_0+1}$ 仍与 $A$ 相似且 $E(A_{k_0+1})<\varepsilon$，故 $\alpha_{pp}^{(k_0+1)}$ 必在某个特征值的 $\varepsilon$ 邻域内，它只能是 $\lambda_p$。对 $k$ 归纳即得 $\alpha_{ii}^{(k)}\to\lambda_i$。
 
     **结论**：$E(A_k)\to0$ 且对角元收敛到特征值的排列，故 $A_k\to\operatorname{diag}(\lambda_1,\dots,\lambda_n)$。$\square$
@@ -168,6 +178,7 @@ $$\mu=\alpha_n+\delta-\operatorname{sgn}(\delta)\sqrt{\delta^2+\beta_{n-1}^2},\q
 
 !!! abstract "定理 6.1（非对称特征值的条件数）"
     设 $\lambda$ 是 $A$ 的单特征值，$\boldsymbol{x}$ 是对应的单位右特征向量，$\boldsymbol{y}$ 是左特征向量（$\boldsymbol{y}^TA=\lambda\boldsymbol{y}^T$）并归一化 $\boldsymbol{y}^T\boldsymbol{x}=1$。取酉矩阵 $U=[\boldsymbol{x},U_2]$，$A_2=U_2^*AU_2$，定义 $\operatorname{cond}(\lambda)=\|\boldsymbol{y}\|_2$、$\operatorname{cond}(\boldsymbol{x})=\|U_2(\lambda I-A_2)^{-1}U_2^*\|_2$。当 $\|\widetilde A-A\|_2=\varepsilon$ 时，存在 $\widetilde A$ 的特征值 $\widetilde\lambda$ 与特征向量 $\widetilde{\boldsymbol{x}}$ 使
+
     $$|\widetilde\lambda-\lambda|\le\|\boldsymbol{y}\|_2\varepsilon+O(\varepsilon^2),\qquad \|\widetilde{\boldsymbol{x}}-\boldsymbol{x}\|_2\le\operatorname{cond}(\boldsymbol{x})\varepsilon+O(\varepsilon^2).$$
 
 非正规矩阵可能非常敏感：例如 $A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ 的特征值 $0$ 代数重数为 $2$、几何重数为 $1$，扰动 $E=\begin{pmatrix}0&0\\ \varepsilon&0\end{pmatrix}$ 使 $A+E$ 的特征值变为 $\pm\sqrt{\varepsilon}$，变化远大于 $\|E\|_2$。
@@ -188,7 +199,9 @@ $$\mu=\alpha_n+\delta-\operatorname{sgn}(\delta)\sqrt{\delta^2+\beta_{n-1}^2},\q
 
 !!! abstract "定理 6.3（对称矩阵特征向量的扰动）"
     设 $A$ 与 $A+E$ 实对称，$\boldsymbol{q}_1$ 是 $A$ 的单位特征向量，$Q=[\boldsymbol{q}_1,Q_2]$ 正交，$Q^TAQ=\operatorname{diag}(\lambda,D_2)$，$Q^TEQ=\begin{pmatrix}\varepsilon&\boldsymbol{e}^T\\ \boldsymbol{e}&E_{22}\end{pmatrix}$。若 $d=\min_{\mu\in\lambda(D_2)}|\lambda-\mu|>0$ 且 $\|E\|_2\le d/4$，则存在 $A+E$ 的单位特征向量 $\widetilde{\boldsymbol{q}}_1$，使
+
     $$\sin\theta=\sqrt{1-|\boldsymbol{q}_1^T\widetilde{\boldsymbol{q}}_1|^2}\le\frac4d\|\boldsymbol{e}\|_2\le\frac4d\|E\|_2,$$
+
     其中 $\theta=\arccos|\boldsymbol{q}_1^T\widetilde{\boldsymbol{q}}_1|$。
 
 对称矩阵的特征值总是良态的，但其特征向量是否稳定取决于相应特征值与其他特征值的间隙；间隙越小，特征向量越不稳定。非对称矩阵若亏损或接近亏损，特征值与特征向量都可能高度病态，计算时应同时检查残量 $\|A\boldsymbol{x}-\lambda\boldsymbol{x}\|_2$ 与条件数。
@@ -212,7 +225,9 @@ $$\mu=\alpha_n+\delta-\operatorname{sgn}(\delta)\sqrt{\delta^2+\beta_{n-1}^2},\q
 
 ??? note "解答"
     这里 $\alpha_{11}=\alpha_{22}=1$、$\alpha_{12}=2$，故 $\tau=0$，取 $t=1$、$c=s=1/\sqrt2$，即 $\theta=\pi/4$。于是
+
     $$J^TAJ=\operatorname{diag}(-1,3),$$
+
     对角元正是 $A$ 的两个特征值。
 
 ## 习题

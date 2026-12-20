@@ -267,3 +267,4 @@ Taylor 展开用多项式逼近函数，适合光滑的函数；若函数本身�
 - 后续：[解析函数的级数表示](../math-physics/series.md)、[Fourier 级数与偏微分方程](../ode/ode-fourier-pde.md)
 - 相关：[L^p 空间与 Fourier 变换](../real-analysis/lp-fourier.md)、[分离变量法](../math-physics/separation.md)
 - 目录：[微积分](index.md)
+- 级数理论的严格展开见 [数项级数理论](../analysis/series-of-numbers.md)、[函数列与函数项级数](../analysis/function-series.md)、[幂级数与 Taylor 级数](../analysis/power-series-functions.md)、[Fourier 分析](../analysis/fourier-analysis.md)。

@@ -11,26 +11,39 @@
 
 !!! abstract "定义 1.1（复数与复数域）"
     记
+
     $$\mathbb{C}=\{(a,b)\mid a,b\in\mathbb{R}\},$$
+
     在 $\mathbb{C}$ 上定义
+
     $$(a,b)+(c,d)=(a+c,b+d),\qquad (a,b)(c,d)=(ac-bd,\ ad+bc).$$
+
     在这两种运算下 $\mathbb{C}$ 构成一个域，称为**复数域**。记 $\mathrm{i}=(0,1)$，则 $\mathrm{i}^2=-1$，且每个元素可唯一写成
+
     $$z=(a,b)=a+b\mathrm{i},\qquad a,b\in\mathbb{R}.$$
+
     $a$ 与 $b$ 分别称为 $z$ 的**实部**与**虚部**，记作 $a=\operatorname{Re}z$、$b=\operatorname{Im}z$；$\{(a,0)\}$ 与实数域同构，故把 $(a,0)$ 直接写成 $a$。非零复数 $z=a+b\mathrm{i}$ 的除法为
+
     $$\frac{a+b\mathrm{i}}{c+d\mathrm{i}}=\frac{(a+b\mathrm{i})(c-d\mathrm{i})}{c^2+d^2}\qquad(c+d\mathrm{i}\ne0).$$
 
 复数域不能成为有序域。若规定一种满足序公理的 $a<b$，由 $\mathrm{i}\ne0$ 必有 $\mathrm{i}>0$ 或 $\mathrm{i}<0$；前者推出 $\mathrm{i}^2>0$，即 $-1>0$，后者同样推出矛盾。因此讨论复数时只用“相等”与模的比较，而不用“大于”。
 
 !!! abstract "定义 1.2（共轭与模）"
     设 $z=a+b\mathrm{i}$。称 $a-b\mathrm{i}$ 为 $z$ 的**共轭复数**，记作 $\bar z$；称 $\sqrt{a^2+b^2}$ 为 $z$ 的**模**，记作 $|z|$。它们满足
+
     $$z+\bar z=2\operatorname{Re}z,\qquad z-\bar z=2\mathrm{i}\operatorname{Im}z,\qquad z\bar z=|z|^2,$$
+
     且共轭与四则运算可交换：$\overline{z_1\pm z_2}=\bar z_1\pm\bar z_2$，$\overline{z_1z_2}=\bar z_1\bar z_2$，$\overline{z_1/z_2}=\bar z_1/\bar z_2$（$z_2\ne0$）。此外
+
     $$|z_1z_2|=|z_1||z_2|,\qquad \left|\frac{z_1}{z_2}\right|=\frac{|z_1|}{|z_2|}\quad(z_2\ne0).$$
 
 !!! abstract "定理 1.1（模的不等式）"
     对任意 $z,z_1,z_2\in\mathbb{C}$，有
+
     $$|\operatorname{Re}z|\le|z|,\qquad |\operatorname{Im}z|\le|z|,$$
+
     $$|z_1+z_2|\le|z_1|+|z_2|,\qquad \bigl||z_1|-|z_2|\bigr|\le|z_1-z_2|.$$
+
     第二行左式称为**三角不等式**，等号成立当且仅当 $z_1,z_2$ 中至少一个为零，或存在 $t>0$ 使 $z_1=tz_2$；第二行右式称为**反向三角不等式**。
 
 ??? note "证明"
@@ -41,7 +54,9 @@
     **第一步**（实部与虚部）：写 $z=x+\mathrm{i}y$。由定义得 $|z|^2=x^2+y^2\ge x^2$ 与 $|z|^2\ge y^2$，开平方即得 $|\operatorname{Re}z|\le|z|$、$|\operatorname{Im}z|\le|z|$；特别地，对任何 $w$ 有 $\operatorname{Re}w\le|\operatorname{Re}w|\le|w|$。
 
     **第二步**（三角不等式）：展开
+
     $$|z_1+z_2|^2=(z_1+z_2)(\bar z_1+\bar z_2)=|z_1|^2+|z_2|^2+2\operatorname{Re}(z_1\bar z_2).$$
+
     由第一步与 $|z_1\bar z_2|=|z_1||z_2|$ 得 $\operatorname{Re}(z_1\bar z_2)\le|z_1||z_2|$，故 $|z_1+z_2|^2\le(|z_1|+|z_2|)^2$。两边非负，开平方得三角不等式。等号成立当且仅当 $\operatorname{Re}(z_1\bar z_2)=|z_1||z_2|$，即 $z_1\bar z_2\ge0$；若 $z_2\ne0$，这等价于 $z_1/z_2\ge0$，即 $z_1=tz_2$（$t>0$），否则至少一个为零。
 
     **第三步**（反向不等式）：把 $z_1$ 写成 $(z_1-z_2)+z_2$，由第二步得 $|z_1|\le|z_1-z_2|+|z_2|$，移项得 $|z_1|-|z_2|\le|z_1-z_2|$；交换 $z_1,z_2$ 又得 $|z_2|-|z_1|\le|z_1-z_2|$。合起来即反向三角不等式。
@@ -56,20 +71,30 @@
     把 $z=x+\mathrm{i}y$ 对应到平面点 $(x,y)$（或由原点指向该点的向量），所得到的平面称为**复平面**，$x$ 轴与 $y$ 轴分别称为**实轴**与**虚轴**；$|z_2-z_1|$ 就是两点间的距离。
 
     对 $z\ne0$，从正实轴到向量 $z$ 的有向角称为 $z$ 的**辐角**，记作 $\operatorname{Arg}z$。它是多值的：
+
     $$\operatorname{Arg}z=\arg z+2k\pi,\qquad k\in\mathbb{Z},$$
+
     其中满足 $-\pi<\arg z\le\pi$ 的值称为**主辐角**，记作 $\arg z$。若 $r=|z|$，$\theta=\operatorname{Arg}z$，则
+
     $$z=r(\cos\theta+\mathrm{i}\sin\theta)=r\mathrm{e}^{\mathrm{i}\theta},$$
+
     后式用 Euler 公式 $\mathrm{e}^{\mathrm{i}\theta}=\cos\theta+\mathrm{i}\sin\theta$，称为 $z$ 的**指数形式**。规定 $0$ 的辐角无意义。
 
 设 $z_j=r_j(\cos\theta_j+\mathrm{i}\sin\theta_j)$（$j=1,2$），由三角形式可得
+
 $$z_1z_2=r_1r_2\bigl(\cos(\theta_1+\theta_2)+\mathrm{i}\sin(\theta_1+\theta_2)\bigr),$$
+
 因此 $|z_1z_2|=|z_1||z_2|$、$\operatorname{Arg}(z_1z_2)=\operatorname{Arg}z_1+\operatorname{Arg}z_2$（理解为集合相等）。几何上，乘 $w$ 相当于把 $z$ 旋转 $\arg w$、再伸缩 $|w|$ 倍；除以 $z_2$ 则旋转 $-\arg z_2$ 并伸缩 $1/|z_2|$ 倍。同理，向量 $z_1$ 与 $z_2$ 垂直当且仅当 $\operatorname{Re}(z_1\bar z_2)=0$，平行当且仅当 $\operatorname{Im}(z_1\bar z_2)=0$。
 
 !!! abstract "定理 2.1（De Moivre 公式与开方）"
     设 $z=r(\cos\theta+\mathrm{i}\sin\theta)$，$n$ 为正整数，则
+
     $$z^n=r^n(\cos n\theta+\mathrm{i}\sin n\theta).$$
+
     当 $z\ne0$ 时，方程 $w^n=z$ 恰有 $n$ 个不同的根
+
     $$w_k=\sqrt[n]{r}\left(\cos\frac{\theta+2k\pi}{n}+\mathrm{i}\sin\frac{\theta+2k\pi}{n}\right),\qquad k=0,1,\dots,n-1,$$
+
     它们是以原点为中心、$\sqrt[n]{r}$ 为半径的圆的内接正 $n$ 边形顶点。特别地，$\sqrt[n]{1}$ 的 $n$ 个值 $1,\omega,\omega^2,\dots,\omega^{n-1}$（$\omega=\cos\frac{2\pi}{n}+\mathrm{i}\sin\frac{2\pi}{n}$）称为 **$n$ 次单位根**，且 $w$ 的 $n$ 次根可写成 $\sqrt[n]{w},\sqrt[n]{w}\omega,\dots,\sqrt[n]{w}\omega^{n-1}$。
 
 ??? note "证明"
@@ -90,20 +115,30 @@ $$z_1z_2=r_1r_2\bigl(\cos(\theta_1+\theta_2)+\mathrm{i}\sin(\theta_1+\theta_2)\b
 研究无界点集与函数在无穷远处的性态时，把 $\infty$ 当作一个点补进复平面会方便得多。球极投影又使 $\infty$ 与有限点处于平等地位，从而把扩充复平面看成一个紧致的球面。
 
 在 $\mathbb{C}$ 上添加一个**无穷远点** $\infty$，得到**扩充复平面** $\mathbb{C}_\infty=\mathbb{C}\cup\{\infty\}$（也称闭平面；$\mathbb{C}$ 称为开平面）。对 $z\in\mathbb{C}$，规定 $z\pm\infty=\infty$，$z\cdot\infty=\infty$（$z\ne0$），$z/\infty=0$，$z/0=\infty$（$z\ne0$），而 $0\cdot\infty$ 与 $\infty\pm\infty$ 不定义。对 $R>0$，$\infty$ 的邻域规定为
+
 $$B(\infty,R)=\{z\in\mathbb{C}:|z|>R\}\cup\{\infty\};$$
+
 于是 $\lim_{n\to\infty}z_n=\infty$ 当且仅当对任意 $R>0$，$n$ 充分大时 $|z_n|>R$。
 
 !!! abstract "定义 3.1（Riemann 球面与球极投影）"
     设 $\Sigma=\{(x_1,x_2,x_3)\in\mathbb{R}^3:x_1^2+x_2^2+x_3^2=1\}$ 为单位球面，北极 $N=(0,0,1)$。把复平面等同于赤道平面 $\{(x_1,x_2,0)\}$。对 $z=x+\mathrm{i}y$，联结 $N$ 与 $z$ 的直线交 $\Sigma$ 于另一点 $P$，称为 $z$ 的**球面像**；这一映射称为**球极投影**（stereographic projection）。其坐标为
+
     $$x_1=\frac{2x}{x^2+y^2+1},\quad x_2=\frac{2y}{x^2+y^2+1},\quad x_3=\frac{x^2+y^2-1}{x^2+y^2+1},$$
+
     用复数写即
+
     $$x_1=\frac{\bar z+z}{1+|z|^2},\quad x_2=\frac{z-\bar z}{\mathrm{i}(1+|z|^2)},\quad x_3=\frac{|z|^2-1}{|z|^2+1}.$$
+
     反过来，从球面上的点 $(x_1,x_2,x_3)\ne N$ 可得平面上的点
+
     $$z=\frac{x_1+\mathrm{i}x_2}{1-x_3}.$$
+
     映射 $z\mapsto P$ 把 $\mathbb{C}$ 一一映到 $\Sigma\setminus\{N\}$，把 $\infty$ 对应于 $N$，从而给出 $\mathbb{C}_\infty$ 到 $\Sigma$ 的双射；$\Sigma$ 称为 **Riemann 球面**。$|z|<1$ 的像在南半球，$|z|>1$ 的像在北半球，$|z|=1$ 的像就是 $z$ 本身。
 
 引入球面表示后，两点 $z,w\in\mathbb{C}_\infty$ 的球面像之间的弦长为
+
 $$d(z,w)=\frac{2|z-w|}{\sqrt{(1+|z|^2)(1+|w|^2)}}$$
+
 （当 $w=\infty$ 时理解为 $d(z,\infty)=2/\sqrt{1+|z|^2}$）。这个距离满足三角不等式，且 $z_n\to z$ 于 $\mathbb{C}_\infty$ 当且仅当 $d(z_n,z)\to0$；因此 $\mathbb{C}_\infty$ 是紧致的度量空间。球极投影还把平面上的圆周与直线统一为球面上的圆周：直线对应于经过 $N$ 的圆周，圆周对应于不过 $N$ 的圆周；这一观点在[保形变换](conformal.md)中处理分式线性变换时尤其有用。
 
 ## 4. 复数列极限与平面点集
@@ -114,7 +149,9 @@ $$d(z,w)=\frac{2|z-w|}{\sqrt{(1+|z|^2)(1+|w|^2)}}$$
     设 $\{z_n\}$ 是复数列。若对任意 $\varepsilon>0$，存在 $N\in\mathbb{N}$，使 $n>N$ 时 $|z_n-z_0|<\varepsilon$，则称 $\{z_n\}$ **收敛**于 $z_0$，记作 $\lim_{n\to\infty}z_n=z_0$；若对任意 $M>0$，存在 $N$ 使 $n>N$ 时 $|z_n|>M$，则记作 $\lim_{n\to\infty}z_n=\infty$。若对任意 $\varepsilon>0$，存在 $N$，使 $m,n>N$ 时 $|z_n-z_m|<\varepsilon$，则称 $\{z_n\}$ 为 **Cauchy 列**。
 
 写 $z_n=x_n+\mathrm{i}y_n$、$z_0=x_0+\mathrm{i}y_0$，由
+
 $$|z_n-z_0|=\sqrt{(x_n-x_0)^2+(y_n-y_0)^2}$$
+
 及 $|x_n-x_0|\le|z_n-z_0|\le|x_n-x_0|+|y_n-y_0|$ 可得：$z_n\to z_0$ 当且仅当 $x_n\to x_0$、$y_n\to y_0$；$\{z_n\}$ 是 Cauchy 列也当且仅当两个分量数列都是实的 Cauchy 列。极限的四则运算法则与实数列完全相同。
 
 !!! abstract "定理 4.1（Cauchy 收敛准则）"
@@ -216,7 +253,9 @@ $$|z_n-z_0|=\sqrt{(x_n-x_0)^2+(y_n-y_0)^2}$$
 
 ??? note "解答"
     因为 $1+\mathrm{i}=\sqrt2\,\mathrm{e}^{\mathrm{i}\pi/4}$，由定理 2.1，
+
     $$(1+\mathrm{i})^8=(\sqrt2)^8\mathrm{e}^{2\pi\mathrm{i}}=16.$$
+
     又 $1$ 的立方根为 $w_k=\mathrm{e}^{2k\pi\mathrm{i}/3}$（$k=0,1,2$），即 $1$、$-\frac12+\frac{\sqrt3}{2}\mathrm{i}$、$-\frac12-\frac{\sqrt3}{2}\mathrm{i}$，它们是内接于单位圆的正三角形顶点。
 
 !!! example "例 7.2"
@@ -232,8 +271,11 @@ $$|z_n-z_0|=\sqrt{(x_n-x_0)^2+(y_n-y_0)^2}$$
 
 ??? note "解答"
     此时 $x=y=1$，$|z|^2=2$。由定义 3.1，
+
     $$x_1=\frac{2}{3},\quad x_2=\frac{2}{3},\quad x_3=\frac{1}{3},$$
+
     故球面像为 $P=(\frac23,\frac23,\frac13)$。容易验证 $x_1^2+x_2^2+x_3^2=1$，且 $z=\dfrac{x_1+\mathrm{i}x_2}{1-x_3}=1+\mathrm{i}$。又
+
     $$d(z,\infty)=\frac{2}{\sqrt{1+|z|^2}}=\frac{2}{\sqrt3}.$$
 
 ## 习题
@@ -244,12 +286,17 @@ $$|z_n-z_0|=\sqrt{(x_n-x_0)^2+(y_n-y_0)^2}$$
 
 ??? note "习题答案"
     **1.** 由 $|z|^2=z\bar z$，
+
     $$|z_1+z_2|^2=|z_1|^2+|z_2|^2+z_1\bar z_2+\bar z_1z_2,$$
+
     $$|z_1-z_2|^2=|z_1|^2+|z_2|^2-z_1\bar z_2-\bar z_1z_2,$$
+
     两式相加即得。它是平行四边形两条对角线平方和等于四条边平方和这一几何事实的复数表述。
 
     **2.** 因为 $\omega\ne1$，等比求和得 $1+\omega+\cdots+\omega^{n-1}=(\omega^n-1)/(\omega-1)=0$。多项式恒等式
+
     $$\frac{z^n-1}{z-1}=1+z+\cdots+z^{n-1}=\prod_{k=1}^{n-1}(z-\omega^k)$$
+
     对 $z=1$ 也成立（两端都是多项式），代入得 $\prod_{k=1}^{n-1}(1-\omega^k)=n$。
 
     **3.** $E$ 是闭半平面 $\{\operatorname{Re}z\ge0\}$ 与闭圆盘 $\{|z|\le1\}$ 的交集，因而是有界闭集，由定理 4.2 它是紧集。内部为 $E^\circ=\{z:\operatorname{Re}z>0,\ |z|<1\}$；边界为 $\partial E=\{z:\operatorname{Re}z=0,\ |z|\le1\}\cup\{z:|z|=1,\ \operatorname{Re}z\ge0\}$；闭包 $\bar E=E$。

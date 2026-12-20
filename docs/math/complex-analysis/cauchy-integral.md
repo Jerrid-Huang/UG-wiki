@@ -262,9 +262,39 @@ Cauchy 积分公式把函数值与边界积分联系起来，对边界积分作�
 
 $\bar\partial$ 方程的解由 Cauchy 核给出，而解之间的自由度恰好是全纯函数。因此可以先解 $\bar\partial$ 方程，再用全纯修正项去满足奇性、零点或插值条件；这是构造全纯与亚纯函数的基本方法。
 
+## 6. Runge 逼近定理
+
+闭曲线积分只依赖边界，而用网格把紧集附近的区域切成方块后，Cauchy 积分公式可以把 $f$ 写成有限条远离 $K$ 的线段上的积分。把积分用 Riemann 和代替，就得到有理逼近；当补集连通时，再把这些有理函数的奇点推到无穷远，就得到多项式逼近。
+
+!!! abstract "定理 6.1（Runge 逼近定理）"
+    设 $K\subset\mathbb C$ 为紧集，$\Omega$ 为包含 $K$ 的开集，$f\in H(\Omega)$。则对任意 $\varepsilon>0$，存在奇点全在 $\mathbb C\setminus K$ 中的有理函数 $R$，使
+
+    $$\sup_{z\in K}|f(z)-R(z)|<\varepsilon.$$
+
+    若 $\mathbb C\setminus K$ 连通，则 $R$ 可取为多项式。
+
+??? note "证明"
+    **要证**：$f$ 在 $K$ 上可被奇点在 $K^c$ 中的有理函数一致逼近；当 $K^c$ 连通时可用多项式逼近。
+    **已知**：Cauchy 积分公式；$K$ 紧、$\Omega$ 开；$f\in H(\Omega)$。
+    **第一步（网格分解）**：取 $d>0$ 充分小，使任何与 $K$ 相交的边长为 $d$ 的闭方块都含于 $\Omega$（例如 $2d<\operatorname{dist}(K,\Omega^c)$，若 $\Omega=\mathbb C$ 则任取 $d>0$）。设 $Q_1,\dots,Q_M$ 是所有与 $K$ 相交的闭方块。对 $z\in K$，由 Cauchy 积分公式，$f(z)$ 等于 $z$ 所在方块边界上的积分；把所有 $Q_m$ 边界上的积分相加，内部公共边因方向相反抵消，剩下的有限条线段 $\gamma_1,\dots,\gamma_N$ 都含于 $\Omega\setminus K$，且
+
+    $$f(z)=\sum_{n=1}^N\frac{1}{2\pi i}\int_{\gamma_n}\frac{f(\zeta)}{\zeta-z}\,d\zeta\qquad(z\in K).$$
+
+    **第二步（有理逼近）**：每条 $\gamma_n$ 与紧集 $K$ 有正距离，且 $f(\zeta)/(\zeta-z)$ 在 $\gamma_n\times K$ 上一致连续。把上述积分用 Riemann 和逼近，
+
+    $$R(z)=\sum_{n=1}^N\frac{1}{2\pi i}\sum_j\frac{f(\zeta_{n,j})\Delta\zeta_{n,j}}{\zeta_{n,j}-z}.$$
+
+    只要分割足够细，就有 $\sup_K|f-R|<\varepsilon$；$R$ 的极点全在 $\zeta_{n,j}\in\gamma_n\subset K^c$。
+    **第三步（$K^c$ 连通时化为多项式）**：先看单个极点 $a\notin K$。由于 $K^c$ 是连通开集，从 $a$ 在 $K^c$ 中可走到无穷远。沿这条路径取一串点 $a=a_0,a_1,\dots,a_M$ 使 $|a_M|$ 大于 $K$ 中点的模的两倍且相邻点足够接近；由
+
+    $$\frac{1}{z-a_{j-1}}=\frac{1}{z-a_j}\cdot\frac{1}{1+\dfrac{a_{j-1}-a_j}{z-a_j}}$$
+
+    在 $K$ 上几何展开并取部分和，可用仅以 $a_j$ 为极点的有理函数一致逼近 $1/(z-a_{j-1})$。逐次把极点推到 $a_M$ 后，再把 $1/(z-a_M)$ 在 $K$ 上按 $z/a_M$ 展开并取部分和，即得多项式逼近。任意有理函数的各极点同样处理，故 $f$ 可被多项式一致逼近。
+    **结论**：Runge 逼近定理成立。$\square$
+
 ## 例题
 
-!!! example "例 6.1"
+!!! example "例 7.1"
     计算 $\int_{|z|=2}\frac{e^z}{z^2}\,dz$。
 
 ??? note "解答"
@@ -272,7 +302,7 @@ $\bar\partial$ 方程的解由 Cauchy 核给出，而解之间的自由度恰好
 
     $$\int_{|z|=2}\frac{e^z}{z^2}\,dz=\frac{2\pi i}{1!}f'(0)=2\pi i e^0=2\pi i.$$
 
-!!! example "例 6.2"
+!!! example "例 7.2"
     设整函数 $f$ 满足 $|f(z)|\le C(1+|z|)^\alpha$，其中 $C>0$，$0\le\alpha<1$。证明 $f$ 为常数。
 
 ??? note "解答"
@@ -282,7 +312,7 @@ $\bar\partial$ 方程的解由 Cauchy 核给出，而解之间的自由度恰好
 
     由于 $\alpha<1$，右边当 $R\to\infty$ 时趋于 $0$，故 $f'(a)=0$。由 $a$ 任意，$f$ 为常数。
 
-!!! example "例 6.3"
+!!! example "例 7.3"
     在单位圆盘 $D=\{|z|<1\}$ 上取 $f(z)=|z|^2$，用定理 5.2 验证 $z=0$ 处的公式。
 
 ??? note "解答"

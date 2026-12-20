@@ -257,3 +257,4 @@ $$T(x_1,\dots,x_n)=(A_{1,1}x_1+\dots+A_{1,n}x_n,\ \dots,\ A_{m,1}x_1+\dots+A_{m,
 - 后续：[特征值与上三角化](axler-eigenvalues.md)
 - 数值实现：[高斯消去、LU 分解与灵敏度分析](../numerical-linear-algebra/gauss-lu.md)、[正交变换与 QR 分解](../numerical-linear-algebra/orthogonal-qr.md)、[最小二乘问题](../numerical-linear-algebra/least-squares.md)
 - 算法视角：[线性方程组直接解法](../numerical-analysis/linear-systems-direct.md)
+- 矩阵与空间专题：[线性方程组、消元与矩阵的相抵](linear-systems-equivalence.md)、[线性变换、基变换与对偶空间](linear-transformations-matrix.md)

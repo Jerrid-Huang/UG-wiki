@@ -60,3 +60,4 @@
 - 先修：[向量空间与基](axler-vector-spaces.md)、[线性映射与矩阵](axler-linear-maps.md)、[特征值与上三角化](axler-eigenvalues.md)
 - 计算：[高斯消去、LU 分解与灵敏度分析](../numerical-linear-algebra/gauss-lu.md)、[正交变换与 QR 分解](../numerical-linear-algebra/orthogonal-qr.md)（$\det Q=\pm1$）
 - 推广与应用：[张量积与双线性型](roman-tensor.md)、[图矩阵与图空间](../../graph/graph-matrix.md)（矩阵树定理）
+- 计算与矩阵：[矩阵运算与行列式计算](matrix-operations-determinants.md)

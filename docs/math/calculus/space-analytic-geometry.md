@@ -258,7 +258,8 @@ $$\boldsymbol{r}=\frac{\boldsymbol{r}_1+\lambda\boldsymbol{r}_2}{1+\lambda},$$
 
 ## 相关页面
 
-- [微积分](index.md)：本区目录与四页的阅读顺序。
+- Bézier 曲线与 Bernstein 曲面见 [Bernstein 多项式与 Bézier 曲线](bernstein-bezier.md)。
+- [微积分](index.md)：本区目录与各页的阅读顺序。
 - [多元函数微分学](multivariable-differential.md)：梯度是数量积的升级，切平面就是本页的平面方程。
 - [线性代数](../linear-algebra/index.md)：向量空间、基与坐标的一般定义在这里给出，本页只是三维的特例。
 - [内积空间与谱定理](../linear-algebra/axler-inner-product.md)：正交变换与对称矩阵对角化，是第 6 节化简二次曲面的依据。

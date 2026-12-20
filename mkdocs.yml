@@ -70,6 +70,15 @@ nav:
           - "多线性形式、交错形式与置换": math/linear-algebra/axler-determinant-multilinear.md
           - "行列式的定义与性质": math/linear-algebra/axler-determinant-definition.md
           - "体积、可逆性与特征多项式": math/linear-algebra/axler-determinant-volume.md
+          - "多项式与代数基础": math/linear-algebra/polynomials-basics.md
+          - "矩阵运算与行列式计算": math/linear-algebra/matrix-operations-determinants.md
+          - "线性方程组、消元与矩阵的相抵": math/linear-algebra/linear-systems-equivalence.md
+          - "线性变换、基变换与对偶空间": math/linear-algebra/linear-transformations-matrix.md
+          - "λ-矩阵、最小多项式与 Jordan 标准形": math/linear-algebra/jordan-lambda-matrix.md
+          - "正交矩阵与 QR 分解": math/linear-algebra/orthogonal-matrix-qr.md
+          - "二次型、合同变换与惯性定理": math/linear-algebra/quadratic-forms-inertia.md
+          - "欧氏空间与酉空间": math/linear-algebra/euclidean-unitary-space.md
+          - "双线性函数、辛形式与 Hermite 型": math/linear-algebra/bilinear-forms.md
           - "模与代数结构": math/linear-algebra/roman-modules.md
           - "张量积与双线性型": math/linear-algebra/roman-tensor.md
       - "实分析":
@@ -96,13 +105,24 @@ nav:
           - "Banach 空间三大定理": math/functional-analysis/banach-theorems.md
           - "共轭空间、弱收敛与自反空间": math/functional-analysis/weak-convergence.md
           - "紧算子与谱": math/functional-analysis/spectral.md
-      - "数学分析（第三册）":
+      - "数学分析":
           - math/analysis/index.md
           - "实数理论": math/analysis/real-numbers.md
+          - "数列极限理论": math/analysis/sequence-limits.md
+          - "函数极限与连续函数": math/analysis/function-limits-continuity.md
           - "连续性与收敛性": math/analysis/continuity-convergence.md
           - "度量空间上的连续函数": math/analysis/metric-spaces.md
-          - "映射的微分": math/analysis/multivariable-derivative.md
+          - "迭代与混沌": math/analysis/iteration-chaos.md
+          - "不定积分技巧": math/analysis/indefinite-integrals.md
           - "Riemann 积分与重积分": math/analysis/riemann-integral.md
+          - "定积分的应用": math/analysis/integral-applications.md
+          - "反常积分": math/analysis/improper-integrals.md
+          - "含参量积分与 Gamma 函数": math/analysis/parameter-integrals.md
+          - "数项级数理论": math/analysis/series-of-numbers.md
+          - "函数列与函数项级数": math/analysis/function-series.md
+          - "幂级数与 Taylor 级数": math/analysis/power-series-functions.md
+          - "Fourier 分析": math/analysis/fourier-analysis.md
+          - "映射的微分": math/analysis/multivariable-derivative.md
       - "微积分":
           - math/calculus/index.md
           - "一元函数微分学": math/calculus/single-variable-differential.md
@@ -113,7 +133,9 @@ nav:
           - "空间解析几何与向量代数": math/calculus/space-analytic-geometry.md
           - "多元函数微分学": math/calculus/multivariable-differential.md
           - "重积分与场论公式": math/calculus/multiple-integrals.md
+          - "向量场与微分形式": math/calculus/vector-fields-forms.md
           - "无穷级数与傅里叶展开": math/calculus/series.md
+          - "Bernstein 多项式与 Bézier 曲线": math/calculus/bernstein-bezier.md
       - "常微分方程":
           - math/ode/index.md
           - "一阶方程": math/ode/ode-first-order.md
@@ -184,12 +206,17 @@ nav:
           - "Taylor 展开、辐角原理与最大模": math/complex-analysis/taylor.md
           - "Laurent 展开与残数定理": math/complex-analysis/laurent-residue.md
           - "Weierstrass 因子分解与 Mittag–Leffler 定理": math/complex-analysis/weierstrass-factorization.md
+          - "整函数的增长、Jensen 公式与 Hadamard 分解": math/complex-analysis/entire-growth.md
           - "全纯开拓与整函数构造": math/complex-analysis/continuation.md
           - "共形映射与 Riemann 映射定理": math/complex-analysis/conformal.md
           - "Riemann 映射定理与单值化": math/complex-analysis/riemann-mapping.md
           - "Picard 定理与微分几何方法": math/complex-analysis/picard-theorems.md
           - "调和函数与多复变": math/complex-analysis/harmonic.md
           - "多复变函数浅引": math/complex-analysis/several-complex-variables.md
+          - "Fourier 变换与 Paley–Wiener 定理": math/complex-analysis/fourier-transform.md
+          - "Gamma 函数与 Riemann Zeta 函数": math/complex-analysis/gamma-zeta.md
+          - "Zeta 函数的零点与素数定理": math/complex-analysis/prime-number-theorem.md
+          - "椭圆函数与 Theta 函数": math/complex-analysis/elliptic-theta.md
       - "统计推断":
           - math/statistics/index.md
           - "概率论回顾": math/statistics/probability-review.md
@@ -295,12 +322,17 @@ nav:
       - "运筹学":
           - or/index.md
           - "线性规划": or/linear-programming.md
+          - "单纯形表的计算与修正单纯形法": or/simplex-tableau.md
           - "对偶理论与敏感性分析": or/lp-duality.md
           - "运输问题": or/transportation.md
           - "目标规划": or/goal-programming.md
+          - "多目标决策": or/multiobjective.md
           - "整数规划": or/integer-programming.md
           - "非线性规划": or/nonlinear-programming.md
+          - "无约束优化方法": or/unconstrained-optimization.md
+          - "二次规划与可行方向法": or/quadratic-programming.md
           - "动态规划（多阶段决策）": or/dynamic-programming-or.md
+          - "动态规划应用举例": or/dp-applications.md
           - "网络计划": or/network-planning.md
           - "排队论": or/queueing.md
           - "存储论": or/inventory.md
@@ -308,6 +340,63 @@ nav:
           - "决策分析": or/decision-analysis.md
   - "物理":
       - physics/index.md
+      - "经典力学":
+          - physics/mechanics/index.md
+          - "点的运动学与刚体运动学": physics/mechanics/kinematics.md
+          - "刚体静力学：力系简化与平衡": physics/mechanics/statics.md
+          - "动力学基本定理：动量、动量矩与动能": physics/mechanics/dynamics-theorems.md
+          - "达朗贝尔原理与动静法": physics/mechanics/d-alembert.md
+          - "虚位移原理与分析静力学": physics/mechanics/virtual-work.md
+          - "刚体运动学与定点转动": physics/mechanics/rigid-body.md
+          - "拉格朗日力学与哈密顿正则形式": physics/mechanics/analytical-mechanics.md
+          - "碰撞理论": physics/mechanics/collision.md
+          - "非惯性系动力学": physics/mechanics/non-inertial.md
+          - "变质量体动力学与陀螺近似理论": physics/mechanics/variable-mass-gyroscope.md
+          - "小振动与简正模": physics/mechanics/oscillations.md
+          - "中心力场与开普勒问题": physics/mechanics/central-force.md
+          - "流体力学": physics/mechanics/fluid-mechanics.md
+      - "光学":
+          - physics/optics/index.md
+          - "几何光学与光度学": physics/optics/geometric-optics.md
+          - "光的电磁理论与叠加": physics/optics/electromagnetic-waves.md
+          - "光的干涉": physics/optics/interference.md
+          - "光的衍射": physics/optics/diffraction.md
+          - "偏振与双折射": physics/optics/polarization.md
+          - "傅里叶变换光学与传递函数": physics/optics/fourier-optics.md
+          - "全息术": physics/optics/holography.md
+          - "光的吸收、色散与散射": physics/optics/absorption-dispersion-scattering.md
+          - "激光与光的量子性": physics/optics/lasers-quantum-light.md
+          - "非线性光学": physics/optics/nonlinear-optics.md
+      - "电磁学":
+          - physics/electromagnetism/index.md
+          - "静电场：库仑定律、高斯定理与电势": physics/electromagnetism/electrostatics.md
+          - "导体、电容与静电场能量": physics/electromagnetism/conductors-capacitors-energy.md
+          - "稳恒电流与电路": physics/electromagnetism/steady-current-circuits.md
+          - "稳恒电流与磁场：毕奥-萨伐尔定律、安培环路定理与电磁感应": physics/electromagnetism/magnetostatics.md
+          - "磁介质、磁性材料与磁场能量": physics/electromagnetism/magnetic-media-energy.md
+          - "电磁感应与暂态过程": physics/electromagnetism/induction-transients.md
+          - "交流电路与电力输送": physics/electromagnetism/ac-circuits-power.md
+          - "麦克斯韦方程组与电磁波：位移电流、平面波与能量输运": physics/electromagnetism/maxwell-waves.md
+          - "静电场的边值问题：唯一性与镜像法": physics/electromagnetism/boundary-value.md
+          - "边值问题的表述：三类边界条件与唯一性定理": physics/electromagnetism/boundary-value-formulation.md
+          - "镜像法与 Green 函数": physics/electromagnetism/boundary-value-images-green.md
+          - "分离变量与电容矩阵": physics/electromagnetism/boundary-value-separation-capacitance.md
+          - "运动电荷的场：推迟势、辐射与辐射阻尼": physics/electromagnetism/moving-charges-fields.md
+          - "多极展开、电介质与宏观电磁场": physics/electromagnetism/multipoles-dielectrics.md
+          - "电磁辐射：推迟势、多极辐射与辐射反作用": physics/electromagnetism/radiation.md
+          - "狭义相对论电动力学": physics/electromagnetism/relativistic-ed.md
+          - "波导与谐振腔": physics/electromagnetism/waveguides.md
+      - "原子与近代物理":
+          - physics/modern/index.md
+          - "原子模型的发展": physics/modern/atomic-models.md
+          - "单电子原子与光谱": physics/modern/one-electron-atoms.md
+          - "电子自旋与原子能级的精细结构": physics/modern/fine-structure.md
+          - "Zeeman 效应与 Stark 效应": physics/modern/zeeman-stark.md
+          - "X 射线谱与 Moseley 定律": physics/modern/x-rays.md
+          - "双原子分子的结构与光谱": physics/modern/molecular-spectra.md
+          - "原子核物理": physics/modern/nuclear-physics.md
+          - "粒子物理与标准模型": physics/modern/particle-physics.md
+          - "固体物理初步": physics/modern/solid-state.md
       - "量子物理":
           - physics/quantum/index.md
           - "光的特性：几何光学、干涉、衍射与偏振": physics/quantum/light.md
@@ -324,6 +413,7 @@ nav:
       - "量子力学":
           - physics/qm/index.md
           - "形式体系与态矢量": physics/qm/formalism.md
+          - "对称性与守恒律": physics/qm/symmetry-conservation.md
           - "角动量与对称性": physics/qm/angular-momentum.md
           - "角动量代数与本征谱": physics/qm/angular-momentum-algebra.md
           - "球谐函数与转动对称性": physics/qm/angular-momentum-spherical-harmonics.md
@@ -332,41 +422,33 @@ nav:
           - "定态微扰：非简并与简并": physics/qm/perturbation-scattering-stationary.md
           - "变分法": physics/qm/perturbation-scattering-variational.md
           - "散射截面与分波分析": physics/qm/perturbation-scattering-cross-section.md
+          - "近似方法：变分法、WKB 与绝热近似": physics/qm/approximation-methods.md
+          - "全同粒子与交换对称": physics/qm/identical-particles.md
+          - "含时微扰与量子跃迁": physics/qm/time-dependent-perturbation.md
+          - "密度泛函理论": physics/qm/density-functional-theory.md
+          - "表象、绘景与矩阵力学": physics/qm/pictures.md
           - "态、表象与测量": physics/qm/cohen-states.md
           - "态矢量与表象": physics/qm/cohen-states-vectors.md
           - "测量与不确定关系": physics/qm/cohen-states-measurement.md
           - "一维定态与能谱": physics/qm/cohen-states-stationary.md
           - "角动量与自旋": physics/qm/cohen-spin.md
-          - "近似方法：变分法、WKB 与绝热近似": physics/qm/approximation-methods.md
           - "相对论性电子方程与自旋": physics/qm/dirac-equation.md
-          - "表象、绘景与矩阵力学": physics/qm/pictures.md
-          - "对称性与守恒律": physics/qm/symmetry-conservation.md
-      - "电磁学":
-          - physics/electromagnetism/index.md
-          - "静电场：库仑定律、高斯定理与电势": physics/electromagnetism/electrostatics.md
-          - "稳恒电流与磁场：毕奥-萨伐尔定律、安培环路定理与电磁感应": physics/electromagnetism/magnetostatics.md
-          - "麦克斯韦方程组与电磁波：位移电流、平面波与能量输运": physics/electromagnetism/maxwell-waves.md
-          - "静电场的边值问题：唯一性与镜像法": physics/electromagnetism/boundary-value.md
-          - "边值问题的表述：三类边界条件与唯一性定理": physics/electromagnetism/boundary-value-formulation.md
-          - "镜像法与 Green 函数": physics/electromagnetism/boundary-value-images-green.md
-          - "分离变量与电容矩阵": physics/electromagnetism/boundary-value-separation-capacitance.md
-          - "运动电荷的场：推迟势、辐射与辐射阻尼": physics/electromagnetism/moving-charges-fields.md
-          - "多极展开、电介质与宏观电磁场": physics/electromagnetism/multipoles-dielectrics.md
-          - "电磁辐射：推迟势、多极辐射与辐射反作用": physics/electromagnetism/radiation.md
-          - "狭义相对论电动力学": physics/electromagnetism/relativistic-ed.md
-          - "波导与谐振腔": physics/electromagnetism/waveguides.md
-      - "经典力学":
-          - physics/mechanics/index.md
-          - "中心力场与开普勒问题": physics/mechanics/central-force.md
-          - "小振动与简正模": physics/mechanics/oscillations.md
-          - "刚体运动学与定点转动": physics/mechanics/rigid-body.md
-          - "拉格朗日力学与哈密顿正则形式": physics/mechanics/analytical-mechanics.md
-          - "流体力学": physics/mechanics/fluid-mechanics.md
       - "热学":
           - physics/thermal/index.md
           - "热力学定律与循环": physics/thermal/thermodynamics-laws.md
           - "气体动理论与统计分布": physics/thermal/kinetic-theory.md
           - "输运过程与相变": physics/thermal/transport-phase.md
+      - "信号与系统":
+          - physics/signals/index.md
+          - "信号与系统基本概念": physics/signals/basic-concepts.md
+          - "LTI 系统与卷积": physics/signals/lti-convolution.md
+          - "周期信号的傅里叶级数": physics/signals/fourier-series.md
+          - "连续时间傅里叶变换": physics/signals/ctft.md
+          - "离散时间傅里叶变换": physics/signals/dtft.md
+          - "采样与重建": physics/signals/sampling.md
+          - "拉普拉斯变换": physics/signals/laplace.md
+          - "z 变换": physics/signals/z-transform.md
+          - "线性反馈系统与状态空间": physics/signals/feedback.md
       - "电路理论":
           - physics/circuits/index.md
           - "电阻电路与网络定理": physics/circuits/resistive-networks.md
@@ -391,18 +473,23 @@ nav:
           - "硬件描述语言与数字系统设计": electronics/digital/hdl.md
       - "模拟电路":
           - electronics/analog/index.md
+          - "线性电路基础回顾": electronics/analog/linear-circuit-review.md
           - "半导体基础与 PN 结": electronics/analog/semiconductor.md
           - "二极管及其应用电路": electronics/analog/diode.md
           - "整流与滤波电路": electronics/analog/rectifier-filter.md
           - "双极型晶体管": electronics/analog/bjt.md
           - "场效应管": electronics/analog/mosfet.md
           - "基本放大电路": electronics/analog/amplifier-basics.md
+          - "场效应管放大电路": electronics/analog/fet-amplifier.md
           - "频率响应与多级放大": electronics/analog/frequency-response.md
           - "系统函数与频率响应": electronics/analog/system-functions.md
+          - "电流源与有源负载": electronics/analog/current-sources.md
           - "差分放大电路": electronics/analog/differential-amplifier.md
           - "反馈放大电路": electronics/analog/feedback.md
           - "运算放大电路": electronics/analog/opamp.md
+          - "集成运放内部电路": electronics/analog/integrated-opamp.md
           - "集成运放应用电路": electronics/analog/opamp-applications.md
+          - "模拟乘法器": electronics/analog/analog-multiplier.md
           - "仪用放大与运放误差": electronics/analog/opamp-errors.md
           - "有源滤波电路": electronics/analog/active-filters.md
           - "频率补偿与稳定性": electronics/analog/opamp-compensation.md
@@ -453,16 +540,21 @@ nav:
       - "操作系统":
           - systems/os/index.md
           - "操作系统导论与体系结构": systems/os/intro.md
+          - "计算机系统概述": systems/os/computer-system.md
           - "操作系统结构与服务": systems/os/structure.md
           - "进程与线程": systems/os/process.md
           - "进程调度": systems/os/scheduling.md
+          - "多处理器与实时调度": systems/os/multiprocessor-realtime.md
           - "同步与互斥": systems/os/sync.md
           - "死锁": systems/os/deadlock.md
           - "内存管理策略": systems/os/memory.md
           - "虚拟内存": systems/os/virtual-memory.md
           - "文件系统": systems/os/filesystem.md
+          - "文件管理：组织、访问与共享": systems/os/file-management.md
           - "I/O 系统与大容量存储": systems/os/io-storage.md
+          - "I/O 管理与磁盘调度": systems/os/io-disk.md
           - "保护与安全": systems/os/protection.md
+          - "操作系统安全与加固": systems/os/security-hardening.md
           - "Linux 与 Windows 实例及演化": systems/os/case-studies.md
           - "移动与嵌入式操作系统": systems/os/mobile-embedded.md
           - "非易失内存与大容量存储": systems/os/nvm-storage.md
@@ -475,6 +567,10 @@ nav:
           - "TCP 与拥塞控制": systems/network/tcp.md
           - "网络层：数据平面": systems/network/network-layer.md
           - "网络层：控制平面": systems/network/routing.md
+          - "网络层协议：IP、MPLS 与多播": systems/network/internetworking.md
+          - "物理层：信号、介质与交换": systems/network/physical-layer.md
+          - "数据链路层：成帧、差错控制与滑动窗口": systems/network/data-link-layer.md
+          - "介质访问控制：信道分配、多址接入与交换": systems/network/mac-sublayer.md
           - "链路层与局域网": systems/network/link.md
           - "无线与移动网络": systems/network/wireless.md
           - "网络安全": systems/network/security.md
@@ -483,11 +579,15 @@ nav:
       - "数据结构":
           - ds/index.md
           - "栈、队列、链表与根树": ds/elementary-ds.md
+          - "线性表的顺序与链式实现": ds/linear-list.md
+          - "栈与队列的应用": ds/stack-queue-apps.md
           - "数组与广义表": ds/array-generalized-list.md
           - "串与模式匹配": ds/string-matching.md
           - "树与二叉树": ds/tree-binary.md
           - "图的存储与遍历": ds/graph-storage-traversal.md
           - "内部排序": ds/internal-sorting.md
+          - "外部排序": ds/external-sorting.md
+          - "静态查找：顺序、折半、分块与次优树": ds/static-search.md
           - "散列表": ds/hash.md
           - "二叉搜索树与平衡树": ds/bst.md
           - "红黑树": ds/red-black.md
@@ -496,6 +596,7 @@ nav:
           - "不相交集合（并查集）": ds/dsu.md
           - "跳表": ds/morin-skiplist.md
           - "整数结构与外存搜索：二进制 trie 与 B 树": ds/morin-integer-external.md
+          - "动态存储管理": ds/dynamic-memory.md
       - "算法":
           - algo/index.md
           - "复杂度与分析方法":

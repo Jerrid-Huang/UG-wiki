@@ -19,7 +19,9 @@
 
 !!! abstract "定理 1.2（三个模型域的自同构群）"
     三个模型域的全纯自同构群分别为
+
     $$\operatorname{Aut}(D)=\left\{z\mapsto e^{i\theta}\frac{z-a}{1-\bar a z}:a\in D,\ \theta\in\mathbb R\right\},$$
+
     $$\operatorname{Aut}(\mathbb C)=\{z\mapsto az+b:a\in\mathbb C^*,\ b\in\mathbb C\},\qquad \operatorname{Aut}(\mathbb C^*)=\operatorname{PSL}(2,\mathbb C).$$
 
 ??? note "证明"
@@ -76,13 +78,19 @@ Montel 定理把“是否存在极值映射”转化为紧性论证。证明的�
     **第一步（化为有界域）**：若 $U$ 无界，取有限点 $b\notin U$。因 $U$ 单连通且 $z-b$ 无零点，可取单值全纯分支 $g=\sqrt{z-b}$。若 $g(z_1)=g(z_2)$ 则 $z_1=z_2$；若 $g(z_1)=-g(z_2)$ 则平方得 $z_1=z_2$，从而 $g(z_1)=0$，矛盾。故 $g(U)$ 与 $-g(U)$ 不交。由开映射，取 $\delta>0$ 使 $B(g(z_0),\delta)\subset g(U)$，则 $B(-g(z_0),\delta)\subset\mathbb C\setminus g(U)$。令 $\pi(z)=1/(g(z)+g(z_0))$，则 $|\pi(z)|\le1/\delta$，且 $\pi$ 为 $U$ 到有界域的单叶全纯映射。因此在证明存在性时可设 $U$ 有界；一般情形把所得映射与 $\pi$ 复合，再乘一个模为 $1$ 的常数使导数在 $z_0$ 为正实数。
 
     **第二步（极值存在）**：设 $U\subset B(0,R)$。令
+
     $$\mathcal F=\{\sigma\in H(U):\sigma\ \text{单叶},\ \sigma(U)\subset D,\ \sigma(z_0)=0\}.$$
+
     $\sigma_0(z)=(z-z_0)/(2R)$ 属于 $\mathcal F$，故 $\mathcal F$ 非空。取 $r>0$ 使 $B(z_0,r)\subset U$，由 Cauchy 估计 $|\sigma'(z_0)|\le1/r$，故 $M=\sup_{\sigma\in\mathcal F}|\sigma'(z_0)|<\infty$。取 $\sigma_j$ 使 $|\sigma_j'(z_0)|\to M$。由 Montel 定理取子列内闭一致收敛于全纯函数 $\sigma_*$，则 $|\sigma_*'(z_0)|=M$；乘以模为 $1$ 的常数后可设 $\sigma_*'(z_0)=M$。对任意不同的 $Q,R\in U$，取 $0<s<|Q-R|$；$\sigma_j(z)-\sigma_j(Q)$ 在 $\overline{B(R,s)}$ 上无零点，由 Hurwitz 定理其极限 $\sigma_*(z)-\sigma_*(Q)$ 或恒为零或恒不为零。因 $\sigma_*'(z_0)=M>0$，不可能恒为零，故 $\sigma_*(R)\ne\sigma_*(Q)$，即 $\sigma_*$ 单叶。最大模原理又给出 $|\sigma_*|<1$，故 $\sigma_*\in\mathcal F$。
 
     **第三步（满射性）**：若 $\sigma_*(U)\ne D$，取 $\beta\in D\setminus\sigma_*(U)$。令 $\varphi_\beta(\zeta)=(\zeta-\beta)/(1-\bar\beta\zeta)$，则 $\varphi_\beta\circ\sigma_*$ 在单连通域 $U$ 上无零点，故有全纯平方根 $\mu$。令 $\tau=\mu(z_0)$，并令
+
     $$\nu(\zeta)=\frac{|\mu'(z_0)|}{\mu'(z_0)}\cdot\frac{\mu(\zeta)-\tau}{1-\bar\tau\mu(\zeta)}.$$
+
     则 $\nu$ 单叶且把 $U$ 映入 $D$，$\nu(z_0)=0$，故 $\nu\in\mathcal F$。由 $2\mu\mu'=\varphi_\beta'(\sigma_*)\sigma_*'$ 及 $|\mu(z_0)|^2=|\beta|$ 算得
+
     $$|\nu'(z_0)|=\frac{1+|\beta|}{2\sqrt{|\beta|}}M>M,$$
+
     与 $M$ 的极大性矛盾。故 $\sigma_*(U)=D$，$\sigma_*$ 即为所求。
 
     **第四步（唯一性）**：若 $f,g$ 都满足条件，则 $h=f\circ g^{-1}\in\operatorname{Aut}(D)$，$h(0)=0$，且 $h'(0)=f'(z_0)/g'(z_0)>0$。由定理 1.2，$h(w)=e^{i\theta}w$；由 $h'(0)>0$ 得 $e^{i\theta}=1$，故 $h=\mathrm{id}$，$f=g$。
@@ -111,6 +119,7 @@ Riemann 映射定理刻画的是域内部的全纯等价。若域由 Jordan 曲�
     **第一步**：$f$ 在 $U_1$、$U_2$ 内显然全纯，只需证 $f$ 在 $\gamma$ 上每点 $z_0$ 的邻域内全纯。取 $r>0$ 使 $B(z_0,r)\subset U_1\cup U_2\cup\gamma$。
 
     **第二步**：任取 $B(z_0,r)$ 内可求长简单闭曲线 $\Gamma$。若 $\Gamma$ 落在 $U_1\cup\gamma$ 中，则 $\oint_\Gamma f\,dz=\oint_\Gamma f_1\,dz=0$；落在 $U_2\cup\gamma$ 中同理。若 $\Gamma$ 同时经过两域，把落在 $U_1,U_2$ 的部分记为 $\Gamma_1,\Gamma_2$，把 $\gamma$ 落在 $\Gamma$ 内部的部分按相反方向记为 $\Gamma_0$ 与 $-\Gamma_0$，则
+
     $$\oint_\Gamma f\,dz=\oint_{\Gamma_1+\Gamma_0}f_1\,dz+\oint_{\Gamma_2-\Gamma_0}f_2\,dz=0.$$
 
     **第三步**：由 Morera 定理，$f$ 在 $B(z_0,r)$ 内全纯。$z_0$ 任意，故 $f$ 在 $U_1\cup U_2\cup\gamma$ 上全纯。
@@ -119,7 +128,9 @@ Riemann 映射定理刻画的是域内部的全纯等价。若域由 Jordan 曲�
 
 !!! abstract "定理 4.3（Schwarz 对称原理）"
     设域 $D$ 关于实轴对称，$f$ 在 $D\cap\{\operatorname{Im}z>0\}$ 上全纯，在 $D\cap\{\operatorname{Im}z\ge0\}$ 上连续，且 $f(D\cap\mathbb R)\subset\mathbb R$。则定义
+
     $$F(z)=\begin{cases}f(z),&\operatorname{Im}z>0,\\ \overline{f(\bar z)},&\operatorname{Im}z<0,\\ f(z),&z\in D\cap\mathbb R\end{cases}$$
+
     所得 $F$ 是 $f$ 在 $D$ 上的全纯开拓，且 $F(\bar z)=\overline{F(z)}$。
 
 ??? note "证明"
@@ -128,7 +139,9 @@ Riemann 映射定理刻画的是域内部的全纯等价。若域由 Jordan 曲�
     **已知**：$D$ 关于实轴对称；$f$ 在 $D\cap\{\operatorname{Im}z\ge0\}$ 连续、在上半域全纯、在实轴上取实值；定理 4.2。
 
     **第一步**：设 $z_0$ 满足 $\operatorname{Im}z_0<0$。则 $\bar z_0$ 在上半域，且
+
     $$\frac{F(z)-F(z_0)}{z-z_0}=\overline{\frac{f(\bar z)-f(\bar z_0)}{\bar z-\bar z_0}}\longrightarrow\overline{f'(\bar z_0)},$$
+
     故 $F$ 在下半域全纯。
 
     **第二步**：对 $x\in D\cap\mathbb R$，$f(x)\in\mathbb R$，故由下半域 $z\to x$ 时 $F(z)=\overline{f(\bar z)}\to\overline{f(x)}=f(x)$；上半域的极限也是 $f(x)$。因此 $F$ 在 $D$ 上连续。
@@ -169,7 +182,9 @@ Riemann 映射定理刻画的是域内部的全纯等价。若域由 Jordan 曲�
 
 ??? note "解答"
     $\zeta=e^z$ 把 $S$ 一一地映为上半平面 $\mathbb H$。而
+
     $$w=\frac{\zeta-i}{\zeta+i}$$
+
     把 $\mathbb H$ 双全纯地映为 $D$：当 $\operatorname{Im}\zeta>0$ 时 $|\zeta-i|<|\zeta+i|$，故 $|w|<1$；当 $\zeta$ 在实轴上时 $|w|=1$，且 $\zeta=\infty$ 对应 $w=1$。复合即得 $w=(e^z-i)/(e^z+i)$。
 
 !!! example "例 1.2"
@@ -183,7 +198,9 @@ Riemann 映射定理刻画的是域内部的全纯等价。若域由 Jordan 曲�
 
 ??? note "解答"
     由例 1.1 中的 Cayley 变换 $T(z)=(z-i)/(z+i)$ 把 $\mathbb H$ 双全纯地映为 $D$，故 $\operatorname{Aut}(\mathbb H)=T^{-1}\operatorname{Aut}(D)T$。把 $w=e^{i\theta}(z-a)/(1-\bar a z)$ 代入 $z=T^{-1}(w)=i(1+w)/(1-w)$ 直接化简，可得 $\operatorname{Aut}(\mathbb H)$ 恰为
+
     $$\left\{z\mapsto\frac{\alpha z+\beta}{\gamma z+\delta}:\alpha,\beta,\gamma,\delta\in\mathbb R,\ \alpha\delta-\beta\gamma>0\right\}.$$
+
     反之，实系数且行列式为正的分式线性变换把实轴映为实轴、把上半平面保持在内，且其逆仍在其中，故确为 $\mathbb H$ 的自同构。
 
 ## 习题
@@ -198,7 +215,9 @@ Riemann 映射定理刻画的是域内部的全纯等价。若域由 Jordan 曲�
     **2.** 由于 $U$ 关于实轴对称，$\bar z\in U$。定义 $g(z)=\overline{f(\bar z)}$，则 $g$ 在 $U$ 上全纯，把 $U$ 映入 $D$。且 $g(z_0)=\overline{f(\bar z_0)}=\overline{f(z_0)}=0$。又 $g'(z_0)=\overline{f'(\bar z_0)}=\overline{f'(z_0)}=f'(z_0)>0$。由定理 3.1 的唯一性得 $g=f$，即 $f(\bar z)=\overline{f(z)}$。
 
     **3.** 令 $w=z+\sqrt{z^2-1}$，则 $\sqrt{z^2-1}=w-z$，平方得 $z^2-1=w^2-2wz+z^2$，即
+
     $$z=\frac{w+w^{-1}}{2}.$$
+
     反之，对任意 $w\in\mathbb C^*$，上式给出 $z$，且 $w=z+\sqrt{z^2-1}$ 的一个分支。于是该 Riemann 曲面与 $\mathbb C^*$ 双全纯等价：$w=1$、$w=-1$ 分别对应支点 $z=1$、$z=-1$（各联系两叶），而 $z=\infty$ 对应 $w=0$ 与 $w=\infty$ 两个不同的点。$w$ 平面中 $w\ne0,\infty$ 的像由 $z=(w+w^{-1})/2$ 给出，这是两叶曲面上单值化的反函数。
 
 ## 相关页面

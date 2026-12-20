@@ -214,6 +214,7 @@ $$ c_j-z_j=\sum_{l=1}^{L}\alpha_{lj}P_l,\qquad j=1,\dots,n. $$
 - [对偶理论与敏感性分析](lp-duality.md)：从最优表读对偶信息、分析资源影子价格。
 - [整数规划](integer-programming.md)：在目标规划中加入整数约束的分支讨论。
 - [运输问题](transportation.md)：调运类目标规划的基础模型与表上作业法。
+- [多目标决策](multiobjective.md)：非劣解、化多为少与多目标线性规划。
 - [运筹学](index.md)：本区全部知识点的阅读顺序。
 - [最优化](../opt/index.md)：凸集、对偶与连续优化的一般理论。
 - [图论](../graph/index.md)：网络流与运输调运背后的图模型。

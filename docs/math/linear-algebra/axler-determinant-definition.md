@@ -140,3 +140,4 @@ $$\det I=1.$$
 - 计算：[高斯消去、LU 分解与灵敏度分析](../numerical-linear-algebra/gauss-lu.md)（行变换与消去过程）、[正交变换与 QR 分解](../numerical-linear-algebra/orthogonal-qr.md)（$\det Q=\pm1$）
 - 推广：[张量积与双线性型](roman-tensor.md)（外幂与行列式的另一种讲法）
 - 应用：[图矩阵与图空间](../../graph/graph-matrix.md)（矩阵树定理中的行列式）
+- 计算与矩阵：[矩阵运算与行列式计算](matrix-operations-determinants.md)

@@ -275,4 +275,6 @@ $$
 - [对偶理论](../opt/duality.md)：拉格朗日对偶与影子价格。
 - [增广拉格朗日法](../opt/alm.md)：罚函数的乘子改进。
 - [动态规划](../algo/dp.md)：多阶段决策的另一种最优性原理。
+- [无约束优化方法](unconstrained-optimization.md)：一维搜索、梯度法、共轭梯度与拟 Newton 法。
+- [二次规划与可行方向法](quadratic-programming.md)：二次规划的 KKT 线性化与 Zoutendijk 可行方向法。
 - [运筹学总览](index.md)：本区全部知识点与阅读顺序。

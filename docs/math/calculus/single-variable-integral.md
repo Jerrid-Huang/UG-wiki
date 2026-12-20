@@ -288,3 +288,4 @@
 - [数值积分](../numerical-analysis/numerical-integration.md)：原函数写不出来时，用有限个函数值逼近积分。
 - [一阶常微分方程](../ode/ode-first-order.md)：把积分看成解方程，累积量成为待求的函数。
 - [热力学定律与循环](../../physics/thermal/thermodynamics-laws.md)：$\int p\,\mathrm{d}V$ 这类积分在物理中的典型用法。
+- 更系统的主题见 [不定积分技巧](../analysis/indefinite-integrals.md)、[定积分的应用](../analysis/integral-applications.md)、[反常积分](../analysis/improper-integrals.md)。

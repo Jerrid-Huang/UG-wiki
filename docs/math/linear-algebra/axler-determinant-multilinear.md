@@ -223,3 +223,4 @@ $$2\beta(u,w)=\beta(u+w,u+w)-\beta(u,u)-\beta(w,w)$$
 - 兄弟页：[体积、可逆性与特征多项式](axler-determinant-volume.md)（可逆性判别、体积因子、特征值之积）
 - 推广：[张量积与双线性型](roman-tensor.md)（双线性型、二次型与外幂）
 - 应用：[图矩阵与图空间](../../graph/graph-matrix.md)（矩阵树定理中的行列式）
+- 双线性型：[双线性函数、辛形式与 Hermite 型](bilinear-forms.md)

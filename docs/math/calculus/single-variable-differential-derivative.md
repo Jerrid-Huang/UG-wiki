@@ -185,3 +185,4 @@ Cauchy 中值定理把两个函数的差商与导数之比放在一起，取 $x\
 - [连续性与导数](../real-analysis/lebl-continuity-derivative.md)：连续、可导与单调性的更一般处理。
 - [一阶常微分方程](../ode/ode-first-order.md)：把求导法则反过来用，解含 $y'$ 的方程。
 - [多元函数微分学](multivariable-differential.md)：把导数换成梯度，中值定理换成沿路径的估计。
+- 导数的整体性质与迭代动力学见 [函数极限与连续函数](../analysis/function-limits-continuity.md)、[迭代与混沌](../analysis/iteration-chaos.md)。

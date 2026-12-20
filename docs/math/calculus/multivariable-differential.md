@@ -316,4 +316,5 @@
 - [连续性与导数](../real-analysis/lebl-continuity-derivative.md)：一元导数、中值定理与链式法则在 $n=1$ 的原型，本页的证明都靠把它用到一条射线上。
 - [凸函数](../../opt/convex-functions.md)：Hessian 半正定与凸性等价，本页的二阶充分条件在那里升级为全局结论。
 - [函数逼近](../numerical-analysis/approximation.md)：最小二乘的正交投影是逼近论的起点，QR 与 SVD 给出数值稳定的解法。
-- [微积分](index.md)：本区四个页面的阅读顺序。
+- 微分形式、外微分与向量场见 [向量场与微分形式](vector-fields-forms.md)；几何造型中的 Bernstein 多项式与 Bézier 曲线见 [Bernstein 多项式与 Bézier 曲线](bernstein-bezier.md)。
+- [微积分](index.md)：本区十一个页面的阅读顺序。
