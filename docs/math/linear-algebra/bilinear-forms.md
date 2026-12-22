@@ -3,7 +3,7 @@
 [张量积与双线性型](roman-tensor.md)把双线性映射放进张量积的泛性质，[多线性形式、交错形式与置换](axler-determinant-multilinear.md)已经处理对称双线性形式与矩阵。本页不再重复这些长证明，而是系统处理一般（不必对称）的双线性函数：基变换下的合同关系、非退化性与对偶同构、斜对称型的标准形与辛基，以及在复空间上把第二变量共轭化得到的 Hermite 型。主线是「选基后看矩阵」，分类问题依次归结为合同、复相合与惯性指数。
 
 !!! tip "前置与后续"
-    前置：[向量空间与基](axler-vector-spaces.md)（基与维数）、[线性变换、基变换与对偶空间](linear-transformations-matrix.md)（过渡矩阵、对偶空间）、[张量积与双线性型](roman-tensor.md)（双线性映射与张量积）与[多线性形式、交错形式与置换](axler-determinant-multilinear.md)（对称双线性形式）。后续：[欧氏空间与酉空间](euclidean-unitary-space.md)与[内积空间与谱定理](axler-inner-product.md)讨论正定情形下的正交化、Hermite 型与伴随，二次型的惯性理论见[二次型、合同变换与惯性定理](quadratic-forms-inertia.md)；最优化中的正定二次型见[凸函数](../../opt/convex-functions.md)。
+    前置：[向量空间与基](axler-vector-spaces.md)（基与维数）、[线性变换、基变换与对偶空间](linear-transformations-matrix.md)（过渡矩阵、对偶空间）、[张量积与双线性型](roman-tensor.md)（双线性映射与张量积）与[多线性形式、交错形式与置换](axler-determinant-multilinear.md)（对称双线性形式）。后续：[欧氏空间与酉空间](euclidean-unitary-space.md)与[内积空间与谱定理](axler-inner-product.md)讨论正定情形下的正交化、Hermite 型与伴随，二次型的惯性理论见[二次型、合同变换与惯性定理](quadratic-forms-inertia.md)；最优化中的正定二次型见[凸函数](../opt/convex-functions.md)。
 
 ## 1. 双线性函数与矩阵
 
@@ -84,7 +84,7 @@ $\beta$ 非退化当且仅当 $\operatorname{rank}\beta=n$，即任一基下的�
 
     **结论**：对称型可对角化，并在实数域与复数域分别化为 $\operatorname{diag}(I_p,-I_q,0)$ 与 $\operatorname{diag}(I_r,0)$。$\square$
 
-在这组基下 $q(\boldsymbol{x})=x_1^2+\dots+x_p^2-x_{p+1}^2-\dots-x_{p+q}^2$，且 $\beta$ 正定当且仅当 $q(\boldsymbol{v})>0$（$\boldsymbol{v}\ne0$），当且仅当 $p=n$，也等价于 $G$ 的所有顺序主子式为正。二次型与正定性的系统讨论见[二次型、合同变换与惯性定理](quadratic-forms-inertia.md)与[凸函数](../../opt/convex-functions.md)；张量积观点见[张量积与双线性型](roman-tensor.md)。
+在这组基下 $q(\boldsymbol{x})=x_1^2+\dots+x_p^2-x_{p+1}^2-\dots-x_{p+q}^2$，且 $\beta$ 正定当且仅当 $q(\boldsymbol{v})>0$（$\boldsymbol{v}\ne0$），当且仅当 $p=n$，也等价于 $G$ 的所有顺序主子式为正。二次型与正定性的系统讨论见[二次型、合同变换与惯性定理](quadratic-forms-inertia.md)与[凸函数](../opt/convex-functions.md)；张量积观点见[张量积与双线性型](roman-tensor.md)。
 
 ## 3. 非退化双线性型与对偶同构
 
@@ -223,7 +223,7 @@ $$\beta(\boldsymbol{x},\boldsymbol{y})=\frac12\big(q(\boldsymbol{x}+\boldsymbol{
 
     其行列式为 $6-3=3\ne0$，故 $\beta$ 非退化，秩为 $2$。$\square$
 
-!!! example "例 2.2（斜对称型的秩与辛基）"
+!!! example "例 1.2（斜对称型的秩与辛基）"
     设 $V=\mathbb{R}^4$，$\beta$ 在标准基下的矩阵为
 
     $$G=\operatorname{diag}(J,2J),\qquad J=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.$$
@@ -233,7 +233,7 @@ $$\beta(\boldsymbol{x},\boldsymbol{y})=\frac12\big(q(\boldsymbol{x}+\boldsymbol{
 ??? note "解答"
     对角块均可逆，故 $\operatorname{rank}\beta=4=2s$，$s=2$。取 $\boldsymbol{\alpha}_1=\boldsymbol{e}_1$、$\boldsymbol{\beta}_1=\boldsymbol{e}_2$、$\boldsymbol{\alpha}_2=\boldsymbol{e}_3$、$\boldsymbol{\beta}_2=\frac12\boldsymbol{e}_4$。则 $\beta(\boldsymbol{\alpha}_1,\boldsymbol{\beta}_1)=1$、$\beta(\boldsymbol{\alpha}_2,\boldsymbol{\beta}_2)=2\cdot\frac12=1$，其余基向量对的内积均为零，故这是一组辛基；在这组基下矩阵为 $\operatorname{diag}(J,J)$。$\square$
 
-!!! example "例 2.3（Hermite 型的正定性）"
+!!! example "例 1.3（Hermite 型的正定性）"
     设 $h$ 是 $\mathbb{C}^2$ 上的 Hermite 型，在标准基下的矩阵为 $H=\begin{pmatrix}2&1-i\\1+i&2\end{pmatrix}$。求惯性指数并判断是否正定。
 
 ??? note "解答"
@@ -261,4 +261,4 @@ $$\beta(\boldsymbol{x},\boldsymbol{y})=\frac12\big(q(\boldsymbol{x}+\boldsymbol{
 - 后续：[欧氏空间与酉空间](euclidean-unitary-space.md)
 - 后续：[内积空间与谱定理](axler-inner-product.md)
 - 后续：[二次型、合同变换与惯性定理](quadratic-forms-inertia.md)
-- 相关：[凸函数](../../opt/convex-functions.md)
+- 相关：[凸函数](../opt/convex-functions.md)

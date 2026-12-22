@@ -139,7 +139,7 @@ Q 矩阵的构造可按三步进行：先确定每个状态的离开速率 $\nu_
 !!! abstract "定义 4.1（M/M/1 排队模型）"
     **M/M/1 队列**指：顾客按强度为 $\lambda$ 的 Poisson 过程到达；服务时间独立同分布且服从参数为 $\mu$ 的指数分布；只有一个服务台，按先到先服务（FIFO）规则服务。以 $X(t)$ 表示时刻 $t$ 系统中的顾客数（含正在接受服务者），则 $\{X(t)\}$ 是生灭过程，$\lambda_n=\lambda$ 对一切 $n\ge0$，$\mu_n=\mu$ 对一切 $n\ge1$。
 
-    称 $\rho=\lambda/\mu$ 为**服务强度**（utilization factor）。$\rho<1$ 时系统稳定，$\rho\ge1$ 时队长趋于无穷。
+    称 $\rho=\lambda/\mu$ 为**服务强度**（utilization factor）。$\rho<1$ 时系统稳定；$\rho>1$ 时队长以概率 $1$ 趋于无穷，$\rho=1$ 时链为零常返、不存在平稳分布。
 
 !!! abstract "定理 4.1（M/M/1 的平稳分布）"
     当 $\rho=\lambda/\mu<1$ 时，M/M/1 队列的平稳分布为
@@ -215,6 +215,5 @@ $$\pi Q=0,\qquad \sum_j\pi_j=1,\ \pi_j\ge0$$
 
 ## 相关页面
 
-- 先修：[Markov 链](markov-chain.md)、[Poisson 过程](poisson.md)
+- 先修：[随机过程引论](basics.md)、[Markov 链](markov-chain.md)、[Poisson 过程](poisson.md)
 - 后续：[Brown 运动](brownian.md)、[平稳过程](stationary.md)
-- 应用：[随机过程引论](basics.md)

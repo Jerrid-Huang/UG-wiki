@@ -45,7 +45,6 @@ for tab, groups in spec:
             for f in files:
                 rel='%s/%s.md'%(d,f)
                 lines.append('          - %s: %s'%(q(title_of(rel)), rel))
-lines.append('  - 关于本站: about.md')
 nav='\n'.join(lines)+'\n'
 cfg=open('/home/uker/my/wiki/mkdocs.yml',encoding='utf-8').read()
 new=re.sub(r'\nnav:\n[\s\S]*?\n(?=markdown_extensions:)', '\n'+nav+'\n', cfg, count=1)

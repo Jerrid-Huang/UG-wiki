@@ -3,7 +3,7 @@
 积分与微分是连续世界的运算，计算机只能做有限次算术。替代办法是用有限个函数值的加权和去**逼近**积分，用有限差分去逼近导数。本页给出这条思路的完整链条：插值型求积与 Newton–Cotes 公式、复合求积的误差阶、Romberg 与 Richardson 外推、Gauss 求积的最优性，最后是数值微分的误差权衡。
 
 !!! tip "前置与后续"
-    前置：[插值法](interpolation.md)（插值余项是求积误差的来源）与 [函数逼近与最小二乘拟合](approximation.md)（正交多项式给出 Gauss 节点）。后续：[常微分方程数值解](ode.md)（Runge–Kutta 方法的系数由求积条件导出）。误差分析见 [误差分析与计算机算术](error-arithmetic.md)。
+    前置：[插值法](interpolation.md) 与 [插值余项、Runge 现象与插值矩阵](interpolation-error-runge.md)（插值余项是求积误差的来源）、[函数逼近与最小二乘拟合](approximation.md)（正交多项式给出 Gauss 节点）。后续：[常微分方程数值解](ode.md)（Runge–Kutta 方法的系数由求积条件导出）。误差分析见 [误差分析与计算机算术](error-arithmetic.md)。
 
 ## 1. 插值型求积与 Newton–Cotes 公式
 
@@ -22,7 +22,7 @@
 ??? note "证明"
     **要证**：含 $n+1$ 个互异节点的插值型公式对一切次数不超过 $n$ 的多项式精确（代数精度至少 $n$）；节点等距时，$n$ 为偶数则精度恰为 $n+1$，$n$ 为奇数则精度恰为 $n$。
 
-    设 $f$ 是次数不超过 $n$ 的多项式。由插值唯一性（见 [插值法](interpolation.md) 定理 1.1），$f$ 在 $n+1$ 个节点上的插值多项式就是 $f$ 本身，故 $f=\sum_i f(x_i)\ell_i$。两边积分：
+    设 $f$ 是次数不超过 $n$ 的多项式。由插值唯一性（见 [多项式插值：Lagrange 与 Newton](interpolation-lagrange-newton.md) 定理 1.1），$f$ 在 $n+1$ 个节点上的插值多项式就是 $f$ 本身，故 $f=\sum_i f(x_i)\ell_i$。两边积分：
 
     $$\int_a^b f=\sum_{i=0}^{n}f(x_i)\int_a^b\ell_i=\sum_{i=0}^{n}A_if(x_i),$$
 
@@ -180,7 +180,7 @@ Newton–Cotes 公式的节点被等距条件锁死，白白浪费了自由度�
     它在 $h^{*}=\big(3u|f|/M_3\big)^{1/3}$ 处最小，最小值约 $\mathcal{O}(u^{2/3})$。
 
 ??? note "证明"
-    **要证**：存在 $\xi$ 使 $D(h)=f'(x)+\dfrac{h^{2}}{6}f'''(\xi)$；当函数值带有相对误差 $u$ 时，总误差 $E(h)\approx\dfrac{h^{2}}{6}M_3+\dfrac{u|f|}{h}$ 在 $h^{*}=\big(3u|f|/M_3\big)^{1/3}$ 处取最小，最小值 $mathcal{O}(u^{2/3})$。
+    **要证**：存在 $\xi$ 使 $D(h)=f'(x)+\dfrac{h^{2}}{6}f'''(\xi)$；当函数值带有相对误差 $u$ 时，总误差 $E(h)\approx\dfrac{h^{2}}{6}M_3+\dfrac{u|f|}{h}$ 在 $h^{*}=\big(3u|f|/M_3\big)^{1/3}$ 处取最小，最小值 $\mathcal{O}(u^{2/3})$。
 
     **截断误差**：把 $f(x\pm h)$ 在 $x$ 处 Taylor 展开，
 
@@ -252,6 +252,6 @@ Newton–Cotes 公式的节点被等距条件锁死，白白浪费了自由度�
 
 ## 相关页面
 
-- 先修：[插值法](interpolation.md)、[函数逼近与最小二乘拟合](approximation.md)
+- 先修：[插值法](interpolation.md)、[插值余项、Runge 现象与插值矩阵](interpolation-error-runge.md)、[函数逼近与最小二乘拟合](approximation.md)
 - 后续：[常微分方程数值解](ode.md)
 - 相关：[误差分析与计算机算术](error-arithmetic.md)、[线性方程组直接解法](linear-systems-direct.md)、[数值分析](index.md)

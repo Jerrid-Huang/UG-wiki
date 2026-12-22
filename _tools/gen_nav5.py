@@ -98,7 +98,6 @@ for mod, subs in MODULES:
 L.append('  - %s:'%q("附录")); L.append('      - appendix/index.md'); seen.add('appendix/index.md')
 for p in ordered_pages('appendix'):
     L.append('      - %s: %s'%(q(title_of(p)), p)); seen.add(p)
-L.append('  - 关于本站: about.md'); seen.add('about.md')
 missing=[]
 for root, dirs, files in os.walk(DOCS):
     for f in files:

@@ -3,12 +3,11 @@
 非常数的整函数能取多少个值？全纯函数在孤立本性奇点附近的值分布有多丰富？Picard 的两个定理分别回答：非常数整函数至多遗漏一个值，本性奇点附近至多遗漏一个值。本页用微分几何方法处理这两个定理：在域上构造负曲率度量，借助 Ahlfors–Schwarz 引理把值分布问题化为度量比较，再用正规族与球面度量证明 Picard 大定理，并陈述 Schottky、Bloch 与 Landau 定理。
 
 !!! tip "前置与后续"
-    前置：[全纯函数](holomorphic.md)、[Taylor 展开](taylor.md)、[Laurent 展开与残数](laurent-residue.md) 与 [Riemann 映射定理与单值化](riemann-mapping.md)（正规族与 Montel 定理）。后续：[多复变函数浅引](several-complex-variables.md) 讨论高维情形，[全纯开拓与整函数构造](continuation.md) 中的因子分解可继续研究整函数的值分布。
+    前置：[全纯函数与 Cauchy–Riemann 方程](holomorphic.md)、[Taylor 展开、辐角原理与最大模](taylor.md)、[Laurent 展开与残数定理](laurent-residue.md) 与 [Riemann 映射定理与单值化](riemann-mapping.md)（正规族与 Montel 定理）。后续：[多复变函数浅引](several-complex-variables.md) 讨论高维情形，[调和函数与多复变](harmonic.md) 给出调和函数的边值观点。相关：[全纯开拓与整函数构造](continuation.md) 中的因子分解可继续研究整函数的值分布。
 
 ## 1. 度量、曲率与三个模型域
 
-把 $
-ho(z)|dz|$ 看作平面上的长度元素，就能用微分几何的语言描述全纯映射的伸缩性。曲率衡量度量弯曲的程度，而全纯映射拉回度量时曲率保持不变；这一点使 Schwarz 引理推广为曲率形式的 Ahlfors–Schwarz 引理。
+把 $\rho(z)|dz|$ 看作平面上的长度元素，就能用微分几何的语言描述全纯映射的伸缩性。曲率衡量度量弯曲的程度，而全纯映射拉回度量时曲率保持不变；这一点使 Schwarz 引理推广为曲率形式的 Ahlfors–Schwarz 引理。
 
 !!! abstract "定义 1.1（度量与曲率）"
     设 $\Omega\subset\mathbb C$ 为域，$\rho\in C^2(\Omega)$ 且 $\rho>0$。称
@@ -245,7 +244,7 @@ ho(z)|dz|$ 看作平面上的长度元素，就能用微分几何的语言描述
 
 ## 例题
 
-!!! example "例 1.1"
+!!! example "例 6.1"
     验证 $\mathbb C$ 上的欧氏度量 $\rho_E=1$ 与 $\mathbb C^*$ 上的球面度量 $\sigma$ 的曲率分别为 $0$ 与 $+1$，并写出 $\mathbb C^*$ 中两点 $z,w$ 的球面距离。
 
 ??? note "解答"
@@ -253,13 +252,13 @@ ho(z)|dz|$ 看作平面上的长度元素，就能用微分几何的语言描述
 
     $$d(z,w)=2\arctan\left|\frac{z-w}{1+\bar w z}\right|.$$
 
-!!! example "例 1.2"
+!!! example "例 6.2"
     求整函数 $e^z$、$e^z+1$ 的例外值，并说明 $\cosh z$ 与 $\sinh z$ 取遍所有复数值。
 
 ??? note "解答"
     由 Picard 小定理，非常数整函数至多有一个例外值。$e^z\ne0$ 对所有 $z$ 成立，所以 $0$ 是 $e^z$ 的唯一例外值；$e^z+1\ne1$，所以 $1$ 是 $e^z+1$ 的唯一例外值。对任意 $w\in\mathbb C$，方程 $\cosh z=w$ 等价于 $(e^z)^2-2we^z+1=0$，其解 $e^z=w\pm\sqrt{w^2-1}$ 满足乘积为 $1$，故不为 $0$；取对数即得 $z$。$\sinh z=w$ 等价于 $(e^z)^2-2we^z-1=0$，同样有非零解，故 $\cosh z$ 与 $\sinh z$ 都取遍所有复值。
 
-!!! example "例 1.3"
+!!! example "例 6.3"
     验证 Picard 大定理对 $f(z)=e^{1/z}$ 在 $z=0$ 处成立。
 
 ??? note "解答"
@@ -291,7 +290,7 @@ ho(z)|dz|$ 看作平面上的长度元素，就能用微分几何的语言描述
 
 ## 相关页面
 
-- 先修：[全纯函数](holomorphic.md)、[Taylor 展开](taylor.md)、[Laurent 展开与残数](laurent-residue.md)、[Riemann 映射定理与单值化](riemann-mapping.md)
-- 后续：[多复变函数浅引](several-complex-variables.md)、[全纯开拓与整函数构造](continuation.md)
-- 相关：[Weierstrass 因子分解与 Mittag–Leffler 定理](weierstrass-factorization.md)、[共形映射与 Riemann 映射定理](conformal.md)
+- 先修：[全纯函数与 Cauchy–Riemann 方程](holomorphic.md)、[Taylor 展开、辐角原理与最大模](taylor.md)、[Laurent 展开与残数定理](laurent-residue.md)、[Riemann 映射定理与单值化](riemann-mapping.md)
+- 后续：[多复变函数浅引](several-complex-variables.md)、[调和函数与多复变](harmonic.md)
+- 相关：[全纯开拓与整函数构造](continuation.md)、[Weierstrass 因子分解与 Mittag–Leffler 定理](weierstrass-factorization.md)、[共形映射与 Riemann 映射定理](conformal.md)
 - 返回：[复变函数目录](index.md)

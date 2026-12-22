@@ -3,11 +3,11 @@
 椭圆函数是复平面上的双周期亚纯函数，它的存在性由 Weierstrass $\wp$ 函数给出，而所有椭圆函数都是 $\wp$ 与 $\wp'$ 的有理函数。另一方面，Jacobi theta 函数作为 $z$ 的函数是拟双周期的，作为 $\tau$ 的函数具有模变换律；它的乘积公式与模性把椭圆函数、分拆、平方和定理联系在一起。本页先建立椭圆函数的基本结构，再证明 theta 乘积公式、模变换律以及二平方与四平方定理。
 
 !!! tip "前置与后续"
-    前置：[全纯函数](holomorphic.md)、[Laurent 展开与残数](laurent-residue.md)、[整函数的增长与 Hadamard 分解](entire-growth.md)、[Gamma 函数与 Riemann Zeta 函数](gamma-zeta.md)。后续：本页的模变换与 theta 恒等式可回到 [Fourier 变换](fourier-transform.md)中的 Poisson 求和与 [素数定理](prime-number-theorem.md)对照；也可在[复变函数目录](index.md)中按另一条路线复习。
+    前置：[全纯函数与 Cauchy–Riemann 方程](holomorphic.md)、[Laurent 展开与残数定理](laurent-residue.md)、[整函数的增长、Jensen 公式与 Hadamard 分解](entire-growth.md)、[Gamma 函数与 Riemann Zeta 函数](gamma-zeta.md)。后续：本页是当前阅读顺序的终点，模变换与 theta 恒等式可与 [Fourier 变换与 Paley–Wiener 定理](fourier-transform.md)中的 Poisson 求和、[Zeta 函数的零点与素数定理](prime-number-theorem.md)对照；也可在[复变函数目录](index.md)中按另一条路线复习。
 
-## 1. 双周期函数与留数定理
+## 1. 双周期函数与残数定理
 
-多项式的周期性在复平面上的推广是双周期亚纯函数。紧致基本域上的留数守恒与零点—极点计数，是这类函数最基本的结构性约束。
+多项式的周期性在复平面上的推广是双周期亚纯函数。紧致基本域上的残数守恒与零点—极点计数，是这类函数最基本的结构性约束。
 
 !!! abstract "定义 1.1（双周期函数、格与基本平行四边形）"
     若 $f$ 在 $\mathbb C$ 上亚纯，且存在在 $\mathbb R$ 上线性无关的 $\omega_1,\omega_2\ne0$ 使 $f(z+\omega_j)=f(z)$（$j=1,2$），则称 $f$ 为**双周期函数**。经伸缩可设周期为 $1$ 与 $\tau$（$\operatorname{Im}\tau>0$），并记格 $\Lambda=\mathbb Z+\tau\mathbb Z$ 与基本平行四边形 $P_0=\{a+b\tau:0\le a,b<1\}$。双周期亚纯函数称为**椭圆函数**；它在 $P_0$ 内极点个数（计重数）称为它的**阶**。
@@ -22,13 +22,13 @@
     **第二步**：由 Liouville 定理，有界整函数必为常数。
     **结论**：$f$ 为常数。$\square$
 
-!!! abstract "定理 1.2（留数守恒、极点下界与零点计数）"
-    设 $f$ 为椭圆函数，其基本平行四边形边界不经过 $f$ 的极点或零点（否则平移 $P_0$ 使其避开）。则 $f$ 在 $P_0$ 内所有极点的留数之和为 $0$；$f$ 的阶至少为 $2$；$f$ 在 $P_0$ 内的零点个数（计重数）等于它的阶。
+!!! abstract "定理 1.2（残数守恒、极点下界与零点计数）"
+    设 $f$ 为椭圆函数，其基本平行四边形边界不经过 $f$ 的极点或零点（否则平移 $P_0$ 使其避开）。则 $f$ 在 $P_0$ 内所有极点的残数之和为 $0$；$f$ 的阶至少为 $2$；$f$ 在 $P_0$ 内的零点个数（计重数）等于它的阶。
 
 ??? note "证明"
-    **要证**：留数和为零、阶至少 $2$、零点数等于阶。
-    **已知**：留数公式与辐角原理；$f(z+1)=f(z)=f(z+\tau)$；$f$ 在 $P_0$ 内只有有限个极点（否则有聚点）。
-    **第一步**：沿 $\partial P_0$ 的积分中，两对对边上的积分因周期性与反向而相消，故 $\int_{\partial P_0}f\,dz=0$。由留数公式，$\int_{\partial P_0}f\,dz=2\pi i\sum\operatorname{Res}f$，故留数和为零。若只有一个一阶极点，其留数非零，矛盾；因此极点个数至少为 $2$。
+    **要证**：残数和为零、阶至少 $2$、零点数等于阶。
+    **已知**：残数公式与辐角原理；$f(z+1)=f(z)=f(z+\tau)$；$f$ 在 $P_0$ 内只有有限个极点（否则有聚点）。
+    **第一步**：沿 $\partial P_0$ 的积分中，两对对边上的积分因周期性与反向而相消，故 $\int_{\partial P_0}f\,dz=0$。由残数公式，$\int_{\partial P_0}f\,dz=2\pi i\sum\operatorname{Res}f$，故残数和为零。若只有一个一阶极点，其残数非零，矛盾；因此极点个数至少为 $2$。
     **第二步**：同理 $\int_{\partial P_0}f'/f\,dz=0$，因为 $f'/f$ 也是双周期函数；由辐角原理，$\frac1{2\pi i}\int_{\partial P_0}f'/f\,dz=N_{\rm zero}-N_{\rm pole}$，故 $N_{\rm zero}=N_{\rm pole}$。
     **结论**：三条结论成立。$\square$
 
@@ -170,9 +170,9 @@ Theta 函数在 $\tau\mapsto-1/\tau$ 下的变换律是整页的枢纽：它等�
 
 ??? note "证明"
     **要证**：上述变换律。
-    **已知**：Fourier 变换页推论 2.1：对 $t>0,a\in\mathbb R$，$\sum_{n\in\mathbb Z}e^{-\pi t(n+a)^2}=t^{-1/2}\sum_{n\in\mathbb Z}e^{-\pi n^2/t}e^{2\pi ina}$；解析延拓。
+    **已知**：Fourier 变换页推论 2.1：对 $t>0,a\in\mathbb R$，$\sum_{n\in\mathbb Z}e^{-\pi t(n+a)^2}=t^{-1/2}\sum_{n\in\mathbb Z}e^{-\pi n^2/t}e^{2\pi ina}$；全纯开拓的唯一性。
     **第一步**：先设 $z=x\in\mathbb R$、$\tau=it$（$t>0$）。左端为 $\Theta(x|i/t)=\sum e^{-\pi n^2/t}e^{2\pi inx}$。在上述恒等式中取 $a=x$，并把左端按 $e^{-\pi t(n+x)^2}=e^{-\pi tx^2}e^{-\pi tn^2}e^{-2\pi ntx}$ 展开，得 $\sum e^{-\pi n^2/t}e^{2\pi inx}=\sqrt t\,e^{-\pi tx^2}\sum e^{-\pi tn^2}e^{-2\pi ntx}$，即 $\Theta(x|-1/\tau)=\sqrt{\tau/i}\,e^{\pi i\tau x^2}\Theta(x\tau|\tau)$。
-    **第二步**：固定 $\tau$ 时两边关于 $z$ 整，固定 $z$ 时两边关于 $\tau$ 在 $\mathbb H$ 上全纯；它们在实轴（$z$ 方向）与虚轴（$\tau$ 方向）上一致，由解析延拓等式对整个 $\mathbb C\times\mathbb H$ 成立。
+    **第二步**：固定 $\tau$ 时两边关于 $z$ 整，固定 $z$ 时两边关于 $\tau$ 在 $\mathbb H$ 上全纯；它们在实轴（$z$ 方向）与虚轴（$\tau$ 方向）上一致，由全纯开拓的唯一性，等式对整个 $\mathbb C\times\mathbb H$ 成立。
     **结论**：变换律成立；令 $z=0$ 得 $\theta$ 的变换律。$\square$
 
 !!! abstract "引理 5.2（模不变量引理）"
@@ -240,13 +240,13 @@ Theta 函数在 $\tau\mapsto-1/\tau$ 下的变换律是整页的枢纽：它等�
 3. 用 $\Theta$ 的模变换律证明 $\theta(-1/\tau)=\sqrt{\tau/i}\,\theta(\tau)$，并说明它等价于 $\vartheta(t)=t^{-1/2}\vartheta(1/t)$（$\vartheta(t)=\sum e^{-\pi n^2t}$）。
 
 ??? note "习题答案"
-    **1.** 考虑 $\int_{\partial P_0} z f'(z)/f(z)\,dz$。由留数公式（$f'/f$ 在零点、极点处的留数为零点、极点的阶）该积分等于 $2\pi i(\sum a_i-\sum b_i)$。另一方面，利用 $f'/f$ 的周期性合并相对边：横向一对边给出 $-\tau\int_0^1 f'/f\,dx$，纵向一对边给出 $\int_0^\tau f'/f\,dz$，两者都是 $2\pi i$ 的整数倍乘 $1$ 或 $\tau$。故差落在 $\Lambda$ 中。
+    **1.** 考虑 $\int_{\partial P_0} z f'(z)/f(z)\,dz$。由残数公式（$f'/f$ 在零点、极点处的残数为零点、极点的阶）该积分等于 $2\pi i(\sum a_i-\sum b_i)$。另一方面，利用 $f'/f$ 的周期性合并相对边：横向一对边给出 $-\tau\int_0^1 f'/f\,dx$，纵向一对边给出 $\int_0^\tau f'/f\,dz$，两者都是 $2\pi i$ 的整数倍乘 $1$ 或 $\tau$。故差落在 $\Lambda$ 中。
     **2.** $13$ 的正因数 $1,13$ 均 $1\bmod4$，故 $d_1=2,d_3=0,r_2(13)=8$。$3$ 的正因数 $1,3$ 分别 $1,3\bmod4$，故 $d_1=d_3=1,r_2=0$；$3$ 的不被 $4$ 整除的因数为 $1,3$，$\sigma_1^*(3)=4$，$r_4(3)=32$。
     **3.** 在定理 5.1 中令 $z=0$ 得 $\theta(-1/\tau)=\sqrt{\tau/i}\,\theta(\tau)$。取 $\tau=it$（$t>0$），则 $-1/\tau=i/t$，且 $\theta(it)=\vartheta(t)$、$\theta(i/t)=\vartheta(1/t)$；代入得 $\vartheta(1/t)=\sqrt t\,\vartheta(t)$，即 $\vartheta(t)=t^{-1/2}\vartheta(1/t)$。
 
 ## 相关页面
 
-- 先修：[全纯函数](holomorphic.md)、[Laurent 展开与残数](laurent-residue.md)、[整函数的增长与 Hadamard 分解](entire-growth.md)
-- 后续：[Gamma 函数与 Riemann Zeta 函数](gamma-zeta.md)、[素数定理](prime-number-theorem.md)、[Fourier 变换与 Paley–Wiener 定理](fourier-transform.md)
+- 先修：[全纯函数与 Cauchy–Riemann 方程](holomorphic.md)、[Laurent 展开与残数定理](laurent-residue.md)、[整函数的增长、Jensen 公式与 Hadamard 分解](entire-growth.md)
+- 回顾：[Gamma 函数与 Riemann Zeta 函数](gamma-zeta.md)、[Zeta 函数的零点与素数定理](prime-number-theorem.md)、[Fourier 变换与 Paley–Wiener 定理](fourier-transform.md)
 - 对照：[共形映射与 Riemann 映射定理](conformal.md)、[调和函数与多复变](harmonic.md)
 - 目录：[复变函数目录](index.md)

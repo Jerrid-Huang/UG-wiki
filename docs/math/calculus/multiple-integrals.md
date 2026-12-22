@@ -3,9 +3,9 @@
 一元积分沿一条曲线累加，而物理量通常分布在面上或体里：电荷充满体积，压力作用在曲面上。本页把积分推广到平面区域、空间区域、曲线与曲面四类对象上，并把第一类积分与第二类积分的换算写成方向余弦与法向量的语言。核心结果是 Green、Gauss、Stokes 三个公式，它们说的是同一件事：区域内部的导数之和等于边界上的积分，而散度与旋度正是这件事的局部密度。
 
 !!! tip "前置与后续"
-    前置：[空间解析几何与向量代数](space-analytic-geometry.md) 中的向量、平面与曲面方程，[多元函数微分学](multivariable-differential.md) 中的偏导与 Jacobi 矩阵，以及[微积分](index.md) 本区的一元积分基础。
+    前置：[空间解析几何与向量代数](space-analytic-geometry.md) 中的向量、平面与曲面方程，[多元函数微分学](multivariable-differential.md) 中的偏导与 Jacobi 矩阵，以及[一元函数积分学](single-variable-integral.md) 的积分基础。
     
-    后续：[数学物理方程与定解问题](../math-physics/pde-modeling.md) 用 Gauss 公式把守恒律写成散度形式；[麦克斯韦方程组与电磁波](../../physics/electromagnetism/maxwell-waves.md) 是 Gauss 与 Stokes 两公式最直接的物理应用。
+    后续：用微分形式统一三公式见[向量场与微分形式](vector-fields-forms.md)；[数学物理方程与定解问题](../math-physics/pde-modeling.md) 用 Gauss 公式把守恒律写成散度形式；[麦克斯韦方程组与电磁波](../../physics/electromagnetism/maxwell-waves.md) 是 Gauss 与 Stokes 两公式最直接的物理应用。
 
 ## 1. 二重积分与三重积分
 
@@ -120,15 +120,15 @@ $$\iint_\Sigma\mathrm{d}S=\int_0^{2\pi}\mathrm{d}\theta\int_0^{\pi}a^2\sin\varph
 ??? note "证明"
     **要证**：在定理 4.1 的条件下 $\oint_L P\,\mathrm{d}x+Q\,\mathrm{d}y=\iint_D\big(Q_x-P_y\big)\,\mathrm{d}\sigma$。
     **已知**：$P,Q$ 有连续偏导（定理 4.1）；先设 $D$ 为 $x$ 型区域 $\{(x,y):a\le x\le b,\ \varphi_1(x)\le y\le\varphi_2(x)\}$（定理 1.1）；$L$ 的正方向由下边界 $y=\varphi_1(x)$ 自左向右、上边界 $y=\varphi_2(x)$ 自右向左拼成。
-    **第一步**：算“对 $y$ 的那一半”。沿下边界 $\mathrm{d}y=\varphi_1'(x)\,\mathrm{d}x$，沿上边界 $\mathrm{d}y=\varphi_2'(x)\,\mathrm{d}x$ 而 $x$ 从 $b$ 退到 $a$，故
+    **第一步**：先算 $P\,\mathrm{d}x$ 的一半。沿下边界 $y=\varphi_1(x)$ 自左向右、沿上边界 $y=\varphi_2(x)$ 自右向左，两段都以 $x$ 为参数，故
     
-    $$\oint_L Q\,\mathrm{d}y=\int_a^b\big[Q(x,\varphi_1(x))-Q(x,\varphi_2(x))\big]\mathrm{d}x.$$
+    $$\oint_L P\,\mathrm{d}x=\int_a^b\big[P(x,\varphi_1(x))-P(x,\varphi_2(x))\big]\mathrm{d}x.$$
     
-    **第二步**：把二重积分化为累次积分，再对 $x$ 用微积分基本定理。由定理 1.1，
+    **第二步**：把二重积分化为累次积分，再对 $y$ 用微积分基本定理。由定理 1.1，
     
-    $$\iint_D\frac{\partial Q}{\partial x}\,\mathrm{d}\sigma=\int_a^b\big[Q(x,\varphi_2(x))-Q(x,\varphi_1(x))\big]\mathrm{d}x,$$
+    $$\iint_D\frac{\partial P}{\partial y}\,\mathrm{d}\sigma=\int_a^b\big[P(x,\varphi_2(x))-P(x,\varphi_1(x))\big]\mathrm{d}x,$$
     
-    它与第一步的右端相同，即 $\oint_L Q\,\mathrm{d}y=\iint_D Q_x\,\mathrm{d}\sigma$。对 $P$ 用同一论证（把 $D$ 看作 $y$ 型区域）得 $\oint_L P\,\mathrm{d}x=-\iint_D P_y\,\mathrm{d}\sigma$；若 $D$ 不是单一型区域，先用平行于坐标轴的直线把它切成若干 $x$ 型与 $y$ 型的并，再逐块相加。
+    它与第一步的右端互为相反数，即 $\oint_L P\,\mathrm{d}x=-\iint_D P_y\,\mathrm{d}\sigma$。对 $Q\,\mathrm{d}y$ 用同一论证（把 $D$ 看作 $y$ 型区域）得 $\oint_L Q\,\mathrm{d}y=\iint_D Q_x\,\mathrm{d}\sigma$；若 $D$ 不是单一型区域，先用平行于坐标轴的直线把它切成若干 $x$ 型与 $y$ 型的并，再逐块相加。
     **结论**：两块相加即得 $\oint_L P\,\mathrm{d}x+Q\,\mathrm{d}y=\iint_D(Q_x-P_y)\,\mathrm{d}\sigma$。 $\square$
 
 !!! abstract "推论 4.1（用曲线积分求面积）"
@@ -170,7 +170,8 @@ Green 公式给出平面结论：区域内部的导数积分等于边界上的�
     
     即 $\oint_{\partial\Sigma}\boldsymbol{F}\cdot\mathrm{d}\boldsymbol{r}=\iint_\Sigma(\nabla\times\boldsymbol{F})\cdot\boldsymbol{n}\,\mathrm{d}S$：**沿边界的环量等于旋度的通量**。
 
-它的证明思路与 Gauss 公式平行：把 $\Sigma$ 局部写成 $z=z(x,y)$，则 $\oint_{\partial\Sigma}P\,\mathrm{d}x=\oint_{\partial D}P(x,y,z(x,y))\,\mathrm{d}x$，用 Green 公式（定理 4.1）化成 $\iint_D$ 上的积分；再由 $\boldsymbol{n}\,\mathrm{d}S=(-z_x,-z_y,1)\,\mathrm{d}x\,\mathrm{d}y$ 就得到 $P_z\,\mathrm{d}z\,\mathrm{d}x-P_y\,\mathrm{d}x\,\mathrm{d}y$ 对应的两项，其余两项对另两个坐标面重复，一般曲面分片线性化即可。
+??? note "证明思路"
+    与 Gauss 公式平行：把 $\Sigma$ 局部写成 $z=z(x,y)$，则 $\oint_{\partial\Sigma}P\,\mathrm{d}x=\oint_{\partial D}P(x,y,z(x,y))\,\mathrm{d}x$，用 Green 公式（定理 4.1）化成 $\iint_D$ 上的积分；再由 $\boldsymbol{n}\,\mathrm{d}S=(-z_x,-z_y,1)\,\mathrm{d}x\,\mathrm{d}y$ 就得到 $P_z\,\mathrm{d}z\,\mathrm{d}x-P_y\,\mathrm{d}x\,\mathrm{d}y$ 对应的两项，其余两项对另两个坐标面重复，一般曲面分片线性化即可。
 
 这两个量就是三个公式的局部形式：
 
@@ -188,6 +189,8 @@ $\nabla\cdot\boldsymbol{F}$ 是**通量体密度**：它等于无穷小闭曲面
     $$\int_{\partial\Omega}\omega=\int_\Omega\mathrm{d}\omega.$$
     
     取 $k=1$ 得 Newton–Leibniz 公式 $\int_a^b\mathrm{d}f=f(b)-f(a)$；$k=2$ 在平面区域上得 Green 公式、在曲面上得 Stokes 公式；$k=3$ 得 Gauss 公式。差别只在区域与边界的维数：边界上的积分被搬成内部的导数积分，“取边界”与“求外微分”是同一对运算的两侧。
+
+本页只把统一形式作为三大公式的收束；微分形式、外微分与一般 Stokes 公式的系统处理见[向量场与微分形式](vector-fields-forms.md)。
 
 ## 例题
 

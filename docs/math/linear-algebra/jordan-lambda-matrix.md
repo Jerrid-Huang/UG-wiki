@@ -3,7 +3,7 @@
 设 $A$ 是数域 $F$ 上的 $n$ 阶方阵，特征多项式 $\varphi_A(\lambda)=\det(\lambda I-A)$ 的零点给出全部特征值。Cayley–Hamilton 定理说明 $\varphi_A$ 还是一个零化多项式，而次数最小的首一零化多项式——极小多项式——在相似变换下不变，并决定 Jordan 块的最大尺寸。本页由特征多项式与极小多项式出发，用 $\lambda$-矩阵的 Smith 标准形刻画相似，再证明根子空间与循环子空间分解，得到 Jordan 标准形的存在唯一性与实相似标准形。
 
 !!! tip "前置与后续"
-    前置：[向量空间与基](axler-vector-spaces.md)与[线性映射与矩阵](axler-linear-maps.md)（基、矩阵表示）、[特征值与上三角化](axler-eigenvalues.md)（特征值、上三角化与极小多项式的存在唯一性）、[体积、可逆性与特征多项式](axler-determinant-volume.md)（特征多项式的行列式定义）。本页推进到 Jordan 结构；多项式环上的最大公因式与唯一析因见[多项式与代数基础](polynomials-basics.md)，模语言见[模与代数结构](roman-modules.md)。后续：Jordan 形与特征值的数值计算见[特征值问题的数值方法](../numerical-linear-algebra/eigenvalue.md)，实 Jordan 形与 Schur 分解的联系见[奇异值分解与低秩逼近](../numerical-linear-algebra/svd.md)。
+    前置：[向量空间与基](axler-vector-spaces.md)与[线性映射与矩阵](axler-linear-maps.md)（基、矩阵表示）、[特征值与上三角化](axler-eigenvalues.md)（特征值、上三角化与极小多项式的存在唯一性）、[体积、可逆性与特征多项式](axler-determinant-volume.md)（特征多项式的行列式定义）、[多项式与代数基础](polynomials-basics.md)（最大公因式与唯一析因）、[模与代数结构](roman-modules.md)（主理想整环上有限生成模的结构定理）。后续：Jordan 形与特征值的数值计算见[特征值问题的数值方法](../numerical-linear-algebra/eigenvalue.md)，实 Schur 形式见[正交矩阵与 QR 分解](orthogonal-matrix-qr.md)。
 
 ## 1. 特征多项式与 Cayley–Hamilton 定理
 
@@ -30,7 +30,7 @@
 
 ## 2. 最小多项式与零化多项式
 
-特征多项式是一个零化多项式，但次数不是最小的；例如数量矩阵 $\lambda I$ 的极小多项式是一次式 $\lambda-\lambda_0$。最小多项式在相似下不变，它比特征多项式更精确地记录算子在各特征值上的“最长链”。
+特征多项式是一个零化多项式，但次数不是最小的；例如数量矩阵 $\lambda_0I$ 的极小多项式是一次式 $\lambda-\lambda_0$。最小多项式在相似下不变，它比特征多项式更精确地记录算子在各特征值上的“最长链”。
 
 !!! abstract "定义 2.1（零化多项式与极小多项式）"
     $f\in F[\lambda]$ 称为 $A$ 的**零化多项式**，若 $f(A)=O$。次数最小的首一零化多项式称为 $A$ 的**极小多项式**（minimal polynomial），记作 $d_A$；其存在唯一性见[特征值与上三角化](axler-eigenvalues.md)定理 4.1。
@@ -52,7 +52,18 @@
 !!! abstract "定理 2.2（分块对角与相似不变性）"
     设 $A=\operatorname{diag}(A_1,\dots,A_s)$，则 $d_A=\operatorname{lcm}(d_{A_1},\dots,d_{A_s})$。特别地，相似矩阵有相同的极小多项式。
 
-证明只需把 $f(A)$ 分块：$f(A)=\operatorname{diag}(f(A_1),\dots,f(A_s))$，故 $f$ 零化 $A$ 当且仅当它零化每个 $A_j$，即每个 $d_{A_j}\mid f$；满足此条件的最小次数首一多项式正是 $\operatorname{lcm}$。相似不变性来自 $f(P^{-1}AP)=P^{-1}f(A)P$。
+??? note "证明"
+    **要证**：$d_A=\operatorname{lcm}(d_{A_1},\dots,d_{A_s})$，且相似矩阵有相同的极小多项式。
+
+    **已知**：$A=\operatorname{diag}(A_1,\dots,A_s)$；极小多项式的定义。
+
+    **第一步（分块对角）**：对多项式 $f$ 有 $f(A)=\operatorname{diag}(f(A_1),\dots,f(A_s))$，故 $f$ 零化 $A$ 当且仅当它零化每个 $A_j$，即每个 $d_{A_j}\mid f$。
+
+    **第二步（取最小公倍式）**：满足「每个 $d_{A_j}\mid f$」的最小次数首一多项式正是 $\operatorname{lcm}(d_{A_1},\dots,d_{A_s})$。
+
+    **第三步（相似不变性）**：$f(P^{-1}AP)=P^{-1}f(A)P$，故 $f(A)=0$ 当且仅当 $f(P^{-1}AP)=0$，两者有相同的极小多项式。
+
+    **结论**：$d_A=\operatorname{lcm}(d_{A_1},\dots,d_{A_s})$，极小多项式是相似不变量。$\square$
 
 在代数闭包上写 $d_A=\prod_{i=1}^t(\lambda-\lambda_i)^{m_i}$，则 $1\le m_i\le e_i$。第 5 节的定理 5.2 将证明 $m_i$ 恰是 $A$ 的 Jordan 标准形中属于 $\lambda_i$ 的**最大** Jordan 块的阶数；因此 $d_A$ 控制每一个特征值上的最长 Jordan 链，而 $A$ 可对角化当且仅当所有 $m_i=1$，即 $d_A$ 无重根（定理 4.2 之后给出这一等价性）。
 
@@ -305,5 +316,5 @@
 - 先修：[向量空间与基](axler-vector-spaces.md)、[线性映射与矩阵](axler-linear-maps.md)
 - 先修：[特征值与上三角化](axler-eigenvalues.md)、[体积、可逆性与特征多项式](axler-determinant-volume.md)
 - 相关：[多项式与代数基础](polynomials-basics.md)、[模与代数结构](roman-modules.md)
-- 后续：[特征值问题的数值方法](../numerical-linear-algebra/eigenvalue.md)、[奇异值分解与低秩逼近](../numerical-linear-algebra/svd.md)
+- 后续：[特征值问题的数值方法](../numerical-linear-algebra/eigenvalue.md)、[正交矩阵与 QR 分解](orthogonal-matrix-qr.md)
 - 术语：[术语表（中英对照）](../../appendix/glossary.md)

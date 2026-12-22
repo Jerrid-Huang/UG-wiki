@@ -27,7 +27,7 @@ for entry in cfg['nav']:
 rows=[]
 seen=set()
 for tab, group, path in items:
-    if not path.endswith('.md') or path.endswith('index.md'): continue
+    if not path.endswith('.md') or os.path.basename(path) == 'index.md': continue
     if path in ('guide.md','about.md','index.md'): continue
     if path in seen: continue
     seen.add(path)
@@ -36,8 +36,10 @@ for tab, group, path in items:
     for line in open(p,encoding='utf-8'):
         if line.startswith('# '): title=line[2:].strip(); break
     rows.append((tab, group or tab, path, title, desc.get(path,'')))
+refs = sum(1 for r in rows if r[0] == '附录')
+knowledge = len(rows) - refs
 out=['# 全部页面索引','',
- '全站 240 个知识点页面与 5 个参考页的一览表，按数学 / 物理 / 计算机三大模块及其子模块的顺序排列。适合用来快速定位“某个知识点在哪一页”。','',
+ f'全站 {knowledge} 个知识点页面与 {refs} 个参考页的一览表，按数学 / 物理 / 电子与信息 / 计算机四大模块及其方向的顺序排列。适合用来快速定位“某个知识点在哪一页”。','',
  '!!! tip "怎么用"',
  '    - 想按主题浏览：从顶部导航进入对应栏目；',
  '    - 想找某个名词：用右上角搜索（支持中文分词）；',

@@ -3,7 +3,7 @@
 级数不是「无限相加」，而是一列部分和；因此每条判别法最终都在证明部分和序列收敛。本页把级数化归为部分和，再用前两页的单调收敛定理与 Cauchy 判据导出四类判别法：几何级数、比较、$p$ 级数与交错。
 
 !!! tip "前置与后续"
-    前置：[数列极限与完备性](lebl-reals-sequences-limits.md) 的单调收敛定理与 Cauchy 判据；[实数、绝对值与上确界](lebl-reals-sequences-supremum.md) 的 $\varepsilon$ 判据与三角不等式。后续：[函数列与度量空间](lebl-function-sequences.md) 把部分和换成函数项级数，讨论一致收敛下的逐项运算。
+    前置：[数列极限、Cauchy 列与完备性](lebl-reals-sequences-limits.md) 的单调收敛定理与 Cauchy 判据；[实数、绝对值与上确界](lebl-reals-sequences-supremum.md) 的 $\varepsilon$ 判据与三角不等式。后续：[函数列与度量空间](lebl-function-sequences.md) 把部分和换成函数项级数，讨论一致收敛下的逐项运算。
 
 ## 1. 级数与部分和
 
@@ -18,7 +18,7 @@
 ??? note "证明"
     **要证**：$x_n=s_n-s_{n-1}\to0$。
     
-    **已知**：定义 1.1；数列收敛的定义（[数列极限与完备性](lebl-reals-sequences-limits.md) 的定义 1.1）；三角不等式（[实数、绝对值与上确界](lebl-reals-sequences-supremum.md) 的定理 2.1）。
+    **已知**：定义 1.1；数列收敛的定义（[数列极限、Cauchy 列与完备性](lebl-reals-sequences-limits.md) 的定义 1.1）；三角不等式（[实数、绝对值与上确界](lebl-reals-sequences-supremum.md) 的定理 2.1）。
     
     **第一步（部分和收敛）**：设 $s_n\to s$。任给 $\varepsilon>0$，取 $M$ 使 $n\ge M$ 时 $|s_n-s|<\varepsilon/2$。
     
@@ -54,7 +54,7 @@
 ??? note "证明"
     **要证**：两个方向的比较。
     
-    **已知**：定义 1.1；非负项级数的部分和单调递增；单调收敛定理（[数列极限与完备性](lebl-reals-sequences-limits.md) 的定理 2.1）。
+    **已知**：定义 1.1；非负项级数的部分和单调递增；单调收敛定理（[数列极限、Cauchy 列与完备性](lebl-reals-sequences-limits.md) 的定理 2.1）。
     
     **第一步（部分和的大小关系）**：$0\le x_n\le y_n$ 逐项相加给出 $\sum_{n=1}^k x_n\le\sum_{n=1}^k y_n$ 对一切 $k$ 成立，且两个部分和序列都单调递增。
     
@@ -74,7 +74,7 @@ $p$ 级数 $\sum n^{-p}$ 是判断「收敛速度」的标尺：任何比 $n^{-p
 ??? note "证明"
     **要证**：$p\le1$ 时发散，$p>1$ 时收敛。
     
-    **已知**：定义 1.1；几何级数（定理 2.1）；比较判别法（命题 2.1）；单调收敛定理（[数列极限与完备性](lebl-reals-sequences-limits.md) 的定理 2.1）；按 $2$ 的幂分组。
+    **已知**：定义 1.1；几何级数（定理 2.1）；比较判别法（命题 2.1）；单调收敛定理（[数列极限、Cauchy 列与完备性](lebl-reals-sequences-limits.md) 的定理 2.1）；按 $2$ 的幂分组。
     
     **第一步（调和级数发散）**：把前 $2^j$ 项按 $1$、$\dfrac12$、$\dfrac13+\dfrac14$、$\dots$ 分组，第 $i$ 组有 $2^{i-1}$ 项且每项不小于 $2^{-i}$，故 $s_{2^j}\ge1+\dfrac j2$。于是部分和无界，由单调收敛定理 $\sum1/n$ 发散。
     
@@ -95,13 +95,15 @@ $p$ 级数 $\sum n^{-p}$ 是判断「收敛速度」的标尺：任何比 $n^{-p
 有些级数本身收敛但取绝对值后发散。区分这两种情形决定了能否重排、能否相乘，因此需要一个专门的名字，也需要能自动给出绝对收敛的判别法。
 
 !!! abstract "定义 4.1（绝对收敛与条件收敛）"
-    设 $\sum x_n$ 是级数。若 $\sum\lvert x_n\rvert$ 收敛，称 $\sum x_n$ **绝对收敛**（absolutely convergent）；若 $\sum x_n$ 收敛而 $\sum\lvert x_n\rvert$ 发散，称它**条件收敛**（conditionally convergent）。
+    设 $\sum x_n$ 是级数。若 $\sum|x_n|$ 收敛，称 $\sum x_n$ **绝对收敛**（absolutely convergent）；若 $\sum x_n$ 收敛而 $\sum|x_n|$ 发散，称它**条件收敛**（conditionally convergent）。
 
 !!! abstract "命题 4.1（比值判别法与根值判别法）"
     设 $x_n\ne0$ 且 $L=\lim_{n\to\infty}|x_{n+1}|/|x_n|$ 存在。若 $L<1$，则 $\sum x_n$ 绝对收敛；若 $L>1$，则 $\sum x_n$ 发散。把 $L$ 换成 $\limsup_{n\to\infty}|x_n|^{1/n}$，结论不变。
 
-??? note "证明思路"
-    $L<1$ 时取 $r$ 使 $L<r<1$，则充分大之后 $|x_{n+1}|\le r|x_n|$，归纳得 $|x_{n+k}|\le r^k|x_n|$，尾部被几何级数控制（定理 2.1 与命题 2.1）；$L>1$ 时 $|x_n|$ 最终递增，故项不趋于零（命题 1.1）。$L=1$ 时 $\sum1/n$ 与 $\sum1/n^2$ 给出两种结果，判别法失效。
+??? note "证明"
+    **要证**：$L<1$ 时绝对收敛、$L>1$ 时发散，把 $L$ 换成根值极限时结论相同。
+    
+    **证明思路**：$L<1$ 时取 $r$ 使 $L<r<1$，则充分大之后 $|x_{n+1}|\le r|x_n|$，归纳得 $|x_{n+k}|\le r^k|x_n|$，尾部被几何级数控制（定理 2.1 与命题 2.1）；$L>1$ 时 $|x_n|$ 最终递增，故项不趋于零（命题 1.1）。$L=1$ 时 $\sum1/n$ 与 $\sum1/n^2$ 给出两种结果，判别法失效。
 
 !!! abstract "命题 4.2（交错级数判别法）"
     设 $\{x_n\}$ 单调递减、$x_n>0$ 且 $\lim_{n\to\infty}x_n=0$，则 $\sum_{n=1}^\infty(-1)^nx_n$ 收敛。
@@ -109,7 +111,7 @@ $p$ 级数 $\sum n^{-p}$ 是判断「收敛速度」的标尺：任何比 $n^{-p
 ??? note "证明"
     **要证**：部分和序列收敛。
     
-    **已知**：$\{x_n\}$ 单调递减趋于零；单调收敛定理（[数列极限与完备性](lebl-reals-sequences-limits.md) 的定理 2.1）；夹逼引理（同一页的引理 2.1）。
+    **已知**：$\{x_n\}$ 单调递减趋于零；单调收敛定理（[数列极限、Cauchy 列与完备性](lebl-reals-sequences-limits.md) 的定理 2.1）；夹逼引理（同一页的引理 2.1）。
     
     **第一步（偶数项部分和递减）**：$s_{2k}=\sum_{\ell=1}^k(-x_{2\ell-1}+x_{2\ell})$，每个括号不大于 $0$，故 $\{s_{2k}\}$ 递减；又 $s_{2k}=-x_1+(x_2-x_3)+\cdots+x_{2k}\ge-x_1$。
     
@@ -156,7 +158,7 @@ $p$ 级数 $\sum n^{-p}$ 是判断「收敛速度」的标尺：任何比 $n^{-p
 
 ## 相关页面
 
-- [数列极限与完备性](lebl-reals-sequences-limits.md)：本页每条判别法最终都落在这页的单调收敛定理与 Cauchy 判据上。
+- [数列极限、Cauchy 列与完备性](lebl-reals-sequences-limits.md)：本页每条判别法最终都落在这页的单调收敛定理与 Cauchy 判据上。
 - [实数、绝对值与上确界](lebl-reals-sequences-supremum.md)：比较判别法用到的上界与三角不等式都定义在那里。
 - [函数列与度量空间](lebl-function-sequences.md)：把部分和换成函数项级数，讨论逐项求导与逐次积分。
 - [连续与导数](lebl-continuity-derivative.md)：Taylor 展开给出幂级数的系数，收敛半径由本页的比值判别法算出。

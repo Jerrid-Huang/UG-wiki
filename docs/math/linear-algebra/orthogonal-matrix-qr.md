@@ -3,7 +3,7 @@
 在 $\mathbb{R}^n$ 中，长度与夹角由标准内积 $\langle\boldsymbol{x},\boldsymbol{y}\rangle=\boldsymbol{x}^{\mathrm T}\boldsymbol{y}$ 给出。正交矩阵正是保持这一内积的方阵，因而对应旋转与反射。本页从矩阵角度整理正交矩阵的刻画、Gram–Schmidt 与 QR 分解、实对称矩阵的正交相似对角化，以及实 Schur 形式与正规矩阵的标准形。
 
 !!! tip "前置与后续"
-    前置：[向量空间与基](axler-vector-spaces.md)、[线性映射与矩阵](axler-linear-maps.md)与[内积空间与谱定理](axler-inner-product.md)。后续：数值实现见[正交化与 QR 分解](../numerical-linear-algebra/orthogonal-qr.md)、[奇异值分解与低秩逼近](../numerical-linear-algebra/svd.md)与[最小二乘](../numerical-linear-algebra/least-squares.md)；复数情形见[欧氏空间与酉空间](euclidean-unitary-space.md)。
+    前置：[向量空间与基](axler-vector-spaces.md)、[线性映射与矩阵](axler-linear-maps.md)与[内积空间与谱定理](axler-inner-product.md)。后续：数值实现见[正交变换与 QR 分解](../numerical-linear-algebra/orthogonal-qr.md)、[奇异值分解与低秩逼近](../numerical-linear-algebra/svd.md)与[最小二乘问题](../numerical-linear-algebra/least-squares.md)；复数情形见[欧氏空间与酉空间](euclidean-unitary-space.md)。
 
 ## 1. 正交矩阵与正交变换
 
@@ -133,7 +133,7 @@
 
     **结论**：正对角条件下的 QR 分解唯一。$\square$
 
-对列满秩的 $m\times n$ 矩阵，若只要求 $\boldsymbol{Q}$ 为 $m\times n$ 列标准正交矩阵、$\boldsymbol{R}$ 为 $n\times n$ 正对角上三角矩阵，则 QR 同样唯一；一般矩阵的 QR 则不唯一。除 Householder 反射外，也可用 Givens 旋转（只在两个坐标构成的平面上旋转）逐个消元。实际计算中 QR 的 Householder 或 Givens 实现比直接 Gram–Schmidt 数值稳定，相关算法与误差分析见[正交化与 QR 分解](../numerical-linear-algebra/orthogonal-qr.md)。
+对列满秩的 $m\times n$ 矩阵，若只要求 $\boldsymbol{Q}$ 为 $m\times n$ 列标准正交矩阵、$\boldsymbol{R}$ 为 $n\times n$ 正对角上三角矩阵，则 QR 同样唯一；一般矩阵的 QR 则不唯一。除 Householder 反射外，也可用 Givens 旋转（只在两个坐标构成的平面上旋转）逐个消元。实际计算中 QR 的 Householder 或 Givens 实现比直接 Gram–Schmidt 数值稳定，相关算法与误差分析见[正交变换与 QR 分解](../numerical-linear-algebra/orthogonal-qr.md)。
 
 ## 4. 实对称矩阵的正交相似对角化
 
@@ -304,5 +304,5 @@
 
 - 前置基础：[向量空间与基](axler-vector-spaces.md)、[线性映射与矩阵](axler-linear-maps.md)、[内积空间与谱定理](axler-inner-product.md)
 - 本页对照：[欧氏空间与酉空间](euclidean-unitary-space.md)
-- 数值实现：[正交化与 QR 分解](../numerical-linear-algebra/orthogonal-qr.md)、[最小二乘](../numerical-linear-algebra/least-squares.md)、[奇异值分解与低秩逼近](../numerical-linear-algebra/svd.md)、[特征值问题的数值方法](../numerical-linear-algebra/eigenvalue.md)
+- 数值实现：[正交变换与 QR 分解](../numerical-linear-algebra/orthogonal-qr.md)、[最小二乘问题](../numerical-linear-algebra/least-squares.md)、[奇异值分解与低秩逼近](../numerical-linear-algebra/svd.md)、[特征值问题的数值方法](../numerical-linear-algebra/eigenvalue.md)
 - 结构与不变量：[特征值与上三角化](axler-eigenvalues.md)、[体积、可逆性与特征多项式](axler-determinant-volume.md)

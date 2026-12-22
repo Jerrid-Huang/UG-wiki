@@ -250,3 +250,4 @@ $$A(D)=\frac12\int_{\partial D}x\mathrm{d}y-y\mathrm{d}x.$$
 - [麦克斯韦方程组与电磁波](../../physics/electromagnetism/maxwell-waves.md)：场方程的物理推导与平面波
 - [解析函数](../math-physics/analytic.md)：调和函数与解析函数
 - [Riemann 积分与重积分](../analysis/riemann-integral.md)：三大公式与重积分换元的严格积分版本，可与本页的外微分与广义 Stokes 公式对读。
+- [微积分](index.md)：本区目录与全部页面的阅读顺序。

@@ -3,7 +3,7 @@
 实数域上的内积是正定对称双线性型，它给出长度与夹角；复数域上则必须把对称性改成共轭对称，才能保证长度为正，这就引出酉空间。本页从内积、标准正交基与伴随出发，讨论正规算子的谱定理、Hermite 型与正定 Hermite 矩阵，最后把奇异值分解写成酉矩阵的形式。
 
 !!! tip "前置与后续"
-    前置：[向量空间与基](axler-vector-spaces.md)、[线性映射与矩阵](axler-linear-maps.md)与[内积空间与谱定理](axler-inner-product.md)。后续：实矩阵的正交形式见[正交矩阵与 QR 分解](orthogonal-matrix-qr.md)；数值应用见[奇异值分解与低秩逼近](../numerical-linear-algebra/svd.md)、[正交化与 QR 分解](../numerical-linear-algebra/orthogonal-qr.md)与[最小二乘](../numerical-linear-algebra/least-squares.md)；最优化中的正定性见[凸函数](../../opt/convex-functions.md)。
+    前置：[向量空间与基](axler-vector-spaces.md)、[线性映射与矩阵](axler-linear-maps.md)与[内积空间与谱定理](axler-inner-product.md)。后续：实矩阵的正交形式见[正交矩阵与 QR 分解](orthogonal-matrix-qr.md)；数值应用见[奇异值分解与低秩逼近](../numerical-linear-algebra/svd.md)、[正交变换与 QR 分解](../numerical-linear-algebra/orthogonal-qr.md)与[最小二乘问题](../numerical-linear-algebra/least-squares.md)；最优化中的正定性见[凸函数](../opt/convex-functions.md)。
 
 ## 1. 欧氏空间与内积
 
@@ -108,7 +108,7 @@ $$\boldsymbol{v}=\sum\langle\boldsymbol{v},\boldsymbol{e}_i\rangle\boldsymbol{e}
 
 ## 5. 酉空间与酉矩阵
 
-对复向量空间，若仍要求内积对称，则 $\|z\|^2=z_1^2+\dots+z_n^2$ 可能不是实数。把对称性改为共轭对称，就得到保持正定性的 Hermite 内积。
+对复向量空间，若仍要求内积对称，则 $\|z\|^2=z_1^2+\dots+z_n^2$ 可能不是实数。把对称性改为共轭对称，就得到保持正定性的 Hermite 内积。复 Schur 三角化在本页给出完整证明；实矩阵的实 Schur 形式见[正交矩阵与 QR 分解](orthogonal-matrix-qr.md)的定理 6.1。
 
 !!! abstract "定义 5.1（Hermite 内积与酉空间）"
     设 $V$ 为复向量空间。函数 $\langle\cdot,\cdot\rangle:V\times V\to\mathbb{C}$ 若满足共轭对称 $\langle\boldsymbol{u},\boldsymbol{v}\rangle=\overline{\langle\boldsymbol{v},\boldsymbol{u}\rangle}$、对第一变量线性 $\langle\lambda\boldsymbol{u}+\boldsymbol{v},\boldsymbol{w}\rangle=\lambda\langle\boldsymbol{u},\boldsymbol{w}\rangle+\langle\boldsymbol{v},\boldsymbol{w}\rangle$ 与正定性（$\boldsymbol{v}\ne\boldsymbol{0}$ 时 $\langle\boldsymbol{v},\boldsymbol{v}\rangle>0$），则称它为**Hermite 内积**，称 $(V,\langle\cdot,\cdot\rangle)$ 为**酉空间**。由共轭对称，$\langle\boldsymbol{u},\lambda\boldsymbol{v}\rangle=\bar\lambda\langle\boldsymbol{u},\boldsymbol{v}\rangle$。定义 $\|\boldsymbol{v}\|=\sqrt{\langle\boldsymbol{v},\boldsymbol{v}\rangle}$；$\langle\boldsymbol{u},\boldsymbol{v}\rangle=0$ 时称 $\boldsymbol{u},\boldsymbol{v}$ 正交。
@@ -159,7 +159,7 @@ $$\boldsymbol{v}=\sum\langle\boldsymbol{v},\boldsymbol{e}_i\rangle\boldsymbol{e}
 
 ## 6. Hermite 型、正定 Hermite 矩阵与奇异值分解
 
-Hermite 矩阵与 Hermite 型是实对称矩阵与二次型在复域上的对应。正定 Hermite 矩阵不仅给出 Hermite 内积，还通过 $\boldsymbol{A}^*\boldsymbol{A}$ 控制线性映射的奇异值。一般双线性形式与 Hermite 型的分类见[双线性形式](bilinear-forms.md)；本页只取与内积算子理论相关的部分。
+Hermite 矩阵与 Hermite 型是实对称矩阵与二次型在复域上的对应。正定 Hermite 矩阵不仅给出 Hermite 内积，还通过 $\boldsymbol{A}^*\boldsymbol{A}$ 控制线性映射的奇异值。一般双线性形式与 Hermite 型的分类见[双线性函数、辛形式与 Hermite 型](bilinear-forms.md)；本页只取与内积算子理论相关的部分。
 
 !!! abstract "定义 6.1（Hermite 矩阵与 Hermite 型）"
     设 $\boldsymbol{H}\in\mathbb{C}^{n\times n}$。若 $\boldsymbol{H}^*=\boldsymbol{H}$，则称 $\boldsymbol{H}$ 为**Hermite 矩阵**；函数 $h(\boldsymbol{x})=\boldsymbol{x}^*\boldsymbol{H}\boldsymbol{x}$ 称为 $\boldsymbol{H}$ 的**Hermite 型**。对任意 $\boldsymbol{x}$ 有 $h(\boldsymbol{x})\in\mathbb{R}$；若 $\boldsymbol{x}\ne\boldsymbol{0}$ 时 $h(\boldsymbol{x})>0$，则称 $\boldsymbol{H}$（及 $h$）**正定**。
@@ -249,6 +249,6 @@ Hermite 矩阵与 Hermite 型是实对称矩阵与二次型在复域上的对应
 
 - 前置基础：[向量空间与基](axler-vector-spaces.md)、[线性映射与矩阵](axler-linear-maps.md)、[内积空间与谱定理](axler-inner-product.md)
 - 实矩阵形式：[正交矩阵与 QR 分解](orthogonal-matrix-qr.md)
-- Hermite 型一般理论：[双线性形式](bilinear-forms.md)
-- 数值应用：[奇异值分解与低秩逼近](../numerical-linear-algebra/svd.md)、[正交化与 QR 分解](../numerical-linear-algebra/orthogonal-qr.md)、[最小二乘](../numerical-linear-algebra/least-squares.md)
-- 正定性与最优化：[凸函数](../../opt/convex-functions.md)
+- Hermite 型一般理论：[双线性函数、辛形式与 Hermite 型](bilinear-forms.md)
+- 数值应用：[奇异值分解与低秩逼近](../numerical-linear-algebra/svd.md)、[正交变换与 QR 分解](../numerical-linear-algebra/orthogonal-qr.md)、[最小二乘问题](../numerical-linear-algebra/least-squares.md)
+- 正定性与最优化：[凸函数](../opt/convex-functions.md)

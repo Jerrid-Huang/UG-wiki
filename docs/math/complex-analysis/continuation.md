@@ -3,7 +3,10 @@
 给定域上的离散点列，能否按预先指定的极点主部、零点重数或 Taylor 展开的有限项构造出全纯或亚纯函数？反过来，一个已知的全纯函数能否越过原定义域的边界继续延拓？本页围绕这两类问题展开：Mittag–Leffler 定理、Weierstrass 因子分解定理与插值定理处理构造，Schwarz 对称原理、幂级数沿曲线的开拓和单值性定理处理延拓。
 
 !!! tip "前置与后续"
-    前置：[全纯函数](holomorphic.md)、[Cauchy 积分理论](cauchy-integral.md)、[Taylor 级数](taylor.md) 与 [Laurent 级数与留数](laurent-residue.md)。后续：[保形变换](conformal.md)、[调和函数](harmonic.md)，以及与旧版 [复数与平面点集](../math-physics/complex.md)、[解析函数](../math-physics/analytic.md) 的对照阅读。
+    前置：[全纯函数与 Cauchy–Riemann 方程](holomorphic.md)、[全纯函数的积分表示](cauchy-integral.md)、[Taylor 展开、辐角原理与最大模](taylor.md) 与 [Laurent 展开与残数定理](laurent-residue.md)。后续：[共形映射与 Riemann 映射定理](conformal.md)、[调和函数与多复变](harmonic.md)；数学物理方法页[复数与平面点集](../math-physics/complex.md)、[解析函数](../math-physics/analytic.md)可作对照阅读。
+
+!!! info "页面分工"
+    本页在一般域上证明 Mittag–Leffler 定理、Weierstrass 因子分解定理与插值定理，并系统处理全纯开拓、Schwarz 对称原理、幂级数沿曲线的开拓与单值性定理；[Weierstrass 因子分解与 Mittag–Leffler 定理](weierstrass-factorization.md)则在 $\mathbb C$ 上给出乘积公式、部分分式与插值的显式构造。两页的构造定理分工为一般域情形与复平面情形，可按需对照阅读。
 
 ## 1. 一般域上的 Mittag–Leffler 定理
 
@@ -41,7 +44,7 @@
 
     **已知**：$D$ 单连通；定理 1.1 给出以 $a_n$ 为极点、主部为 $k_n/(z-a_n)$ 的亚纯函数 $g$。
 
-    **第一步**：固定 $a_0\in D\setminus\{a_n\}$，在 $D\setminus\{a_n\}$ 上令 $F(z)=\int_{a_0}^z g(\zeta)\,d\zeta$。不同路径的积分差等于 $2\pi i$ 乘以所围极点留数之和；因留数 $k_n$ 为整数，故积分差属于 $2\pi i\mathbb Z$。
+    **第一步**：固定 $a_0\in D\setminus\{a_n\}$，在 $D\setminus\{a_n\}$ 上令 $F(z)=\int_{a_0}^z g(\zeta)\,d\zeta$。不同路径的积分差等于 $2\pi i$ 乘以所围极点残数之和；因残数 $k_n$ 为整数，故积分差属于 $2\pi i\mathbb Z$。
 
     **第二步**：于是 $f=e^F$ 是 $D\setminus\{a_n\}$ 上的单值全纯函数。在 $a_n$ 附近 $g(z)=k_n/(z-a_n)+g_n(z)$ 且 $g_n$ 全纯，故 $F(z)=k_n\log(z-a_n)+H_n(z)$，从而 $f(z)=(z-a_n)^{k_n}e^{H_n(z)}$。
 
@@ -66,16 +69,16 @@
 存在性定理没有给出显式公式。在 $\mathbb C$ 与圆盘上，利用收敛因子可以把零点排成无穷乘积，收敛性由零点趋向边界的速度保证。
 
 !!! abstract "定理 3.1（整函数的 Weierstrass 乘积）"
-    设 $\{a_n\}$ 是 $\mathbb C\setminus\{0\}$ 中互异的无限点列，$k_n\in\mathbb N$。若存在整数 $m\ge0$ 使 $\sum_nk_n/|a_n|^{m+1}<\infty$，令 $E_m(w)=(1-w)\exp(w+w^2/2+\cdots+w^m/m)$（$m=0$ 时取 $E_0(w)=1-w$）。则 $P_m(z)=\prod_nE_m(z/a_n)^{k_n}$ 在 $\mathbb C$ 上内闭一致收敛于整函数，零点恰为 $a_n$（阶数 $k_n$）；并且若整函数 $f$ 的非零零点恰为 $a_n$（阶数 $k_n$）、在 $0$ 处有 $k_0$ 阶零点，则 $f(z)=z^{k_0}e^{g(z)}P_m(z)$，其中 $g$ 为整函数。
+    设 $\{a_n\}$ 是 $\mathbb C\setminus\{0\}$ 中互异的无限点列，$k_n\in\mathbb N$。若存在整数 $m\ge0$ 使 $\sum_nk_n/|a_n|^{m+1}<\infty$，沿用[Weierstrass 因子分解与 Mittag–Leffler 定理](weierstrass-factorization.md)的记号，令 $E_n(w)=(1-w)\exp(w+w^2/2+\cdots+w^{n-1}/(n-1))$（$n=1$ 时 $E_1(w)=1-w$）。则 $P_m(z)=\prod_nE_{m+1}(z/a_n)^{k_n}$ 在 $\mathbb C$ 上内闭一致收敛于整函数，零点恰为 $a_n$（阶数 $k_n$）；并且若整函数 $f$ 的非零零点恰为 $a_n$（阶数 $k_n$）、在 $0$ 处有 $k_0$ 阶零点，则 $f(z)=z^{k_0}e^{g(z)}P_m(z)$，其中 $g$ 为整函数。
 
 ??? note "证明"
-    **要证**：乘积 $P_m(z)=\prod_nE_m(z/a_n)^{k_n}$ 内闭一致收敛、零点恰为 $a_n$ 且阶数为 $k_n$；并证明满足条件的整函数 $f$ 可表为 $z^{k_0}e^{g(z)}P_m(z)$。
+    **要证**：乘积 $P_m(z)=\prod_nE_{m+1}(z/a_n)^{k_n}$ 内闭一致收敛、零点恰为 $a_n$ 且阶数为 $k_n$；并证明满足条件的整函数 $f$ 可表为 $z^{k_0}e^{g(z)}P_m(z)$。
 
-    **已知**：$\sum_nk_n/|a_n|^{m+1}<\infty$ 蕴含 $|a_n|\to\infty$，且 $f$ 的非零零点为 $a_n$、原点处零点阶为 $k_0$；对 $|w|\le1/2$，$\log E_m(w)=-\sum_{j=m+1}^{\infty}w^j/j$，故 $|\log E_m(w)|\le2|w|^{m+1}$。
+    **已知**：$\sum_nk_n/|a_n|^{m+1}<\infty$ 蕴含 $|a_n|\to\infty$，且 $f$ 的非零零点为 $a_n$、原点处零点阶为 $k_0$；对 $|w|\le1/2$，$\log E_{m+1}(w)=-\sum_{j=m+1}^{\infty}w^j/j$，故 $|\log E_{m+1}(w)|\le2|w|^{m+1}$。
 
-    **第一步**：取紧集 $K\subset\mathbb C$。$n$ 充分大时 $|z/a_n|\le1/2$（$z\in K$），于是 $\sum_n k_n|\log E_m(z/a_n)|\le 2\sum_n k_n|z|^{m+1}/|a_n|^{m+1}$ 在 $K$ 上一致收敛，故乘积在 $K$ 上一致收敛且极限全纯。
+    **第一步**：取紧集 $K\subset\mathbb C$。$n$ 充分大时 $|z/a_n|\le1/2$（$z\in K$），于是 $\sum_n k_n|\log E_{m+1}(z/a_n)|\le 2\sum_n k_n|z|^{m+1}/|a_n|^{m+1}$ 在 $K$ 上一致收敛，故乘积在 $K$ 上一致收敛且极限全纯。
 
-    **第二步**：每个 $E_m(w)$ 仅在 $w=1$ 处有零点且为一阶，$E_m(0)=1$，故 $P_m$ 的零点恰为 $a_n$、阶数为 $k_n$；$f$ 与 $z^{k_0}P_m$ 的零点及阶数相同，故商是无零点整函数，因 $\mathbb C$ 单连通可写成 $e^{g(z)}$。
+    **第二步**：每个 $E_{m+1}(w)$ 仅在 $w=1$ 处有零点且为一阶，$E_{m+1}(0)=1$，故 $P_m$ 的零点恰为 $a_n$、阶数为 $k_n$；$f$ 与 $z^{k_0}P_m$ 的零点及阶数相同，故商是无零点整函数，因 $\mathbb C$ 单连通可写成 $e^{g(z)}$。
 
     **结论**：乘积的收敛性、零点刻画与整函数的表示式全部成立。$\square$
 
@@ -104,7 +107,7 @@
 !!! abstract "定义 4.1（全纯开拓）"
     设 $G\subset D$ 为域且 $D\ne G$。若 $F\in\mathcal H(D)$ 满足 $F|_G=f$，则称 $F$ 是 $f$ 在 $D$ 上的一个**全纯开拓**。
 
-例如 $f(z)=\sum_{n\ge0}z^n=1/(1-z)$ 在单位圆盘上可开拓到 $\mathbb C\setminus\{1\}$；而 $\sum_{n\ge0}z^{n!}$ 的收敛圆周上每点都是奇点（例 1.3），不能越出单位圆盘。
+例如 $f(z)=\sum_{n\ge0}z^n=1/(1-z)$ 在单位圆盘上可开拓到 $\mathbb C\setminus\{1\}$；而 $\sum_{n\ge0}z^{n!}$ 的收敛圆周上每点都是奇点（例 7.3），不能越出单位圆盘。
 
 !!! abstract "定理 4.1（开拓的唯一性）"
     设 $F_1,F_2$ 都是 $f\in\mathcal H(G)$ 在域 $D$ 上的全纯开拓，则 $F_1=F_2$ 于 $D$。
@@ -112,7 +115,7 @@
 ??? note "证明"
     **要证**：$F_1(z)=F_2(z)$ 对一切 $z\in D$ 成立。
 
-    **已知**：定义 4.1；$G$ 是非空开集，$D$ 是域；全纯函数的内部唯一性定理（见 [全纯函数](holomorphic.md)）。
+    **已知**：定义 4.1；$G$ 是非空开集，$D$ 是域；全纯函数的内部唯一性定理（见 [全纯函数与 Cauchy–Riemann 方程](holomorphic.md)）。
 
     **第一步**：$F_1-F_2\in\mathcal H(D)$，且在开集 $G$ 上恒为零；由内部唯一性定理，$F_1-F_2$ 在 $D$ 上恒为零。
 
@@ -203,7 +206,7 @@
 
     **结论**：这与定理 5.1 矛盾，故 $R$ 是奇点。$\square$
 
-例如 $f(z)=\sum_{n\ge0}z^{n!}$ 的收敛圆周上每点都是奇点，此时称 $\partial B(0,1)$ 为 $f$ 的**自然边界**（见例 1.3）。
+例如 $f(z)=\sum_{n\ge0}z^{n!}$ 的收敛圆周上每点都是奇点，此时称 $\partial B(0,1)$ 为 $f$ 的**自然边界**（见例 7.3）。
 
 ## 6. 多值全纯函数与单值性定理
 
@@ -247,7 +250,7 @@ $\sqrt z$、$\log z$ 的多值性源于绕奇点一周后函数值改变。为�
 
 ## 例题
 
-!!! example "例 1.1"
+!!! example "例 7.1"
     构造 $\mathbb C$ 上的亚纯函数，使其极点集为 $\mathbb N=\{1,2,\dots\}$，且在 $n$ 处的 Laurent 主部为 $1/(z-n)$。
 
 ??? note "解答"
@@ -257,7 +260,7 @@ $\sqrt z$、$\log z$ 的多值性源于绕奇点一周后函数值改变。为�
 
     对固定紧集 $K\subset\mathbb C\setminus\mathbb N$，$n$ 充分大时 $|z-n|\ge n/2$，通项 $z/[n(z-n)]$ 的绝对值不超过 $2|z|/n^2$，故级数在 $K$ 上一致收敛。于是 $F$ 在 $\mathbb C\setminus\mathbb N$ 全纯；在 $n$ 附近除第 $n$ 项外各项全纯，故 $F$ 在 $n$ 处的主部恰为 $1/(z-n)$，且无其他极点。
 
-!!! example "例 1.2"
+!!! example "例 7.2"
     求以全体正整数为单零点的整函数。
 
 ??? note "解答"
@@ -267,7 +270,7 @@ $\sqrt z$、$\log z$ 的多值性源于绕奇点一周后函数值改变。为�
 
     在 $\mathbb C$ 上内闭一致收敛于整函数 $f$，其零点恰为 $n\in\mathbb N$，且均为单零点。
 
-!!! example "例 1.3"
+!!! example "例 7.3"
     证明 $f(z)=\sum_{n\ge0}z^{n!}$ 的收敛圆周是自然边界。
 
 ??? note "解答"
@@ -290,7 +293,7 @@ $\sqrt z$、$\log z$ 的多值性源于绕奇点一周后函数值改变。为�
 
 ## 相关页面
 
-- 先修：[全纯函数](holomorphic.md)、[Cauchy 积分理论](cauchy-integral.md)、[Taylor 级数](taylor.md)、[Laurent 级数与留数](laurent-residue.md)
-- 后续：[保形变换](conformal.md)、[调和函数](harmonic.md)
-- 旧版对照：[复数与平面点集](../math-physics/complex.md)、[解析函数](../math-physics/analytic.md)、[级数](../math-physics/series.md)、[留数](../math-physics/residue.md)
-- 返回：[数学索引](../index.md)
+- 先修：[全纯函数与 Cauchy–Riemann 方程](holomorphic.md)、[全纯函数的积分表示](cauchy-integral.md)、[Taylor 展开、辐角原理与最大模](taylor.md)、[Laurent 展开与残数定理](laurent-residue.md)
+- 后续：[共形映射与 Riemann 映射定理](conformal.md)、[调和函数与多复变](harmonic.md)
+- 数学物理方法对照：[复数与平面点集](../math-physics/complex.md)、[解析函数](../math-physics/analytic.md)、[解析函数的级数表示](../math-physics/series.md)、[留数及其应用](../math-physics/residue.md)
+- 返回：[复变函数目录](index.md)

@@ -2,9 +2,11 @@
 
 静电学里电荷和它的场总是被写在同一时刻，电荷一旦动起来这句话就失效了：场点在 $t$ 时刻测到的量，是电荷在光走过这段距离之前留下的旧账。本页把这条“迟到”的规矩写成推迟势，用一次 Lorentz 变换得到 Liénard–Wiechert 势，再把运动电荷的场拆成随电荷平移的速度场与真正逃向无穷远的加速度场。由此得到 Larmor 公式及其相对论推广，用它统一解释韧致辐射与同步辐射的谱，最后讨论辐射带走的能量如何反过来推回电荷本身。
 
+宏观电流源的多极辐射与天线见[电磁辐射：推迟势、多极辐射与辐射反作用](radiation.md)；两页在 Liénard–Wiechert 势与辐射反作用上重叠，本页侧重单个电荷的速度场、加速度场与韧致、同步辐射谱。
+
 !!! tip "前置与后续"
-    - 前置：[静电场](electrostatics.md)（库仑场与电势）、[麦克斯韦方程与电磁波](maxwell-waves.md)（波动方程与坡印廷矢量）、[狭义相对论电动力学](relativistic-ed.md)（Lorentz 变换、四维势与场的变换）。
-    - 后续：[电磁辐射：推迟势、多极辐射与辐射反作用](radiation.md)（宏观电流源的多极展开与天线）、[原子物理](../quantum/atomic-physics.md)（谱线、能级与自然宽度）、[阻尼振动](../mechanics/oscillations.md)（阻尼振子的唯象模型）。
+    - 前置：[静电场](electrostatics.md)（库仑场与电势）、[麦克斯韦方程组与电磁波](maxwell-waves.md)（波动方程与坡印廷矢量）、[狭义相对论电动力学](relativistic-ed.md)（Lorentz 变换、四维势与场的变换）。
+    - 后续：[原子物理](../quantum/atomic-physics.md)（谱线、能级与自然宽度）、[阻尼振动](../mechanics/oscillations.md)（阻尼振子的唯象模型）。
 
 ## 1. 推迟势：场点看到的是过去的电荷
 
@@ -282,7 +284,7 @@ $$\frac{\Delta\omega}{\omega_0}=\frac{2r_e\omega_0}{3c}=\frac{4\pi}{3}\frac{r_e}
 
 - [电磁辐射：推迟势、多极辐射与辐射反作用](radiation.md)：推迟势的宏观电流源版本、多极展开与天线，本页的并行读法。
 - [狭义相对论电动力学](relativistic-ed.md)：四维势、场强张量与场的变换，定理 2.1 与 3.2 的另一条推导路线。
-- [麦克斯韦方程与电磁波](maxwell-waves.md)：波动方程与坡印廷矢量，推迟势与能流的出发点。
+- [麦克斯韦方程组与电磁波](maxwell-waves.md)：波动方程与坡印廷矢量，推迟势与能流的出发点。
 - [静电场](electrostatics.md)：库仑场与电势，本页所有公式在 $\beta\to0$ 时的极限。
 - [原子物理](../quantum/atomic-physics.md)：能级、跃迁与谱线，自然线宽与韧致辐射的去向。
 - [阻尼振动](../mechanics/oscillations.md)：阻尼振子与品质因数的唯象处理。

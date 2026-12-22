@@ -3,7 +3,7 @@
 调谐放大器以 LC 并联谐振回路为负载，只放大中心频率附近一个窄带内的信号。它把选频与放大合并在一级电路中，因此通频带、选择性与稳定性成为设计的核心指标。本页从 LC 回路的阻抗特性出发，说明接入方式如何减轻负载对回路 Q 值的影响，再给出单调谐、多级同步调谐与窄带近似的定量关系。
 
 !!! tip "前置与后续"
-    前置：[双极型晶体管](bjt.md) 与 [场效应管](mosfet.md) 的小信号模型、[频率响应与多级放大](frequency-response.md) 的带宽与多级收缩、[系统函数与频率响应](system-functions.md) 的零极点与伯德图。后续：[信号产生电路](oscillators.md) 的 LC 三点式振荡器沿用同一谐振回路，[有源滤波电路](active-filters.md) 用运放与 RC 实现集中选频。
+    前置：[双极型晶体管](bjt.md) 与 [场效应管](mosfet.md) 的小信号模型、[频率响应与多级放大](frequency-response.md) 的带宽与多级收缩、[系统函数与频率响应](system-functions.md) 的零极点与伯德图。关联：[信号产生电路](oscillators.md) 的 LC 三点式振荡器沿用同一谐振回路，[有源滤波电路](active-filters.md) 用运放与 RC 实现集中选频。
 
 ## 1. 调谐放大的性能指标
 
@@ -293,6 +293,6 @@
 ## 相关页面
 
 - 先修：[双极型晶体管](bjt.md)、[场效应管](mosfet.md)、[频率响应与多级放大](frequency-response.md)
-- 理论基础：[系统函数与频率响应](system-functions.md)、[频率响应与谐振](../../physics/circuits/frequency-resonance.md)
+- 理论基础：[系统函数与频率响应](system-functions.md)、[频率响应与谐振](../circuits/frequency-resonance.md)
 - 同源选频：[信号产生电路](oscillators.md) 的 LC 振荡器、[有源滤波电路](active-filters.md)
-- 本区索引：[模拟电路](index.md)
+- 本区索引：[模拟电子技术](index.md)

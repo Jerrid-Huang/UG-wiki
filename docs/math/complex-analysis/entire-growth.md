@@ -3,7 +3,7 @@
 整函数的零点密度与它在无穷远处的增长速度互相制约：零点越多，函数必须增长得越快。Jensen 公式把这一直观写成精确的积分恒等式；对有限阶整函数，它给出零点计数估计，再配合典型因子的下界估计，就能把整个函数按零点分解为只差一个指数多项式因子的无穷乘积，这就是 Hadamard 分解定理。
 
 !!! tip "前置与后续"
-    前置：[Taylor 展开](taylor.md)、[Laurent 展开与残数](laurent-residue.md)、[Weierstrass 因子分解](weierstrass-factorization.md)与[全纯函数的积分表示](cauchy-integral.md)中的平均值公式。后续：[Gamma 与 Zeta 函数](gamma-zeta.md) 把 Hadamard 分解用于 $1/\Gamma$，[素数定理](prime-number-theorem.md)用 Jensen 型估计控制 zeta 的零点密度。
+    前置：[Taylor 展开、辐角原理与最大模](taylor.md)、[Laurent 展开与残数定理](laurent-residue.md)、[Weierstrass 因子分解与 Mittag–Leffler 定理](weierstrass-factorization.md)，以及由[全纯函数的积分表示](cauchy-integral.md)中 Cauchy 积分公式导出的平均值性质。后续：[Gamma 函数与 Riemann Zeta 函数](gamma-zeta.md) 把 Hadamard 分解用于 $1/\Gamma$，[Zeta 函数的零点与素数定理](prime-number-theorem.md)用 Jensen 型估计控制 zeta 的零点密度。
 
 ## 1. Jensen 公式
 
@@ -74,7 +74,7 @@
 无穷乘积 $\prod(1-z/a_n)$ 只有在 $\sum|a_n|^{-1}<\infty$ 时才内部一致收敛；对一般的有限阶整函数，需要在每个因子上添加指数因子来抵消前若干阶对数项。
 
 !!! abstract "定义 3.1（典型因子）"
-    沿用 [Weierstrass 因子分解](weierstrass-factorization.md)中的记号，令 $E_1(w)=1-w$，并对 $n\ge2$ 令
+    沿用 [Weierstrass 因子分解与 Mittag–Leffler 定理](weierstrass-factorization.md)中的记号，令 $E_1(w)=1-w$，并对 $n\ge2$ 令
 
     $$E_n(w)=(1-w)\exp\left(w+\frac{w^2}{2}+\cdots+\frac{w^{n-1}}{n-1}\right).$$
 
@@ -198,7 +198,7 @@ Weierstrass 乘积中的因子次数 $n$ 随零点变化，指数部分 $e^{g(z)
 
 ## 相关页面
 
-- 先修：[Taylor 展开](taylor.md)、[Laurent 展开与残数](laurent-residue.md)、[Weierstrass 因子分解](weierstrass-factorization.md)
-- 后续：[全纯开拓与整函数构造](continuation.md)、[Gamma 与 Zeta 函数](gamma-zeta.md)、[素数定理](prime-number-theorem.md)
-- 对照：[Fourier 变换与 Paley–Wiener 定理](fourier-transform.md)、[Picard 定理](picard-theorems.md)
+- 先修：[Taylor 展开、辐角原理与最大模](taylor.md)、[Laurent 展开与残数定理](laurent-residue.md)、[Weierstrass 因子分解与 Mittag–Leffler 定理](weierstrass-factorization.md)
+- 后续：[全纯开拓与整函数构造](continuation.md)、[Gamma 函数与 Riemann Zeta 函数](gamma-zeta.md)、[Zeta 函数的零点与素数定理](prime-number-theorem.md)
+- 对照：[Fourier 变换与 Paley–Wiener 定理](fourier-transform.md)、[Picard 定理与微分几何方法](picard-theorems.md)
 - 目录：[复变函数目录](index.md)

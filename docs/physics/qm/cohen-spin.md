@@ -3,7 +3,7 @@
 角动量在量子力学里有双重身份：作为轨道角动量 $\boldsymbol{L}=\boldsymbol{R}\times\boldsymbol{P}$ 它有具体的波函数实现，作为自旋 $\boldsymbol{S}$ 它连“空间运动”都不需要。两者共享同一组对易关系，因而共享同一份谱——$j(j+1)\hbar^{2}$ 与 $m\hbar$。本页从对易关系出发推出这份谱，再落到 $l$ 为整数的球谐函数、自旋 $1/2$ 的 Pauli 矩阵，最后解出静磁场中自旋的拉莫尔进动。
 
 !!! tip "前置与后续"
-    前置：[态、表象与测量](cohen-states.md)中的态空间、测量假设与不确定关系；[氢原子与角动量](../quantum/hydrogen.md)中的球坐标与球谐函数。
+    前置：[态矢量与表象](cohen-states-vectors.md)中的态空间与基展开、[测量与不确定关系](cohen-states-measurement.md)中的测量假设与不确定关系；[氢原子与角动量](../quantum/hydrogen.md)中的球坐标与球谐函数。
 
     后续：[自旋与泡利矩阵](../quantum/spin.md)给出 Stern–Gerlach 实验的入门图像；[二能级体系与量子信息](../quantum/qubit.md)把自旋 $1/2$ 当作量子比特；[交换对称性与多电子原子](../quantum/many-electron.md)讨论自旋与全同粒子。
 
@@ -261,6 +261,7 @@ Stern–Gerlach 实验把银原子束放进非均匀磁场，束流只分裂成�
 - 相关：[自旋与泡利矩阵](../quantum/spin.md)——Stern–Gerlach 实验与自旋的入门图像。
 - 相关：[氢原子与角动量](../quantum/hydrogen.md)——球谐函数与中心势中的角动量。
 - 相关：[角动量与对称性](angular-momentum.md)——转动生成元与角动量代数。
+- 平行主线：[角动量代数与本征谱](angular-momentum-algebra.md)、[球谐函数与转动对称性](angular-momentum-spherical-harmonics.md)——同一主题从对称性与生成元出发的讲法，本页是波函数路线。
 - 后续：[二能级体系与量子信息](../quantum/qubit.md)——把自旋 $1/2$ 当作量子比特。
 - 后续：[交换对称性与多电子原子](../quantum/many-electron.md)——自旋与全同粒子的交换对称性。
 - 栏目：[量子力学](index.md)——本区全部页面的阅读顺序。

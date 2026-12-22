@@ -3,7 +3,7 @@
 原子核由质子与中子组成，但 β 衰变、中子磁矩和大量强子共振态表明质子、中子仍有内部结构。粒子物理研究比原子核更深一层的物质组成与相互作用；探测尺度越小所需能量越高，因此它又被称为高能物理。这一页从粒子的基本量子数出发，依次讨论轻子、强子与夸克模型、守恒律与对称性、四种相互作用和电弱统一，最后梳理标准模型的成就与遗留问题。
 
 !!! tip "前置与后续"
-    前置：[原子物理](../quantum/atomic-physics.md)、[自旋与角动量](../quantum/spin.md)、[狄拉克方程](../qm/dirac-equation.md)、[对称性与守恒律](../qm/symmetry-conservation.md)。
+    前置：[原子核物理](nuclear-physics.md)（核子、结合能与 β 衰变）、[原子物理](../quantum/atomic-physics.md)、[自旋与角动量](../quantum/spin.md)、[狄拉克方程](../qm/dirac-equation.md)、[对称性与守恒律](../qm/symmetry-conservation.md)。
     后续：[量子力学·微扰与散射](../qm/perturbation-scattering.md)、[热力学定律](../thermal/thermodynamics-laws.md)、[数学](../../math/index.md)。
 
 ## 1. 粒子的基本性质与分类

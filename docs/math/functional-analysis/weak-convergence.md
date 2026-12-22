@@ -1,13 +1,12 @@
 # 共轭空间、弱收敛与自反空间
 
-范数拓扑在无穷维空间里太强：单位球不再列紧，有界列可以跑散到没有收敛子列。把「收敛」放宽成「每个连续线性泛函都收敛」，就能从有界性重新挤出紧性，代价是极限只对泛函有意义。本页先算出 $L^p$ 与 $C(M)$ 的对偶，再经自然嵌入引入自反性，最后证明 Banach–Alaoglu 定理与自反空间单位球的弱列紧性。
+范数拓扑在无穷维空间里太强：单位球不再列紧，有界列可以跑散到没有收敛子列。把「收敛」放宽成「每个连续线性泛函都收敛」，就能从有界性重新挤出紧性，代价是极限只对泛函有意义。本页先整理 $L^p$ 与 $C(M)$ 的对偶，再经自然嵌入引入自反性，最后证明 Banach–Alaoglu 定理与自反空间单位球的弱列紧性。
 
 !!! tip "前置与后续"
-    前置：[度量空间与完备化](metric-complete.md) 的完备性与列紧性，[Hilbert 空间](hilbert.md) 的 Riesz 表示定理，[L^p 空间与 Fourier 变换](../real-analysis/lp-fourier.md) 的 Hölder 不等式与 Riemann–Lebesgue 引理，以及 [Banach 空间三大定理](banach-theorems.md) 中的 Hahn–Banach 延拓与 Banach–Steinhaus 定理。后续：[紧算子与谱](spectral.md) 在 Hilbert 空间上把紧算子与弱收敛接起来，紧算子把弱收敛列映成强收敛列。
 
 ## 1. 共轭空间：两类可以算出来的对偶
 
-$X^*$ 的元素是「观测器」：每个 $f$ 把 $x$ 读成一个数。Hilbert 空间的观测器全体与 $X$ 等距同构，一般赋范空间没有这么整齐；但 $L^p$ 与 $C(M)$ 的对偶可以完全算出来。
+$X^*$ 的元素是「观测器」：每个 $f$ 把 $x$ 读成一个数。Hilbert 空间的观测器全体与 $X$ 等距同构，一般赋范空间没有这么整齐；但 $L^p$ 与 $C(M)$ 的对偶可以完全算出来。对偶空间的一般定义与完备性见 [赋范线性空间与 Banach 空间](banach-spaces.md)，这里只重述记号并集中计算这两个模型。
 
 !!! abstract "定义 1.1（共轭空间）"
     设 $X$ 是赋范线性空间。$X$ 上全体连续线性泛函按
@@ -23,43 +22,28 @@ $X^*$ 的元素是「观测器」：每个 $f$ 把 $x$ 读成一个数。Hilbert
 
     且 $\|F\|=\|g\|_q$；反之每个 $g\in L^q$ 都按此式给出一个范数为 $\|g\|_q$ 的泛函。
 
-??? note "证明"
-    **要证**：$F\mapsto g$ 存在且唯一，并有 $\|g\|_q=\|F\|$。
+??? note "证明（要点）"
+    **要证**：$F$ 由唯一的 $g\in L^q$ 按 $F(f)=\int fg\,d\mu$ 表示，且 $\|F\|=\|g\|_q$。
 
     **已知**：Hölder 不等式；简单函数在 $L^p$ 中稠密；Radon–Nikodym 定理。
 
-    **第一步（造测度）**：令 $\nu(E)=F(\chi_E)$。由 $|F(\chi_E)|\le\|F\|\mu(E)^{1/p}$ 知 $\nu$ 完全可加，且 $\mu(E)=0$ 时 $\nu(E)=0$。
+    **第一步（造密度）**：令 $\nu(E)=F(\chi_E)$；由 $|F(\chi_E)|\le\|F\|\mu(E)^{1/p}$ 知 $\nu$ 可数可加且 $\nu\ll\mu$，故有 $g\in L^1$ 使 $\nu(E)=\int_Eg\,d\mu$。对简单函数求和，再用控制收敛，得 $F(f)=\int fg\,d\mu$ 对有界可测的 $f$ 成立。
 
-    **第二步（取密度）**：Radon–Nikodym 定理给出 $g\in L^1$，使 $\nu(E)=\int_Eg\,d\mu$。对简单函数求和得 $F(f)=\int fg\,d\mu$，再由控制收敛定理推广到有界且支集有限的 $f$。
+    **第二步（范数估计）**：$1<p<\infty$ 时，对截断 $g_N=g\chi_{\{|g|\le N\}}$ 与 $E_t=\{t<|g|\le N\}$ 取 $f=\chi_{E_t}|g|^{q-2}\overline{g}$，得
 
-    **第三步（$1<p<\infty$ 的范数估计）**：先把 $g$ 截断为 $g_N=g\chi_{\{|g|\le N\}}$，对 $t>0$ 令 $E_t=\{t<|g|\le N\}$、$f=\chi_{E_t}|g|^{q-2}\overline{g}$，则 $f$ 有界，且
+    $$\int_{E_t}|g|^q\,d\mu=F(f)\le\|F\|\Big(\int_{E_t}|g|^q\,d\mu\Big)^{1/p},$$
 
-    $$\int_{E_t}|g|^qd\mu=F(f)\le\|F\|\Big(\int_{E_t}|g|^qd\mu\Big)^{1/p},$$
+    先令 $N\to\infty$ 再令 $t\to0$，由单调收敛得 $\|g\|_q\le\|F\|$。$p=1$ 时，令 $A=\{|g|>\|F\|+\varepsilon\}$、$E_t=\{t<|g|\}$，取 $f=\chi_{E_t\cap A}\overline{\operatorname{sign}g}$，得 $(\|F\|+\varepsilon)\mu(E_t\cap A)\le\|F\|\mu(E_t\cap A)$；取 $t<\|F\|+\varepsilon$ 得 $\mu(A)=0$，故 $\|g\|_\infty\le\|F\|$。
 
-    故 $\|g\|_{L^q(E_t)}\le\|F\|$；先令 $N\to\infty$、再令 $t\to0$，由单调收敛得 $\|g\|_q\le\|F\|$。
-
-    **第四步（$p=1$ 的范数估计）**：此时 $q=\infty$。对 $\varepsilon>0$ 令 $A=\{|g|>\|F\|+\varepsilon\}$，取 $f=\chi_{E_t\cap A}\operatorname{sign}g$，得
-
-    $$(\|F\|+\varepsilon)\mu(E_t\cap A)\le\|F\|\mu(E_t\cap A),$$
-
-    故 $\mu(E_t\cap A)=0$ 对一切 $t>0$ 成立；取 $t<\|F\|+\varepsilon$ 得 $\mu(A)=0$，从而 $\|g\|_\infty\le\|F\|$。
-
-    **第五步（延拓、等号与唯一）**：由简单函数的稠密性与 Hölder 不等式，$F(f)=\int fg\,d\mu$ 对一切 $f\in L^p$ 成立；Hölder 又给出 $\|F\|\le\|g\|_q$，故两者相等。若 $g,h$ 表示同一泛函，则 $\int f(g-h)=0$ 对一切 $f\in L^p$，取 $f=\chi_{\{|g-h|\le n\}}\overline{\operatorname{sign}(g-h)}$ 并令 $n\to\infty$ 得 $g=h$。
+    **第三步（等号与唯一）**：由 Hölder 与稠密性，$F(f)=\int fg\,d\mu$ 对一切 $f\in L^p$ 成立，且 $\|F\|\le\|g\|_q$，故等号成立。若 $g,h$ 表示同一泛函，则 $\int f(g-h)=0$ 对一切 $f\in L^p$ 成立；取 $f=\overline{\operatorname{sign}(g-h)}$ 得 $g=h$。
 
     **结论**：$g\mapsto F_g$ 是 $L^q\to(L^p)^*$ 的等距同构。$\square$
 
-!!! abstract "定理 1.2（Riesz 表示定理：连续函数空间）"
-    设 $M$ 是紧 Hausdorff 空间，则每个 $F\in C(M)^*$ 由唯一的有限复 Baire 测度 $\mu$ 表示：
-
-    $$F(\varphi)=\int_M\varphi\,d\mu,\qquad \|F\|=|\mu|(M).$$
-
-    当 $M=[0,1]$ 时这就是 $C[0,1]^*=BV[0,1]$：由满足 $g(0)=0$ 的右连续有界变差函数 $g$ 唯一表示，$F(\varphi)=\int_0^1\varphi\,dg$ 且 $\|F\|=\operatorname{var}(g)$。
-
-这个表示来自另一次「先延拓、再取分布函数」：把 $F$ 保范延拓到 $L^\infty[0,1]$，令 $g(s)=\tilde F(\chi_{(0,s]})$，再验证 $\operatorname{var}(g)=\|F\|$。两道定理划出自反性的边界：$L^p$（$1<p<\infty$）的对偶是 $L^q$，再取一次回到 $L^p$；而 $L^1$ 的对偶是 $L^\infty$，$L^\infty$ 的对偶却严格大于 $L^1$。
+作为对照，紧 Hausdorff 空间 $M$ 上的 Riesz 表示定理给出 $C(M)^*$：每个 $F\in C(M)^*$ 由唯一的有限正则 Borel 测度 $\mu$ 表示，$F(\varphi)=\int_M\varphi\,d\mu$、$\|F\|=|\mu|(M)$；$M=[0,1]$ 时也可写成有界变差函数的 Riemann–Stieltjes 积分。这两个对偶划出自反性的边界：$1<p<\infty$ 时 $(L^p)^*=L^q$ 且 $(L^q)^*=L^p$，而 $(L^1)^*=L^\infty$，后者的对偶严格大于 $L^1$。
 
 ## 2. 第二共轭空间与自然嵌入
 
-$X^*$ 本身是 Banach 空间，可以再取对偶。$X$ 的每个点 $x$ 都给出 $X^*$ 上的一个泛函 $f\mapsto f(x)$：点在这里的作用是「求值」。
+$X^*$ 本身是 Banach 空间，可以再取对偶。$X$ 的每个点 $x$ 都给出 $X^*$ 上的一个泛函 $f\mapsto f(x)$：点在这里的作用是「求值」，这是把 $X$ 嵌入 $X^{**}$ 的通道。
 
 !!! abstract "定义 2.1（第二共轭空间与自然映射）"
     称 $X^{**}=(X^*)^*$ 为 $X$ 的**第二共轭空间**。对 $x\in X$ 令 $\hat x(f)=f(x)$（$f\in X^*$），称 $T:x\mapsto\hat x$ 为**自然映射**。
@@ -74,16 +58,16 @@ $X^*$ 本身是 Banach 空间，可以再取对偶。$X$ 的每个点 $x$ 都给
 
     **第一步（上界）**：$|\hat x(f)|=|f(x)|\le\|x\|\|f\|$，取上确界得 $\|\hat x\|\le\|x\|$。
 
-    **第二步（下界）**：$x\ne0$ 时取 $\|f\|=1$、$f(x)=\|x\|$，则 $\|\hat x\|\ge|\hat x(f)|=\|x\|$。
+    **第二步（下界）**：$x\ne0$ 时取 $\|f\|=1$、$f(x)=\|x\|$，则 $\|\hat x\|\ge|\hat x(f)|=\|x\|$；$x=0$ 时显然。
 
-    **第三步（闭性）**：$T$ 保距，把 $X$ 中的基本列映成 $T(X)$ 中的基本列；$X$ 完备时 $T(X)$ 完备，从而是闭的。
+    **第三步（闭性）**：$T$ 保距，把 $X$ 中的基本列映入 $T(X)$ 中的基本列；$X$ 完备时 $T(X)$ 完备，从而是闭的。
 
     **结论**：$T$ 是到 $T(X)$ 上的等距同构，故可写 $X\subset X^{**}$。$\square$
 
 !!! abstract "定义 2.2（自反空间）"
     若自然映射 $T:X\to X^{**}$ 是满射，称 $X$ **自反**，并记 $X=X^{**}$（在等距同构意义下）。
 
-Hilbert 空间自反；$1<p<\infty$ 时 $L^p$ 自反。反例更能说明问题：$c_0^*=\ell^1$、$(\ell^1)^*=\ell^\infty$，而常数列 $(1,1,\dots)\in\ell^\infty$ 不对应 $c_0$ 中的点，故 $c_0^{**}\ne c_0$；同理 $L^1$、$L^\infty$、$C[0,1]$ 都不自反。自反性对闭子空间遗传，这是下一节把弱紧性搬回单位球的入口。
+Hilbert 空间自反；$1<p<\infty$ 时 $L^p$ 自反（定理 1.1）。$L^1$、$L^\infty$、$C[0,1]$ 不自反；一个具体反例是 $c_0$（收敛于 $0$ 的数列空间）：$c_0^*=\ell^1$、$(\ell^1)^*=\ell^\infty$，而常数列 $(1,1,\dots)\in\ell^\infty$ 不对应 $c_0$ 中的点，故 $c_0^{**}\ne c_0$。
 
 !!! abstract "定理 2.2（Pettis）"
     设 $X$ 自反，$X_0$ 是 $X$ 的闭线性子空间，则 $X_0$ 自反。
@@ -91,15 +75,17 @@ Hilbert 空间自反；$1<p<\infty$ 时 $L^p$ 自反。反例更能说明问题�
 ??? note "证明"
     **要证**：$X_0$ 的自然映射满射，即每个 $z\in X_0^{**}$ 都在 $X_0$ 中有代表。
 
-    **已知**：$X^{**}=X$；限制映射 $R:X^*\to X_0^*$，$Rf=f|_{X_0}$，及其共轭 $R^*:X_0^{**}\to X^{**}$；间隙定理。
+    **已知**：$X^{**}=X$；限制映射 $R:X^*\to X_0^*$，$Rf=f|_{X_0}$，及其共轭 $R^*:X_0^{**}\to X^{**}$；Hahn–Banach 的间隙形式。
 
     **第一步（移到 $X^{**}$）**：取 $z\in X_0^{**}$。由 $X$ 自反，存在 $x\in X$ 使 $R^*z=\hat x$，即 $z(f|_{X_0})=f(x)$ 对一切 $f\in X^*$ 成立。
 
-    **第二步（$x$ 落在 $X_0$ 内）**：若 $x\notin X_0$，间隙定理给出 $f\in X^*$ 使 $f|_{X_0}=0$、$f(x)\ne0$；代入第一步得 $z(0)=f(x)\ne0$，而 $z$ 线性故 $z(0)=0$，矛盾。
+    **第二步（$x$ 落在 $X_0$ 内）**：若 $x\notin X_0$，由 Hahn–Banach 的间隙形式存在 $f\in X^*$ 使 $f|_{X_0}=0$、$f(x)\ne0$；代入第一步得 $z(0)=f(x)\ne0$，而 $z$ 线性故 $z(0)=0$，矛盾。
 
     **第三步（满射）**：任取 $g\in X_0^*$ 及其保范延拓 $f\in X^*$，则 $z(g)=z(f|_{X_0})=f(x)=g(x)$。
 
     **结论**：$z$ 就是 $x$ 对应的泛函，$X_0$ 的自然映射满射，故 $X_0$ 自反。$\square$
+
+Pettis 定理说明自反性对闭子空间遗传；反例 $c_0$ 则说明 $X\subset X^{**}$ 可以是真包含。
 
 ## 3. 弱收敛：用泛函来测试
 
@@ -109,24 +95,22 @@ Hilbert 空间自反；$1<p<\infty$ 时 $L^p$ 自反。反例更能说明问题�
     设 $X$ 是赋范空间，$x_n,x\in X$。若对每个 $f\in X^*$ 有 $f(x_n)\to f(x)$，称 $x_n$ **弱收敛**到 $x$，记 $x_n\rightharpoonup x$。为区别，范数收敛称为**强收敛**。
 
 !!! abstract "命题 3.1（基本性质）"
-    设 $x_n,x,y\in X$。则 (i) 若 $x_n\to x$（强收敛），则 $x_n\rightharpoonup x$；(ii) 弱极限唯一；(iii) 若 $x_n\rightharpoonup x$，则
+    设 $X$ 是赋范空间，$x_n,x,y\in X$。则 (i) 若 $x_n\to x$（强收敛），则 $x_n\rightharpoonup x$；(ii) 弱极限唯一；(iii) 若 $x_n\rightharpoonup x$，则
 
     $$\|x\|\le\liminf_n\|x_n\|.$$
 
 ??? note "证明"
     **要证**：三条性质。
 
-    **已知**：$|f(x)|\le\|f\|\|x\|$；Hahn–Banach 的范数公式。
+    **已知**：$|f(x)|\le\|f\|\|x\|$；Hahn–Banach 的范数公式与分离性。
 
     **第一步（(i)）**：$|f(x_n)-f(x)|\le\|f\|\|x_n-x\|\to0$。
 
-    **第二步（(ii)）**：若 $x_n\rightharpoonup x$ 且 $x_n\rightharpoonup y$，则 $f(x)=f(y)$ 对一切 $f\in X^*$ 成立；Hahn–Banach 定理保证 $f$ 能分离不同的点，故 $x=y$。
+    **第二步（(ii)）**：若 $x_n\rightharpoonup x$ 且 $x_n\rightharpoonup y$，则 $f(x)=f(y)$ 对一切 $f\in X^*$ 成立；Hahn–Banach 定理保证 $X^*$ 能分离不同的点，故 $x=y$。
 
     **第三步（(iii)）**：取 $\|f\|=1$ 使 $f(x)=\|x\|$，则 $\|x\|=\lim_n|f(x_n)|\le\liminf_n\|x_n\|$。
 
     **结论**：三条成立。$\square$
-
-在 $L^2[0,1]$ 中 $x_n(t)=\sin n\pi t$ 弱收敛到 $0$，而 $\|x_n\|=1/\sqrt2$，可见 (iii) 中的不等号一般是真的（例 1.1）。
 
 !!! abstract "定理 3.1（弱收敛的判据）"
     设 $X$ 是 Banach 空间，$x_n,x\in X$，$M^*$ 是 $X^*$ 的稠密子集。则 $x_n\rightharpoonup x$ 当且仅当 (i) $\|x_n\|$ 有界；(ii) 对每个 $f\in M^*$ 有 $f(x_n)\to f(x)$。
@@ -134,33 +118,19 @@ Hilbert 空间自反；$1<p<\infty$ 时 $L^p$ 自反。反例更能说明问题�
 ??? note "证明"
     **要证**：有界加上稠密子集上的收敛等价于弱收敛。
 
-    **已知**：Banach–Steinhaus 定理，即逐点有界推出范数有界、稠密子集上的收敛推出全空间收敛。
+    **已知**：Banach–Steinhaus 定理；$M^*$ 在 $X^*$ 中稠密。
 
-    **第一步（点即泛函）**：由自然嵌入，$x_n$ 与 $x$ 是 $X^*$ 上的有界线性泛函，且 $\hat x_n(f)=f(x_n)$。
+    **第一步（必要性）**：若 $x_n\rightharpoonup x$，则 $\hat x_n(f)=f(x_n)\to f(x)$ 对每个 $f\in X^*$ 成立，故 $\{\hat x_n\}$ 逐点有界；由 Banach–Steinhaus 得 $\|x_n\|=\|\hat x_n\|$ 有界。
 
-    **第二步（必要性）**：若 $\hat x_n(f)\to\hat x(f)$ 对每个 $f$ 成立，则 $\{\hat x_n\}$ 逐点有界，由一致有界原理得 $\|x_n\|=\|\hat x_n\|$ 有界。
+    **第二步（充分性）**：设 $C=\sup_n\|x_n\|<\infty$，且 (ii) 成立。$C=0$ 时由 (ii) 与稠密性得 $x=0$，结论显然；以下设 $C>0$。对 $f\in X^*$ 与 $\varepsilon>0$，取 $g\in M^*$ 使 $\|f-g\|<\varepsilon/(3(C+\|x\|))$，则
 
-    **第三步（充分性）**：条件 (ii) 说明 $\hat x_n\to\hat x$ 在稠密子集 $M^*$ 上成立，结合第二步的有界性，由 Banach–Steinhaus 定理得 $\hat x_n(f)\to\hat x(f)$ 对一切 $f\in X^*$ 成立。
+    $$|f(x_n)-f(x)|\le\|f-g\|(\|x_n\|+\|x\|)+|g(x_n)-g(x)|<\varepsilon$$
+
+    对充分大的 $n$ 成立。故 $f(x_n)\to f(x)$。
 
     **结论**：$x_n\rightharpoonup x$。$\square$
 
-!!! abstract "定理 3.2（Mazur）"
-    设 $x_n\rightharpoonup x_0$。则对每个 $\varepsilon>0$，存在 $\lambda_i\ge0$（$i=1,\dots,m$）、$\sum_{i=1}^{m}\lambda_i=1$，使
-
-    $$\Big\|x_0-\sum_{i=1}^{m}\lambda_ix_i\Big\|<\varepsilon.$$
-
-??? note "证明"
-    **要证**：$x_0$ 属于凸包 $C=\operatorname{co}\{x_n\}$ 的闭包。
-
-    **已知**：$\overline C$ 是闭凸集；凸集分离定理，即点与闭凸集可被闭超平面分离（复情形对 $\operatorname{Re}f$ 使用）。
-
-    **第一步（分离）**：若 $x_0\notin\overline C$，则存在 $f\in X^*$ 与实数 $s$，使 $\operatorname{Re}f(y)\le s<\operatorname{Re}f(x_0)$ 对一切 $y\in\overline C$ 成立。
-
-    **第二步（矛盾）**：每个 $x_n\in\overline C$，故 $\operatorname{Re}f(x_n)\le s$；但 $\operatorname{Re}f(x_n)\to\operatorname{Re}f(x_0)>s$，矛盾。
-
-    **结论**：$x_0\in\overline C$，即 $x_0$ 可被有限凸组合逼近。$\square$
-
-Mazur 定理说明弱极限不是凭空多出来的点：它虽然不必是有限凸组合，却总被凸组合逼近。这也解释了闭凸集在弱拓扑下仍然闭：弱极限必落在凸包的闭包里。
+有限维中弱收敛与强收敛等价；命题 3.1 只给出强收敛推出弱收敛，反向在无穷维中一般不成立，根源是单位球不列紧。
 
 ## 4. 弱\*收敛与 Banach–Alaoglu 定理
 
@@ -199,7 +169,7 @@ Mazur 定理说明弱极限不是凭空多出来的点：它虽然不必是有�
 
     而 $P$ 是紧空间的积。
 
-    **第二步（像是闭集）**：$\Phi(B^*)$ 由闭条件 $y(x+y)=y(x)+y(y)$ 与 $y(\alpha x)=\alpha y(x)$ 刻画，这些条件在逐点收敛下保持，故 $\Phi(B^*)$ 是闭集。
+    **第二步（像是闭集）**：$\Phi(B^*)$ 由线性条件 $\ell(x+y)=\ell(x)+\ell(y)$、$\ell(\alpha x)=\alpha\ell(x)$ 刻画，这些条件在逐点收敛下保持，故 $\Phi(B^*)$ 是闭集。
 
     **第三步（紧）**：紧空间的闭子集紧，故 $B^*$ 紧。
 
@@ -239,9 +209,9 @@ Hilbert 空间与 $L^p$（$1<p<\infty$）的共同点是 $X=X^{**}$。这个代�
 ??? note "证明"
     **要证**：$\|x_n\|\le1$ 有子列弱收敛到某 $x_0\in B_X$。
 
-    **已知**：定理 2.2（Pettis）；定理 4.2；Banach 定理，即 $X^*$ 可分则 $X$ 可分。
+    **已知**：定理 2.2（Pettis）；定理 4.2；Banach 的可分性定理（$Y^*$ 可分则 $Y$ 可分）。
 
-    **第一步（缩小到可分空间）**：令 $X_0=\overline{\operatorname{span}}\{x_n\}$。由 $X$ 自反与定理 2.2，$X_0$ 自反且可分；对 $X_0^*$ 用 Banach 定理（$(X_0^*)^*=X_0$ 可分）得 $X_0^*$ 可分。
+    **第一步（缩小到可分空间）**：令 $X_0=\overline{\operatorname{span}}\{x_n\}$。由 $X$ 自反与定理 2.2，$X_0$ 自反且可分；对 $Y=X_0^*$ 用可分性定理（$Y^*=X_0^{**}=X_0$ 可分）得 $X_0^*$ 可分。
 
     **第二步（用定理 4.2）**：把 $x_n$ 看作 $(X_0^*)^*=X_0^{**}$ 中的有界列。由定理 4.2，存在子列 $x_{n_k}$ 与 $g\in X_0^{**}$，使 $f(x_{n_k})\to g(f)$ 对一切 $f\in X_0^*$ 成立。
 
@@ -253,25 +223,25 @@ Hilbert 空间与 $L^p$（$1<p<\infty$）的共同点是 $X=X^{**}$。这个代�
 
     **结论**：$B_X$ 弱自列紧。$\square$
 
-由此得到几条常用结论。其一，自反空间中集合弱列紧当且仅当它有界：有界集由定理 5.1 保证有弱收敛子列，反之弱列紧集必有界。其二，闭凸集是弱闭的：若 $x_n\in M$、$x_n\rightharpoonup x_0$，由定理 3.2，$x_0$ 落在 $M$ 的闭包内，即 $x_0\in M$。其三，有界闭凸集弱紧，弱下半连续的凸泛函在其上取到最小值，这是变分法直接法的起点。反过来，单位闭球弱紧也蕴含 $X$ 自反（Kakutani 定理），故「自反」可以读作「单位球在弱拓扑下紧」；$L^1$ 的单位球有界，却不是弱列紧的。
+于是，自反空间中集合弱列紧当且仅当它有界：由定理 5.1，有界集有弱收敛子列；反之，若集合无界，取 $\|x_n\|\ge n$，其任何子列若有弱极限，则弱收敛列应有界，矛盾。$L^1$ 的单位球有界，却不是弱列紧的。
 
 ## 例题
 
-!!! example "例 1.1（$L^2$ 中弱收敛而不强收敛）"
+!!! example "例 6.1（$L^2$ 中弱收敛而不强收敛）"
     在 $L^2[0,1]$ 中令 $x_n(t)=\sin n\pi t$。证明 $x_n\rightharpoonup0$，但 $x_n$ 不强收敛到 $0$。
 
 ??? note "解答"
-    对 $f\in L^2[0,1]$，Riemann–Lebesgue 引理给出
+    由 Riesz 表示定理与 Riemann–Lebesgue 引理，对每个 $f\in L^2[0,1]$，
 
     $$\int_0^1f(t)\sin n\pi t\,dt\to0,$$
 
-    即 $x_n$ 与每个 $f$ 的内积趋于零，故 $x_n\rightharpoonup0$。另一方面
+    故 $x_n\rightharpoonup0$。另一方面
 
     $$\|x_n\|_2^2=\int_0^1\sin^2n\pi t\,dt=\frac12,$$
 
     故 $\|x_n\|_2=1/\sqrt2\not\to0$，不强收敛。此处 $\|0\|=0<\liminf\|x_n\|=1/\sqrt2$，与命题 3.1(iii) 一致。$\square$
 
-!!! example "例 1.2（$\ell^2$ 上的右推移：弱收敛而不强收敛）"
+!!! example "例 6.2（$\ell^2$ 上的右推移：弱收敛而不强收敛）"
     在实 $\ell^2$ 上定义 $S_nx=(0,\dots,0,x_1,x_2,\dots)$（前 $n$ 位为零）。证明对每个 $x\in\ell^2$ 有 $S_nx\rightharpoonup0$，但 $S_nx$ 不强收敛到 $0$。
 
 ??? note "解答"
@@ -279,26 +249,24 @@ Hilbert 空间与 $L^p$（$1<p<\infty$）的共同点是 $X=X^{**}$。这个代�
 
     $$|(y,S_nx)|=\Big|\sum_{k>n}y_kx_{k-n}\Big|\le\Big(\sum_{k>n}|y_k|^2\Big)^{1/2}\|x\|\to0,$$
 
-    故 $S_nx\rightharpoonup0$。但 $x\ne0$ 时 $\|S_nx\|=\|x\|\not\to0$，故不强收敛；把 $S_n$ 看作算子，则 $\|S_n\|=1$，它按弱算子拓扑收敛到 $0$，不按强算子拓扑收敛。$\square$
+    故 $S_nx\rightharpoonup0$。但 $x\ne0$ 时 $\|S_nx\|=\|x\|\not\to0$，故不强收敛。$\square$
 
 ## 习题
 
 1. 证明有限维赋范空间必是自反的。
 2. 证明 Banach 空间 $X$ 自反当且仅当 $X^*$ 自反。
-3. 证明：在自反 Banach 空间中，集合的弱列紧性与有界性等价。
 
 ??? note "习题答案"
     **1.** 设 $\dim X=n<\infty$，取基 $e_1,\dots,e_n$。泛函由它在基上的值决定，故 $X^*$ 也是 $n$ 维，$X^{**}$ 亦然。自然映射 $T:X\to X^{**}$ 是单射线性映射，$n$ 维空间到 $n$ 维空间的单射必为满射，故 $X$ 自反。
 
     **2.** 设 $X$ 自反。对 $g\in X^{***}$ 令 $f(x)=g(\hat x)$（$x\in X$），则 $f\in X^*$；对每个 $z\in X^{**}$ 有 $z=\hat x$（$X$ 自反），于是 $g(z)=g(\hat x)=f(x)=z(f)$，即 $g$ 是 $f$ 的自然像，故 $X^*$ 自反。反之设 $X^*$ 自反，则 $X^{**}=(X^*)^*$ 自反；$X$ 是 $X^{**}$ 的闭子空间，由定理 2.2 得 $X$ 自反。
 
-    **3.** 设 $A\subset X$。若 $A$ 有界，任取 $\{x_n\}\subset A$，由定理 5.1 它有弱收敛子列，故 $A$ 弱列紧。反之若 $A$ 弱列紧，取 $x_n\in A$ 使 $\|x_n\|\ge n$；它的任一弱收敛子列的范数将有界，与 $\|x_{n_k}\|\ge n_k$ 矛盾，故 $A$ 有界。
-
 ## 相关页面
 
 - 先修：[度量空间与完备化](metric-complete.md)——列紧、完备与赋范空间的距离结构。
+- 先修：[赋范线性空间与 Banach 空间](banach-spaces.md)——对偶空间、算子范数与算子空间的完备性。
 - 先修：[Hilbert 空间](hilbert.md)——Riesz 表示定理与正交分解给出自反性最具体的模型。
 - 先修：[Banach 空间三大定理](banach-theorems.md)——Hahn–Banach 保证对偶足够大，Banach–Steinhaus 把稠密子集上的收敛升级为弱收敛。
+- 先修：[L^p 空间与 Fourier 变换](../real-analysis/lp-fourier.md)——$L^p$ 对偶与 Riemann–Lebesgue 引理是本页两个标准例子。
 - 延伸：[紧算子与谱](spectral.md)——紧算子把弱收敛列映成强收敛列，谱理论由此展开。
-- 延伸：[L^p 空间与 Fourier 变换](../real-analysis/lp-fourier.md)——$L^p$ 对偶与 Riemann–Lebesgue 引理是本页两个标准例子。
 - 上级：[数学](../index.md)。

@@ -2,7 +2,7 @@
 
 分析学在 $\mathbb{R}$ 上只做三件事：比较大小、做四则运算、取上确界。前两件由「有序域」一次打包，第三件由「确界原理」给出，而后者正是 $\mathbb{R}$ 与 $\mathbb{Q}$ 的分界。
 
-本页是这块内容的地图：三条主线各自成页，此处只说明它们各自回答什么问题、按什么顺序读。三个专题页都能独立阅读，但后面的页会反复引用前面页的编号，编号在每页内从 1 开始，所以第 1 页的定理 2.1 与第 2 页的定理 2.1 是两个不同的结论，引用时一律写明所在的专题页。
+本页是这块内容的地图：三条主线各自成页，此处只说明它们各自回答什么问题、按什么顺序读。三个专题页都能独立阅读，但后面的页会反复引用前面页的编号，编号在每页内从 1 开始，所以不同专题页上同号的定理是不同的结论，引用时一律写明所在的专题页。
 
 !!! tip "前置与后续"
     前置：[预备知识：集合、Peano 公理与可数集](../logic/preliminaries.md) 中的集合语言与归纳法。后续：[连续与导数](lebl-continuity-derivative.md) 把 $\varepsilon$-$N$ 换成 $\varepsilon$-$\delta$，[Riemann 积分](lebl-integral.md) 继续使用上、下确界；范数形式的不等式见[向量范数与矩阵范数](../numerical-linear-algebra/norms.md)。
@@ -12,15 +12,15 @@
 | 页面 | 一句话内容 |
 | :--- | :--- |
 | [实数、绝对值与上确界](lebl-reals-sequences-supremum.md) | 有序域、确界原理、$\varepsilon$ 判据、绝对值与三角不等式、区间套 |
-| [数列极限与完备性](lebl-reals-sequences-limits.md) | 极限的 $\varepsilon$-$N$ 定义、单调收敛、子列、Bolzano–Weierstrass、Cauchy 判据 |
+| [数列极限、Cauchy 列与完备性](lebl-reals-sequences-limits.md) | 极限的 $\varepsilon$-$N$ 定义、单调收敛、子列、Bolzano–Weierstrass、Cauchy 判据 |
 | [级数与收敛判别](lebl-reals-sequences-series.md) | 部分和、几何级数、比较与 $p$ 级数、比值与交错判别、绝对收敛 |
 
-三页的依赖是单向的：确界原理是全部收敛定理的唯一来源，单调收敛定理与 Cauchy 判据由它导出，而级数的四类判别法最后都归结为「部分和序列收敛」。所以不要跳读：第二页的每个证明都会引用第一页的编号，第三页又会引用前两页的编号。
+三页的依赖是单向的：确界原理是全部收敛定理的唯一来源，单调收敛定理与 Cauchy 判据由它导出，而级数的四类判别法最后都归结为「部分和序列收敛」。所以不要跳读：极限页的每个证明都会引用上确界页的编号，级数页又会引用前两页的编号。
 
 ## 阅读路线
 
 1. [实数、绝对值与上确界](lebl-reals-sequences-supremum.md)：先把「有上界的非空数集必有最小上界」与三角不等式固定下来，这是后面一切估计的原料。
-2. [数列极限与完备性](lebl-reals-sequences-limits.md)：把「靠近」写成 $\varepsilon$-$N$，再用确界原理得到单调收敛、夹逼、Bolzano–Weierstrass 与 Cauchy 判据。
+2. [数列极限、Cauchy 列与完备性](lebl-reals-sequences-limits.md)：把「靠近」写成 $\varepsilon$-$N$，再用确界原理得到单调收敛、夹逼、Bolzano–Weierstrass 与 Cauchy 判据。
 3. [级数与收敛判别](lebl-reals-sequences-series.md)：把级数化归成部分和序列，前两步的工具在这里变成四条判别法。
 
 ## 约定与记号
@@ -38,7 +38,7 @@
 ??? note "解答"
     **目标**：把一个「无限小数」翻译成已经定义过的对象，再验证它的值。
     
-    部分和是 $s_k=\sum_{n=1}^k9\cdot10^{-n}=1-10^{-k}$，这是等比求和的直接计算（[级数与收敛判别](lebl-reals-sequences-series.md) 的几何级数）。$\{s_k\}$ 单调递增且以 $1$ 为上界，故由单调收敛定理（[数列极限与完备性](lebl-reals-sequences-limits.md)）它收敛，极限等于 $\sup\{s_k:k\in\mathbb{N}\}$，而这个上确界的存在性由确界原理（[实数、绝对值与上确界](lebl-reals-sequences-supremum.md)）保证。
+    部分和是 $s_k=\sum_{n=1}^k9\cdot10^{-n}=1-10^{-k}$，这是等比求和的直接计算（[级数与收敛判别](lebl-reals-sequences-series.md) 的几何级数）。$\{s_k\}$ 单调递增且以 $1$ 为上界，故由单调收敛定理（[数列极限、Cauchy 列与完备性](lebl-reals-sequences-limits.md)）它收敛，极限等于 $\sup\{s_k:k\in\mathbb{N}\}$，而这个上确界的存在性由确界原理（[实数、绝对值与上确界](lebl-reals-sequences-supremum.md)）保证。
     
     再验证这个上确界就是 $1$：$1$ 是上界；任给 $\varepsilon>0$，由 Archimedean 性质取 $k$ 使 $10^k>1/\varepsilon$，则 $1-s_k=10^{-k}<\varepsilon$。于是 $\sup\{s_k\}=1$，即 $0.999\ldots=1$：两个记号写的是同一个实数。
 
@@ -48,7 +48,7 @@
 ??? note "解答"
     **目标**：说明极限定义里的「对一切 $\varepsilon>0$」与「对一切 $1/k$」是同一件事。
     
-    设 $x_n\to0$。任给 $k\in\mathbb{N}$，取 $\varepsilon=1/k>0$，由收敛的定义（[数列极限与完备性](lebl-reals-sequences-limits.md) 的定义 1.1）得到相应的 $M$，于是 $n\ge M$ 时 $|x_n|<1/k$。
+    设 $x_n\to0$。任给 $k\in\mathbb{N}$，取 $\varepsilon=1/k>0$，由收敛的定义（[数列极限、Cauchy 列与完备性](lebl-reals-sequences-limits.md) 的定义 1.1）得到相应的 $M$，于是 $n\ge M$ 时 $|x_n|<1/k$。
     
     反过来，设条件成立。任给 $\varepsilon>0$，由 Archimedean 性质（[实数、绝对值与上确界](lebl-reals-sequences-supremum.md) 的定理 1.1）取 $k$ 使 $1/k<\varepsilon$，并取该 $k$ 对应的 $M$，则 $n\ge M$ 时 $|x_n|<1/k<\varepsilon$，故 $x_n\to0$。这条等价性说明：验证收敛时把 $\varepsilon$ 换成一列具体的 $1/k$ 不会损失力量。
 

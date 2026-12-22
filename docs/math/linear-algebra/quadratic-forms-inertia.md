@@ -3,7 +3,7 @@
 二次型是坐标的二次齐次函数 $Q(\boldsymbol x)=\boldsymbol x^TA\boldsymbol x$；换一组基时矩阵按 $A\mapsto P^TAP$ 变换，因此问题化为实对称矩阵在合同关系下的分类。本页从二次型与对称矩阵的对应出发，用配方法与合同变换得到标准形与规范形，证明 Sylvester 惯性定理，并用顺序主子式、特征值和合同于单位矩阵刻画正定性，最后讨论 Cholesky 分解、平方根及其在不等式与凸性中的应用。
 
 !!! tip "前置与后续"
-    前置：[向量空间与基](axler-vector-spaces.md)、[线性映射与矩阵](axler-linear-maps.md)、[内积空间与谱定理](axler-inner-product.md)（实对称矩阵的正交对角化）、[张量积与双线性型](roman-tensor.md)（二次型、极化恒等式与合同变换的定义，本页不重复其证明）。后续：正定矩阵的数值分解见[高斯消去、LU 分解与灵敏度分析](../numerical-linear-algebra/gauss-lu.md)，二次函数的最小化与凸性见[凸函数](../../opt/convex-functions.md)，最小二乘中的法方程组见[最小二乘问题](../numerical-linear-algebra/least-squares.md)。
+    前置：[向量空间与基](axler-vector-spaces.md)、[线性映射与矩阵](axler-linear-maps.md)、[内积空间与谱定理](axler-inner-product.md)（实对称矩阵的正交对角化）、[张量积与双线性型](roman-tensor.md)（二次型、极化恒等式与合同变换的定义，本页不重复其证明）。后续：正定矩阵的数值分解见[高斯消去、LU 分解与灵敏度分析](../numerical-linear-algebra/gauss-lu.md)，二次函数的最小化与凸性见[凸函数](../opt/convex-functions.md)，最小二乘中的法方程组见[最小二乘问题](../numerical-linear-algebra/least-squares.md)。
 
 ## 1. 二次型与对称矩阵
 
@@ -210,23 +210,23 @@ $$P^TAP=\operatorname{diag}(A_{11},A_{22}-A_{21}A_{11}^{-1}A_{12}),\qquad P=\beg
 
     **结论**：定理成立。$\square$
 
-两个常用推论。其一，对正定 $A$ 与任意向量 $\boldsymbol u,\boldsymbol v$，有 $(\boldsymbol u^T\boldsymbol v)^2\le(\boldsymbol u^TA\boldsymbol u)(\boldsymbol v^TA^{-1}\boldsymbol v)$：在 $A$-内积 $\langle\boldsymbol x,\boldsymbol y\rangle_A=\boldsymbol x^TA\boldsymbol y$ 下，$\boldsymbol u^T\boldsymbol v=\langle\boldsymbol u,A^{-1}\boldsymbol v\rangle_A$，再用 Cauchy–Schwarz 不等式即可。其二，$F(\boldsymbol x)=\frac12\boldsymbol x^TA\boldsymbol x+\boldsymbol b^T\boldsymbol x$ 的 Hessian 为 $A$，故它在 $\mathbb R^n$ 上凸当且仅当 $A$ 半正定，严格凸当且仅当 $A$ 正定；二阶判据见[凸函数](../../opt/convex-functions.md)。此外，Cholesky 分解把正定方程组化为两个三角方程组求解，数值实现见[高斯消去、LU 分解与灵敏度分析](../numerical-linear-algebra/gauss-lu.md)；$\boldsymbol x^TA\boldsymbol x\le1$ 在 $\boldsymbol y=P\boldsymbol x$（$A=P^TP$）下化为单位球，其体积为 $\omega_n/\sqrt{\det A}$。
+两个常用推论。其一，对正定 $A$ 与任意向量 $\boldsymbol u,\boldsymbol v$，有 $(\boldsymbol u^T\boldsymbol v)^2\le(\boldsymbol u^TA\boldsymbol u)(\boldsymbol v^TA^{-1}\boldsymbol v)$：在 $A$-内积 $\langle\boldsymbol x,\boldsymbol y\rangle_A=\boldsymbol x^TA\boldsymbol y$ 下，$\boldsymbol u^T\boldsymbol v=\langle\boldsymbol u,A^{-1}\boldsymbol v\rangle_A$，再用 Cauchy–Schwarz 不等式即可。其二，$F(\boldsymbol x)=\frac12\boldsymbol x^TA\boldsymbol x+\boldsymbol b^T\boldsymbol x$ 的 Hessian 为 $A$，故它在 $\mathbb R^n$ 上凸当且仅当 $A$ 半正定，严格凸当且仅当 $A$ 正定；二阶判据见[凸函数](../opt/convex-functions.md)。此外，Cholesky 分解把正定方程组化为两个三角方程组求解，数值实现见[高斯消去、LU 分解与灵敏度分析](../numerical-linear-algebra/gauss-lu.md)；$\boldsymbol x^TA\boldsymbol x\le1$ 在 $\boldsymbol y=P\boldsymbol x$（$A=P^TP$）下化为单位球，其体积为 $\omega_n/\sqrt{\det A}$。
 
 ## 例题
 
-!!! example "例 2.1（配方法与惯性指数）"
+!!! example "例 1.1（配方法与惯性指数）"
     设 $Q(x_1,x_2,x_3)=2x_1x_2+2x_1x_3+2x_2x_3$。求 $Q$ 的标准形、规范形与惯性指数。
 
 ??? note "解答"
     令 $x_1=y_1+y_2$、$x_2=y_1-y_2$、$x_3=y_3$，则 $Q=2y_1^2-2y_2^2+4y_1y_3$。再令 $z_1=y_1+y_3$、$z_2=y_2$、$z_3=y_3$，得 $Q=2z_1^2-2z_2^2-2z_3^2$。因此标准形为 $2z_1^2-2z_2^2-2z_3^2$，规范形为 $u_1^2-u_2^2-u_3^2$（$u_i=\sqrt2 z_i$），正惯性指数 $p=1$，负惯性指数 $q=2$，符号差为 $-1$。$\square$
 
-!!! example "例 2.2（顺序主子式判正定）"
+!!! example "例 1.2（顺序主子式判正定）"
     设 $A=\begin{pmatrix}2&t\\t&3\end{pmatrix}$。求使 $A$ 正定的 $t$ 的范围。
 
 ??? note "解答"
     顺序主子式为 $\Delta_1=2>0$、$\Delta_2=6-t^2$。由定理 5.1，$A$ 正定当且仅当 $6-t^2>0$，即 $|t|<\sqrt6$。此时两个特征值也均为正。$\square$
 
-!!! example "例 2.3（Cholesky 分解）"
+!!! example "例 1.3（Cholesky 分解）"
     设 $A=\begin{pmatrix}4&2\\2&5\end{pmatrix}$。求 $A$ 的 Cholesky 分解，并用它说明 $Q(\boldsymbol x)=\boldsymbol x^TA\boldsymbol x$ 正定。
 
 ??? note "解答"
@@ -251,5 +251,5 @@ $$P^TAP=\operatorname{diag}(A_{11},A_{22}-A_{21}A_{11}^{-1}A_{12}),\qquad P=\beg
 - 先修：[内积空间与谱定理](axler-inner-product.md)、[张量积与双线性型](roman-tensor.md)
 - 相关：[体积、可逆性与特征多项式](axler-determinant-volume.md)、[特征值与上三角化](axler-eigenvalues.md)
 - 后续：[高斯消去、LU 分解与灵敏度分析](../numerical-linear-algebra/gauss-lu.md)、[最小二乘问题](../numerical-linear-algebra/least-squares.md)
-- 应用：[凸函数](../../opt/convex-functions.md)、[奇异值分解与低秩逼近](../numerical-linear-algebra/svd.md)
+- 应用：[凸函数](../opt/convex-functions.md)、[奇异值分解与低秩逼近](../numerical-linear-algebra/svd.md)
 - 术语：[术语表（中英对照）](../../appendix/glossary.md)

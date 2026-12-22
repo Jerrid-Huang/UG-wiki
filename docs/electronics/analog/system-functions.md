@@ -3,7 +3,7 @@
 线性电子线路的分析主线是：先在复频域用系统函数 $H(s)$ 描述网络，再由零极点读出频率响应与阶跃响应。本页从系统函数与零极点出发，说明正弦稳态为什么等于 $H(s)$ 在虚轴上的取值，给出伯德图的渐近线规则，并把上升时间、斜降、上冲等时域指标与频域截止频率联系起来。
 
 !!! tip "前置与后续"
-    前置：[动态电路的 s 域分析](../../physics/circuits/s-domain.md) 的拉普拉斯变换与网络函数、[基本放大电路](amplifier-basics.md) 的增益与输入输出电阻。后续：[频率响应与多级放大](frequency-response.md) 把伯德图用于晶体管放大电路，[反馈放大电路](feedback.md) 用相频特性判断稳定性，[小信号调谐放大器](tuned-amplifier.md) 与 [有源滤波电路](active-filters.md) 从零极点设计选频与滤波特性。
+    前置：[动态电路的 s 域分析](../circuits/s-domain.md) 的拉普拉斯变换与网络函数、[基本放大电路](amplifier-basics.md) 的增益与输入输出电阻、[频率响应与多级放大](frequency-response.md) 的波特图与一阶极点。后续：[反馈放大电路](feedback.md) 用相频特性判断稳定性，[小信号调谐放大器](tuned-amplifier.md) 与 [有源滤波电路](active-filters.md) 从零极点设计选频与滤波特性。
 
 ## 1. 系统函数与零极点
 
@@ -223,8 +223,8 @@
 
 ## 相关页面
 
-- 先修：[动态电路的 s 域分析](../../physics/circuits/s-domain.md)、[基本放大电路](amplifier-basics.md)
+- 先修：[动态电路的 s 域分析](../circuits/s-domain.md)、[基本放大电路](amplifier-basics.md)、[频率响应与多级放大](frequency-response.md)
 - 频域方法：[频率响应与多级放大](frequency-response.md)、[有源滤波电路](active-filters.md)
 - 选频与振荡：[小信号调谐放大器](tuned-amplifier.md)、[信号产生电路](oscillators.md)
 - 稳定性：[反馈放大电路](feedback.md)、[频率补偿与稳定性](opamp-compensation.md)
-- 本区索引：[模拟电路](index.md)
+- 本区索引：[模拟电子技术](index.md)

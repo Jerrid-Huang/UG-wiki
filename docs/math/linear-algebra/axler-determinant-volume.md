@@ -57,9 +57,9 @@
 ??? note "证明"
     **要证**：每个可测集的体积在 $T$ 下乘以 $\lvert\det T\rvert$。
 
-    **已知**：奇异值分解 $T=U\Sigma V^*$，其中 $U,V$ 是正交算子、$\Sigma$ 关于标准基是对角矩阵 $\operatorname{diag}(s_1,\dots,s_n)$（见[奇异值分解与低秩逼近](../numerical-linear-algebra/svd.md)）；定理 2.1。
+    **已知**：奇异值分解 $T=U\Sigma V^{\mathrm T}$，其中 $U,V$ 是正交算子、$\Sigma$ 关于标准基是对角矩阵 $\operatorname{diag}(s_1,\dots,s_n)$（见[奇异值分解与低秩逼近](../numerical-linear-algebra/svd.md)）；定理 2.1。
 
-    **第一步（正交变换保体积）**：正交算子保内积，把集合变成全等的集合，体积不变。故 $\operatorname{volume}T(\Omega)=\operatorname{volume}\Sigma(\Omega')$，其中 $\Omega'=V^*\Omega$。
+    **第一步（正交变换保体积）**：正交算子保内积，把集合变成全等的集合，体积不变。故 $\operatorname{volume}T(\Omega)=\operatorname{volume}\Sigma(\Omega')$，其中 $\Omega'=V^{\mathrm T}\Omega$。
 
     **第二步（对角算子按坐标拉伸）**：$\Sigma$ 把第 $k$ 个坐标乘以 $s_k$。对长方体这是各方向上的独立缩放，体积乘 $s_1\cdots s_n$；对一般可测集，用长方体覆盖并以极限或多元换元公式传递该结论。
 
@@ -86,7 +86,7 @@
 !!! abstract "定义 4.1（特征多项式）"
     设 $T\in\mathcal{L}(V)$。多项式 $z\mapsto\det(zI-T)$ 称为 $T$ 的**特征多项式**（characteristic polynomial）；$\lambda$ 是 $T$ 的特征值当且仅当 $\det(\lambda I-T)=0$。
 
-在 $\mathbb{C}$ 上，对每个固定的 $z$ 把定理 4.1 用于算子 $zI-T$：它的特征值是 $z-\lambda_k$（重数 $d_k$ 照旧），故 $\det(zI-T)=\prod_k(z-\lambda_k)^{d_k}$，特征多项式是首一的 $\dim V$ 次多项式，其零点恰为特征值。展开时 $z^{\dim V}$ 的系数是 $1$，常数项是 $(-1)^{\dim V}\det T$，$z^{\dim V-1}$ 的系数是 $-\operatorname{trace}T$（见[特征值与上三角化](axler-eigenvalues.md)）。$\det$ 与迹还分别给出最低次与次低次系数（相差符号），这也是人们常用它们检查数值结果的缘故。
+在 $\mathbb{C}$ 上，对每个固定的 $z$ 把定理 4.1 用于算子 $zI-T$：它的特征值是 $z-\lambda_k$（重数 $d_k$ 照旧），故 $\det(zI-T)=\prod_k(z-\lambda_k)^{d_k}$，特征多项式是首一的 $\dim V$ 次多项式，其零点恰为特征值。展开时 $z^{\dim V}$ 的系数是 $1$，常数项是 $(-1)^{\dim V}\det T$，$z^{\dim V-1}$ 的系数是 $-\operatorname{trace}T$（迹的定义见[矩阵运算与行列式计算](matrix-operations-determinants.md)的定义 6.1）。$\det$ 与迹还分别给出常数项与次高次项的系数（相差符号），这也是人们常用它们检查数值结果的缘故。
 
 ## 例题
 
@@ -107,14 +107,15 @@
 ??? note "习题答案"
     **1.** $\mathcal{M}(T)=\operatorname{diag}(3,2)$，故 $\det T=6$，由定理 3.1 得 $\operatorname{volume}T(\Omega)=6\pi$。另一路线：$T^*T=\operatorname{diag}(9,4)$，奇异值为 $3,2$，其积 $6=\lvert\det T\rvert$（定理 2.1），两者一致。
 
-    **2.** 由[行列式的定义与性质](axler-determinant-definition.md)的命题 4.1(a)，交换这两行得 $A'$ 且 $\det A'=-\det A$；但这两行相同，交换后矩阵不变，即 $A'=A$，故 $\det A=-\det A$，在 $\mathbb{R}$ 或 $\mathbb{C}$ 上得 $\det A=0$。等价地看列向量的行列式：把 $A$ 的行看成函数对列的作用，得到同一个结论，由[多线性形式、交错形式与置换](axler-determinant-multilinear.md)的定理 3.1，同样的两行使置换公式贡献两两相消。
+    **2.** 由[行列式的定义与性质](axler-determinant-definition.md)的命题 4.1(a)，交换这两行得 $A'$ 且 $\det A'=-\det A$；但这两行相同，交换后矩阵不变，即 $A'=A$，故 $\det A=-\det A$，在 $\mathbb{R}$ 或 $\mathbb{C}$ 上得 $\det A=0$。
 
     **3.** 由上三角矩阵的行列式（[行列式的定义与性质](axler-determinant-definition.md)的定理 3.1）与定理 4.1，$\det T=2\cdot(-1)\cdot4=-8$；特征多项式为 $(z-2)(z+1)(z-4)$，其常数项是 $z=0$ 处的值 $(-2)(1)(-4)=8$，它等于 $\det(-T)=(-1)^3\det T=8$。
 
 ## 相关页面
 
+- 主题入口：[多线性代数与行列式](axler-determinant.md)（内容表与阅读路线）
 - 先修：[行列式的定义与性质](axler-determinant-definition.md)（定义、置换公式、三角矩阵与乘性）、[多线性形式、交错形式与置换](axler-determinant-multilinear.md)（交错形式与一维性）
 - 先修：[内积空间与谱定理](axler-inner-product.md)（正交特征基、正算子）、[特征值与上三角化](axler-eigenvalues.md)（特征值、上三角矩阵）
 - 计算：[奇异值分解与低秩逼近](../numerical-linear-algebra/svd.md)（体积因子与奇异值）、[特征值问题的数值方法](../numerical-linear-algebra/eigenvalue.md)（特征多项式的求根路线）
-- 应用：[图矩阵与图空间](../../graph/graph-matrix.md)（矩阵树定理中的行列式计数）
+- 应用：[图矩阵与图空间](../graph/graph-matrix.md)（矩阵树定理中的行列式计数）
 - 术语：[术语表（中英对照）](../../appendix/glossary.md)

@@ -39,7 +39,6 @@ L.append('  - %s:'%q("附录"))
 L.append('      - appendix/index.md'); seen.add('appendix/index.md')
 for p in pages('appendix'):
     L.append('      - %s: %s'%(q(title_of(p)), p)); seen.add(p)
-L.append('  - 关于本站: about.md'); seen.add('about.md')
 # 兜底：把漏掉的页面挂到附录下
 missing=[]
 for root, dirs, files in os.walk(DOCS):

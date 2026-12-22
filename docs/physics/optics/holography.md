@@ -39,6 +39,7 @@
 物光波 $U_O=A_Oe^{i\varphi_O}$ 与参考光 $U_R=A_Re^{i\varphi_R}$ 在记录面上相干叠加；底片只对总光强响应，但干涉项把两者的相位差带了进来。
 
 !!! abstract "定理 2.1（全息干涉场）"
+
     $$I=|U_O+U_R|^2=A_R^2+A_O^2+U_R^*U_O+U_RU_O^*=A_R^2+A_O^2+2A_RA_O\cos(\varphi_O-\varphi_R).$$
 
     条纹的衬比度 $2A_RA_O/(A_R^2+A_O^2)$ 记录物光振幅，条纹的走向与间距记录相位差 $\varphi_O-\varphi_R$ 的空间分布；若没有相干的参考光，底片只能记录 $|U_O|^2$，相位信息无法保存。
@@ -223,5 +224,5 @@
 - [光的本性](../quantum/light.md)：量子物理导论中的光学概述。
 - [非线性光学](nonlinear-optics.md)：强光下的相位共轭与全息介质响应。
 - [数学物理方法](../../math/math-physics/index.md)：傅里叶变换、衍射积分与 δ 函数。
- - [偏振与双折射](polarization.md)：记录与再现时偏振态对干涉条纹的影响。
- - [光的电磁理论与叠加](electromagnetic-waves.md)：相干波的复振幅与叠加描述。
+- [偏振与双折射](polarization.md)：记录与再现时偏振态对干涉条纹的影响。
+- [光的电磁理论与叠加](electromagnetic-waves.md)：相干波的复振幅与叠加描述。

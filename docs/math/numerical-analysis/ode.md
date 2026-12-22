@@ -3,7 +3,7 @@
 绝大多数微分方程没有初等解，所以数值方法成为主力：把导数换成差商，把区间分成网格，从初值一步步推下去。本页按阶数递增介绍 Euler 与 Taylor 方法、Runge–Kutta 方法、线性多步法（Adams 族），再讨论收敛与稳定性这一对真正决定“能不能用”的性质、刚性方程的特殊困难，最后把初值问题的工具用到边值问题的打靶法上。
 
 !!! tip "前置与后续"
-    前置：微积分（Taylor 展开）与 [误差分析与计算机算术](error-arithmetic.md)（截断误差与舍入）。后续：[数值积分与数值微分](numerical-integration.md) 中的求积与 Richardson 外推直接用于构造 Runge–Kutta 与步长控制；[线性方程组直接解法](linear-systems-direct.md) 是隐式方法每步要解的方程。复变与偏微分方程背景参见 [解析函数](../math-physics/analytic.md) 与 [数学物理方程与定解问题](../math-physics/pde-modeling.md)。
+    前置：微积分（Taylor 展开）、[误差分析与计算机算术](error-arithmetic.md)（截断误差与舍入）、[插值法](interpolation.md)（线性多步法由插值-积分构造）、[数值积分与数值微分](numerical-integration.md)（求积公式与 Richardson 外推用于构造 Runge–Kutta 与步长控制）、[线性方程组直接解法](linear-systems-direct.md)（隐式方法每步解线性方程组）。延伸：复变与偏微分方程背景参见 [解析函数](../math-physics/analytic.md) 与 [数学物理方程与定解问题](../math-physics/pde-modeling.md)。
 
 ## 1. Euler 方法与 Taylor 方法
 
@@ -282,6 +282,6 @@ $$\phi(s)=y(b;s)-\beta=0 .$$
 ## 相关页面
 
 - 先修：[误差分析与计算机算术](error-arithmetic.md)、[插值法](interpolation.md)
-- 后续：[数值积分与数值微分](numerical-integration.md)（Richardson 外推与步长控制）、[线性方程组直接解法](linear-systems-direct.md)（隐式方法每步解方程）
+- 相关：[数值积分与数值微分](numerical-integration.md)（Richardson 外推与步长控制）、[线性方程组直接解法](linear-systems-direct.md)（隐式方法每步解方程）
 - 同区：[非线性方程求根](nonlinear-equations.md)（隐式步的不动点迭代与打靶法的求根）、[函数逼近与最小二乘拟合](approximation.md)
 - 理论背景：[解析函数](../math-physics/analytic.md)、[数学物理方程与定解问题](../math-physics/pde-modeling.md)

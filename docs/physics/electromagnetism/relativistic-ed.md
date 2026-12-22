@@ -1,9 +1,9 @@
 # 狭义相对论电动力学
 
-电场与磁场不是两种东西，而是同一个反对称张量在不同参考系下的分量。这一页把 Maxwell 方程组、场的变换、能量动量守恒与带电粒子的运动全部写成 Lorentz 协变的形式，并给出两个不变量。
+电场与磁场不是两种东西，而是同一个反对称张量在不同参考系下的分量。这一页把麦克斯韦方程组、场的变换、能量动量守恒与带电粒子的运动全部写成 Lorentz 协变的形式，并给出两个不变量。
 
 !!! tip "前置与后续"
-    先读[麦克斯韦方程组与电磁波](maxwell-waves.md)与[电磁辐射](radiation.md)，熟悉三维形式的方程与推迟势；本页需要四维矢量与张量的记号，不熟可先看[分析力学](../mechanics/analytical-mechanics.md)里关于广义坐标的部分。读完可继续看[波导与谐振腔](waveguides.md)（把场写成模式）与[量子力学](../qm/dirac-equation.md)（相对论性波动方程）。
+    先读[麦克斯韦方程组与电磁波](maxwell-waves.md)与[电磁辐射](radiation.md)，熟悉三维形式的方程与推迟势；本页需要四维矢量与张量的记号。读完可继续看[运动电荷的场](moving-charges-fields.md)（把场写回单电荷与辐射谱）、[波导与谐振腔](waveguides.md)（把场写成模式）与[量子力学](../qm/dirac-equation.md)（相对论性波动方程）。[分析力学](../mechanics/analytical-mechanics.md)的 Lagrange 形式与最小作用量是相对论力学另一条入口。
 
 ## 1. 时空、四维矢量与 Lorentz 变换
 
@@ -40,7 +40,7 @@ $$A^\mu=\left(\frac{\varphi}{c},\ \boldsymbol{A}\right),\qquad J^\mu=(c\rho,\ \b
 
 连续性方程写成 $\partial_\mu J^\mu=0$ 即 $\partial_t\rho+\nabla\cdot\boldsymbol{J}=0$，它在 Lorentz 变换下自动成立——这正是一个方程「协变」的意思：两边同为四维对象，换参考系不改变形式。
 
-## 2. 场强张量与协变 Maxwell 方程组
+## 2. 场强张量与协变麦克斯韦方程组
 
 !!! abstract "定义 2.1（电磁场张量）"
     由四维势定义
@@ -220,7 +220,7 @@ $$A^\mu=\left(\frac{\varphi}{c},\ \boldsymbol{A}\right),\qquad J^\mu=(c\rho,\ \b
     
     **结论**：两个量在任何参考系中相同，因此「$\boldsymbol{E}\cdot\boldsymbol{B}=0$」与「$E^2=c^2B^2$」都是参考系无关的判据。 $\square$
 
-!!! note "推论（能同时消掉电场或磁场的条件）"
+!!! abstract "推论 6.1（能同时消掉电场或磁场的条件）"
     若 $\boldsymbol{E}\cdot\boldsymbol{B}=0$ 且 $E<cB$，存在参考系使 $\boldsymbol{E}'=0$；若 $\boldsymbol{E}\cdot\boldsymbol{B}=0$ 且 $E>cB$，存在参考系使 $\boldsymbol{B}'=0$。否则两个场在任何参考系中都同时非零。
 
 ## 例题
@@ -252,6 +252,7 @@ $$A^\mu=\left(\frac{\varphi}{c},\ \boldsymbol{A}\right),\qquad J^\mu=(c\rho,\ \b
 
 - [麦克斯韦方程组与电磁波](maxwell-waves.md)：三维形式的出发点
 - [电磁辐射](radiation.md)：推迟势与 Liénard–Wiechert 势
-- [边值问题与镜像法](boundary-value.md)：静态情形的求解技术
-- [静电场](electrostatics.md)：Coulomb 场
+- [静电场的边值问题：唯一性与镜像法](boundary-value.md)：静态情形的求解技术
+- [静电场](electrostatics.md)：库仑场
+- [运动电荷的场：推迟势、辐射与辐射阻尼](moving-charges-fields.md)：四维势与场的变换在单电荷问题上的直接应用
 - [分析力学](../mechanics/analytical-mechanics.md)：Lagrange 形式与最小作用量（相对论力学的另一条入口）

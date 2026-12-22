@@ -3,7 +3,7 @@
 把 $u$ 固定时对 $x$ 积分，积分值便成为 $u$ 的函数：$\varphi(u)=\int_a^b f(x,u)\,\mathrm{d}x$ 或 $\int_a^{+\infty}f(x,u)\,\mathrm{d}x$。本页要回答的是：这种由积分造出的函数何时连续、可导，极限、求导与积分何时能交换次序；答案统一落在闭矩形上的一致连续性与反常积分的一致收敛上。掌握这些工具后，再研究由含参反常积分定义的 $\Gamma$ 与 $\mathrm{B}$ 两个函数，它们的递推、凸性、余元公式与彼此关系都是交换次序的产物。
 
 !!! tip "前置与后续"
-    - 前置：[连续性与收敛性](continuity-convergence.md) 中的一致连续、函数列一致收敛与 Dini 定理，[Riemann 积分与重积分](riemann-integral.md) 中的累次积分与换元，[一元函数积分学](../calculus/single-variable-integral.md) 中的反常积分与分部积分。
+    - 前置：[连续性与收敛性](continuity-convergence.md) 中的一致连续、函数列一致收敛与 $\sup$ 范数，[Riemann 积分与重积分](riemann-integral.md) 中的累次积分与换元，[反常积分](improper-integrals.md) 中的收敛判别，以及[一元函数积分学](../calculus/single-variable-integral.md) 中的反常积分与分部积分。
     - 后续：$\Gamma$、$\mathrm{B}$ 在特殊函数中的用法见[特殊函数](../math-physics/special-functions.md)，参数积分的极限交换在 Fourier 变换中的形态见[$L^p$ 空间与 Fourier 变换](../real-analysis/lp-fourier.md)，数值求积的误差分析见[函数逼近与最小二乘拟合](../numerical-analysis/approximation.md)。
 
 ## 1. 含参变量的常义积分
@@ -231,7 +231,7 @@ Beta 函数把两个正参数打包进一个有限区间上的瑕积分；它的
 
 ## 相关页面
 
-- [连续性与收敛性](continuity-convergence.md)：一致连续、函数列一致收敛与 Dini 定理。
+- [连续性与收敛性](continuity-convergence.md)：一致连续、函数列一致收敛与 $\sup$ 范数。
 - [Riemann 积分与重积分](riemann-integral.md)：累次积分与二重积分换元。
 - [特殊函数](../math-physics/special-functions.md)：$\Gamma$、$\mathrm{B}$ 与 Bessel、Legendre 等特殊函数的展开。
 - [反常积分](improper-integrals.md) 与 [Fourier 分析](fourier-analysis.md)：一致收敛判别与含参积分在 Fourier 变换中的极限交换。

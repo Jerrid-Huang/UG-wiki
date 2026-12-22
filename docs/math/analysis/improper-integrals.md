@@ -3,7 +3,7 @@
 当积分区间无界，或被积函数在积分区间端点附近无界时，Riemann 积分的定义不再直接适用，只能先截取有限区间、再令截点趋于端点或无穷。本页把这两类极限统一到收敛理论下：先建立无穷积分的 Cauchy 准则与非负函数判别法，再用第二积分中值定理得到 Dirichlet 与 Abel 判别，随后处理瑕积分与反常重积分，最后讨论 Cauchy 主值。判别法与数项级数的对应理论平行，但积分多了一个新现象：收敛并不要求被积函数趋于零。
 
 !!! tip "前置与后续"
-    前置：[Riemann 积分与重积分](riemann-integral.md) 的可积性判据与累次积分，[实数理论](real-numbers.md) 的 Cauchy 准则与确界原理，[连续性与收敛性](continuity-convergence.md) 的极限与一致收敛，以及[数项级数](../calculus/series.md) 的比较、Dirichlet 与 Abel 判别。后续：[一元函数积分学](../calculus/single-variable-integral.md) 给出定义与直接计算，[Lebesgue 积分](../real-analysis/lebl-integral.md) 把绝对可积与累次积分理论系统化，[特殊函数](../math-physics/special-functions.md) 中的 Beta、Gamma 等积分都依赖本页的收敛判别。
+    前置：[Riemann 积分与重积分](riemann-integral.md) 的可积性判据与累次积分，[实数理论](real-numbers.md) 的 Cauchy 准则与确界原理，[连续性与收敛性](continuity-convergence.md) 的极限与一致收敛，以及[无穷级数与傅里叶展开](../calculus/series.md) 的比较、Dirichlet 与 Abel 判别。后续：[一元函数积分学](../calculus/single-variable-integral.md) 给出定义与直接计算，[测度与积分](../real-analysis/measure-integral.md) 把可积与累次积分理论系统化，[特殊函数](../math-physics/special-functions.md) 中的 Beta、Gamma 等积分都依赖本页的收敛判别。
 
 ## 1. 无穷积分的定义与 Cauchy 准则
 
@@ -248,6 +248,6 @@
 - [实数理论](real-numbers.md)：Cauchy 收敛准则与确界原理，是定理 1.1 与单调有界判据的来源。
 - [连续性与收敛性](continuity-convergence.md)：函数极限、一致收敛与函数项级数，对应本页的截断极限与判别法。
 - [一元函数积分学](../calculus/single-variable-integral.md)：反常积分的定义与直接计算、$p$ 积分等基本例子。
-- [数项级数](../calculus/series.md)：正项级数比较、Dirichlet 与 Abel 判别，是本页判别法的平行版本。
-- [Lebesgue 积分](../real-analysis/lebl-integral.md)：把绝对可积与累次积分理论系统化，可对照本页的定理 5.3 与交换次序的注意事项。
+- [无穷级数与傅里叶展开](../calculus/series.md)：正项级数比较、Dirichlet 与 Abel 判别，是本页判别法的平行版本。
+- [测度与积分](../real-analysis/measure-integral.md)：把可积与累次积分理论系统化，可对照本页的定理 5.3 与交换次序的注意事项。
 - [含参量积分与 Gamma 函数](parameter-integrals.md) 与 [数项级数理论](series-of-numbers.md)：积分判别法与一致收敛判别在这里互相呼应。

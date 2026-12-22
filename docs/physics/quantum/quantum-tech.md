@@ -216,6 +216,7 @@ Grover 算法的最优性已被证明：任何量子算法都需要 $\Omega(\sqr
 
 ## 相关页面
 
+- 本区目录：[量子物理](index.md)
 - 先修：[二能级体系与量子信息](qubit.md)、[自旋与泡利矩阵](spin.md)
 - 相关：[交换对称性与多电子原子](many-electron.md) 中的多体体系与量子模拟平台，[氢原子与角动量](hydrogen.md) 中的原子能级与光谱
 - 数学工具：[特殊函数](../../math/math-physics/special-functions.md)

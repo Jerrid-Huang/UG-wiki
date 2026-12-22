@@ -3,7 +3,7 @@
 有限维矩阵总有特征值，且可化为 Jordan 标准形；无穷维中有界算子的谱可以非常复杂。紧算子是把「矩阵」搬到 Banach 空间后仍保持良好性质的一类算子：它的谱只可能以 $0$ 为聚点，非零谱点全是特征值，算子方程满足 Fredholm 二择一；在 Hilbert 空间上，自伴紧算子还可以用一列正交特征向量完全对角化。本页从谱的定义讲到 Hilbert–Schmidt 定理。
 
 !!! tip "前置与后续"
-    前置：[Banach 空间三大定理](banach-theorems.md) 的开映射定理与闭图像定理，[Hilbert 空间](hilbert.md) 的正交投影与伴随算子，[度量空间与完备化](metric-complete.md) 的列紧性与 Arzelà–Ascoli 定理。后续：紧算子的弱收敛刻画见 [共轭空间与弱收敛](weak-convergence.md)；积分方程与椭圆边值问题的应用可对照 [赋范空间与 Banach 空间](banach-spaces.md) 中的函数空间例子。
+    前置：[赋范线性空间与 Banach 空间](banach-spaces.md) 的算子范数与 Riesz 引理，[Banach 空间三大定理](banach-theorems.md) 的开映射定理与闭图像定理，[Hilbert 空间](hilbert.md) 的正交投影与伴随算子，[度量空间与完备化](metric-complete.md) 的列紧性与 Arzelà–Ascoli 定理。后续：紧算子的弱收敛刻画见 [共轭空间、弱收敛与自反空间](weak-convergence.md)。
 
 ## 1. 预解集、谱与谱的分类
 
@@ -29,7 +29,14 @@
 
     $$r_\sigma(A)=\sup_{\lambda\in\sigma(A)}|\lambda|=\lim_{n\to\infty}\|A^n\|^{1/n}.$$
 
-数 $r_\sigma(A)$ 称为**谱半径**。证明的要点是把预解式 $\lambda\mapsto(\lambda I-A)^{-1}$ 看成算子值解析函数，在 $|\lambda|>\|A\|$ 时展开为 Neumann 级数 $\sum_k A^k/\lambda^{k+1}$；再用 Liouville 定理证明谱不能为空。
+数 $r_\sigma(A)$ 称为**谱半径**。
+
+??? note "证明（要点）"
+    **要证**：$\sigma(A)$ 是非空紧集，且 $r_\sigma(A)=\lim_{n\to\infty}\|A^n\|^{1/n}$。
+
+    把预解式 $\lambda\mapsto(\lambda I-A)^{-1}$ 看成算子值解析函数，在 $|\lambda|>\|A\|$ 时展开为 Neumann 级数 $\sum_k A^k/\lambda^{k+1}$；再用 Liouville 定理证明谱不能为空。
+
+    **结论**：谱非空紧，谱半径公式成立。$\square$
 
 谱的分类在乘法算子上看得最清楚。
 
@@ -59,7 +66,12 @@
 
     (4) 紧算子的值域可分；有穷秩算子（值域有限维）是紧算子，且紧算子可有穷秩逼近（Hilbert 空间与有 Schauder 基的 Banach 空间）。
 
-(2) 的证明只用「相对紧集有有穷 $\varepsilon$-网」：若 $\|A_n-A\|\to0$、$A_n$ 紧，则 $A(B_X)$ 被 $A_n(B_X)$ 的 $\varepsilon$-网覆盖。连续线性算子把紧集映为紧集，给出 (3)。
+??? note "证明（要点）"
+    **要证**：$\mathcal{K}(X,Y)$ 是闭线性子空间，且与有界算子的复合仍紧。
+
+    (2) 的证明只用「相对紧集有有穷 $\varepsilon$-网」：若 $\|A_n-A\|\to0$、$A_n$ 紧，则 $A(B_X)$ 被 $A_n(B_X)$ 的 $\varepsilon$-网覆盖。连续线性算子把紧集映为紧集，给出 (3)。
+
+    **结论**：(2) 与 (3) 成立。$\square$
 
 !!! example "例 2.1（积分算子是紧算子）"
     设 $\Omega\subset\mathbb{R}^n$ 是有界闭集，$K\in C(\Omega\times\Omega)$，在 $C(\Omega)$ 上定义
@@ -91,7 +103,7 @@
 ??? note "证明"
     **要证**：非零谱点都是特征值，且特征值只能以 $0$ 为聚点。
 
-    **已知**：紧算子的有界集像列紧；Riesz 引理。
+    **已知**：紧算子的有界集像列紧；Riesz 引理；定理 4.2（在第 4 节证明，其论证不依赖本定理）。
 
     **第一步（(2) 的化归）**：设 $\lambda\ne0$。若 $\lambda I-A$ 是单射，则 $T=\lambda I-A=\lambda(I-A/\lambda)$ 满足 Riesz–Fredholm 定理的条件（$A/\lambda$ 紧），由定理 4.2 得 $T$ 满射，故 $\lambda\in\rho(A)$。因此非零谱点必是特征值。
 
@@ -156,7 +168,12 @@
 !!! abstract "命题 5.1（自伴算子的基本性质）"
     (1) $(Ax,x)\in\mathbb{R}$（$x\in H$）；(2) $\sigma(A)\subset\mathbb{R}$，且 $\sigma_r(A)=\varnothing$；(3) 不同特征值的特征向量互相正交；(4) $\|A\|=\sup_{\|x\|=1}|(Ax,x)|$。
 
-(1) 由 $(Ax,x)=\overline{(x,Ax)}=\overline{(Ax,x)}$ 得到；(3) 由 $\lambda(x,y)=(Ax,y)=(x,Ay)=\bar\mu(x,y)$ 得到；(4) 用平行四边形等式把 $(Ax,y)$ 用二次型表示。
+??? note "证明（要点）"
+    **要证**：自伴算子满足上述四条性质。
+
+    (1) 由 $(Ax,x)=\overline{(x,Ax)}=\overline{(Ax,x)}$ 得到；(3) 由 $\lambda(x,y)=(Ax,y)=(x,Ay)=\bar\mu(x,y)$ 得到；(4) 用平行四边形等式把 $(Ax,y)$ 用二次型表示。
+
+    **结论**：四条性质成立。$\square$
 
 !!! abstract "定理 5.1（极大元是特征向量）"
     设 $A\ne0$ 是自伴紧算子，则存在单位向量 $x_0$ 与实数 $\lambda$，使
@@ -212,7 +229,7 @@
 
 ## 例题
 
-!!! example "例 1（Volterra 算子的谱）"
+!!! example "例 6.1（Volterra 算子的谱）"
     在 $C[0,1]$ 上取 $(Tu)(t)=\int_0^t u(s)\,ds$。证明 $T$ 是紧算子，且 $\sigma(T)=\{0\}$。
 
 ??? note "解答"
@@ -220,7 +237,7 @@
 
     谱：若 $\lambda\ne0$ 是特征值，则 $u(t)=\lambda^{-1}\int_0^t u$，求导得 $u'=\lambda^{-1}u$，故 $u(t)=Ce^{t/\lambda}$；代入 $u(0)=0$ 得 $C=0$，故无特征值。由定理 3.1，$\sigma(T)\setminus\{0\}=\varnothing$，又 $0\in\sigma(T)$（无穷维紧算子），故 $\sigma(T)=\{0\}$。$\square$
 
-!!! example "例 2（Fredholm 二择一的具体形式）"
+!!! example "例 6.2（Fredholm 二择一的具体形式）"
     设 $K\in C([0,1]\times[0,1])$，$T=I-A$，其中 $(Au)(t)=\int_0^1K(t,s)u(s)\,ds$。写出 $Tu=y$ 的 Fredholm 二择一。
 
 ??? note "解答"
@@ -245,9 +262,9 @@
 
 ## 相关页面
 
+- 先修：[赋范线性空间与 Banach 空间](banach-spaces.md)——算子范数、Riesz 引理与 $C(\Omega)$、$L^p$ 等函数空间例子。
 - 先修：[Banach 空间三大定理](banach-theorems.md)——开映射定理与闭图像定理是 Riesz–Fredholm 理论的工具。
 - 先修：[Hilbert 空间](hilbert.md)——自伴算子、伴随算子与正交投影是 Hilbert–Schmidt 定理的语言。
 - 先修：[度量空间与完备化](metric-complete.md)——积分算子的紧性由 Arzelà–Ascoli 定理判定。
-- 延伸：[共轭空间与弱收敛](weak-convergence.md)——紧算子的全连续性与弱收敛的关系。
-- 延伸：[赋范空间与 Banach 空间](banach-spaces.md)——$C(\Omega)$、$L^p$ 等具体空间上的紧性例子。
+- 延伸：[共轭空间、弱收敛与自反空间](weak-convergence.md)——紧算子的全连续性与弱收敛的关系。
 - 上级：[数学](../index.md)。

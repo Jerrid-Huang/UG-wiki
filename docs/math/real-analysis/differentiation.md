@@ -3,7 +3,7 @@
 微积分基本定理说导数与积分互逆，但在 Lebesgue 框架下这句话有两个漏洞：连续函数可以无处可微，而一个函数即使处处可微，导数也未必可积。本页先用极大函数证明 Lebesgue 微分定理（不定积分几乎处处可微、导数等于被积函数），再用有界变差与绝对连续刻画「能写成不定积分」的函数，最后把一般的有界变差函数拆成绝对连续、跳跃与奇异三块，看清等式 $F(x)-F(a)=\int_a^xF'$ 究竟要求什么。
 
 !!! tip "前置与后续"
-    - 前置：[测度与积分](measure-integral.md) 中的 Lebesgue 积分、单调收敛与控制收敛定理，[导数与连续](lebl-continuity-derivative.md) 中的连续、可微与中值定理。
+    - 前置：[测度与积分](measure-integral.md) 中的 Lebesgue 积分、单调收敛与控制收敛定理，[连续与导数](lebl-continuity-derivative.md) 中的连续、可微与中值定理。
     - 后续：[$L^p$ 空间与 Fourier 变换](lp-fourier.md) 把本页的平均问题换成卷积形式（恒同逼近）；同一结论在 Riemann 框架下的版本见 [Riemann 积分](../analysis/riemann-integral.md)。
 
 ## 1. 极大函数与 Lebesgue 微分定理
@@ -272,6 +272,6 @@ $$\frac{F(x+h)-F(x)}{h}=\frac{1}{h}\int_x^{x+h}f(y)\,dy,$$
 ## 相关页面
 
 - [测度与积分](measure-integral.md)：Lebesgue 积分与三大收敛定理，本页的极大函数估计与 $\int f$ 都建立在它上面。
-- [导数与连续](lebl-continuity-derivative.md)：连续、可微与中值定理的 $\varepsilon$-$\delta$ 语言，本页把「可微」放宽成「几乎处处可微」。
+- [连续与导数](lebl-continuity-derivative.md)：连续、可微与中值定理的 $\varepsilon$-$\delta$ 语言，本页把「可微」放宽成「几乎处处可微」。
 - [Riemann 积分](lebl-integral.md)：Riemann 框架下的不定积分与基本定理，本页指出它在 Lebesgue 框架下需要绝对连续才成立。
 - [$L^p$ 空间与 Fourier 变换](lp-fourier.md)：恒同逼近（好的核）把本页的平均问题搬到卷积上，Lebesgue 点在 Fourier 反演中再次出场。

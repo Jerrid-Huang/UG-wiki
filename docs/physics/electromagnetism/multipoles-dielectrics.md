@@ -3,8 +3,8 @@
 库仑定律把每个电荷都当作理想点源，但真实的带电体有形状，介质中的场还要叠加亿万个束缚电荷。本页用同一种思路处理这两件事：把细节收进少数几个宏观量。先在不关心内部结构的前提下，把远区电势按 $1/r$ 的幂次展开，用单极矩、偶极矩与四极矩概括电荷分布；再用极化强度与磁化强度概括介质，把束缚电荷与束缚电流从方程中消去，得到只含自由源的宏观麦克斯韦方程组。
 
 !!! tip "前置与后续"
-    - 前置：[静电场：库仑定律、高斯定理与电势](electrostatics.md)、[稳恒电流与磁场：毕奥-萨伐尔定律、安培环路定理与电磁感应](magnetostatics.md)
-    - 后续：[麦克斯韦方程组与电磁波](maxwell-waves.md)用这里的 $\varepsilon,\mu$ 讨论介质中的波速与折射，[光的特性](../quantum/light.md)讨论偏振与干涉
+    - 前置：[静电场：库仑定律、高斯定理与电势](electrostatics.md)、[导体、电容与静电场能量](conductors-capacitors-energy.md)（极化与退极化场）、[稳恒电流与磁场：毕奥-萨伐尔定律、安培环路定理与电磁感应](magnetostatics.md)
+    - 后续：[麦克斯韦方程组与电磁波](maxwell-waves.md)用这里的 $\varepsilon,\mu$ 讨论介质中的波速与折射；[电磁辐射：推迟势、多极辐射与辐射反作用](radiation.md)把多极展开用于时变源，[光的特性](../quantum/light.md)讨论偏振与干涉
 
 ## 1. 远区多极展开：单极、偶极、四极
 
@@ -226,11 +226,11 @@
 
     **结论**：$\boldsymbol H$ 的环流只认自由电流，这正是它作为独立场量的用处；但它有源，不能当成无散的 $\boldsymbol B/\mu_0$。$\square$
 
-## 6. 宏观 Maxwell 方程组
+## 6. 宏观麦克斯韦方程组
 
 现在把两套补偿并到一处。$\boldsymbol D$ 与 $\boldsymbol H$ 的定义连同 $\varepsilon,\mu,\sigma$ 三个材料参数，把方程里的源全部换成自由电荷与自由电流。介质内部千万亿个自由度因此被压缩成三个数：代价是失去微观细节，收益是方程可以直接用在器件上。
 
-!!! abstract "定义 6.1（宏观 Maxwell 方程组与本构关系）"
+!!! abstract "定义 6.1（宏观麦克斯韦方程组与本构关系）"
 
     $$\nabla\cdot\boldsymbol D=\rho_f,\qquad \nabla\cdot\boldsymbol B=0,\qquad \nabla\times\boldsymbol E=-\frac{\partial\boldsymbol B}{\partial t},\qquad \nabla\times\boldsymbol H=\boldsymbol j_f+\frac{\partial\boldsymbol D}{\partial t},$$
 
@@ -321,7 +321,7 @@
 
 - [磁介质、磁性材料与磁场能量](magnetic-media-energy.md)：磁化规律、磁路与磁场能量的展开。
 
-- [稳恒电流与磁场](magnetostatics.md)：毕奥-萨伐尔定律、安培环路定理与电磁感应。
+- [稳恒电流与磁场：毕奥-萨伐尔定律、安培环路定理与电磁感应](magnetostatics.md)：毕奥-萨伐尔定律、安培环路定理与电磁感应。
 
 - [静电场的边值问题：唯一性与镜像法](boundary-value.md)：电势的定解问题、介质界面与电容矩阵。
 

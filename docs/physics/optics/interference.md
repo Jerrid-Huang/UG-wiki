@@ -1,228 +1,257 @@
 # 光的干涉
 
-两列或多列光波在空间重叠时，若频率相同、振动方向不互相垂直且相位差稳定，叠加后会出现强弱相间的稳定分布，即光的干涉。本页从两波叠加的强度公式出发，建立相干条件与可见度，讨论分波前、分振幅两类实验装置，光场的空间与时间相干性，薄膜干涉、多光束干涉与典型干涉仪。
+两列或多列光波在空间重叠时，若频率相同、光矢量存在平行分量且相位差稳定，叠加后形成稳定的强弱分布，即光的干涉。本页从复振幅叠加出发，建立相干条件与可见度，再讨论分波前、分振幅装置，空间与时间相干性，薄膜与多光束干涉，最后归结到典型干涉仪。干涉与衍射、偏振共用复振幅语言，本页关注装置与可测量。
 
 !!! tip "前置与后续"
-    前置：[光的电磁理论与叠加](electromagnetic-waves.md)（复振幅、光程与半波损失）、[机械振动与波](../mechanics/oscillations.md)。后续：[光的衍射](diffraction.md)、[偏振与双折射](polarization.md)、[傅里叶变换光学与传递函数](fourier-optics.md)；量子物理导论中的光学概述见[光的特性](../quantum/light.md)。
+    前置：复振幅、光程与半波损失，见[光的电磁理论与叠加](electromagnetic-waves.md)；简谐振动与波的叠加，见[小振动与简正模](../mechanics/oscillations.md)。后续：相干叠加在[光的衍射](diffraction.md)、[偏振与双折射](polarization.md)与[傅里叶变换光学与传递函数](fourier-optics.md)中展开；量子物理导论中的光学概览见[光的特性：几何光学、干涉、衍射与偏振](../quantum/light.md)。本区入口见[光学](index.md)。
 
 ## 1. 相干条件与两波叠加的强度
 
-光场用复振幅 $\tilde E=Ae^{i\varphi}$ 描述，光强 $I=|\tilde E|^2$。两光波叠加时，决定干涉的是交叉项，而它取决于相位差是否稳定。
+光场用复振幅 $\tilde E=Ae^{i\varphi}$（$A$ 为振幅、$\varphi$ 为相位）描述；探测器响应时间远大于光周期，记录时间平均光强，取相对单位 $I=\tilde E^*\tilde E=A^2$。两波叠加时，强度中的交叉项能否保留取决于相位差是否稳定；叠加原理见[光的电磁理论与叠加](electromagnetic-waves.md)第 3 节。
 
 !!! abstract "定义 1.1（相干条件）"
-    两列光波在同一场点形成稳定干涉图样，必须满足：(1) 频率相同；(2) 光矢量振动方向不互相垂直，即存在平行分量；(3) 相位差 $\Delta\varphi$ 不随时间变化。满足这三条的光波称为**相干光**。普通热光源来自大量原子彼此独立的随机自发辐射，波列短、相位无规，因而不同光源之间不相干。
+    两列光波在同一场点形成稳定干涉图样须满足：(1) 频率相同；(2) 光矢量存在平行分量（振动方向不互相垂直）；(3) 相位差 $\Delta\varphi=\varphi_2-\varphi_1$ 不随时间变化。满足三条的光称相干光；普通热光源波列短、相位无规，不同光源及同一热光源不同部分之间通常不相干。
 
 !!! abstract "定理 1.1（两波叠加的光强）"
-    两列频率相同、振动方向相同的单色光在某点叠加，光强分别为 $I_1,I_2$，相位差为 $\Delta\varphi$，合光强为
+    两列频率相同、振动方向相同的单色光叠加，光强分别为 $I_1,I_2$，相位差为 $\Delta\varphi$，合光强为
 
     $$I=I_1+I_2+2\sqrt{I_1I_2}\cos\Delta\varphi .$$
 
+    $\Delta\varphi=2m\pi$ 时 $I_{\max}=(\sqrt{I_1}+\sqrt{I_2})^2$，$\Delta\varphi=(2m+1)\pi$ 时 $I_{\min}=(\sqrt{I_1}-\sqrt{I_2})^2$（$m$ 为整数）。
+
 ??? note "证明"
-    **要证**：合振动的平均强度满足上式。
-    **已知**：(1) $E_1=A_1\cos(\omega t+\varphi_1)$，$E_2=A_2\cos(\omega t+\varphi_2)$；(2) 探测器响应时间远大于 $2\pi/\omega$，测得的是时间平均值；(3) $I_i\propto\langle E_i^2\rangle\propto A_i^2/2$。
-    **第一步**：将 $E=E_1+E_2$ 平方，$\langle\cos^2(\omega t+\varphi_i)\rangle=1/2$，交叉项 $\langle\cos(\omega t+\varphi_1)\cos(\omega t+\varphi_2)\rangle=\frac12\cos(\varphi_1-\varphi_2)$，和频项平均为零。
-    **第二步**：按 $I\propto\langle E^2\rangle$ 归一化，交叉项给出 $2\sqrt{I_1I_2}\cos\Delta\varphi$，其中 $\Delta\varphi=\varphi_2-\varphi_1$。
-    **结论**：$\Delta\varphi=2m\pi$ 时 $I_{\max}=(\sqrt{I_1}+\sqrt{I_2})^2$，$\Delta\varphi=(2m+1)\pi$ 时 $I_{\min}=(\sqrt{I_1}-\sqrt{I_2})^2$；两波反相且等强时完全相消。$\square$
+    **要证**：合振动的平均强度满足 $I=I_1+I_2+2\sqrt{I_1I_2}\cos\Delta\varphi$。
 
-定义**可见度**（衬比度）$\gamma=(I_{\max}-I_{\min})/(I_{\max}+I_{\min})$。由上式，等强两波 $\gamma=1$；一般振幅比 $\rho=A_2/A_1$ 时 $\gamma=2\rho/(1+\rho^2)$，只有 $\rho=1$ 才能达到全对比。实验中还需两束光强尽量接近。
+    **已知**：$E_i=A_i\cos(\omega t+\varphi_i)$，探测器测得时间平均，且按 $I_i\propto\langle E_i^2\rangle$ 取相对单位。
 
-若两光振动方向夹角为 $\theta$，交叉项还要乘 $\cos\theta$；$\theta=90^\circ$ 时交叉项消失，两束正交偏振光不发生干涉，这正是偏振片能抑制或消除干涉的原因。频率不同或相位差随机变化时，交叉项时间平均为零，合强度退化为 $I=I_1+I_2$，称为**非相干叠加**；不同原子、不同波长和不同光源之间的叠加都属于此类。
+    **第一步**：$E=E_1+E_2$，$\langle\cos^2(\omega t+\varphi_i)\rangle=1/2$，交叉项 $\langle\cos(\omega t+\varphi_1)\cos(\omega t+\varphi_2)\rangle=\frac12\cos\Delta\varphi$，和频项平均为零。
 
-由此得到实现干涉的两条途径：把同一波前（或同一束光）分成两部分，使它们满足频率、偏振与相位条件后再叠加。按分割方式不同，可分为分波前干涉与分振幅干涉；前者用波前的空间分离，后者用振幅的分割。
+    **第二步**：按 $I\propto\langle E^2\rangle$ 归一化，交叉项贡献 $2\sqrt{I_1I_2}\cos\Delta\varphi$，其中 $\Delta\varphi=\varphi_2-\varphi_1$。
+
+    **结论**：$\Delta\varphi=2m\pi$ 取极大，$(2m+1)\pi$ 取极小，等强反相时完全相消。$\square$
+
+交叉项决定干涉图样，其幅度与相位差分别由可见度与条纹位置体现。
+
+!!! abstract "定义 1.2（可见度与非相干叠加）"
+    两束相干光叠加所成条纹的可见度（衬比度）为 $\gamma=(I_{\max}-I_{\min})/(I_{\max}+I_{\min})$。等强两波 $\gamma=1$；振幅比 $\rho=A_2/A_1$ 时 $\gamma=2\rho/(1+\rho^2)$，仅 $\rho=1$ 达全对比。两光振动方向夹角为 $\theta$ 时交叉项乘 $\cos\theta$，$\theta=90^\circ$ 时正交偏振光不干涉。频率不同或相位差随机变化时交叉项时间平均为零，$I=I_1+I_2$，称非相干叠加。
+
+于是实现干涉的途径是把同一波前或同一束光分成两部分，使它们满足频率、偏振与相位条件后再叠加；按分割方式分为分波前干涉与分振幅干涉。
 
 ## 2. 分波前干涉
 
-把同一波前的不同部分分出作为两个相干次源，称为**分波前干涉**。杨氏双孔实验是原型：单孔 $S$ 发出的球面波照到双孔 $S_1,S_2$，两孔初相位相同，在远处屏上相干叠加。
+分波前干涉把同一波前的不同部分分出，作为两个初相位相同的相干次源。杨氏双孔是原型：单孔 $S$ 发出的球面波照到双孔 $S_1,S_2$，两孔成为同相次源并在远处屏上叠加。先求条纹位置与间距，再看光源、缝宽与装置变体带来的限制。
 
 !!! abstract "定理 2.1（杨氏双孔干涉）"
-    双孔间距为 $d$，屏距为 $D$，屏上坐标为 $x$ 的点在傍轴 $x\ll D$ 条件下有光程差 $\Delta l\approx dx/D$。亮纹、暗纹位置与条纹间距分别为
+    双孔间距为 $d$，屏距为 $D$，两孔初相位相同，单色光波长为 $\lambda$；屏上坐标为 $x$ 的点在 $d,x\ll D$ 下有光程差 $\Delta l\approx dx/D$。亮纹、暗纹位置与条纹间距分别为
 
     $$x_m=m\frac{D\lambda}{d},\qquad x'_m=\left(m+\frac12\right)\frac{D\lambda}{d},\qquad \Delta x=\frac{D\lambda}{d},$$
 
-    前者给出亮纹，后者给出暗纹。两孔等强时强度为 $I=4I_0\cos^2\left(\dfrac{\pi dx}{\lambda D}\right)$。
+    $m$ 为整数；两孔等强、每孔光强为 $I_0$ 时 $I=4I_0\cos^2(\pi dx/\lambda D)$。
 
 ??? note "证明"
-    **要证**：傍轴光程差 $\Delta l\approx dx/D$，并由此得到条纹位置与间距。
-    **已知**：(1) $S_1,S_2$ 同相，间距 $d$；(2) $D\gg d,x$，两光线近似平行；(3) 光程差 $\Delta l=r_2-r_1$。
-    **第一步**：$r_{2,1}^2=D^2+(x\pm d/2)^2$，相减得 $r_2^2-r_1^2=2dx$；因 $r_1+r_2\approx2D$，故 $\Delta l\approx dx/D$。
-    **第二步**：由定理 1.1，亮纹满足 $\Delta l=m\lambda$，暗纹满足 $\Delta l=(m+\frac12)\lambda$，解出 $x$ 即得条纹位置，相邻亮纹之差为 $D\lambda/d$。
-    **第三步**：代入 $\Delta\varphi=2\pi\Delta l/\lambda$ 与 $I_1=I_2=I_0$，得 $I=2I_0(1+\cos\Delta\varphi)=4I_0\cos^2(\pi dx/\lambda D)$。
-    **结论**：条纹等间距，间距与 $d$ 成反比、与 $D\lambda$ 成正比；$d$ 过大时条纹过密而不可分辨。$\square$
+    **要证**：在 $d,x\ll D$ 下 $\Delta l\approx dx/D$，并由此得到条纹位置与间距。
 
-白光照明时，除中央零级为白色外，各级亮纹因波长不同而错开成彩色；光谱宽度 $\Delta\lambda$ 限制可分辨的最高级次 $m_{\max}\approx\lambda/\Delta\lambda$，对应最大光程差 $\Delta l_{\max}\approx\lambda^2/\Delta\lambda$。
+    **已知**：$S_1,S_2$ 同相、间距 $d$；$D\gg d,x$；$\Delta l=r_2-r_1$，$r_1,r_2$ 为两孔到屏上点的距离。
 
-若缝光源 $S$ 沿平行于双孔连线的方向移动 $\delta s$，零级亮纹向相反方向移动 $\delta x=-(D/l)\delta s$（$l$ 为 $S$ 到双孔屏的距离），但条纹间距不变；在一条光路中插入厚 $h$、折射率 $n$ 的薄片，附加光程差 $(n-1)h$ 使条纹平移 $N=(n-1)h/\lambda$ 级。这两个关系常用于测量微小位移、膜厚与折射率。
+    **第一步**：$r_{2,1}^2=D^2+(x\pm d/2)^2$，$r_2^2-r_1^2=2dx$，$r_1+r_2\approx2D$，故 $\Delta l\approx dx/D$。
 
-其他分波前装置：菲涅耳双面镜（两镜夹角 $\alpha$，源距交线 $l$，虚源间距 $d\approx2l\alpha$）、菲涅耳双棱镜（顶角 $\alpha$，源距棱镜 $a$，$d\approx2a(n-1)\alpha$）、劳埃德镜（源距镜面 $h$，$d=2h$，反射光有半波损失，条纹与直射光互补）、对切透镜（把透镜切开后拉开，形成两个相干像点）。它们都可用等效双源间距代入定理 2.1。
+    **第二步**：由定理 1.1，亮纹 $\Delta l=m\lambda$，暗纹 $\Delta l=(m+\frac12)\lambda$，得条纹位置与间距 $D\lambda/d$。
 
-两束光的重叠区处处可见条纹，因此分波前干涉属于**非定域干涉**；若用线光源或扩展光源，重叠区内的条纹可见度取决于光源宽度，必须限制光源大小。
+    **第三步**：$\Delta\varphi=2\pi\Delta l/\lambda$、$I_1=I_2=I_0$，得 $I=2I_0(1+\cos\Delta\varphi)=4I_0\cos^2(\pi dx/\lambda D)$。
 
-实际双缝中每条缝都有有限宽度 $a$，缝间干涉因子还会被单缝衍射因子 $\operatorname{sinc}^2(\pi a x/\lambda D)$ 调制，故亮纹包络中心附近的级次最强、远离中心时迅速减弱（见[光的衍射](diffraction.md)）。
+    **结论**：条纹等间距；$d$ 过大时条纹过密而不可分辨。$\square$
 
-要看到条纹，通常需 $D\lambda/d$ 大于约 $0.1\,\mathrm{mm}$；例如 $d=1\,\mathrm{mm}$、$D=1\,\mathrm{m}$、$\lambda=500\,\mathrm{nm}$ 时 $\Delta x=0.5\,\mathrm{mm}$，增大 $d$ 会迅速使条纹过密。
+白光除中央零级为白色外，各级亮纹因波长不同错开成彩色。缝光源沿平行于双孔连线移动 $\delta s$ 时，零级亮纹反向移动 $\delta x=-(D/l)\delta s$（$l$ 为 $S$ 到双孔屏距离）；插入厚 $e$、折射率 $n$ 的薄片使条纹平移 $N=(n-1)e/\lambda$ 级。
 
-实际光源有宽度 $b$。源上各点独立发光并各自形成一套条纹，彼此非相干叠加；当宽度达到临界值 $b_c=l\lambda/d$ 时，各套条纹彼此错开半个周期，可见度首次降为零。对均匀线光源，可见度随宽度按 $\gamma=|\sin u/u|$ 衰减，其中 $u=\pi bd/(\lambda l)$；这提示我们，扩展光源的相干范围是有限的，下一节将把它提炼为空间相干性。
+其他分波前装置把等效双源间距代入定理 2.1：菲涅耳双面镜（两镜夹角 $\alpha$、源距 $l$，$d\approx2l\alpha$）；菲涅耳双棱镜（顶角 $\alpha$、源距 $s$，$d\approx2s(n-1)\alpha$）；劳埃德镜（源距镜面 $h$，$d=2h$，反射光有半波损失）；对切透镜（两个相干像点）。
+
+重叠区处处可见条纹，故分波前干涉为非定域干涉。实际双缝有缝宽 $a$，条纹受单缝衍射包络调制（见[光的衍射](diffraction.md)）。
 
 ## 3. 光场的空间与时间相干性
 
-空间相干性问：给定的扩展光源照明的波前上，相距多远的两点仍可作为相干次源？对宽度 $b$、距离 $l$ 的均匀线光源，答案由上一节的可见度零点给出。
+空间相干性问扩展光源照明的波前上相距多远的两点仍可作相干次源；时间相干性问同一光源不同时刻发出的光经过延迟后仍能干涉吗。前者由光源大小决定，后者由谱线宽度决定，二者独立。
 
 !!! abstract "命题 3.1（空间相干宽度）"
-    宽度为 $b$ 的均匀扩展线光源，在场点距离 $l$ 处的横截面上，相距 $d$ 的两点能保持相干的条件为 $d<d_c$，其中
+    宽度为 $b$ 的均匀扩展线光源，在场点距离 $l$ 处横截面上相距 $d$ 的两点保持相干的条件为 $d<d_c$，其中
 
     $$d_c=\frac{l\lambda}{b}=\frac{\lambda}{\theta_s},\qquad \beta_c=\frac{d_c}{l}=\frac{\lambda}{b},\qquad b\beta_c\approx\lambda,$$
 
-    $\theta_s=b/l$ 为光源的张角，$\beta_c$ 为相干孔径角。对直径为 $b$ 的圆形光源，相干面积是直径为 $1.22\,l\lambda/b$ 的圆。
+    $\theta_s=b/l$ 为光源张角，$\beta_c$ 为相干孔径角；直径为 $b$ 的圆形光源的相干面积是直径 $1.22\,l\lambda/b$ 的圆。
 
 ??? note "推导"
-    **目标**：由扩展光源的可见度零点求横向相干宽度 $d_c$。
-    **已知**：(1) 线光源宽 $b$，各元光源强度为 $I_0\,dx'$ 且彼此不相干；(2) 源到场点距离 $l$，双孔间距 $d$；(3) 源点 $x'$ 产生的光程差为 $(d/l)x'+(d/D)x$。
-    **第一步**：对 $x'\in[-b/2,b/2]$ 积分，$I=2I_0b[1+\frac{\sin u}{u}\cos(2\pi dx/\lambda D)]$，$u=\pi bd/(\lambda l)$。
-    **第二步**：可见度 $\gamma=|\sin u/u|$，第一个零点满足 $u=\pi$，即 $bd/(\lambda l)=1$。
-    **第三步**：把使可见度恰为零的孔距记为 $d_c$，得 $d_c=l\lambda/b$；除以 $l$ 即得相干孔径角 $\beta_c=\lambda/b$。
-    **结论**：$d<d_c$ 的两点部分相干，$d\approx d_c$ 时完全不相干；增大光源宽度或减小波长都会压缩相干区域。$\square$
+    **目标**：由扩展光源的可见度零点求 $d_c$。
 
-迈克耳孙测星干涉仪用这一原理：把两面可移动反射镜放到相距 $d$ 的位置，代替双孔；当 $d$ 增大到条纹刚消失时，由 $d_c=\lambda/\theta$（圆形星体取 $1.22\lambda/\theta$）求出恒星的角直径。对波长 $570\,\mathrm{nm}$、角直径 $2.3\times10^{-7}\,\mathrm{rad}$ 的星体，需要 $d\sim3\,\mathrm{m}$，这正是干涉测量能突破望远镜口径限制的原因。
+    **已知**：线光源宽 $b$，各元光源强度 $I_0\,dx'$ 且彼此不相干；源到场点距离 $l$，双孔间距 $d$，屏距 $D$ 沿用定理 2.1；源点 $x'$ 产生的光程差为 $(d/l)x'+(d/D)x$。
 
-相干面积的数量级为 $S_c\approx(\lambda/\theta_s)^2=(l\lambda/b)^2$；三维情形还可定义相干体积 $V_c=S_c\,l_c$。相干体积内的光波近似同相，可当作一个近似单色的点源使用。
+    **第一步**：对 $x'$ 积分，$I=2I_0b[1+(\sin u/u)\cos(2\pi dx/\lambda D)]$，$u=\pi bd/(\lambda l)$。
 
-更一般地，范西特–泽尼克定理指出，远场两点的复相干度等于扩展光源强度分布的傅里叶变换；因此光源越小、越接近圆对称，相干区域越宽。太阳的角直径约为 $0.5^\circ$，在 $\lambda=550\,\mathrm{nm}$ 下其横向相干宽度仅约 $70\,\mu\mathrm{m}$，故太阳光必须经针孔才适合做干涉实验。
+    **第二步**：可见度 $\gamma=|\sin u/u|$，首个零点 $u=\pi$，即 $bd/(\lambda l)=1$。
 
-时间相干性问：同一光源在不同时刻发出的光，经过不同延迟后仍能干涉吗？原子每次发光的波列有限长，相邻波列之间相位无规；只有光程差小于**相干长度**时，分出的两列波才来自同一波列。
+    **第三步**：令使可见度恰为零的孔距为 $d_c$，得 $d_c=l\lambda/b$，$\beta_c=\lambda/b$。
+
+    **结论**：$d<d_c$ 部分相干，$d\approx d_c$ 完全不相干；光源越宽或波长越短，相干区域越窄。$\square$
+
+迈克耳孙测星干涉仪用相距 $d$ 的两面可移动反射镜代替双孔，由 $d_c=\lambda/\theta$（$\theta$ 为恒星角直径，圆形星体取 $1.22\lambda/\theta$）求角直径。
+
+原子波列有限；只有光程差小于相干长度时，分出的两波才来自同一波列。
 
 !!! abstract "命题 3.2（时间相干性）"
-    谱线宽度为 $\Delta\lambda$（中心波长 $\lambda$，频率宽度 $\Delta\nu$）的准单色光，其相干时间、相干长度与最大可分辨级次满足
+    谱线宽度为 $\Delta\lambda$（中心波长 $\lambda$，频率宽度 $\Delta\nu$）的准单色光，其相干时间 $\tau_c$、相干长度 $l_c$、最大可分辨级次 $m_{\max}$ 与最大光程差 $\Delta l_{\max}$ 满足
 
     $$\tau_c\simeq\frac{1}{\Delta\nu},\qquad l_c=c\tau_c\simeq\frac{\lambda^2}{\Delta\lambda},\qquad m_{\max}\simeq\frac{\lambda}{\Delta\lambda},\qquad \Delta l_{\max}=l_c.$$
 
-    对矩形谱线，可见度按 $\gamma=\left|\dfrac{\sin(\pi\Delta\nu\,t)}{\pi\Delta\nu\,t}\right|$ 随延迟 $t=\Delta l/c$ 衰减。
+??? note "推导"
+    **目标**：由谱宽关系得到 $l_c\simeq\lambda^2/\Delta\lambda$ 与 $m_{\max}\simeq\lambda/\Delta\lambda$。
 
-时间相干性源于非单色性，空间相干性源于光源的有限大小，二者彼此独立。激光器同时具有高空间相干性与高时间相干性；普通光源可在双孔前加针孔提高空间相干性、加滤光片提高时间相干性，但都要牺牲光强。
+    **已知**：$\tau_c\simeq1/\Delta\nu$，$l_c=c\tau_c$，$\Delta\nu\simeq c\Delta\lambda/\lambda^2$（准单色 $\Delta\lambda\ll\lambda$）。
 
-以钠灯为例，单条谱线宽约 $0.01\,\mathrm{nm}$，相干长度 $l_c\approx(589\,\mathrm{nm})^2/(0.01\,\mathrm{nm})\approx3.5\,\mathrm{cm}$；激光线宽可窄到 $10^{-6}\,\mathrm{nm}$ 甚至更小，相干长度可达数百米以上。白光含整个可见光谱，相干长度仅微米量级，所以只能在零光程差附近观察到彩色条纹。
+    **第一步**：代入得 $l_c\simeq c\lambda^2/(c\Delta\lambda)=\lambda^2/\Delta\lambda$；又 $\Delta l_{\max}=l_c$，$m_{\max}=\Delta l_{\max}/\lambda\simeq\lambda/\Delta\lambda$。
+
+    **结论**：相干长度与谱宽成反比；$1/\Delta\nu$ 来自有限波列，准单色近似要求 $\Delta\lambda\ll\lambda$。$\square$
+
+时间相干性源于非单色性，空间相干性源于光源大小，二者独立。激光相干性高；普通光源加针孔或滤光片可分别提高空间或时间相干性，但牺牲光强。钠灯线宽约 $0.01\,\mathrm{nm}$ 时 $l_c\approx3.5\,\mathrm{cm}$，激光可窄至 $10^{-6}\,\mathrm{nm}$、相干长度达数百米；白光相干长度仅微米量级，只在零光程差附近显彩色条纹。
 
 ## 4. 分振幅干涉：薄膜的等厚与等倾
 
-分振幅干涉将同一束光的振幅分成两部分：薄膜上下表面的反射光、或干涉仪的分束板，都属此类。
+分振幅干涉把同一束光的振幅分成两部分再叠加：薄膜上下表面的反射光或干涉仪的分束板都属此类。薄膜两界面反射光来自同一入射波列，光程差与相位跃变决定条纹位置；厚度均匀时为等倾条纹，厚度变化时为等厚条纹。
 
 !!! abstract "定理 4.1（薄膜反射光的光程差）"
-    折射率为 $n$、厚度为 $t$ 的薄膜中，入射角 $\theta_i$ 对应的折射角为 $\theta_r$，上下表面反射光的光程差为
+    均匀、各向同性、无吸收、折射率为 $n$、厚度为 $t$ 的薄膜（只取上下表面各一次反射的两束光）中，入射角 $\theta_i$ 对应的折射角为 $\theta_r$，入射侧介质折射率为 $n_1$，这两束反射光的光程差为
 
     $$\Delta l=2nt\cos\theta_r+\delta_{\mathrm h}=2t\sqrt{n^2-n_1^2\sin^2\theta_i}+\delta_{\mathrm h},$$
 
-    其中 $n_1$ 为膜外介质折射率，$\delta_{\mathrm h}$ 为两反射面相位跃变不同带来的附加光程：若两反射面的相位跃变之差为 $\pi$，则 $\delta_{\mathrm h}=\lambda/2$，否则为 $0$。薄膜两侧为同种介质时总有 $\delta_{\mathrm h}=\lambda/2$；光从空气经 MgF$_2$ 镀到玻璃上时两界面跃变相同，$\delta_{\mathrm h}=0$。
+    $\delta_{\mathrm h}$ 为两反射面相位跃变不同带来的附加光程：跃变之差为 $\pi$ 时 $\delta_{\mathrm h}=\lambda/2$，否则为 $0$。薄膜两侧为同种介质时总有 $\delta_{\mathrm h}=\lambda/2$；空气经 MgF$_2$ 镀到玻璃上时两界面跃变相同，$\delta_{\mathrm h}=0$。
 
 ??? note "证明"
-    **要证**：几何光程差化为 $2nt\cos\theta_r$，并说明附加项来自反射相位跃变。
-    **已知**：(1) 膜厚 $t$、折射率 $n$，膜外折射率 $n_1$；(2) 入射角 $\theta_i$、折射角 $\theta_r$，且 $n_1\sin\theta_i=n\sin\theta_r$；(3) 两反射光在膜外平行，几何光程差为 $n(AC+CB)-n_1AD$。
-    **第一步**：几何关系 $AC=CB=t/\cos\theta_r$，$AB=2t\tan\theta_r$，$AD=AB\sin\theta_i$。
-    **第二步**：代入并用折射定律：$\Delta l=2nt/\cos\theta_r-2n_1t\tan\theta_r\sin\theta_i=2nt/\cos\theta_r-2nt\sin^2\theta_r/\cos\theta_r=2nt\cos\theta_r$。
-    **第三步**：比较两反射光的相位：由光疏到光密反射有 $\pi$ 跃变，由光密到光疏无跃变；两界面跃变相差 $\pi$ 时附加光程 $\lambda/2$，否则无附加项。
-    **结论**：反射光程差为 $2nt\cos\theta_r+\delta_{\mathrm h}$；透射光没有反射跃变之差，其光程差少 $\lambda/2$，故透射与反射条纹互补。$\square$
+    **要证**：几何光程差化为 $2nt\cos\theta_r$，附加项来自反射相位跃变。
 
-**等倾干涉**：厚度均匀时 $\Delta l$ 只依赖入射倾角 $\theta_i$，同一倾角的光对应同一级条纹。以扩展光源和透镜观察时，条纹是在透镜焦面上的一系列同心圆环；亮环满足 $2nt\cos\theta_r+\delta_{\mathrm h}=m\lambda$，中心级次最高，向外递减。第 $N$ 个环（从中心数起）的角半径在傍轴下为 $\theta_N\approx\sqrt{nN\lambda/t}$（膜在空气中），相邻环的角间距随半径增大而减小，因此中心疏、边缘密。改用透射光观察，亮暗互补。
+    **已知**：膜厚 $t$、折射率 $n$、入射侧折射率 $n_1$；$n_1\sin\theta_i=n\sin\theta_r$；两反射光在膜外平行。
 
-中心恰好为亮点时，中心级次 $m_0$ 最大；从中心向外第 $N$ 环满足 $2nt(1-\cos\theta_r^{(N)})=N\lambda$，傍轴下 $\theta_r^{(N)}\approx\sqrt{N\lambda/(nt)}$，膜外角半径 $\theta_N\approx\sqrt{nN\lambda/t}$。中心级次高、外围级次低，圆环中心疏、边缘密。
+    **第一步**：膜内往返光程为 $2nt/\cos\theta_r$；两出射光在膜外的路程差为 $2t\tan\theta_r$，沿光线投影为 $2t\tan\theta_r\sin\theta_i$。
 
-**等厚干涉**：平行光近垂直入射时 $\Delta l$ 只依赖厚度 $t$。楔形膜（楔角 $\alpha$）产生平行于棱边的直条纹，相邻亮纹的厚度差 $\lambda/(2n)$，表面上的条纹间距 $\Delta x=\lambda/(2n\alpha)$；用白色光时只在薄膜很薄处能看到彩色条纹。牛顿环是平凸透镜与平板玻璃间空气膜形成的等厚条纹：$t=r^2/(2R)$，反射光有 $\lambda/2$ 附加项，暗环半径 $r_m=\sqrt{mR\lambda}$（$m=0$ 为中心暗斑，$m=1,2,\dots$ 为环），亮环半径 $r_m=\sqrt{(m+\frac12)R\lambda}$（$m=0$ 起）；由 $r_{m+N}^2-r_m^2=NR\lambda$ 可测透镜曲率半径 $R$。
+    **第二步**：作差并用折射定律得 $\Delta l=2nt/\cos\theta_r-2n_1t\tan\theta_r\sin\theta_i=2nt\cos\theta_r$。
 
-膜太厚时，不同波长同级条纹错开，加上谱线宽度限制，可见度会降为零；这就是白光只能在薄膜很薄处看到彩色条纹的原因。透射光的牛顿环中心是亮点（$t=0$ 时光程差为零），与反射光的中心暗斑互补。
+    **第三步**：光疏到光密反射有 $\pi$ 跃变，光密到光疏无跃变；两界面跃变相差 $\pi$ 时附加 $\lambda/2$，否则无附加项。
 
-等厚条纹可检验表面平整度：条纹弯曲或移动一个条纹间距对应厚度变化 $\lambda/2$；也可由条纹数测厚度 $t=N\lambda/(2n)$。增透膜利用薄膜干涉使反射相消：单层膜在正入射下取 $t=\lambda/(4n)$，且 $n=\sqrt{n_1n_2}$ 时反射可完全消除；实际 MgF$_2$ 的 $n=1.38$ 接近但略大于 $\sqrt{1.5}\approx1.22$，只能把反射降到约 $1.4\%$。增反膜则采用交替的高低折射率 $\lambda/4$ 层，利用多层反射同相叠加，反射率可接近 $100\%$，常用作激光腔镜。
+    **结论**：反射光程差为 $2nt\cos\theta_r+\delta_{\mathrm h}$；透射光不含反射跃变，$\delta_{\mathrm h}=\lambda/2$ 时少 $\lambda/2$，二者条纹互补。$\square$
 
-单层膜的剩余反射率为 $R_{\min}=\left(\dfrac{n_0n_s-n^2}{n_0n_s+n^2}\right)^2$，当 $n=\sqrt{n_0n_s}$ 时为零；其中 $n_0,n_s$ 为膜两侧折射率。
+**等倾干涉**：厚度均匀时 $\Delta l$ 只依赖 $\theta_i$。扩展光源经透镜观察时，条纹是焦面上的一系列同心圆环；亮环满足 $2nt\cos\theta_r+\delta_{\mathrm h}=m\lambda$，中心级次最高、向外递减。与中心级次差 $N$ 的亮环满足 $2nt(1-\cos\theta_r)=N\lambda$，傍轴下其角半径 $\theta_N\approx\sqrt{nN\lambda/t}$（膜在空气中），环间距向外减小，故中心疏、边缘密。透射光观察时亮暗互补。
 
-薄膜上下表面的多次反射也会影响反射率；当单面反射率较大时，需要用多光束公式处理，而不能再只取前两束光。
+**等厚干涉**：平行光近垂直入射时 $\Delta l$ 只依赖 $t$。楔形膜（楔角 $\alpha$）产生平行于棱边的直条纹，相邻亮纹厚度差 $\lambda/(2n)$，条纹间距 $\Delta x=\lambda/(2n\alpha)$；白光只在薄膜很薄处显彩色。牛顿环是平凸透镜与平板玻璃间空气膜的等厚条纹：$t=r^2/(2R_c)$（$r$ 为距接触点的半径，$R_c$ 为透镜曲率半径），反射光附加 $\lambda/2$，暗环 $r_m=\sqrt{mR_c\lambda}$（$m=0$ 为心暗斑，$m=1,2,\dots$ 为环），亮环 $r_m=\sqrt{(m+\frac12)R_c\lambda}$（$m=0$ 起）；$r_{m+N}^2-r_m^2=NR_c\lambda$ 可测 $R_c$。
 
-扩展光源下，等倾条纹定域在无穷远（透镜焦面），等厚条纹定域在膜面附近；这源于空间相干性条件 $b\beta<\lambda$，$\beta=0$ 的定域中心对比度不受源宽影响。
+增透膜在正入射下取 $t=\lambda/(4n)$，且 $n=\sqrt{n_0n_s}$ 时反射完全消除（$n_0,n_s$ 为膜两侧折射率）；MgF$_2$ 的 $n=1.38$ 略大于 $\sqrt{1.5}\approx1.22$，反射只能降到约 $1.4\%$。
+
+扩展光源下，等倾条纹定域于无穷远，等厚条纹定域于膜面附近。
 
 ## 5. 多光束干涉与法布里-珀罗
 
-两光束干涉的条纹随相位差缓慢变化；若让许多束等幅、等相位差的光参与叠加，干涉峰将变得非常锐利，这就是多光束干涉的威力。
+两光束干涉条纹随相位差缓慢变化；让许多束等幅、等相位差的光叠加，干涉峰会变得非常锐利，即多光束干涉。法布里-珀罗腔由两块平行部分反射面构成，腔内多次反射的透射光在出射面叠加。
 
 !!! abstract "定理 5.1（法布里-珀罗透射强度）"
-    两块平行的部分反射面构成空气腔，间距 $t$、腔内折射率 $n$，单面光强反射率为 $R$。相邻透射光束的相位差为
+    两块平行部分反射面构成间距 $t$、腔内折射率 $n$ 的腔，单面光强反射率 $R$，忽略吸收。入射角 $\theta_i$ 对应的腔内折射角为 $\theta_r$，相邻透射光相位差为
 
     $$\delta=\frac{4\pi nt\cos\theta_r}{\lambda},$$
 
-    忽略吸收时透射光强与反射光强为
+    透射与反射光强为
 
-    $$I_T=\frac{I_0}{1+F\sin^2(\delta/2)},\qquad I_R=I_0-I_T,\qquad F=\frac{4R}{(1-R)^2}.$$
+    $$I_T=\frac{I_0}{1+F\sin^2(\delta/2)},\qquad I_R=I_0-I_T,\qquad F=\frac{4R}{(1-R)^2},$$
+
+    $I_0$ 为入射光强，$F$ 为精细度系数。
 
 ??? note "推导"
-    **目标**：对无穷多束透射光相干叠加，求出 $I_T$。
-    **已知**：(1) 单面振幅反射系数模 $r$（$R=r^2$）、透射系数 $t,t'$，无吸收时 $tt'=1-R$；(2) 相邻透射光相位差 $\delta$；(3) 各透射光振幅依次为 $Att',Att'r^2e^{i\delta},Att'r^4e^{2i\delta},\dots$。
-    **第一步**：等比级数求和 $\tilde E_T=Att'/(1-r^2e^{i\delta})$。
-    **第二步**：$I_T=|\tilde E_T|^2=I_0(1-R)^2/[(1-R)^2+4R\sin^2(\delta/2)]$，这里用了 $|1-r^2e^{i\delta}|^2=(1-r^2)^2+4r^2\sin^2(\delta/2)$。
+    **目标**：对无穷多束透射光相干叠加求 $I_T$。
+
+    **已知**：单面振幅反射系数模 $r$（$R=r^2$）、透射系数 $\tau,\tau'$，无吸收时 $\tau\tau'=1-R$；相邻透射光相位差 $\delta$；入射振幅 $A$，透射振幅依次为 $A\tau\tau'$、$A\tau\tau'r^2e^{i\delta}$、$A\tau\tau'r^4e^{2i\delta},\cdots$。
+
+    **第一步**：等比求和 $\tilde E_T=A\tau\tau'/(1-r^2e^{i\delta})$。
+
+    **第二步**：$I_T=|\tilde E_T|^2=I_0(1-R)^2/[(1-R)^2+4R\sin^2(\delta/2)]$。
+
     **第三步**：分子分母同除 $(1-R)^2$，令 $F=4R/(1-R)^2$，得 $I_T=I_0/[1+F\sin^2(\delta/2)]$；由能量守恒 $I_R=I_0-I_T$。
-    **结论**：$\delta=2m\pi$ 时透射极大、反射极小；$R$ 越大峰越锐，$R\to1$ 时透射谱趋近于一组极细的亮线。$\square$
 
-透射峰的相位半高全宽为 $\Delta\delta=4/\sqrt F=2(1-R)/\sqrt R$；定义精细度 $\mathcal F=2\pi/\Delta\delta=\pi\sqrt R/(1-R)$。$\mathcal F$ 随 $R$ 增大迅速增大，$R=0.95$ 时约 $61$，$R=0.99$ 时约 $313$，因此法布里-珀罗腔的透射峰极窄。
+    **结论**：$\delta=2m\pi$ 时透射极大；$R$ 越大峰越锐，$R\to1$ 时透射谱趋于极细亮线。$\square$
 
-当 $R$ 很小时 $F\ll1$，$I_T$ 的等倾图样退化为双光束余弦条纹；当 $R\to1$ 时，透射峰极窄，在等倾圆环上表现为极细的亮环，反射光则是亮背景上的细暗环。
+透射峰相位半高全宽 $\Delta\delta=4/\sqrt F=2(1-R)/\sqrt R$，精细度 $\mathcal F=2\pi/\Delta\delta=\pi\sqrt R/(1-R)$；$R=0.95$ 时 $\mathcal F\approx61$。
 
-正入射时 $\delta=2m\pi$ 给出 $2nt=m\lambda$，频率 $\nu_m=mc/(2nt)$；相邻纵模间隔（自由光谱范围）$\Delta\nu=c/(2nt)$，对应 $\Delta\lambda=\lambda^2/(2nt)$。峰宽 $\delta\nu=\Delta\nu/\mathcal F$，分辨本领 $\lambda/\delta\lambda=m\mathcal F$。标准具用固定间隔实现高分辨光谱与激光选模；法布里-珀罗结构也是窄带滤光片和激光谐振腔的原型。
-
-自由光谱范围也可写成 $\Delta\lambda_{\mathrm{FSR}}=\lambda^2/(2nt)$，它与纵模间隔满足 $\Delta\nu_{\mathrm{FSR}}/\delta\nu=\mathcal F$；$t$ 越大，谱线越窄、分辨越高，但不重叠的波长范围越小，测量时必须兼顾。
+正入射时 $\delta=2m\pi$ 给出 $2nt=m\lambda$，$\nu_m=mc/(2nt)$；相邻纵模间隔（自由光谱范围，free spectral range，FSR）为 $\Delta\nu_{\mathrm{FSR}}=c/(2nt)$，对应 $\Delta\lambda_{\mathrm{FSR}}=\lambda^2/(2nt)$。峰的半高宽 $\delta\nu=\Delta\nu_{\mathrm{FSR}}/\mathcal F$，分辨本领 $\lambda/\delta\lambda=m\mathcal F$。标准具用于选模，法布里-珀罗结构也是滤光片与激光腔的原型。
 
 ## 6. 典型干涉仪
 
-**迈克耳孙干涉仪**用与光轴成 $45^\circ$ 的分束板把光分成两臂，经 $M_1,M_2$ 反射后回到分束板叠加；补偿板使两路都穿过同样厚度的玻璃。两反射镜的虚像位于相距 $t$ 的平面，等价于厚度 $t$ 的空气膜：臂长差改变 $\Delta t$ 时，零级处移过的条纹数为 $N=2\Delta t/\lambda$，即 $\Delta t=N\lambda/2$。两镜严格垂直时看到等倾圆环，稍倾斜时看到等厚直条纹。
+前几节把装置分为分波前与分振幅两条路线。实际干涉仪把两臂光程差做成可调，并借助补偿与选频用于精密测量。
 
-白光只在两臂光程差接近零时出现彩色条纹；补偿板使两路穿过等厚的玻璃，消除玻璃色散造成的附加程差，因此白光干涉必须使用补偿板。
+!!! abstract "定理 6.1（迈克耳孙干涉仪的臂长差与条纹计数）"
+    迈克耳孙干涉仪用与光轴成 $45^\circ$ 的分束板把光分成两臂，经反射镜返回后叠加。两臂光程差改变 $\Delta l$ 时移过的条纹数满足
 
-迈克耳孙干涉仪可用于测长度与波长；在一个臂插入长为 $L$、折射率为 $n$ 的气室，光程差改变 $2(n-1)L$，数出移动条纹数即可测 $n$；钠黄双线 $\lambda$ 与 $\lambda+\Delta\lambda$ 使可见度随光程差周期变化，相邻最清晰（或最模糊）之间镜移动 $\Delta t=\lambda^2/(2\Delta\lambda)$，由此测波长差。
+    $$N=\frac{\Delta l}{\lambda},\qquad \Delta l=2\Delta z,$$
 
-**马赫-曾德尔干涉仪**用两块分束板与两块反射镜构成矩形光路；两臂各只穿过样品一次，便于在一条臂中放置相位样品，两个输出端口互补，常用于干涉测量、相位成像和量子干涉演示。
+    $\Delta z$ 为动镜沿臂的位移。一臂中插入长 $L$、折射率 $n$ 的气室时 $\Delta l=2(n-1)L$；钠黄双线（中心波长 $\lambda$、波长差 $\Delta\lambda$）照明时，相邻两次可见度极小的镜位移为 $\Delta z=\lambda^2/(2\Delta\lambda)$。白光仅在光程差接近零时显彩色，故用补偿板使两路穿过等厚玻璃。
 
-与迈克耳孙仪不同，马赫-曾德尔仪的两臂彼此分离，样品只放在一个臂；调节两臂光程差可把相位差调到任意值，因而适合相位物体成像和量子干涉实验。
+??? note "推导"
+    **目标**：证明 $N=\Delta l/\lambda$ 及气室、双线关系。
 
-**傅里叶变换光谱仪**让迈克耳孙仪的动镜扫描光程差 $\Delta$，宽谱光源的探测器信号为 $I(\Delta)=\int_0^\infty S(\nu)[1+\cos(2\pi\nu\Delta/c)]\,d\nu$。去掉常数项后，随 $\Delta$ 变化的部分正是光谱 $S(\nu)$ 的傅里叶余弦变换；做逆变换即可由干涉图恢复光谱。它同时具有高通量与高波数精度，广泛用于红外光谱。
+    **已知**：动镜位移 $\Delta z$ 使往返光程改变 $2\Delta z$；气室单程光程改变 $(n-1)L$；相邻可见度极小时两谱线相位差之差变化 $2\pi$。
 
-与色散型光谱仪相比，傅里叶变换光谱仪不用狭缝，通量高；其光谱分辨率由动镜最大行程 $\Delta_{\max}$ 决定，$\delta\nu\sim c/(2\Delta_{\max})$。
+    **第一步**：光程差 $\Delta l$ 对应相位变化 $2\pi\Delta l/\lambda$，每 $2\pi$ 移过一条，故 $N=\Delta l/\lambda$；动镜往返给 $\Delta l=2\Delta z$，气室给 $\Delta l=2(n-1)L$。
 
-**干涉滤光片**在基底上镀法布里-珀罗型多层膜，只有满足 $2nt=m\lambda$ 的窄带光透射，带宽由腔镜反射率决定，用于荧光显微、天文观测和激光系统的选频。
+    **第二步**：两谱线相位差之差为 $2\pi\Delta l\,\Delta\lambda/\lambda^2$，令其等于 $2\pi$ 得 $\Delta l=\lambda^2/\Delta\lambda$，故 $\Delta z=\lambda^2/(2\Delta\lambda)$。
 
-迈克耳孙干涉仪也是引力波探测器的原型：千米级臂长与高功率激光、法布里-珀罗腔、隔振系统相结合，把臂长变化转换成干涉光强的变化，激光的高相干性为这种测量提供了基础。
+    **结论**：条纹计数给出臂长差、气室折射率与双线波长差；补偿板消除两路玻璃色散差，白光条纹才能在零光程差附近出现。$\square$
+
+两镜严格垂直时看到等倾圆环，稍倾斜时看到等厚直条纹；由定理 6.1 可把条纹计数换算为 $\Delta z$、$(n-1)L$ 或 $\Delta\lambda$。
+
+三类典型干涉仪的光程差机制与用途对比如下：
+
+| 干涉仪 | 光程差机制 | 典型用途 |
+| :--- | :--- | :--- |
+| 迈克耳孙 | 动镜使一臂往返光程改变 $2\Delta z$，双线照明时可见度周期起伏 | 测长、测气室折射率、傅里叶变换光谱 |
+| 马赫-曾德尔 | 两臂各穿过样品一次，两输出端口互补 | 相位成像、量子干涉 |
+| 法布里-珀罗 | 腔内多次反射形成多光束，透射峰窄 | 选模、滤光、高分辨光谱 |
+
+**傅里叶变换光谱仪**扫描迈克耳孙仪的动镜，探测器信号为
+
+$$I(\Delta l)=\int_0^\infty S(\nu)[1+\cos(2\pi\nu\Delta l/c)]\,d\nu ,$$
+
+$S(\nu)$ 为光源光谱。去掉常数项后，随 $\Delta l$ 变化的部分是 $S(\nu)$ 的傅里叶余弦变换，逆变换即恢复光谱；分辨率 $\delta\nu\sim c/(2\Delta l_{\max})$（$\Delta l_{\max}$ 为最大扫描光程差），广泛用于红外光谱。
+
+**干涉滤光片**镀法布里-珀罗型多层膜，只透射满足 $2nt=m\lambda$ 的窄带光。迈克耳孙结构也是引力波探测器的原型。
 
 ## 例题
 
-!!! example "例 2.1（双孔条纹与扩展光源）"
-    双孔间距 $d=0.50\,\mathrm{mm}$，屏距 $D=1.0\,\mathrm{m}$，用 $\lambda=589.3\,\mathrm{nm}$ 的钠黄光照明。求：(1) 条纹间距与第三级亮纹位置；(2) 若用宽 $b=0.30\,\mathrm{mm}$ 的线光源，距双孔 $l=0.50\,\mathrm{m}$，条纹是否可见？可见度多大？
+!!! example "例 2.1（双孔条纹与扩展光源，综合）"
+    双孔间距 $d=0.50\,\mathrm{mm}$，屏距 $D=1.0\,\mathrm{m}$，用 $\lambda=589.3\,\mathrm{nm}$ 的钠黄光照明。求条纹间距与第三级亮纹位置；线光源宽 $b=0.30\,\mathrm{mm}$、距双孔 $l=0.50\,\mathrm{m}$ 时条纹是否可见、可见度多大？
 
 ??? note "解答"
-    (1) $\Delta x=D\lambda/d=1.0\times589.3\times10^{-9}/(0.50\times10^{-3})=1.18\,\mathrm{mm}$，第三级亮纹 $x_3=3\Delta x=3.54\,\mathrm{mm}$。
-    (2) 临界宽度 $b_c=l\lambda/d=0.50\times589.3\times10^{-9}/(0.50\times10^{-3})=0.589\,\mathrm{mm}>b$，故仍可见。$u=\pi bd/(\lambda l)=\pi\times0.30\times10^{-3}\times0.50\times10^{-3}/(589.3\times10^{-9}\times0.50)\approx1.60$，$\gamma=|\sin1.60/1.60|\approx0.625$。
+    由定理 2.1，$\Delta x=D\lambda/d=1.0\times589.3\times10^{-9}/(0.50\times10^{-3})=1.18\,\mathrm{mm}$，$x_3=3\Delta x=3.54\,\mathrm{mm}$。由命题 3.1，临界宽度 $b_c=l\lambda/d=0.589\,\mathrm{mm}>b$，故仍可见；$u=\pi bd/(\lambda l)\approx1.60$，$\gamma=|\sin1.60/1.60|\approx0.625$。
 
 !!! example "例 4.1（牛顿环与增透膜）"
-    平凸透镜曲率半径 $R=2.0\,\mathrm{m}$，凸面与平板玻璃接触，空气膜用 $\lambda=589.3\,\mathrm{nm}$ 垂直照明。求第 5 个暗环（$m=5$，不含中心暗斑）和第 3 个亮环的半径；中心为何是暗的？若在 $n_1=1.50$ 玻璃上镀 $n=1.38$ 的 MgF$_2$ 增透膜，为使 $\lambda'=550\,\mathrm{nm}$ 反射最弱，最小膜厚是多少？
+    平凸透镜曲率半径 $R_c=2.0\,\mathrm{m}$，凸面与平板玻璃接触，空气膜用 $\lambda=589.3\,\mathrm{nm}$ 垂直照明。求第 5 个暗环（$m=5$，不含中心暗斑）与第 3 个亮环的半径；中心为何暗？在 $n_0=1.50$ 玻璃上镀 $n=1.38$ 的 MgF$_2$ 膜，使 $\lambda'=550\,\mathrm{nm}$ 反射最弱的最小膜厚是多少？
 
 ??? note "解答"
-    中心 $t=0$，反射光附加 $\lambda/2$，故中心为暗斑。暗环 $r_m=\sqrt{mR\lambda}$，$r_5=\sqrt{5\times2.0\times589.3\times10^{-9}}=2.43\,\mathrm{mm}$；亮环 $r_m=\sqrt{(m+\frac12)R\lambda}$，第 3 个亮环取 $m=2$，$r=\sqrt{2.5\times2.0\times589.3\times10^{-9}}=1.72\,\mathrm{mm}$。
-    对 MgF$_2$ 膜，上、下界面反射都有 $\pi$ 跃变（空气低于膜、膜低于玻璃），相对附加光程为零，反射最弱要求 $2nt=\lambda'/2$，最小 $t=\lambda'/(4n)=550/(4\times1.38)\,\mathrm{nm}\approx99.6\,\mathrm{nm}$。由于 $n=1.38\ne\sqrt{1.5}\approx1.22$，两束反射振幅不相等，反射率只能降到约 $1.4\%$。
+    中心 $t=0$，反射光附加 $\lambda/2$，故中心为暗斑。暗环 $r_m=\sqrt{mR_c\lambda}$，$r_5=\sqrt{5\times2.0\times589.3\times10^{-9}}=2.43\,\mathrm{mm}$；亮环 $r_m=\sqrt{(m+\frac12)R_c\lambda}$，第 3 个亮环取 $m=2$，$r=\sqrt{2.5\times2.0\times589.3\times10^{-9}}=1.72\,\mathrm{mm}$。MgF$_2$ 膜两界面反射的 $\pi$ 跃变相同，相对附加光程为零，反射最弱要求 $2nt=\lambda'/2$，$t_{\min}=\lambda'/(4n)=550/(4\times1.38)\,\mathrm{nm}\approx99.6\,\mathrm{nm}$。
 
 !!! example "例 5.1（法布里-珀罗标准具）"
     空气隙长 $t=5.0\,\mathrm{mm}$ 的法布里-珀罗标准具，单面反射率 $R=0.95$，用 $\lambda=589.3\,\mathrm{nm}$ 光正入射。求精细度系数 $F$、精细度 $\mathcal F$、自由光谱范围、透射峰宽与分辨本领。
 
 ??? note "解答"
-    $F=4R/(1-R)^2=4\times0.95/0.05^2=1520$，$\mathcal F=\pi\sqrt R/(1-R)\approx61$。
-    自由光谱范围 $\Delta\nu=c/(2t)=3.0\times10^8/0.010=3.0\times10^{10}\,\mathrm{Hz}=30\,\mathrm{GHz}$，对应 $\Delta\lambda=\lambda^2/(2t)=3.47\times10^{-11}\,\mathrm{m}=0.0347\,\mathrm{nm}$。
-    峰宽 $\delta\lambda=\Delta\lambda/\mathcal F\approx5.7\times10^{-4}\,\mathrm{nm}$（约 $0.57\,\mathrm{pm}$）；级次 $m=2t/\lambda\approx1.70\times10^4$，分辨本领 $\lambda/\delta\lambda\approx1.04\times10^6$。
+    $F=4R/(1-R)^2=4\times0.95/0.05^2=1520$，$\mathcal F=\pi\sqrt R/(1-R)\approx61$。自由光谱范围 $\Delta\nu_{\mathrm{FSR}}=c/(2t)=3.0\times10^8/0.010=3.0\times10^{10}\,\mathrm{Hz}=30\,\mathrm{GHz}$，$\Delta\lambda_{\mathrm{FSR}}=\lambda^2/(2t)=3.47\times10^{-11}\,\mathrm{m}=0.0347\,\mathrm{nm}$。峰宽 $\delta\lambda=\Delta\lambda_{\mathrm{FSR}}/\mathcal F\approx5.7\times10^{-4}\,\mathrm{nm}$；级次 $m=2t/\lambda\approx1.70\times10^4$，分辨本领 $\lambda/\delta\lambda\approx1.04\times10^6$。
 
 ## 习题
 
-1. 双缝间距 $d=0.40\,\mathrm{mm}$，屏距 $D=1.5\,\mathrm{m}$，$\lambda=500\,\mathrm{nm}$；线光源宽 $b=0.20\,\mathrm{mm}$，距双缝 $l=0.30\,\mathrm{m}$。求条纹间距、光源临界宽度及可见度。
-2. 玻璃楔（$n=1.50$）的楔角 $\alpha=1.0\times10^{-4}\,\mathrm{rad}$，$\lambda=600\,\mathrm{nm}$ 垂直照明，求表面条纹间距与 $2.0\,\mathrm{cm}$ 长度内的条纹数。
-3. 迈克耳孙干涉仪用钠黄双线照明，移动一臂时在相继两次可见度极小之间移过 $982$ 条条纹，平均波长 $589.3\,\mathrm{nm}$。求反射镜移动距离与两谱线波长差。
+1. 双缝间距 $d=0.40\,\mathrm{mm}$，屏距 $D=1.5\,\mathrm{m}$，$\lambda=500\,\mathrm{nm}$；线光源宽 $b=0.20\,\mathrm{mm}$，距双缝 $l=0.30\,\mathrm{m}$。求条纹间距、光源临界宽度及可见度，判断将 $d$ 增至 $1.0\,\mathrm{mm}$ 后条纹是否仍便于观察，并在 $|x|\le5\,\mathrm{mm}$ 内检验 $d,x\ll D$ 的傍轴条件。
+2. 玻璃楔（$n=1.50$）的楔角 $\alpha=1.0\times10^{-4}\,\mathrm{rad}$，$\lambda=600\,\mathrm{nm}$ 垂直照明，求表面条纹间距与 $2.0\,\mathrm{cm}$ 长度内的条纹数；若改用白光，说明为什么只在楔的薄端看到彩色条纹。
+3. 迈克耳孙干涉仪用钠黄双线照明，移动一臂时在相继两次可见度极小之间移过 982 条条纹，平均波长 $589.3\,\mathrm{nm}$。求反射镜移动距离与两谱线波长差，并说明可见度周期性起伏的来源。
 
 ??? note "习题答案"
-    **1.** $\Delta x=D\lambda/d=1.5\times500\times10^{-9}/(0.40\times10^{-3})=1.88\,\mathrm{mm}$；临界宽度 $b_c=l\lambda/d=0.30\times500\times10^{-9}/(0.40\times10^{-3})=0.375\,\mathrm{mm}$；$u=\pi bd/(\lambda l)=\pi\times0.20\times10^{-3}\times0.40\times10^{-3}/(500\times10^{-9}\times0.30)\approx1.68$，$\gamma=|\sin1.68/1.68|\approx0.59$。
-    **2.** $\Delta x=\lambda/(2n\alpha)=600\times10^{-9}/(2\times1.50\times1.0\times10^{-4})=2.0\,\mathrm{mm}$；$N=L/\Delta x=20\,\mathrm{mm}/2.0\,\mathrm{mm}=10$。
-    **3.** $\Delta t=N\lambda/2=982\times589.3\times10^{-9}/2=2.89\times10^{-4}\,\mathrm{m}=0.289\,\mathrm{mm}$；$\Delta\lambda=\lambda^2/(2\Delta t)\approx0.60\,\mathrm{nm}$（或 $\lambda/N$）。
+    **1.** $\Delta x=D\lambda/d=1.5\times500\times10^{-9}/(0.40\times10^{-3})=1.88\,\mathrm{mm}$；临界宽度 $b_c=l\lambda/d=0.30\times500\times10^{-9}/(0.40\times10^{-3})=0.375\,\mathrm{mm}$；$u=\pi bd/(\lambda l)\approx1.68$，$\gamma=|\sin1.68/1.68|\approx0.59$。若 $d=1.0\,\mathrm{mm}$，$\Delta x=0.75\,\mathrm{mm}$、$\gamma\approx0.21$，对比度下降但仍可见。在 $|x|\le5\,\mathrm{mm}$ 内 $|x|/D\le3.3\times10^{-3}$、$d/D=2.7\times10^{-4}$，傍轴条件成立。
+
+    **2.** $\Delta x=\lambda/(2n\alpha)=600\times10^{-9}/(2\times1.50\times1.0\times10^{-4})=2.0\,\mathrm{mm}$；$N=(20\,\mathrm{mm})/(2.0\,\mathrm{mm})=10$。白光各级条纹错开，膜厚增大时可见度下降，故只在薄端看到彩色条纹。
+
+    **3.** $\Delta z=N\lambda/2=982\times589.3\times10^{-9}/2=2.89\times10^{-4}\,\mathrm{m}=0.289\,\mathrm{mm}$；$\Delta\lambda=\lambda^2/(2\Delta z)\approx0.60\,\mathrm{nm}$（也等于 $\lambda/N$）。两套条纹随 $\Delta l$ 相对错开，相邻可见度极小时相位差之差变化 $2\pi$，故可见度周期变化。
 
 ## 相关页面
 
-- 本区目录：[光学](index.md)
-- 前置与基础：[光的电磁理论与叠加](electromagnetic-waves.md)、[机械振动与波](../mechanics/oscillations.md)
-- 后续：[光的衍射](diffraction.md)、[偏振与双折射](polarization.md)、[傅里叶变换光学与传递函数](fourier-optics.md)、[激光与光的量子性](lasers-quantum-light.md)
-- 其他视角：[光的特性](../quantum/light.md)、[原子物理中的光谱](../quantum/atomic-physics.md)
+- 本区目录：[光学](index.md)。
+- 前置与基础：[光的电磁理论与叠加](electromagnetic-waves.md)、[小振动与简正模](../mechanics/oscillations.md)。
+- 后续：[光的衍射](diffraction.md)、[偏振与双折射](polarization.md)、[傅里叶变换光学与传递函数](fourier-optics.md)、[激光与光的量子性](lasers-quantum-light.md)。
+- 其他视角：[光的特性：几何光学、干涉、衍射与偏振](../quantum/light.md)、[原子物理](../quantum/atomic-physics.md)。
+- 数学工具：[积分变换方法与 Green 函数](../../math/math-physics/integral-transform.md)。

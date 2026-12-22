@@ -3,8 +3,8 @@
 点估计只给出一个数，无法说明它离真值可能有多远；区间估计把答案换成一个范围，并用重复抽样下覆盖真值的频率来标定可信程度。本页从覆盖概率与置信系数出发，先讲检验反转与枢轴量这两条构造路线，再处理枢轴化分布函数、离散分布与贝叶斯可信集，最后用单峰最短区间、一致最精确与 Pratt 公式评价区间的优劣。
 
 !!! tip "前置与后续"
-    前置：样本与统计量见[统计推断](../probability/statistical-inference.md)，无偏性与抽样分布见[点估计：矩估计与最大似然](estimation-mle.md)与[充分统计量与 Cramér–Rao 下界](sufficiency-crlb.md)，正态、$t$、$\chi^2$、$F$ 与分位数见[概率论基础](../probability/foundations.md)。
-    后续：把区间换成判决与 $p$ 值见[假设检验](hypothesis-testing.md)；样本量趋于无穷时的近似区间见[大样本理论](asymptotic-theory.md)。
+    前置：样本与统计量见[随机样本的性质](random-sample.md)与[统计推断](statistical-inference.md)，无偏性与抽样分布见[点估计](estimation-mle.md)，接受域、功效与 UMP 检验见[假设检验](hypothesis-testing.md)，正态、$t$、$\chi^2$、$F$ 与分位数见[概率论基础](../probability/foundations.md)。
+    后续：样本量趋于无穷时的近似区间见[大样本理论](asymptotic-theory.md)；全部内容的复习见[统计推断](statistical-inference.md)。
 
 ## 1. 区间估计与置信系数
 
@@ -77,7 +77,7 @@ $$\left[\frac{(n-1)S^2}{\chi^2_{n-1,1-\alpha/2}},\ \frac{(n-1)S^2}{\chi^2_{n-1,\
 
 等尾取法对 $z$ 与 $t$ 是最优的，但 $\chi^2$ 分布偏斜，等尾并不是最短区间；这一点在评价一节会定量说明。
 
-单侧区间只需留出单侧概率：$\sigma$ 已知时 $\mu$ 的 $1-\alpha$ 置信下界是 $[\bar X-z_{1-\alpha}\sigma/\sqrt n,\infty)$，上界是 $(-\infty,\bar X+z_{1-\alpha}\sigma/\sqrt n]$；$\sigma$ 未知时把 $z_{1-\alpha}$ 换成 $t_{n-1,1-\alpha}$。两独立正态样本 $X_i\sim N(\mu_X,\sigma_X^2)$、$Y_j\sim N(\mu_Y,\sigma_Y^2)$ 的方差比给出 $F$ 区间：$(S_X^2/S_Y^2)/(\sigma_X^2/\sigma_Y^2)\sim F_{m-1,n-1}$，故 $\sigma_X^2/\sigma_Y^2$ 的 $1-\alpha$ 区间为
+单侧区间只需留出单侧概率：$\sigma$ 已知时 $\mu$ 的 $1-\alpha$ 置信下界是 $[\bar X-z_{1-\alpha}\sigma/\sqrt n,\infty)$，上界是 $(-\infty,\bar X+z_{1-\alpha}\sigma/\sqrt n]$；$\sigma$ 未知时把 $z_{1-\alpha}$ 换成 $t_{n-1,1-\alpha}$。两独立正态样本 $X_i\sim \mathcal N(\mu_X,\sigma_X^2)$、$Y_j\sim \mathcal N(\mu_Y,\sigma_Y^2)$ 的方差比给出 $F$ 区间：$(S_X^2/S_Y^2)/(\sigma_X^2/\sigma_Y^2)\sim F_{m-1,n-1}$，故 $\sigma_X^2/\sigma_Y^2$ 的 $1-\alpha$ 区间为
 
 $$\left[\frac{S_X^2/S_Y^2}{F_{m-1,n-1,1-\alpha/2}},\ \frac{S_X^2/S_Y^2}{F_{m-1,n-1,\alpha/2}}\right].$$
 
@@ -144,7 +144,7 @@ Poisson 伽马模型给出显式可信区间：取先验 $\lambda\sim\mathrm{Gam
 
 $$\left[\frac{b}{2(nb+1)}\chi^2_{2(a+\sum x_i),\alpha/2},\ \frac{b}{2(nb+1)}\chi^2_{2(a+\sum x_i),1-\alpha/2}\right].$$
 
-正态模型同样直接：$X_i\sim N(\theta,\sigma^2)$ 且先验 $\theta\sim N(\mu,\tau^2)$ 时，后验 $\theta\mid x\sim N(\delta^B(\bar x),v)$，其中
+正态模型同样直接：$X_i\sim \mathcal N(\theta,\sigma^2)$ 且先验 $\theta\sim \mathcal N(\mu,\tau^2)$ 时，后验 $\theta\mid x\sim \mathcal N(\delta^B(\bar x),v)$，其中
 
 $$\delta^B(\bar x)=\frac{\sigma^2\mu+n\tau^2\bar x}{\sigma^2+n\tau^2},\qquad v=\frac{\sigma^2\tau^2}{\sigma^2+n\tau^2},$$
 
@@ -152,7 +152,7 @@ $$\delta^B(\bar x)=\frac{\sigma^2\mu+n\tau^2\bar x}{\sigma^2+n\tau^2},\qquad v=\
 
 可信区间不自动具有名义覆盖概率。Poisson 例中 $\lambda\to\infty$ 时可信区间的覆盖概率趋于 $0$；反过来，置信区间的后验可信概率在 $\sum x_i\to\infty$ 时也趋于 $0$，除非先验尺度满足 $b=1/n$。正态例中也能选参数的极端配置使可信集的覆盖概率趋于 $0$，同时置信集的后验可信概率可以小到接近 $0$。所以两类区间回答的是不同问题：前者关于后验，后者关于重复抽样。
 
-不假定精确模型时可用自助法：以经验分布代替真实分布，从观测样本中有放回抽取 $B$ 个容量为 $n$ 的样本，计算统计量 $\hat\theta^{*1},\dots,\hat\theta^{*B}$。设 $\hat q^*_p$ 是这 $B$ 个值的 $p$ 分位数，$\hat\theta$ 是原样本估计。
+不假定精确模型时可用 bootstrap：以经验分布代替真实分布，从观测样本中有放回抽取 $B$ 个容量为 $n$ 的样本，计算统计量 $\hat\theta^{*1},\dots,\hat\theta^{*B}$。设 $\hat q^*_p$ 是这 $B$ 个值的 $p$ 分位数，$\hat\theta$ 是原样本估计。
 
 !!! abstract "定义 5.2（bootstrap 区间）"
     若取上下分位数 $\hat q^*_{\alpha/2}$ 与 $\hat q^*_{1-\alpha/2}$，则 $[\hat q^*_{\alpha/2},\hat q^*_{1-\alpha/2}]$ 称为**分位数 bootstrap 区间**；若按 $\hat\theta$ 的偏差修正，则可取 $[2\hat\theta-\hat q^*_{1-\alpha/2},\ 2\hat\theta-\hat q^*_{\alpha/2}]$，称为**基本 bootstrap 区间**。
@@ -204,14 +204,14 @@ bootstrap 区间只近似名义覆盖，其精度取决于 $\hat\theta$ 的抽�
 !!! abstract "定理 6.5（Pratt 长度公式）"
     设 $C(x)=[L(x),U(x)]$ 是置信区间，$L(x),U(x)$ 都关于 $x$ 增。则对任意 $\theta^*$，
 
-    $$E_{\theta^*}\big[\mathrm{Length}(C(X))\big]=\int_{\theta\ne\theta^*}P_{\theta^*}\big(\theta\in C(X)\big)\,d\theta.$$
+    $$\mathbb{E}_{\theta^*}\big[\mathrm{Length}(C(X))\big]=\int_{\theta\ne\theta^*}P_{\theta^*}\big(\theta\in C(X)\big)\,d\theta.$$
 
 ??? note "证明"
     **要证**：区间的期望长度等于它在各假值处的覆盖概率之积分。
 
     **已知**：(1) $C(x)=[L(x),U(x)]$ 是置信区间；(2) $L,U$ 关于 $x$ 增。
 
-    **第一步**（长度写成积分）：$\mathrm{Length}(C(x))=\int_{L(x)}^{U(x)}d\theta$，故 $E_{\theta^*}[\mathrm{Length}(C(X))]=\int_{\mathcal X}\int_{L(x)}^{U(x)}f(x\mid\theta^*)\,d\theta\,dx$。
+    **第一步**（长度写成积分）：$\mathrm{Length}(C(x))=\int_{L(x)}^{U(x)}d\theta$，故 $\mathbb{E}_{\theta^*}[\mathrm{Length}(C(X))]=\int_{\mathcal X}\int_{L(x)}^{U(x)}f(x\mid\theta^*)\,d\theta\,dx$。
 
     **第二步**（反转并交换积分）：因 $L,U$ 关于 $x$ 增，$\theta\in C(x)\iff U^{-1}(\theta)\le x\le L^{-1}(\theta)$；由 Fubini 定理交换积分次序得 $\int_\Theta\int_{U^{-1}(\theta)}^{L^{-1}(\theta)}f(x\mid\theta^*)\,dx\,d\theta=\int_\Theta P_{\theta^*}(\theta\in C(X))\,d\theta$，单点 $\theta=\theta^*$ 不影响积分，故积分域可写成 $\theta\ne\theta^*$。
 
@@ -225,7 +225,7 @@ bootstrap 区间只近似名义覆盖，其精度取决于 $\hat\theta$ 的抽�
     给出；该集合称为**最高后验密度**（HPD）区域。
 
 后验单峰时 HPD 的两个端点密度相等，正是定理 6.1 的最优结构；后验偏斜时 HPD 也不对称，这与等尾可信区间不同。
-尺寸与覆盖的权衡还可以放进损失函数 $L(\theta,C)=b\,\mathrm{Length}(C)-I_C(\theta)$（$I_C$ 为示性函数），其风险为 $R=bE_\theta[\mathrm{Length}(C(X))]-P_\theta(\theta\in C(X))$；对 $X\sim N(\mu,\sigma^2)$ 与 $C(x)=[x-c\sigma,x+c\sigma]$，$R=2bc\sigma-[2\Phi(c)-1]$。当 $b\sigma>1/\sqrt{2\pi}$ 时最优退化为点估计 $c=0$；当 $b\sigma<1/\sqrt{2\pi}$ 时最优 $c=\sqrt{-2\log(b\sigma\sqrt{2\pi})}$。
+尺寸与覆盖的权衡还可以放进损失函数 $L(\theta,C)=b\,\mathrm{Length}(C)-I_C(\theta)$（$I_C$ 为示性函数），其风险为 $R=b\mathbb{E}_\theta[\mathrm{Length}(C(X))]-P_\theta(\theta\in C(X))$；对 $X\sim \mathcal N(\mu,\sigma^2)$ 与 $C(x)=[x-c\sigma,x+c\sigma]$，$R=2bc\sigma-[2\Phi(c)-1]$。当 $b\sigma>1/\sqrt{2\pi}$ 时最优退化为点估计 $c=0$；当 $b\sigma<1/\sqrt{2\pi}$ 时最优 $c=\sqrt{-2\log(b\sigma\sqrt{2\pi})}$。
 
 ## 例题
 
@@ -244,7 +244,7 @@ bootstrap 区间只近似名义覆盖，其精度取决于 $\hat\theta$ 的抽�
     它随 $\theta\to\infty$ 趋于 $0$，故置信系数为 $0$。这说明覆盖概率取常数时才能直接由公式读出置信系数，否则必须对 $\theta$ 取下确界。
 
 !!! example "例 2.1（反转单侧 t 检验）"
-    设 $X_1,\dots,X_n$ 独立同分布服从 $N(\mu,\sigma^2)$，$\sigma^2$ 未知。反转 $H_0:\mu=\mu_0$ 对 $H_1:\mu<\mu_0$ 的水平 $\alpha$ 检验，求 $\mu$ 的 $1-\alpha$ 置信上界。
+    设 $X_1,\dots,X_n$ 独立同分布服从 $\mathcal N(\mu,\sigma^2)$，$\sigma^2$ 未知。反转 $H_0:\mu=\mu_0$ 对 $H_1:\mu<\mu_0$ 的水平 $\alpha$ 检验，求 $\mu$ 的 $1-\alpha$ 置信上界。
 
 ??? note "解答"
     拒绝域为 $\{(\bar x-\mu_0)/(s/\sqrt n)<-t_{n-1,1-\alpha}\}$，故接受域是 $\mu_0\le\bar x+t_{n-1,1-\alpha}s/\sqrt n$。由定理 2.1，$C(x)=(-\infty,\bar x+t_{n-1,1-\alpha}s/\sqrt n]$ 是 $1-\alpha$ 置信集。单侧检验把全部 $\alpha$ 的失误放在左侧尾部，所以用 $t_{n-1,1-\alpha}$ 而不是双侧的 $t_{n-1,1-\alpha/2}$；它只提供上界，但在该方向上比双侧区间的上端更紧。
@@ -267,7 +267,7 @@ bootstrap 区间只近似名义覆盖，其精度取决于 $\hat\theta$ 的抽�
 
 1. 设 $X\sim\mathrm{Binomial}(10,p)$，观测 $x=1$。写出 Clopper–Pearson 的 95% 置信区间端点方程，解出下端并求上端的数值（提示：下端用 $P_p(X\ge1)=1-(1-p)^{10}$）。
 2. 设 $X\sim\mathrm{Exp}(1)$。求覆盖概率 95% 的最短区间，并与等尾区间比较长度。
-3. 设 $X\sim N(\mu,1)$、$n=1$。用 UMP 检验反转写出 $\mu$ 的 95% 置信下界，说明为什么它是 UMA 的，并解释双侧 95% 区间为什么不是 UMA 的。
+3. 设 $X\sim \mathcal N(\mu,1)$、$n=1$。用 UMP 检验反转写出 $\mu$ 的 95% 置信下界，说明为什么它是 UMA 的，并解释双侧 95% 区间为什么不是 UMA 的。
 
 ??? note "习题答案"
     **1.** 下端满足 $P_{p_L}(X\ge1)=1-(1-p_L)^{10}=0.025$，故 $p_L=1-0.975^{1/10}\approx0.0025$；上端满足 $P_{p_U}(X\le1)=(1-p_U)^{10}+10p_U(1-p_U)^9=0.025$，数值解为 $p_U\approx0.445$。因为 $X$ 只取整数，覆盖概率在 $p$ 上呈锯齿形，这个区间处处至少覆盖 95%，通常略高于 95%。
@@ -278,10 +278,10 @@ bootstrap 区间只近似名义覆盖，其精度取决于 $\hat\theta$ 的抽�
 
 ## 相关页面
 
-- [统计推断](../probability/statistical-inference.md)：点估计、区间估计与假设检验的全景。
-- [点估计：矩估计与最大似然](estimation-mle.md)：区间中心与似然比检验的来源。
-- [充分统计量与 Cramér–Rao 下界](sufficiency-crlb.md)：区间估计可以只依赖充分统计量。
+- [统计推断](statistical-inference.md)：点估计、区间估计与假设检验的全景。
+- [点估计](estimation-mle.md)：区间中心与似然比检验的来源。
+- [数据简化原理（充分性、极小充分、辅助统计量、完备性与指数族）](sufficiency-crlb.md)：区间估计可以只依赖充分统计量。
 - [假设检验](hypothesis-testing.md)：接受域、功效与 UMP 检验，反转即得置信集。
 - [大样本理论](asymptotic-theory.md)：样本量增大时的渐近区间与中心极限定理。
 - [概率论基础](../probability/foundations.md)：正态、$t$、$\chi^2$、$F$ 分布与分位数。
-- [统计推断子模块](index.md)：本模块的页面索引与阅读顺序。
+- [数理统计](index.md)：本模块的页面索引与阅读顺序。

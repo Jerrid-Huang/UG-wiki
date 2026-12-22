@@ -3,7 +3,7 @@
 级数把「求和」变成「求极限」：既让数值计算可以按精度截断，也让函数可以拆成一族简单函数的无穷和。本页先建立数项级数的收敛判别法，再区分绝对收敛与条件收敛，然后讨论幂级数的收敛半径与 Taylor 展开，最后给出 Fourier 级数的收敛定理与 Parseval 等式。
 
 !!! tip "前置与后续"
-    前置：[实数、序列与级数](../real-analysis/lebl-reals-sequences.md)中的数列极限与 Cauchy 准则、定积分的性质与分部积分。后续：复数域的同一套展开见[解析函数的级数表示](../math-physics/series.md)；把 Fourier 级数用于解方程见[Fourier 级数与偏微分方程](../ode/ode-fourier-pde.md)，$L^{2}$ 观点见[L^p 空间与 Fourier 变换](../real-analysis/lp-fourier.md)。
+    前置：[实数、序列与级数](../real-analysis/lebl-reals-sequences.md)中的数列极限与 Cauchy 准则，[一元函数积分学](single-variable-integral.md) 中的定积分性质与分部积分，[Taylor 展开与极值](single-variable-differential-taylor.md) 的 Taylor 公式。后续：复数域的同一套展开见[解析函数的级数表示](../math-physics/series.md)；把 Fourier 级数用于解方程见[Fourier 级数与偏微分方程](../ode/ode-fourier-pde.md)，$L^{2}$ 观点见[L^p 空间与 Fourier 变换](../real-analysis/lp-fourier.md)。
 
 ## 1. 正项级数的收敛判别法
 
@@ -150,6 +150,8 @@
     $$f(x)=\sum_{k=0}^{n}\frac{f^{(k)}(a)}{k!}(x-a)^{k}+\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1},$$
 
     其中 $\xi$ 介于 $a$ 与 $x$ 之间。若在区间上有 $|f^{(n+1)}|\le M_{n+1}$，且 $M_{n+1}\frac{|x-a|^{n+1}}{(n+1)!}\to0$，则 $f(x)=\sum_{n=0}^{\infty}\frac{f^{(n)}(a)}{n!}(x-a)^{n}$，右端称为 $f$ 的 **Taylor 级数**（Taylor series）。
+
+Taylor 多项式与余项的证明见[Taylor 展开与极值](single-variable-differential-taylor.md)的定理 1.1；本页关心的是余项何时压到零，从而得到整条 Taylor 级数。
 
 !!! abstract "定理 4.2（初等函数的 Maclaurin 展开）"
     下列展开在指明的区间内成立：

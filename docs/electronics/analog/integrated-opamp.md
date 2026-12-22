@@ -3,7 +3,7 @@
 把差分对、电流源、有源负载、电平移动与互补输出级做在同一块硅片上，就得到集成运算放大器。理解内部电路的意义在于：运放手册上的失调、共模抑制比、开环带宽、摆率与输出摆幅都不是凭空给出的，而是由输入级、中间级、输出级和补偿电容的工作状态决定。本页先看集成电路的工艺约束与总体结构，再以通用型运放为例读输入级、中间级、输出级与保护电路，最后把这些结构翻译成带参数的低频等效模型。
 
 !!! tip "前置与后续"
-    前置：[差分放大电路](differential-amplifier.md) 的差模与共模分析，[电流源与有源负载](current-sources.md) 的镜像电流源与有源负载，[基本放大电路](amplifier-basics.md) 的三种组态，[功率放大与直流稳压电源](power-supply.md) 的互补输出级。后续：[运算放大电路](opamp.md)、[仪用放大与运放误差](opamp-errors.md)、[频率补偿与稳定性](opamp-compensation.md)。
+    前置：[差分放大电路](differential-amplifier.md) 的差模与共模分析，[电流源与有源负载](current-sources.md) 的镜像电流源与有源负载，[基本放大电路](amplifier-basics.md) 的三种组态，[运算放大电路](opamp.md) 的理想模型与闭环工作条件。后续：[仪用放大与运放误差](opamp-errors.md)、[频率补偿与稳定性](opamp-compensation.md)；输出级所用的互补射极输出与交越失真，在 [功率放大与直流稳压电源](power-supply.md) 中展开。
 
 ## 1. 集成电路的工艺约束
 
@@ -188,7 +188,6 @@
 
 ## 相关页面
 
-- 先修：[差分放大电路](differential-amplifier.md)、[电流源与有源负载](current-sources.md)、[基本放大电路](amplifier-basics.md)、[功率放大与直流稳压电源](power-supply.md)
+- 先修：[差分放大电路](differential-amplifier.md)、[电流源与有源负载](current-sources.md)、[基本放大电路](amplifier-basics.md)、[运算放大电路](opamp.md)
 - 后续：[运算放大电路](opamp.md)、[仪用放大与运放误差](opamp-errors.md)、[频率补偿与稳定性](opamp-compensation.md)
 - 应用：[集成运放应用电路](opamp-applications.md)、[有源滤波电路](active-filters.md)、[信号产生电路](oscillators.md)
-- 附录：[符号表](../../appendix/notation.md)

@@ -20,9 +20,9 @@
 | [调和函数与多复变](harmonic.md) | 调和函数的平均值公式与极值原理；圆盘、上半平面与带状域的 Dirichlet 问题、Poisson 积分；次调和函数；多复变全纯函数、多圆柱上的 Cauchy 公式、Reinhardt 域展开与 Hartogs 现象；Cartan 定理、球的全纯自同构与 Poincaré 定理 |
 | [多复变函数浅引](several-complex-variables.md) | 多复变全纯函数与双圆柱上的 Cauchy 积分公式、Taylor 展开；Cartan 唯一性与线性化定理；单位球与双圆柱的自同构群；Poincaré 定理；Reinhardt 域上的 Laurent 展开与 Hartogs 开拓定理、全纯域 |
 | [Fourier 变换与 Paley–Wiener 定理](fourier-transform.md) | 适度衰减与全纯带类 $\mathfrak F$；Fourier 反演与 Poisson 求和公式；theta 变换律；Phragmén–Lindelöf 原理、Paley–Wiener 定理与单边带—上半平面界的对应 |
-| [Gamma 函数与 Riemann Zeta 函数](gamma-zeta.md) | Gamma 函数的积分表示、亚纯开拓与反射公式；$1/\Gamma$ 的整函数性与乘积公式；theta 积分表示；$\xi$ 与 $\zeta$ 的解析开拓、函数方程和直线 $\operatorname{Re}s=1$ 附近的增长估计 |
+| [Gamma 函数与 Riemann Zeta 函数](gamma-zeta.md) | Gamma 函数的积分表示、亚纯开拓与反射公式；$1/\Gamma$ 的整函数性与乘积公式；theta 积分表示；$\xi$ 与 $\zeta$ 的亚纯开拓、函数方程和直线 $\operatorname{Re}s=1$ 附近的增长估计 |
 | [Zeta 函数的零点与素数定理](prime-number-theorem.md) | Euler 乘积与素数计数函数；$\zeta$ 在临界带中的零点分布、$\operatorname{Re}s=1$ 上无零点；$1/\zeta$ 与 $\zeta'/\zeta$ 的估计；$\psi$、$\psi_1$ 的化归与围道显式公式；素数定理的证明 |
-| [椭圆函数与 Theta 函数](elliptic-theta.md) | 双周期函数、格与留数定理；Weierstrass $\wp$ 函数与椭圆函数的代数结构；Eisenstein 级数、模变换律与除数和；Jacobi theta 乘积公式、模变换与二平方、四平方定理 |
+| [椭圆函数与 Theta 函数](elliptic-theta.md) | 双周期函数、格与残数定理；Weierstrass $\wp$ 函数与椭圆函数的代数结构；Eisenstein 级数、模变换律与除数和；Jacobi theta 乘积公式、模变换与二平方、四平方定理 |
 
 ## 阅读顺序
 
@@ -31,6 +31,8 @@
 [复数与复变函数](complex-numbers.md) → [全纯函数与 Cauchy–Riemann 方程](holomorphic.md) → [全纯函数的积分表示](cauchy-integral.md) → [Taylor 展开、辐角原理与最大模](taylor.md) → [Laurent 展开与残数定理](laurent-residue.md) → [Weierstrass 因子分解与 Mittag–Leffler 定理](weierstrass-factorization.md) → [整函数的增长、Jensen 公式与 Hadamard 分解](entire-growth.md) → [全纯开拓与整函数构造](continuation.md) → [共形映射与 Riemann 映射定理](conformal.md) → [Riemann 映射定理与单值化](riemann-mapping.md) → [Picard 定理与微分几何方法](picard-theorems.md) → [调和函数与多复变](harmonic.md) → [多复变函数浅引](several-complex-variables.md) → [Fourier 变换与 Paley–Wiener 定理](fourier-transform.md) → [Gamma 函数与 Riemann Zeta 函数](gamma-zeta.md) → [Zeta 函数的零点与素数定理](prime-number-theorem.md) → [椭圆函数与 Theta 函数](elliptic-theta.md)
 
 若只关心几何理论，可在读完 Taylor 展开后直接跳到[共形映射与 Riemann 映射定理](conformal.md)与[Riemann 映射定理与单值化](riemann-mapping.md)；若只关心边值问题，可把[调和函数与多复变](harmonic.md)与[全纯函数的积分表示](cauchy-integral.md)对照阅读。[Laurent 展开与残数定理](laurent-residue.md)与[全纯开拓与整函数构造](continuation.md)合起来构成级数理论的两半，而[Weierstrass 因子分解与 Mittag–Leffler 定理](weierstrass-factorization.md)及[整函数的增长、Jensen 公式与 Hadamard 分解](entire-growth.md)给出复平面上的经典构造；[Picard 定理与微分几何方法](picard-theorems.md)用双曲度量处理值分布，[多复变函数浅引](several-complex-variables.md)则展示单位球与双圆柱、Hartogs 现象等高维特有的现象。
+
+两处内容有重叠但分工不同：[共形映射与 Riemann 映射定理](conformal.md)与[Riemann 映射定理与单值化](riemann-mapping.md)共享正规族与 Riemann 映射定理的核心，前者侧重 Carathéodory 边界对应与 Schwarz–Christoffel 显式公式，后者侧重三个模型域、单值化、Painlevé 连续开拓与 Riemann 曲面；[调和函数与多复变](harmonic.md)与[多复变函数浅引](several-complex-variables.md)同样有重叠，前者以调和函数与 Dirichlet 问题为主线并给出 $\mathbb C^n$ 的一般表述，后者是 $\mathbb C^2$ 框架下的多复变专题详页。构造定理方面，[Weierstrass 因子分解与 Mittag–Leffler 定理](weierstrass-factorization.md)处理复平面情形，[全纯开拓与整函数构造](continuation.md)处理一般域上的构造与开拓理论。
 
 末尾四页与前面的整函数增长一节构成三条补充线：[Fourier 变换与 Paley–Wiener 定理](fourier-transform.md)把积分表示与调和函数连到实分析；[Gamma 函数与 Riemann Zeta 函数](gamma-zeta.md)、[Zeta 函数的零点与素数定理](prime-number-theorem.md)与前面的整函数增长一节合成从整函数增长到素数分布的解析数论线；[椭圆函数与 Theta 函数](elliptic-theta.md)则把乘积公式、模变换与平方和定理串成一个整体。
 
@@ -41,4 +43,4 @@
 - [数学模块总览](../index.md)
 - [数学物理方法](../math-physics/index.md)：应用取向的复变函数与数学物理方程页面
 - [实分析](../real-analysis/index.md)：测度、收敛与积分理论，可与 Cauchy 积分理论对照
-- [泛函分析](../functional-analysis/index.md)：Hilbert 空间与算子理论，是进一步学习解析函数空间与算子理论的入口
+- [泛函分析](../functional-analysis/index.md)：Hilbert 空间与算子理论，是进一步学习全纯函数空间与算子理论的入口

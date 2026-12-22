@@ -1,6 +1,6 @@
 # 线性代数
 
-本区 19 个页面分三条线：本科算子线以算子为纲，从向量空间与线性映射讲到内积空间与谱定理，不走行列式路线；矩阵理论线从多项式与消元出发，覆盖行列式、相抵标准形、Jordan 标准形、正交矩阵、二次型、欧氏/酉空间与双线性函数；研究生线处理模、张量积与双线性型。
+本区 19 个页面分三条线：本科算子线以算子为纲，从向量空间与线性映射讲到内积空间与谱定理，并以交错多线性形式定义行列式；矩阵理论线从多项式与消元出发，覆盖矩阵行列式计算、相抵标准形、Jordan 标准形、正交矩阵、二次型、欧氏/酉空间与双线性函数；研究生线处理模与张量积，二者分别是 Jordan 标准形和二次型/双线性型的代数预备。
 
 | 页面 | 主要内容 |
 | :--- | :--- |
@@ -21,13 +21,13 @@
 | [二次型、合同变换与惯性定理](quadratic-forms-inertia.md) | 配方法与合同、规范形、惯性定理、正定判别、Cholesky 与平方根 |
 | [欧氏空间与酉空间](euclidean-unitary-space.md) | 内积、伴随、正规算子、酉矩阵、复 Schur、Hermite 型与奇异值分解 |
 | [双线性函数、辛形式与 Hermite 型](bilinear-forms.md) | 双线性型与矩阵、非退化与对偶、斜对称型与辛基、Hermite 型 |
-| [模与代数结构](roman-modules.md) | 模、子模、商模、自由模、正合列 |
-| [张量积与双线性型](roman-tensor.md) | 张量积、外幂、双线性型与二次型 |
+| [模与代数结构](roman-modules.md) | 模、子模、商模、自由模、正合列、主理想整环上有限生成模的结构定理 |
+| [张量积与双线性型](roman-tensor.md) | 张量积、对称幂与外幂、双线性型与二次型、对偶与伴随 |
 
 ## 阅读顺序
 
 算子线：[向量空间与基](axler-vector-spaces.md) → [线性映射与矩阵](axler-linear-maps.md) → [特征值与上三角化](axler-eigenvalues.md) → [内积空间与谱定理](axler-inner-product.md) → [多线性代数与行列式](axler-determinant.md)（内部顺序：[多线性形式、交错形式与置换](axler-determinant-multilinear.md) → [行列式的定义与性质](axler-determinant-definition.md) → [体积、可逆性与特征多项式](axler-determinant-volume.md)）。
 
-矩阵与空间线：[多项式与代数基础](polynomials-basics.md) → [矩阵运算与行列式计算](matrix-operations-determinants.md) → [线性方程组、消元与矩阵的相抵](linear-systems-equivalence.md) → [线性变换、基变换与对偶空间](linear-transformations-matrix.md) → [λ-矩阵、最小多项式与 Jordan 标准形](jordan-lambda-matrix.md) → [正交矩阵与 QR 分解](orthogonal-matrix-qr.md) → [二次型、合同变换与惯性定理](quadratic-forms-inertia.md) → [欧氏空间与酉空间](euclidean-unitary-space.md) → [双线性函数、辛形式与 Hermite 型](bilinear-forms.md)。
+矩阵与空间线：[多项式与代数基础](polynomials-basics.md) → [矩阵运算与行列式计算](matrix-operations-determinants.md) → [线性方程组、消元与矩阵的相抵](linear-systems-equivalence.md) → [线性变换、基变换与对偶空间](linear-transformations-matrix.md) → [模与代数结构](roman-modules.md) → [λ-矩阵、最小多项式与 Jordan 标准形](jordan-lambda-matrix.md) → [正交矩阵与 QR 分解](orthogonal-matrix-qr.md) → [张量积与双线性型](roman-tensor.md) → [二次型、合同变换与惯性定理](quadratic-forms-inertia.md) → [欧氏空间与酉空间](euclidean-unitary-space.md) → [双线性函数、辛形式与 Hermite 型](bilinear-forms.md)。
 
-研究生方向接[模与代数结构](roman-modules.md) → [张量积与双线性型](roman-tensor.md)。数值算法视角见[数值线性代数](../numerical-linear-algebra/index.md)；最优化中的二次型与正定性见[凸函数](../../opt/convex-functions.md)。
+[模与代数结构](roman-modules.md)与[张量积与双线性型](roman-tensor.md)虽列为研究生线，但前者是 Jordan 标准形循环分解的代数预备，后者是二次型与双线性型的定义来源，故已按上述位置插入矩阵线。数值算法视角见[数值线性代数](../numerical-linear-algebra/index.md)；最优化中的二次型与正定性见[凸函数](../opt/convex-functions.md)。

@@ -1,9 +1,9 @@
 # 不完备性定理
 
-前三章把“证明”完全形式化了：$\mathrm{KN}$ 的定理可以被机械枚举，证明可以被机械检查。本章问一个反向的问题——这套形式系统能否证明一切算术真理？答案是否定的。Gödel 用一条自指的句子造出“我不可证”，从而证明任何足够强的形式算术都不完备；Church 与 Turing 则把这一结论翻译成“不存在判定算法”。本页给出这两条主线的准确陈述与证明骨架。
+前面几页把“证明”完全形式化了：$\mathrm{KN}$ 的定理可以被机械枚举，证明可以被机械检查。本页问一个反向的问题——这套形式系统能否证明一切算术真理？答案是否定的。Gödel 用一条自指的句子造出“我不可证”，从而证明任何足够强的形式算术都不完备；Church 与 Turing 则把这一结论翻译成“不存在判定算法”。本页给出这两条主线的准确陈述与证明骨架。
 
 !!! tip "前置与后续"
-    前置：[形式算术与递归函数](formal-arithmetic.md)（可表示性、Gödel 编码、唯一读法引理）、[谓词演算](predicate.md)（可靠性与完全性）、[命题演算](propositional.md)（反证律）。后续：可计算性与复杂性的边界 [NP 完全性](../../misc/np.md)、[递归式与主定理](../../algo/recurrences.md)；哲学讨论见 [术语表](../../appendix/glossary.md) 中的“可计算性”。
+    前置：[形式算术与递归函数](formal-arithmetic.md)（可表示性、Gödel 编码、唯一读法引理）、[递归论：递归函数与可计算性](recursion-theory.md)（递归可枚举集、算术层级、Turing 机与 Church 论题）、[谓词演算](predicate.md)（可靠性与完全性）、[命题演算](propositional.md)（反证律）。后续：可计算性与复杂性的边界 [NP 完全性](../../cs/algo/topics/np.md)、[递归式与主定理](../../cs/algo/recurrences.md)；哲学讨论见 [术语表](../../appendix/glossary.md) 中的“可计算性”。
 
 ## 1. 可证性谓词与对角线引理
 
@@ -40,14 +40,14 @@ $\omega$-一致性比一致性更强：它排除“系统一致地否认每个�
 
     现在取 $B:=A\bigl(\mathrm{sub}(a,a)\bigr)$，即把数字 $\overline a$ 代入 $A(x)$ 后得到的闭式。注意 $\mathrm{sub}(a,a)$ 恰好就是 $\ulcorner B\urcorner$ 的值：因为 $A$ 的 Gödel 数是 $a$，代入的正是 $\overline a$。于是由 $\mathrm{sub}$ 的可表示性，$\mathrm{KN}\vdash\overline{\mathrm{sub}(a,a)}=\ulcorner B\urcorner$，再用等词替换定理即得 $\mathrm{KN}\vdash B\leftrightarrow A(\ulcorner B\urcorner)$。$\square$
 
-这条引理是整章的技术核心。它的作用是把“关于 $B$ 的话”变成“$B$ 本身”：只要你能写出一条对 Gödel 数作判断的公式 $A(x)$，就一定存在闭式 $B$，使 $B$ 断言“我的 Gödel 数满足 $A$”。自指之所以可能，完全依靠 §3.6 的编码与 §3.5 的可表示性。
+这条引理是本页的技术核心。它的作用是把“关于 $B$ 的话”变成“$B$ 本身”：只要你能写出一条对 Gödel 数作判断的公式 $A(x)$，就一定存在闭式 $B$，使 $B$ 断言“我的 Gödel 数满足 $A$”。自指之所以可能，完全依靠[形式算术与递归函数](formal-arithmetic.md) §6 的编码与 §5 的可表示性。
 
 要强调：这是一条**可证等价**，而不是“$B$ 恰好就是 $A(\ulcorner B\urcorner)$”。$B$ 与 $A(\ulcorner B\urcorner)$ 是两个不同的公式（前者短，后者含巨大的数字），只是 $\mathrm{KN}$ 能证明它们同真同假。正是这一点使自指不产生语法矛盾。
 
 ## 2. Gödel 第一不完备性定理
 
 !!! abstract "定理 2.1（Gödel 第一不完备性定理）"
-    设 $\mathrm{N}$ 是 $\mathrm{KN}$ 的算术公理集。则 (i) 若 $\mathrm{N}$ 无矛盾，则 $\mathrm{N}\nvdash G$；(ii) 若 $\mathrm{N}$ $\omega$-无矛盾，则 $\mathrm{N}\nvdash\neg G$。特别地，若 $\mathrm{N}$ 是 $\omega$-无矛盾的，则 $G$ 是 $\mathrm{N}$ 的不可判定闭式：$\mathrm{KN}\nvdash G$ 且 $\mathrm{KN}\nvdash\neg G$。
+    设 $\mathrm{N}$ 是 $\mathrm{KN}$ 的算术公理集。则 (i) 若 $\mathrm{N}$ 无矛盾，则 $\mathrm{N}\nvdash G$；(ii) 若 $\mathrm{N}$ $\omega$-无矛盾，则 $\mathrm{N}\nvdash\neg G$。特别地，若 $\mathrm{N}$ 是 $\omega$-无矛盾的，则 $G$ 是 $\mathrm{N}$ 的不可判定闭式：$\mathrm{N}\nvdash G$ 且 $\mathrm{N}\nvdash\neg G$。
 
 ??? note "证明"
     **要证**：$G$ 与 $\neg G$ 在 $\mathrm{KN}$ 中均不可证，其中 $A(x):=\neg\mathrm{Prov}(x)$、$G$ 是定理 1.1 给出的闭式。
@@ -143,9 +143,9 @@ Rosser 技巧的要点是**把两个证明都变成可比较的对象**：Gödel
 
     令 $T=\mathrm{KN}\cup\bigcup_nS_n$。$T$ 一致；每个闭式 $A_n$ 与 $\neg A_n$ 恰有一个属于 $T$，故 $T$ 完备；其公理集可判定，故定理集 r.e.。但定理 3.1 的推广——任何一致的、能解释 $\mathrm{KN}$ 的 r.e. 理论都不完备——与 $T$ 的完备性矛盾。故这样的算法不存在。$\square$
 
-**Church 论题**（Church's thesis）：一个函数是能行可计算的，当且仅当它是递归函数；由 Turing 机、$\lambda$ 演算、Post 系统给出的可计算性定义与递归函数等价。这不是一条可以证明的定理（“能行可计算”是直观概念），而是一条把直观与形式定义等同起来的约定。
+**Church 论题**把“能行可计算”与递归函数等同起来；它不是可证定理，而是把直观与形式定义等同起来的约定，系统陈述见[递归论：递归函数与可计算性](recursion-theory.md) §6。这里只用它给出的结论：不存在任何算法，也就是下面要证明的不可判定性。
 
-判定问题之间存在**归约**（reduction）：若能用判定 $B$ 的算法判定 $A$，就说 $A$ 归约到 $B$；于是 $B$ 可判定蕴含 $A$ 可判定，反过来 $A$ 不可判定蕴含 $B$ 不可判定。整章的不可能性结果都是这样串起来的：
+判定问题之间存在**归约**（reduction）：若能用判定 $B$ 的算法判定 $A$，就说 $A$ 归约到 $B$；于是 $B$ 可判定蕴含 $A$ 可判定，反过来 $A$ 不可判定蕴含 $B$ 不可判定（归约的一般形式见[递归论：递归函数与可计算性](recursion-theory.md) §6）。本页的不可能性结果都是这样串起来的：
 
 - 停机问题归约到“程序等价性判定”“程序是否输出 0”等一大类问题，故它们都不可判定；
 - 一阶逻辑的有效性判定归约到 $\mathrm{Th}(\mathrm{KN})$ 的成员判定（定理 4.1），故有效性不可判定；
@@ -153,7 +153,9 @@ Rosser 技巧的要点是**把两个证明都变成可比较的对象**：Gödel
 
 有了 Church 论题，“不可判定”才有其实质含义：不存在任何算法。**一阶逻辑的有效性不可判定**（Church 1936）——判定一个公式是否有效，与判定它是否为 $\mathrm{KN}$ 的定理是同一类问题。相比之下，命题演算的重言式判定可在有限步完成（真值表）；不可判定性只在量词进入语言之后才出现。
 
-## 5. 递归可枚举集、算术集与 Turing 论题
+## 5. 算术层级与 Tarski 不可定义性定理
+
+递归可枚举集与算术层级的完整讨论见[递归论：递归函数与可计算性](recursion-theory.md) §4；这里只重述 Tarski 定理所需的内容。
 
 !!! abstract "定义 5.1（算术集与算术层级）"
     集合 $A\subseteq\mathbb{N}$ 称为**算术可定义的**（arithmetically definable），若存在一阶算术公式 $A(x)$ 使 $n\in A\iff(\mathbb{N},0,S,+,\cdot)\models A(\overline n)$。按量词前缀的形状，把算术公式分成 $\Sigma_n$ 与 $\Pi_n$ 两类：$\Sigma_1$ 是 $\exists x_1\cdots\exists x_k R$（$R$ 递归），$\Pi_1$ 是 $\neg\Sigma_1$，$\Sigma_{n+1}$ 是 $\exists\vec x\,\Pi_n$，$\Pi_{n+1}$ 对偶。
@@ -166,33 +168,34 @@ Rosser 技巧的要点是**把两个证明都变成可比较的对象**：Gödel
 - $\mathrm{Th}(\mathrm{KN})=\{y:\exists x\,\mathrm{Prf}(x,y)\}$ 是 $\Sigma_1$ 而不递归；
 - 全体真算术语句之集不在任何 $\Sigma_n$ 中，比整个算术层级都高（Tarski）。
 
-这一层级刻画出“可计算性”的边界：越往上量词越多，集合越复杂。Gödel 第一定理说 $\mathrm{Th}(\mathrm{KN})$ 是 $\Sigma_1$ 的；而**全体真算术语句之集不是一个算术集**（Tarski 不可定义性定理）——真与可证之间的鸿沟，比任何有限层的量词都要深。
+这一层级刻画出“可计算性”的边界：越往上量词越多，集合越复杂。$\mathrm{Th}(\mathrm{KN})$ 是 $\Sigma_1$ 的（定理 4.1），而**全体真算术语句之集不是一个算术集**（Tarski 不可定义性定理）——真与可证之间的鸿沟，比任何有限层的量词都要深。
 
 !!! abstract "定理 5.1（Tarski 不可定义性定理）"
     记 $\mathrm{TR}=\{\ulcorner A\urcorner: A \text{ 是 } \mathrm{KN} \text{ 的闭式且 } |A|_{\mathbb{N}}=1\}$。则 $\mathrm{TR}$ 不是算术集。
 
 ??? note "证明"
-    **要证**：不存在 $\mathrm{KN}$ 的公式 $p(x_1)$ 使 $n\in\mathrm{TR}\Leftrightarrow|p(\overline n)|_{\mathbb N}=1$。
+    **要证**：不存在 $\mathrm{KN}$ 的公式 $p(x_1)$ 使 $n\in\mathrm{TR}\Leftrightarrow|p(\overline n)|_{\mathbb{N}}=1$。
 
-    **已知**：算术可定义（定义 5.1）；$\mathrm{Sub}$、$\mathrm{Num}$ 是递归函数（[形式算术与递归函数](formal-arithmetic.md) §6）；递归函数的可表示性（[形式算术与递归函数](formal-arithmetic.md) 定理 5.1）。
+    **已知**：算术可定义（定义 5.1）；对角线引理（定理 1.1）；$\mathrm{KN}$ 的定理在标准模型中为真（[形式算术与递归函数](formal-arithmetic.md) 的可靠性）。
 
-    **第一步（反设可定义）**：若 $\mathrm{TR}$ 是算术集，设它由 $p(x_1)$ 定义。令 $f(n)=\mathrm{Sub}(2^{17},\mathrm{Num}(n),n)$，则对 $n=\ulcorner q(x_1)\urcorner$ 有 $f(n)=\ulcorner q(\overline n)\urcorner$；$f$ 递归，故用公式 $s(x_1,y)$ 可表示。
+    **第一步（反设可定义）**：若 $\mathrm{TR}$ 是算术集，设它由 $p(x_1)$ 定义。把对角线引理用于公式 $\neg p(x_1)$，得闭式 $C$ 使 $\mathrm{KN}\vdash C\leftrightarrow\neg p(\ulcorner C\urcorner)$。
 
-    **第二步（造说谎者句）**：令 $r(x_1):=\forall y\,(s(x_1,y)\to\neg p(y))$，$m:=\ulcorner r(x_1)\urcorner$，$k:=f(m)=\ulcorner r(\overline m)\urcorner$。由可表示性，$\mathrm{KN}\vdash s(\overline m,\overline k)$ 且 $\mathrm{KN}\vdash s(\overline m,t)\to t=\overline k$，于是
-    $|r(\overline m)|_{\mathbb N}=1\iff \forall n\,|s(\overline m,\overline n)\to\neg p(\overline n)|_{\mathbb N}=1\iff |p(\overline k)|_{\mathbb N}=0\iff k\notin\mathrm{TR}\iff |r(\overline m)|_{\mathbb N}=0.$
+    **第二步（在标准模型中比较真值）**：由 $\mathrm{KN}$ 的可靠性，
 
-    **第三步（矛盾）**：这条等价链的一头是 $|r(\overline m)|_{\mathbb N}=1$，另一头是 $|r(\overline m)|_{\mathbb N}=0$，矛盾；故假设错误。
+    $$|C|_{\mathbb{N}}=1\iff |p(\ulcorner C\urcorner)|_{\mathbb{N}}=0.$$
+
+    另一方面，$p$ 定义 $\mathrm{TR}$ 而 $C$ 是闭式，故 $C\in\mathrm{TR}\iff|p(\ulcorner C\urcorner)|_{\mathbb{N}}=1$；按 $\mathrm{TR}$ 的定义又有 $C\in\mathrm{TR}\iff|C|_{\mathbb{N}}=1$。两式合起来给出 $|C|_{\mathbb{N}}=1\iff|C|_{\mathbb{N}}=0$，矛盾。
 
     **结论**：$\mathrm{TR}$ 不是算术集，即算术真不可在 $\mathrm{KN}$ 中算术定义。$\square$
 
-Turing 用另一种方式刻画同一批函数：**Turing 机**（Turing machine）由一条无穷带、一个读写头与有限条指令组成，一步一步改写带上的符号。Turing 论题断言：凡能行可计算者，都能被 Turing 机计算。**停机问题**（halting problem）不可判定——不存在算法判断任意程序在任意输入上是否终止。这与定理 4.1 是同一件事的两种说法，因为“程序 $e$ 在输入 $n$ 上停机”本身就是 r.e. 而不可判定的。
+Turing 机、停机问题与 Turing 论题的系统讨论见[递归论：递归函数与可计算性](recursion-theory.md) §5；与本页相关的是：**停机问题**（halting problem）不可判定，而“程序 $e$ 在输入 $n$ 上停机”本身是 r.e. 而不可判定的，这与定理 4.1 是同一件事的两种说法。
 
 最后一点哲学余波：Gödel 定理常被用来论证“人心超越任何形式系统”。这类论证（如 Lucas、Penrose）通常暗中假设“人知道自己所用系统的一致性”，而第二定理恰恰说明这种一致性无法在系统内部被证明；若把这条知识算作额外公理，那它只是换了一个更强的系统，结论仍可重来。Gödel 本人的态度是谨慎的：定理说明形式化有其界限，但并不直接说明心不是机器。
 
 ## 例题
 
 !!! example "例 6.1（停机问题不可判定）"
-    用对角线法证明：不存在算法 $H(e,n)$ 判定“第 $e$ 个程序在输入 $n$ 上停机”。
+    用对角线法证明：不存在算法 $H(e,n)$ 判定“第 $e$ 个程序在输入 $n$ 上停机”。（Turing 机形式化与完整证明见[递归论：递归函数与可计算性](recursion-theory.md) 定理 5.1，此处只重述对角线构造。）
 
 ??? note "解答"
     设存在这样的 $H$。构造程序 $P$：对输入 $e$，若 $H(e,e)$ 回答“停机”，则 $P$ 进入死循环；若 $H(e,e)$ 回答“不停机”，则 $P$ 立即停机。
@@ -229,7 +232,7 @@ Turing 用另一种方式刻画同一批函数：**Turing 机**（Turing machine
 
 ## 相关页面
 
-- 前置：[形式算术与递归函数](formal-arithmetic.md)、[谓词演算](predicate.md)、[命题演算](propositional.md)、[预备知识：集合、Peano 公理与可数集](preliminaries.md)
+- 前置：[形式算术与递归函数](formal-arithmetic.md)、[递归论：递归函数与可计算性](recursion-theory.md)、[谓词演算](predicate.md)、[命题演算](propositional.md)、[预备知识：集合、Peano 公理与可数集](preliminaries.md)
 - 本区目录：[数理逻辑](index.md)
-- 计算视角：[NP 完全性](../../misc/np.md)（可判定性、归约与判定问题）、[递归式与主定理](../../algo/recurrences.md)（递归定义的复杂度）、[字符串匹配](../../misc/string.md)（可判定问题的算法实例）
+- 计算视角：[NP 完全性](../../cs/algo/topics/np.md)（可判定性、归约与判定问题）、[递归式与主定理](../../cs/algo/recurrences.md)（递归定义的复杂度）、[字符串匹配](../../cs/algo/topics/string.md)（可判定问题的算法实例）
 - 附录：[术语表（中英对照）](../../appendix/glossary.md)、[学习路线图](../../appendix/roadmap.md)

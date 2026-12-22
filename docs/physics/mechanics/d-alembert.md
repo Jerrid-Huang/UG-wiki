@@ -3,8 +3,8 @@
 受约束的质点系，其牛顿方程总是和未知的约束反力纠缠在一起，而静力学早已发展出一整套处理力系平衡的投影、取矩与简化技术。把 $-m\boldsymbol a$ 看作一项“惯性力”，动力学方程就取得力系平衡的形式，这些技术便可全部搬来使用，这就是动静法。本页先建立质点与质点系的达朗贝尔原理，再简化平动、平面运动与定轴转动刚体的惯性力系，最后给出转子静平衡与动平衡的判据。
 
 !!! tip "前置与后续"
-    - 前置：[刚体运动学与定点转动](rigid-body.md) 中的角速度、转动惯量与主惯性轴，[动力学普遍定理](dynamics-theorems.md) 中的动量与动量矩定理。
-    - 后续：[非惯性系中的动力学](non-inertial.md) 把惯性力推广到参考系变换，[虚功原理与拉格朗日方程](virtual-work.md) 用它把约束力消去；[小振动与简正模](oscillations.md) 中的转子振动可回溯到本页的动平衡条件。
+    - 前置：[刚体运动学与定点转动](rigid-body.md) 中的角速度、转动惯量与主惯性轴，[动力学基本定理：动量、动量矩与动能](dynamics-theorems.md) 中的动量与动量矩定理。
+    - 后续：[非惯性系动力学](non-inertial.md) 把惯性力推广到参考系变换，[虚位移原理与分析静力学](virtual-work.md) 用它把约束力消去；[小振动与简正模](oscillations.md) 中的转子振动可回溯到本页的动平衡条件。
 
 ## 1. 惯性力与质点的达朗贝尔原理
 
@@ -105,20 +105,20 @@
     **结论**：惯性力系等价于通过质心的一个力，与重力系向质心简化的结果完全相似。$\square$
 
 !!! abstract "定理 3.2（平面运动刚体惯性力系的简化）"
-    刚体作平面运动，质心 $C$ 的加速度为 $\boldsymbol a_C$，绕通过 $C$ 且垂直于运动平面的轴的角加速度为 $\varepsilon$，该轴的转动惯量为 $J_C$。向质心 $C$ 简化后，惯性力系为一个作用在 $C$ 的力与一个力偶：
+    刚体作平面运动，质心 $C$ 的加速度为 $\boldsymbol a_C$，绕通过 $C$ 且垂直于运动平面的轴的角加速度为 $\varepsilon$，该轴的转动惯量为 $I_C$。向质心 $C$ 简化后，惯性力系为一个作用在 $C$ 的力与一个力偶：
 
-    $$\boldsymbol S=-M\boldsymbol a_C,\qquad m_S=-J_C\varepsilon,$$
+    $$\boldsymbol S=-M\boldsymbol a_C,\qquad m_S=-I_C\varepsilon,$$
 
-    其中力偶的转向与角加速度相反；写成矢量即 $\boldsymbol M_S=-J_C\boldsymbol\varepsilon$。
+    其中力偶的转向与角加速度相反；写成矢量即 $\boldsymbol M_S=-I_C\boldsymbol\varepsilon$。
 
 ??? note "证明"
-    **要证**：$\boldsymbol S=-M\boldsymbol a_C$，以及向 $C$ 的主矩为 $-J_C\boldsymbol\varepsilon$。
+    **要证**：$\boldsymbol S=-M\boldsymbol a_C$，以及向 $C$ 的主矩为 $-I_C\boldsymbol\varepsilon$。
 
-    **已知**：（i）$\boldsymbol S_i=-m_i\boldsymbol a_i$；（ii）$\boldsymbol a_i=\boldsymbol a_C+\boldsymbol\varepsilon\times\boldsymbol\rho_i+\boldsymbol\omega\times(\boldsymbol\omega\times\boldsymbol\rho_i)$，$\boldsymbol\rho_i=\boldsymbol r_i-\boldsymbol r_C$；（iii）$\sum_im_i\boldsymbol\rho_i=\boldsymbol 0$；（iv）平面运动中 $\boldsymbol\rho_i\perp\boldsymbol\omega$ 且 $\boldsymbol\omega\perp\boldsymbol\varepsilon$，故 $\boldsymbol\omega\times(\boldsymbol\omega\times\boldsymbol\rho_i)=-\omega^2\boldsymbol\rho_i$；（v）$J_C=\sum_im_i\rho_i^2$。
+    **已知**：（i）$\boldsymbol S_i=-m_i\boldsymbol a_i$；（ii）$\boldsymbol a_i=\boldsymbol a_C+\boldsymbol\varepsilon\times\boldsymbol\rho_i+\boldsymbol\omega\times(\boldsymbol\omega\times\boldsymbol\rho_i)$，$\boldsymbol\rho_i=\boldsymbol r_i-\boldsymbol r_C$；（iii）$\sum_im_i\boldsymbol\rho_i=\boldsymbol 0$；（iv）平面运动中 $\boldsymbol\rho_i\perp\boldsymbol\omega$ 且 $\boldsymbol\omega\perp\boldsymbol\varepsilon$，故 $\boldsymbol\omega\times(\boldsymbol\omega\times\boldsymbol\rho_i)=-\omega^2\boldsymbol\rho_i$；（v）$I_C=\sum_im_i\rho_i^2$。
 
     **第一步（主矢）**：由（ii）（iii），$\sum_im_i\boldsymbol a_i=M\boldsymbol a_C+\boldsymbol\varepsilon\times\sum_im_i\boldsymbol\rho_i+\boldsymbol\omega\times(\boldsymbol\omega\times\sum_im_i\boldsymbol\rho_i)=M\boldsymbol a_C$，故 $\boldsymbol S=-M\boldsymbol a_C$。
 
-    **第二步（对 $C$ 的主矩）**：$\boldsymbol M_S=-\sum_im_i\boldsymbol\rho_i\times\boldsymbol a_i$。向心项因 $\boldsymbol\omega\times(\boldsymbol\omega\times\boldsymbol\rho_i)$ 与 $\boldsymbol\rho_i$ 共线而为零；切向项中 $\boldsymbol\rho_i\times(\boldsymbol\varepsilon\times\boldsymbol\rho_i)=\varepsilon\rho_i^2$（因 $\boldsymbol\rho_i\perp\boldsymbol\varepsilon$），故 $\boldsymbol M_S=-J_C\boldsymbol\varepsilon$。
+    **第二步（对 $C$ 的主矩）**：$\boldsymbol M_S=-\sum_im_i\boldsymbol\rho_i\times\boldsymbol a_i$。向心项因 $\boldsymbol\omega\times(\boldsymbol\omega\times\boldsymbol\rho_i)$ 与 $\boldsymbol\rho_i$ 共线而为零；切向项中 $\boldsymbol\rho_i\times(\boldsymbol\varepsilon\times\boldsymbol\rho_i)=\varepsilon\rho_i^2$（因 $\boldsymbol\rho_i\perp\boldsymbol\varepsilon$），故 $\boldsymbol M_S=-I_C\boldsymbol\varepsilon$。
 
     **结论**：平面运动刚体的惯性力系只由质心处的惯性力和绕质心的惯性力偶组成，方向分别与 $\boldsymbol a_C$、$\boldsymbol\varepsilon$ 相反。$\square$
 
@@ -127,27 +127,27 @@
 定轴转动的加速度由向心与切向两部分组成，惯性力系除了主矢之外还可能出现与转轴垂直的力偶。转轴的位置与转子的质量分布共同决定这个力偶；把它写成惯性积，就能看清轴承载荷的来源。
 
 !!! abstract "定理 4.1（定轴转动刚体惯性力系的简化）"
-    刚体绕固定轴 $z$ 转动，取轴上一点 $O$ 为原点，角速度与角加速度分别为 $\boldsymbol\omega=\omega\hat{\boldsymbol z}$、$\boldsymbol\varepsilon=\varepsilon\hat{\boldsymbol z}$。以瞬时体轴 $Oxyz$ 记 $I_{xz}=-\sum_im_ix_iz_i$、$I_{yz}=-\sum_im_iy_iz_i$、$J_z=\sum_im_i(x_i^2+y_i^2)$，则
+    刚体绕固定轴 $z$ 转动，取轴上一点 $O$ 为原点，角速度与角加速度分别为 $\boldsymbol\omega=\omega\hat{\boldsymbol z}$、$\boldsymbol\varepsilon=\varepsilon\hat{\boldsymbol z}$。以瞬时体轴 $Oxyz$ 记 $I_{xz}=-\sum_im_ix_iz_i$、$I_{yz}=-\sum_im_iy_iz_i$、$I_z=\sum_im_i(x_i^2+y_i^2)$，则
 
     $$\boldsymbol R_S=-M\boldsymbol a_C,$$
 
-    $$\boldsymbol L_{S,O}=(-I_{xz}\varepsilon+I_{yz}\omega^2,\;-I_{yz}\varepsilon-I_{xz}\omega^2,\;-J_z\varepsilon).$$
+    $$\boldsymbol L_{S,O}=(-I_{xz}\varepsilon+I_{yz}\omega^2,\;-I_{yz}\varepsilon-I_{xz}\omega^2,\;-I_z\varepsilon).$$
 
 ??? note "证明"
     **要证**：上述 $\boldsymbol R_S$ 与 $\boldsymbol L_{S,O}$ 的三个分量。
 
-    **已知**：（i）$\boldsymbol S_i=-m_i\boldsymbol a_i$；（ii）定轴转动时 $\boldsymbol a_i=\boldsymbol\varepsilon\times\boldsymbol r_i+\boldsymbol\omega\times(\boldsymbol\omega\times\boldsymbol r_i)$；（iii）$\boldsymbol a_C=(1/M)\sum_im_i\boldsymbol a_i$；（iv）$I_{xz}=-\sum_im_ix_iz_i$、$I_{yz}=-\sum_im_iy_iz_i$、$J_z=\sum_im_i(x_i^2+y_i^2)$。
+    **已知**：（i）$\boldsymbol S_i=-m_i\boldsymbol a_i$；（ii）定轴转动时 $\boldsymbol a_i=\boldsymbol\varepsilon\times\boldsymbol r_i+\boldsymbol\omega\times(\boldsymbol\omega\times\boldsymbol r_i)$；（iii）$\boldsymbol a_C=(1/M)\sum_im_i\boldsymbol a_i$；（iv）$I_{xz}=-\sum_im_ix_iz_i$、$I_{yz}=-\sum_im_iy_iz_i$、$I_z=\sum_im_i(x_i^2+y_i^2)$。
 
     **第一步（主矢）**：由（iii），$\sum_im_i\boldsymbol a_i=M\boldsymbol a_C$，故 $\boldsymbol R_S=-M\boldsymbol a_C$。
 
-    **第二步（切向部分的主矩）**：$\boldsymbol r_i\times(\boldsymbol\varepsilon\times\boldsymbol r_i)=\varepsilon(-x_iz_i,-y_iz_i,x_i^2+y_i^2)$，这部分的主矩为 $(-I_{xz}\varepsilon,-I_{yz}\varepsilon,-J_z\varepsilon)$。
+    **第二步（切向部分的主矩）**：$\boldsymbol r_i\times(\boldsymbol\varepsilon\times\boldsymbol r_i)=\varepsilon(-x_iz_i,-y_iz_i,x_i^2+y_i^2)$，这部分的主矩为 $(-I_{xz}\varepsilon,-I_{yz}\varepsilon,-I_z\varepsilon)$。
 
     **第三步（向心部分的主矩）**：由 $\boldsymbol\omega\times(\boldsymbol\omega\times\boldsymbol r_i)=-\omega^2(x_i,y_i,0)$ 得惯性力矩 $\sum_im_i\omega^2\boldsymbol r_i\times(x_i,y_i,0)=(I_{yz}\omega^2,-I_{xz}\omega^2,0)$，最后一步用了惯性积的定义。两部分相加即得主矩。
 
-    **结论**：惯性积 $I_{xz},I_{yz}$ 产生与转轴垂直的惯性力偶，$J_z$ 产生绕转轴的惯性力偶；除 $J_z\varepsilon$ 外，其余项都可能引起轴承的附加动反力。$\square$
+    **结论**：惯性积 $I_{xz},I_{yz}$ 产生与转轴垂直的惯性力偶，$I_z$ 产生绕转轴的惯性力偶；除 $I_z\varepsilon$ 外，其余项都可能引起轴承的附加动反力。$\square$
 
 !!! abstract "定理 4.2（动反力消除条件）"
-    匀速转动的转子，其转轴 $z$ 在惯性系中固定。惯性力系不在轴承上引起附加径向动反力，当且仅当 $z$ 是转子的**中心惯性主轴**：质心 $C$ 在轴上且 $I_{xz}=I_{yz}=0$。一般地，即使 $\varepsilon\ne0$，只要满足上述条件，惯性力系对轴承只有绕轴的力偶 $-J_z\varepsilon$，它由驱动或制动外力偶平衡。
+    匀速转动的转子，其转轴 $z$ 在惯性系中固定。惯性力系不在轴承上引起附加径向动反力，当且仅当 $z$ 是转子的**中心惯性主轴**：质心 $C$ 在轴上且 $I_{xz}=I_{yz}=0$。一般地，即使 $\varepsilon\ne0$，只要满足上述条件，惯性力系对轴承只有绕轴的力偶 $-I_z\varepsilon$，它由驱动或制动外力偶平衡。
 
 ??? note "证明"
     **要证**：上述充要条件。
@@ -158,7 +158,7 @@
 
     **第二步（惯性主矩为零）**：由（i）取 $\varepsilon=0$，$\boldsymbol L_{S,O}=(I_{yz}\omega^2,-I_{xz}\omega^2,0)$，它垂直于转轴，为零当且仅当 $I_{xz}=I_{yz}=0$。
 
-    **第三步（一般情形）**：$\varepsilon\ne0$ 时横向分量是 $(-I_{xz}\varepsilon+I_{yz}\omega^2,-I_{yz}\varepsilon-I_{xz}\omega^2)$，其系数行列式 $\varepsilon^2+\omega^4\ne0$，故仍等价于 $I_{xz}=I_{yz}=0$；剩下的 $-J_z\varepsilon$ 沿转轴，只与外力偶平衡。
+    **第三步（一般情形）**：$\varepsilon\ne0$ 时横向分量是 $(-I_{xz}\varepsilon+I_{yz}\omega^2,-I_{yz}\varepsilon-I_{xz}\omega^2)$，其系数行列式 $\varepsilon^2+\omega^4\ne0$，故仍等价于 $I_{xz}=I_{yz}=0$；剩下的 $-I_z\varepsilon$ 沿转轴，只与外力偶平衡。
 
     **结论**：$e=0$ 与 $I_{xz}=I_{yz}=0$ 正是轴通过质心且为主轴的两个条件；它保证惯性力系只含绕轴的力偶。$\square$
 
@@ -205,13 +205,13 @@
     质量 $m$、半径 $r$ 的均质圆柱，其中部绕有细绳，绳的一端固定在天花板上。圆柱由静止释放并解开绳子下落，绳保持铅垂。用动静法求质心加速度 $a_C$ 与绳中张力 $T$。
 
 ??? note "解答"
-    取圆柱为研究对象。它作平面运动，绕质心轴的转动惯量 $J_C=\frac12mr^2$。设质心向下加速为 $a_C$，角加速度为 $\varepsilon$，则绳与圆柱接触点 $A$ 是瞬时不动点，有 $a_C=\varepsilon r$。
+    取圆柱为研究对象。它作平面运动，绕质心轴的转动惯量 $I_C=\frac12mr^2$。设质心向下加速为 $a_C$，角加速度为 $\varepsilon$，则绳与圆柱接触点 $A$ 是瞬时不动点，有 $a_C=\varepsilon r$。
 
-    惯性力系向质心简化：惯性力大小 $ma_C$、方向向上；惯性力偶大小 $J_C\varepsilon$、转向与 $\varepsilon$ 相反。取对 $A$ 的矩（顺时针为正）：
+    惯性力系向质心简化：惯性力大小 $ma_C$、方向向上；惯性力偶大小 $I_C\varepsilon$、转向与 $\varepsilon$ 相反。取对 $A$ 的矩（顺时针为正）：
 
-    $$mgr-ma_Cr-J_C\varepsilon=0.$$
+    $$mgr-ma_Cr-I_C\varepsilon=0.$$
 
-    代入 $a_C=\varepsilon r$ 与 $J_C=\frac12mr^2$，得
+    代入 $a_C=\varepsilon r$ 与 $I_C=\frac12mr^2$，得
 
     $$\Big(mr^2+\frac12mr^2\Big)\varepsilon=mgr \;\Rightarrow\; \varepsilon=\frac{2g}{3r},\quad a_C=\frac{2g}{3}.$$
 
@@ -236,16 +236,16 @@
 ??? note "习题答案"
     **1.** 取汽车为研究对象，惯性力大小为 $ma_0$、方向向后，作用在质心。设后、前轮法向反力为 $N_r,N_f$，轮距 $L=l_1+l_2$。对后轮接地点取矩：$N_fL+ma_0h-mgl_1=0$，故 $N_f=m(gl_1-a_0h)/L$；由铅垂方向平衡 $N_r+N_f=mg$ 得 $N_r=m(gl_2+a_0h)/L$。车轮对地面的压力与这两个反力大小相等。若两压力相等，则 $gl_1-a_0h=gl_2+a_0h$，即 $a_0=g(l_1-l_2)/(2h)$。
 
-    **2.** 铰链 $O$ 处取矩，惯性力系对 $O$ 的主矩为 $-J_O\varepsilon$，其中 $J_O=ml^2/3$；重力矩为 $mgl/2$。形式平衡给出 $mgl/2-J_O\varepsilon=0$，故 $\varepsilon=3g/(2l)$，方向与重力矩一致。释放瞬间 $\omega=0$，质心加速度 $a_C=\varepsilon l/2=3g/4$ 向下，惯性力 $ma_C$ 向上；铅垂方向平衡 $N+ma_C-mg=0$ 给出 $N=mg/4$ 向上，水平反力为零。
+    **2.** 铰链 $O$ 处取矩，惯性力系对 $O$ 的主矩为 $-I_O\varepsilon$，其中 $I_O=ml^2/3$；重力矩为 $mgl/2$。形式平衡给出 $mgl/2-I_O\varepsilon=0$，故 $\varepsilon=3g/(2l)$，方向与重力矩一致。释放瞬间 $\omega=0$，质心加速度 $a_C=\varepsilon l/2=3g/4$ 向下，惯性力 $ma_C$ 向上；铅垂方向平衡 $N+ma_C-mg=0$ 给出 $N=mg/4$ 向上，水平反力为零。
 
     **3.** 两个不平衡质量构成纯力偶，主矢为零；取向心矩，力偶矩大小为 $2m_0\omega^2r_0a$，其中 $a=10\,\mathrm{cm}$。设两平衡平面内配重均为 $m$、方位与各自平面内的不平衡质量相反；两配重的惯性力等值反向，主矢自动为零，且构成反向力偶，大小为 $2m\omega^2r_cb$，其中 $b=20\,\mathrm{cm}$、$r_c=10\,\mathrm{cm}$。令两力偶矩相等得 $m=(a/b)(r_0/r_c)m_0=\frac{10}{20}\times\frac{10}{10}\times50\,\mathrm g=25\,\mathrm g$。
 
 ## 相关页面
 
 - [刚体运动学与定点转动](rigid-body.md)：角速度、转动惯量张量与中心惯性主轴，是定理 4.1 与动平衡判据的直接基础。
-- [动力学普遍定理](dynamics-theorems.md)：动量与动量矩定理给出了惯性力系主矢主矩的另一种陈述，也可用来独立校核本页结果。
-- [非惯性系中的动力学](non-inertial.md)：把惯性力推广为牵连惯性力与科氏惯性力，是达朗贝尔原理在参考系变换中的延伸。
-- [虚功原理与拉格朗日方程](virtual-work.md)：在理想约束下用虚位移消去约束力，与动静法互为补充。
+- [动力学基本定理：动量、动量矩与动能](dynamics-theorems.md)：动量与动量矩定理给出了惯性力系主矢主矩的另一种陈述，也可用来独立校核本页结果。
+- [非惯性系动力学](non-inertial.md)：把惯性力推广为牵连惯性力与科氏惯性力，是达朗贝尔原理在参考系变换中的延伸。
+- [虚位移原理与分析静力学](virtual-work.md)：在理想约束下用虚位移消去约束力，与动静法互为补充。
 - [拉格朗日力学与哈密顿正则形式](analytical-mechanics.md)：从达朗贝尔原理出发还可以导出拉格朗日方程，是分析力学的入口。
-- [小振动与简正模](oscillations.md)：转子不平衡引起的受迫振动与临界转速。
+- [小振动与简正模](oscillations.md)：转子不平衡引起的受迫振动可用那里的受迫振动与共振曲线分析，本页的动平衡条件给出激励幅值。
 - [物理](../index.md)：本模块的总入口。

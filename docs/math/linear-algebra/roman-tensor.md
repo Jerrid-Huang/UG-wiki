@@ -3,7 +3,7 @@
 双线性函数在每一个变量上分别线性，但它本身不是线性映射：定义域是笛卡儿积 $V\times W$，而不是向量空间 $V\oplus W$。张量积 $V\otimes W$ 的作用，是把每个双线性映射唯一地「提升」为线性映射；对称幂与外幂再把多线性映射中对称、反对称的部分分离出来。本页用泛性质建立这些构造，然后讨论双线性型、二次型，以及由对偶配对诱导的转置与伴随。
 
 !!! tip "前置与后续"
-    前置：[向量空间与基](axler-vector-spaces.md)中的基与维数、[线性映射与矩阵](axler-linear-maps.md)中的线性映射与对偶。后续：[多线性代数与行列式](axler-determinant.md)中的行列式与外幂、[内积空间与谱定理](axler-inner-product.md)中的伴随；二次型的优化视角见[凸函数](../../opt/convex-functions.md)。
+    前置：[向量空间与基](axler-vector-spaces.md)中的基与维数、[线性映射与矩阵](axler-linear-maps.md)中的线性映射与对偶。后续：[多线性代数与行列式](axler-determinant.md)中的行列式与外幂、[内积空间与谱定理](axler-inner-product.md)中的伴随；二次型的分类见[二次型、合同变换与惯性定理](quadratic-forms-inertia.md)，一般双线性型与 Hermite 型见[双线性函数、辛形式与 Hermite 型](bilinear-forms.md)；二次型的优化视角见[凸函数](../opt/convex-functions.md)。
 
 ## 1. 双线性映射与张量积的泛性质
 
@@ -273,5 +273,5 @@
 - 后续：[多线性代数与行列式](axler-determinant.md)
 - 后续：[内积空间与谱定理](axler-inner-product.md)
 - 相关：[特征值与上三角化](axler-eigenvalues.md)
-- 相关：[凸函数](../../opt/convex-functions.md)
+- 相关：[凸函数](../opt/convex-functions.md)
 - 双线性型与二次型：[双线性函数、辛形式与 Hermite 型](bilinear-forms.md)、[二次型、合同变换与惯性定理](quadratic-forms-inertia.md)

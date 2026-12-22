@@ -307,6 +307,7 @@
 
 ## 相关页面
 
+- [行列式的定义与性质](axler-determinant-definition.md)
 - [线性映射与矩阵](axler-linear-maps.md)
 - [线性方程组、消元与矩阵的相抵](linear-systems-equivalence.md)
 - [高斯消去、LU 分解与灵敏度分析](../numerical-linear-algebra/gauss-lu.md)

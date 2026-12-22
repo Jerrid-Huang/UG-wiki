@@ -3,8 +3,9 @@
 精确可解的量子力学问题屈指可数，绝大多数只能靠近似。本页讲三种互不重叠的策略：变分法只用一条不等式就给出基态能量的上界；WKB 把波函数写成“缓慢变化的振幅乘快速振荡的相位”，给出束缚态量子化条件与隧穿概率；绝热近似处理外部参数缓慢变化的系统，并由此引出只依赖路径的 Berry 相位。前置是定态薛定谔方程、一维定态问题与期望值的基本运算。
 
 !!! tip "前置与后续"
-    - 前置：[薛定谔方程与一维定态问题](../quantum/schrodinger.md) 的方势阱、势垒与经典转折点；[定态微扰与散射](perturbation-scattering.md) 中的能级展开。
-    - 后续：[对称性与守恒律](symmetry-conservation.md) 中的宇称与选择定则；[角动量与对称性](angular-momentum.md) 中的角动量本征态与球谐函数。
+    前置：[薛定谔方程与一维定态问题](../quantum/schrodinger.md) 的方势阱、势垒与经典转折点；[变分法](perturbation-scattering-variational.md) 的能量泛函与极小化；[形式体系与态矢量](formalism.md) 的期望值与时间演化。
+
+    后续：[全同粒子与交换对称](identical-particles.md) 中的多体近似；[含时微扰与量子跃迁](time-dependent-perturbation.md) 中缓慢变化外场的绝热处理；[密度泛函理论](density-functional-theory.md) 的多电子基态。
 
 ## 1. 变分原理：基态能量的上界
 
@@ -228,6 +229,7 @@
 
 ## 相关页面
 
+- [变分法](perturbation-scattering-variational.md)：变分原理与 Ritz 法的完整推导，本页第 1–2 节的基础；本页侧重标度变分、WKB 与绝热近似。
 - [定态微扰与散射](perturbation-scattering.md)：微扰展开与变分法的另一次出现，其能级公式是本页上界的常用对照。
 - [对称性与守恒律](symmetry-conservation.md)：绝热过程中哪些量子数仍是好量子数，宇称与选择定则如何限制跃迁。
 - [薛定谔方程与一维定态问题](../quantum/schrodinger.md)：方势阱与方势垒的精确解，是检验 WKB 与变分结果的标尺。
@@ -235,3 +237,4 @@
 - [特殊函数](../../math/math-physics/special-functions.md)：Airy 函数、Legendre 多项式与 WKB 渐近展开的数学背景。
 - [氢原子与角动量](../quantum/hydrogen.md)：库仑势的标度性质，标度变分与氦原子计算的出发点。
 - [形式体系与态矢量](formalism.md)：本征值问题、Ehrenfest 定理与期望值的运算规则。
+- 栏目：[量子力学](index.md)——本区全部页面的阅读顺序。

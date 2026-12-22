@@ -5,7 +5,7 @@
 !!! tip "前置与后续"
     前置：链式法则、中值定理与 Fermat 定理见[导数与中值定理](../calculus/single-variable-differential-derivative.md)；基本积分表和简单换元见[一元函数积分学](../calculus/single-variable-integral.md)。
 
-    后续：连续函数原函数的存在性、定积分版本的换元与分部见 [Riemann 积分与重积分](riemann-integral.md)；更一般的积分理论见 [Riemann 积分](../real-analysis/lebl-integral.md)。
+    后续：连续函数原函数的存在性、定积分版本的换元与分部见 [Riemann 积分与重积分](riemann-integral.md)；另一条讲法见 [Riemann 积分（实分析）](../real-analysis/lebl-integral.md)。
 
 ## 1. 原函数的存在性、Darboux 性质与不可初等表示
 
@@ -254,6 +254,6 @@ $$
 - [导数与中值定理](../calculus/single-variable-differential-derivative.md)：链式法则、Lagrange 中值定理与 Fermat 定理。
 - [Riemann 积分与重积分](riemann-integral.md)：连续函数原函数的存在性、定积分的换元与分部。
 - [实数理论](real-numbers.md)：区间、确界与完备性，是常数论证的基础。
-- [Riemann 积分](../real-analysis/lebl-integral.md)：Darboux 和与微积分基本定理的另一条路线。
+- [Riemann 积分（实分析）](../real-analysis/lebl-integral.md)：Darboux 和与微积分基本定理的另一条路线。
 - [复积分与 Cauchy 定理](../math-physics/integration.md)：复变函数中的积分技巧。
 - [定积分的应用](integral-applications.md) 与 [反常积分](improper-integrals.md)：前者把微元法用到面积、体积与和式估计，后者处理无界区间与瑕点。

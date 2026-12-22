@@ -317,7 +317,7 @@ Dirac 的策略是绕开平方：找若干个常矩阵，使 $H=c\alpha_{i}p_{i}
 - 前置：[形式体系与态矢量](formalism.md)——态矢量、厄米算符与时间演化，本页的方程都写在这套框架里。
 - 前置：[角动量与自旋](cohen-spin.md)——Pauli 矩阵与角动量代数，第 3 节的出发点是它的结论。
 - 相关：[对称性与守恒律](symmetry-conservation.md)——把 $\boldsymbol{L}+\boldsymbol{S}$ 的守恒放进连续对称性的语言。
-- 相关：[近似方法](approximation-methods.md)——变分法与 WKB，可用来独立复核第 5 节的三项修正。
+- 相关：[定态微扰：非简并与简并](perturbation-scattering-stationary.md)——第 5 节精细结构三项修正（相对论动能、自旋—轨道、Darwin）的微扰论框架。
 - 相关：[定态微扰与散射](perturbation-scattering.md)——自旋—轨道耦合按微扰论逐项计算时的框架。
 - 后续：[量子物理](../quantum/index.md)——正电子、自旋与反物质的实验图像。
 - 栏目：[量子力学](index.md)——本区全部页面的阅读顺序。

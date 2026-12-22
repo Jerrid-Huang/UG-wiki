@@ -3,7 +3,7 @@
 线性光学中不同频率的光在介质中彼此独立传播，叠加原理成立；当光场强接近原子内部电场时，介质极化出现高次项，产生新频率、波间耦合和光束自作用。本页从极化强度的级数展开出发，依次讨论二阶与三阶非线性过程、光参量放大与相位匹配、自聚焦以及常用非线性材料与应用。
 
 !!! tip "前置与后续"
-    前置：[激光与光的量子性](lasers-quantum-light.md)、[光的电磁理论与叠加](electromagnetic-waves.md)、[偏振与双折射](polarization.md)与[光的吸收、色散与散射](absorption-dispersion-scattering.md)。后续：[量子光学](../quantum/index.md)对光子统计、压缩态等非经典效应的讨论，以及[光的特性](../quantum/light.md)中的量子论背景；与激光技术的联系见[激光与光的量子性](lasers-quantum-light.md)。
+    前置：[激光与光的量子性](lasers-quantum-light.md)、[光的电磁理论与叠加](electromagnetic-waves.md)、[偏振与双折射](polarization.md)与[光的吸收、色散与散射](absorption-dispersion-scattering.md)。后续：[量子光学](../quantum/index.md)对光子统计、压缩态等非经典效应的讨论，以及[光的特性](../quantum/light.md)中的量子论背景。
 
 ## 1. 线性光学与非线性光学的分界
 

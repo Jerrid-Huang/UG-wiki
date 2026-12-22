@@ -1,9 +1,12 @@
 # 调和函数与多复变
 
-调和函数是 Laplace 方程的解，也是全纯函数的实部与虚部；平均值公式和极值原理把这种解析性与边值问题联系起来。进入多个复变数后，全纯函数的零点、积分表示和自同构都出现本质变化，其中 Hartogs 现象与 Poincaré 定理最能说明单复变与多复变的差别。
+调和函数是 Laplace 方程的解，也是全纯函数的实部与虚部；平均值公式和极值原理把这种全纯性与边值问题联系起来。进入多个复变数后，全纯函数的零点、积分表示和自同构都出现本质变化，其中 Hartogs 现象与 Poincaré 定理最能说明单复变与多复变的差别。
 
 !!! tip "前置与后续"
-    前置：[全纯函数](holomorphic.md)、[Cauchy 积分公式](cauchy-integral.md)、[幂级数展开](taylor.md)与[保形变换](conformal.md)。后续：本页的 Poisson 积分与边值观点将用于[解析延拓](continuation.md)，并与[Laurent 级数与留数](laurent-residue.md)中的展开理论互为对照；也可回到[复变函数目录](index.md)查看整个知识框架。
+    前置：[全纯函数与 Cauchy–Riemann 方程](holomorphic.md)、[全纯函数的积分表示](cauchy-integral.md)、[Taylor 展开、辐角原理与最大模](taylor.md)与[共形映射与 Riemann 映射定理](conformal.md)。后续：[多复变函数浅引](several-complex-variables.md) 给出多复变专题的详细展开，[Fourier 变换与 Paley–Wiener 定理](fourier-transform.md) 延续 Poisson 积分与边值观点；本页的 Poisson 积分也可与[全纯开拓与整函数构造](continuation.md)中的对称原理互为对照。
+
+!!! info "页面分工"
+    本页以调和函数、Dirichlet 问题与次调和函数为前半主线，第 4–6 节对多复变作 $\mathbb C^n$ 框架下的一般表述；[多复变函数浅引](several-complex-variables.md)是课程的多复变专题详页，以 $\mathbb C^2$ 为框架给出更细的证明、例题与习题。两页在多复变部分重叠，初读可先看本页第 1–3 节的调和函数，再由[多复变函数浅引](several-complex-variables.md)展开第 4–6 节的内容。
 
 ## 1. 平均值公式与极值原理
 
@@ -267,6 +270,8 @@ $$|(D^\alpha f)(a)|\le \frac{\alpha!\,M}{r^\alpha},\qquad M=\max_{\partial_0P}|f
 
 ## 相关页面
 
-- 先修：[全纯函数](holomorphic.md)、[Cauchy 积分公式](cauchy-integral.md)、[幂级数展开](taylor.md)、[保形变换](conformal.md)
-- 后续：[解析延拓](continuation.md)、[Laurent 级数与留数](laurent-residue.md)、[复变函数目录](index.md)
+- 先修：[全纯函数与 Cauchy–Riemann 方程](holomorphic.md)、[全纯函数的积分表示](cauchy-integral.md)、[Taylor 展开、辐角原理与最大模](taylor.md)、[共形映射与 Riemann 映射定理](conformal.md)
+- 后续：[多复变函数浅引](several-complex-variables.md)、[Fourier 变换与 Paley–Wiener 定理](fourier-transform.md)
+- 相关：[全纯开拓与整函数构造](continuation.md)、[Laurent 展开与残数定理](laurent-residue.md)
 - 对照：[复数与平面点集](../math-physics/complex.md)、[数学物理方法](../math-physics/index.md)
+- 返回：[复变函数目录](index.md)

@@ -3,8 +3,8 @@
 镜像法只对能反射的边界奏效；边界一旦"半截接地、半截加电压"，就只能把解展开成一族基本解的叠加，再用边界条件逐个定系数。导体不止一个时，每个导体的电量又与所有导体的电势相关，这组线性关系压缩成一个矩阵。本页走完这两步：级数系数怎么由正交性逐项提取，电容矩阵的对角元与非对角元各自代表什么。
 
 !!! tip "前置与后续"
-    - 前置：[边值问题的表述：三类边界条件与唯一性定理](boundary-value-formulation.md)（唯一性定理保证"系数算出后解就定了"）；[分离变量法](../../math/math-physics/separation.md) 与 [特殊函数](../../math/math-physics/special-functions.md)（Legendre 多项式与 Bessel 函数的来源）
-    - 后续：[镜像法与 Green 函数](boundary-value-images-green.md) 给出了另一条路线（边界能反射时用镜像电荷，一般边界用 Green 核）；[静电场](electrostatics.md) 的电容定义在此被推广成矩阵
+    - 前置：[边值问题的表述：三类边界条件与唯一性定理](boundary-value-formulation.md)（唯一性定理保证"系数算出后解就定了"）；[分离变量法](../../math/math-physics/separation.md) 与 [特殊函数](../../math/math-physics/special-functions.md)（Legendre 多项式与贝塞尔函数的来源）
+    - 对照：[镜像法与 Green 函数](boundary-value-images-green.md) 是边界能反射时的另一条路线（与本页互补）；后续的介质与宏观场见[多极展开、电介质与宏观电磁场](multipoles-dielectrics.md)，横截面本征问题见[波导与谐振腔](waveguides.md)
 
 ## 1. 直角坐标：分离常数之和为零
 
@@ -30,9 +30,9 @@ Laplace 方程在直角坐标里可以拆成三个一维方程：只要解写成
 
 ## 2. 圆柱坐标与球坐标
 
-换坐标系之后，"乘积形式"仍然有效，但一维方程从常系数变成变系数。圆柱坐标的径向方程是 Bessel 方程，球坐标的角向方程是 Legendre 方程，它们的解都有现成表格可查。
+换坐标系之后，"乘积形式"仍然有效，但一维方程从常系数变成变系数。圆柱坐标的径向方程是贝塞尔方程，球坐标的角向方程是 Legendre 方程，它们的解都有现成表格可查。
 
-圆柱坐标中，轴对称时分离常数 $k=0$ 给 $\varphi=A+B\ln\rho$（正是同轴电缆与圆柱电容器的场），$k\ne0$ 时径向方程为 Bessel 方程 $R_{\rho\rho}+\dfrac1\rho R_\rho+k^2R=0$；带方位角时再添一个 $\Phi_{\phi\phi}/\Phi=-m^2$。基本解的完备性由 Sturm–Liouville 理论保证，因此"展开成级数"是推论而非猜测。
+圆柱坐标中，轴对称时分离常数 $k=0$ 给 $\varphi=A+B\ln\rho$（正是同轴电缆与圆柱电容器的场），$k\ne0$ 时径向方程为贝塞尔方程 $R_{\rho\rho}+\dfrac1\rho R_\rho+k^2R=0$；带方位角时再添一个 $\Phi_{\phi\phi}/\Phi=-m^2$。基本解的完备性由 Sturm–Liouville 理论保证，因此"展开成级数"是推论而非猜测。
 
 !!! abstract "定理 2.1（球坐标轴对称通解）"
     与方位角无关的 Laplace 方程解可写成
@@ -154,7 +154,7 @@ $$C=\frac{4\pi\varepsilon_0R_1R_2}{R_2-R_1},\qquad \boldsymbol C=\begin{pmatrix}
 
 ## 相关页面
 
-- [边值问题的表述：三类边界条件与唯一性定理](boundary-value-formulation.md)：唯一性定理让"系数算出后解就定了"成立，是本节两条路线的共同前提。
+- [边值问题的表述：三类边界条件与唯一性定理](boundary-value-formulation.md)：唯一性定理让"系数算出后解就定了"成立，是本页与镜像法路线的共同前提。
 
 - [镜像法与 Green 函数](boundary-value-images-green.md)：边界能反射时的构造法，以及把解写成积分核的 Green 表示定理。
 
@@ -162,6 +162,6 @@ $$C=\frac{4\pi\varepsilon_0R_1R_2}{R_2-R_1},\qquad \boldsymbol C=\begin{pmatrix}
 
 - [分离变量法](../../math/math-physics/separation.md)：直角、圆柱、球坐标下分离变量的完整推导与边界条件的处理。
 
-- [特殊函数](../../math/math-physics/special-functions.md)：Legendre 多项式与 Bessel 函数的性质、正交性与数值表。
+- [特殊函数](../../math/math-physics/special-functions.md)：Legendre 多项式与贝塞尔函数的性质、正交性与数值表。
 
 - [电磁学索引](index.md)：本区各页的总览与阅读顺序。

@@ -125,19 +125,20 @@ $$\det I=1.$$
 
 ## 习题
 
-1. 用「$V^{(n)}_{\mathrm{alt}}$ 是一维的」证明 $\det A^{\mathsf T}=\det A$。
+1. 用「$V^{(n)}_{\mathrm{alt}}$ 是一维的」证明 $\det A^{\mathrm T}=\det A$。
 2. 设 $A$ 是 $n\times n$ 矩阵、$c\in\mathbb{F}$，证明 $\det(cA)=c^n\det A$。
 
 ??? note "习题答案"
-    **1.** 令 $\alpha(v_1,\dots,v_n)=\det\begin{pmatrix}v_1&\cdots&v_n\end{pmatrix}^{\mathsf T}$。由定理 2.2 的求和式，$\alpha$ 对每个位置线性；若 $v_p=v_q$，则 $\begin{pmatrix}v_1&\cdots&v_n\end{pmatrix}^{\mathsf T}$ 有两行相同，它对任何方阵 $B$ 乘出的矩阵也有两行相同，故不等于 $I$，于是不可逆、行列式为 $0$（[体积、可逆性与特征多项式](axler-determinant-volume.md)的定理 1.1），即 $\alpha$ 交错。又 $\alpha(e_1,\dots,e_n)=\det I=1$，与定理 2.1 的列行列式同为在标准基上取 $1$ 的交错 $n$-线性形式，由[多线性形式、交错形式与置换](axler-determinant-multilinear.md)的定理 4.2，一维空间里两者成比例且都在标准基取 $1$，故两者相等，即 $\det A^{\mathsf T}=\det A$。
+    **1.** 令 $\alpha(v_1,\dots,v_n)=\det\begin{pmatrix}v_1&\cdots&v_n\end{pmatrix}^{\mathrm T}$。由定理 2.2 的求和式，$\alpha$ 对每个位置线性；若 $v_p=v_q$，则 $\begin{pmatrix}v_1&\cdots&v_n\end{pmatrix}^{\mathrm T}$ 有两行相同，它对任何方阵 $B$ 乘出的矩阵也有两行相同，故不等于 $I$，于是不可逆、行列式为 $0$（[体积、可逆性与特征多项式](axler-determinant-volume.md)的定理 1.1），即 $\alpha$ 交错。又 $\alpha(e_1,\dots,e_n)=\det I=1$，与定理 2.1 的列行列式同为在标准基上取 $1$ 的交错 $n$-线性形式，由[多线性形式、交错形式与置换](axler-determinant-multilinear.md)的定理 4.2，一维空间里两者成比例且都在标准基取 $1$，故两者相等，即 $\det A^{\mathrm T}=\det A$。
 
     **2.** 由定理 2.1，$(v_1,\dots,v_n)\mapsto\det\begin{pmatrix}v_1&\cdots&v_n\end{pmatrix}$ 对每一个位置都是线性的；$cA$ 的第 $k$ 列是 $A$ 第 $k$ 列的 $c$ 倍，逐列把因子提出来得 $\det(cA)=c^n\det A$。
 
 ## 相关页面
 
+- 主题入口：[多线性代数与行列式](axler-determinant.md)（内容表与阅读路线）
 - 先修：[多线性形式、交错形式与置换](axler-determinant-multilinear.md)（交错形式、置换符号、一维性）、[线性映射与矩阵](axler-linear-maps.md)（算子与矩阵表示）
 - 兄弟页：[体积、可逆性与特征多项式](axler-determinant-volume.md)（乘性 → 可逆性判别、体积因子、特征值之积）
 - 计算：[高斯消去、LU 分解与灵敏度分析](../numerical-linear-algebra/gauss-lu.md)（行变换与消去过程）、[正交变换与 QR 分解](../numerical-linear-algebra/orthogonal-qr.md)（$\det Q=\pm1$）
 - 推广：[张量积与双线性型](roman-tensor.md)（外幂与行列式的另一种讲法）
-- 应用：[图矩阵与图空间](../../graph/graph-matrix.md)（矩阵树定理中的行列式）
+- 应用：[图矩阵与图空间](../graph/graph-matrix.md)（矩阵树定理中的行列式）
 - 计算与矩阵：[矩阵运算与行列式计算](matrix-operations-determinants.md)

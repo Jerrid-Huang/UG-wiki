@@ -1,269 +1,306 @@
 # 测度的构造：从外测度到可测集
 
-把「长度」推广到任意点集，第一个诱惑是要求它对一切子集都可数可加；在平移不变的前提下，这个要求必然失败。Lebesgue 的路线因此分成两步：先用可数覆盖定义一个只满足次可加的**外测度**，再用 Carathéodory 条件挑出一族「行为良好」的集合，证明这族集合对可数并封闭、外测度在其上恰好可数可加。本页走完这两步，并看清三件事：为什么覆盖必须可数、为什么可测性要用「任意试验集」来分割、以及最终得到的集类为什么正好是 Borel 集添上零测集。
+把「长度」推广到任意点集时，若要求一切子集都可测并保持可数可加与平移不变，就会与 $m([0,1])=1$ 冲突；Lebesgue 的路线是先定义一个只满足次可加性的外测度，再用 Carathéodory 条件挑出可测集，在其上恢复可数可加。本页沿「$\sigma$-代数与 Borel 集 → 外测度 → Carathéodory 可测 → 测度扩张 → Borel 逼近 → 不可测集 → 可测函数」展开这条构造；[测度与积分](measure-integral.md) 是同一批结论的紧凑路线，编号与本页不同、展开深度更浅，两页可以对照阅读。
 
 !!! tip "前置与后续"
-    - 前置：[点集拓扑](hunter-topology.md) 提供开集、闭集、紧集以及 $F_\sigma$、$G_\delta$ 的语言；[测度与积分](measure-integral.md) 已给出抽象的 $\sigma$-代数与测度定义，可与本页的具体构造对照。
-    - 后续：[积分收敛定理](convergence-theorems.md) 在本页的可测函数上定义积分，研究积分与极限的交换；[乘积测度与重积分](product-measure.md) 复用本页的距离外测度性质证明 $m(E_1\times E_2)=m(E_1)m(E_2)$。
+    - 前置：[R 的拓扑与连续函数](hunter-topology.md) 的开集、闭集与紧性，其中开集、闭集的定义见其定义 1.1、1.2；[测度与积分](measure-integral.md) 的 $\sigma$-代数与测度定义（定义 1.1、1.2）可与本页的构造对照。
+    - 后续：[积分收敛定理：把极限搬进积分号](convergence-theorems.md) 在本页的 Lebesgue 测度与可测函数上研究极限与积分交换；[乘积测度与重积分](product-measure.md) 用本页的距离外测度性质与外测度构造证明乘积测度。
 
-## 1. 集合族：从代数到 $\sigma$-代数
+## 1. 集合族：σ-代数与 Borel 集
 
-积分要对函数列取极限，而极限运算翻译成集合语言就是可数次交与并。只对有限并封闭不够用：单调列 $\bigcup_k E_k$ 的测度若要有定义，集类必须对可数并封闭。这正是 $\sigma$-代数与普通代数的唯一差别，也是整套理论的技术支点。
+极限运算翻译成集合语言就是可数次交与并；只对有限并封闭的集类不够用，因为单调列 $\bigcup_k E_k$ 的测度要有定义，就必须对可数并封闭。本节建立这套集类语言，并引入后面具体要用到的 Borel 集。
 
 !!! abstract "定义 1.1（$\sigma$-代数）"
-    设 $X\ne\varnothing$，$\Gamma\subset\mathcal{P}(X)$。若 (i) $\varnothing\in\Gamma$；(ii) $A\in\Gamma\Rightarrow A^{c}\in\Gamma$；(iii) $A_k\in\Gamma$（$k=1,2,\dots$）$\Rightarrow\bigcup_k A_k\in\Gamma$，则称 $\Gamma$ 为 $X$ 上的 $\sigma$-代数，其元素称为可测集，$(X,\Gamma)$ 称为可测空间。
+    设 $X\ne\varnothing$，$\mathcal P(X)$ 为 $X$ 的幂集，$\mathcal A\subset\mathcal P(X)$。若 (i) $\varnothing\in\mathcal A$；(ii) $A\in\mathcal A\Rightarrow A^c=X\setminus A\in\mathcal A$；(iii) $A_k\in\mathcal A$（$k=1,2,\dots$）$\Rightarrow\bigcup_k A_k\in\mathcal A$，则称 $\mathcal A$ 为 $X$ 上的 **$\sigma$-代数**（$\sigma$-algebra），其元素称为**可测集**（measurable set），$(X,\mathcal A)$ 称为**可测空间**（measurable space）。
 
-由三条公理立即得到 $X\in\Gamma$，以及有限并、可数交、差集、上极限集与下极限集都在 $\Gamma$ 中。只要求 $\varnothing\in\Gamma$、对补与可数并封闭的族称为 $\sigma$-环；含全集的 $\sigma$-环就是 $\sigma$-代数，后文只遇到后者。
+由三条公理得 $X\in\mathcal A$，且 $\mathcal A$ 对可数交、差集、上极限集与下极限集都封闭。
 
 !!! abstract "定义 1.2（生成与 Borel 集）"
-    对 $\mathcal{E}\subset\mathcal{P}(X)$，令 $\sigma(\mathcal{E})$ 为一切包含 $\mathcal{E}$ 的 $\sigma$-代数之交，称由 $\mathcal{E}$ 生成的 $\sigma$-代数。取 $X=\mathbb{R}^n$、$\mathcal{E}$ 为全体开集，得 Borel $\sigma$-代数 $\mathcal{B}$，其元素称 Borel 集。
+    对 $\mathcal E\subset\mathcal P(X)$，一切包含 $\mathcal E$ 的 $\sigma$-代数之交仍是 $\sigma$-代数，故有最小者，称为由 $\mathcal E$ **生成**的 $\sigma$-代数，记作 $\sigma(\mathcal E)$。取 $X=\mathbb{R}^n$、$\mathcal E$ 为全体开集，所得 $\sigma$-代数称为 **Borel $\sigma$-代数**（Borel $\sigma$-algebra），记作 $\mathcal B(\mathbb{R}^n)$，其元素称为 **Borel 集**（Borel set）。
 
-开集、闭集、$F_\sigma$ 集（可数个闭集之并）、$G_\delta$ 集（可数个开集之交）都在 $\mathcal{B}$ 中，且 $F_\sigma$ 集的补是 $G_\delta$ 集。有理点集 $\mathbb{Q}=\bigcup_n\{r_n\}$ 是可数集，因而是 $F_\sigma$ 集；开集 $G$ 上实函数的连续点集 $\{x:\omega_f(x)=0\}$ 可以写成
-
-$$\bigcap_{k=1}^{\infty}\{x\in G:\omega_f(x)<1/k\},$$
-
-每个 $\{x:\omega_f(x)<1/k\}$ 是开集，所以连续点集是 $G_\delta$ 集。这两个例子说明 Borel 层级在具体问题里出现得很自然。
+开集、闭集、$F_\sigma$ 集（可数个闭集之并）与 $G_\delta$ 集（可数个开集之交）都属于 $\mathcal B(\mathbb{R}^n)$，且 $F_\sigma$ 集的补是 $G_\delta$ 集。
 
 ## 2. 外测度：用可数覆盖从外部挤压
 
-对有内点的集合，可以从内部用矩体填充，这就是 Jordan 容度；但有理点集没有内点，内部填不出任何体积。Lebesgue 的办法是从外部挤压：用可数个开矩体盖住 $E$，取体积和的下确界，相当于 Darboux 上和的连续版本。覆盖必须可数：$[0,1]$ 中的有理点集可被总长任意小的可数覆盖盖住，而任何有限覆盖的总长都至少为 $1$。可数性正是零测集足够多的原因。
+有理点集没有内点，从内部用矩体填充得不到体积；Lebesgue 的办法是用可数个开矩体从外部盖住集合，再取体积和的下确界。覆盖必须可数：例如 $[0,1]$ 中的有理点集可被总长任意小的可数覆盖盖住，而任何有限覆盖的总长都至少为 $1$。
 
 !!! abstract "定义 2.1（$L$-覆盖与 Lebesgue 外测度）"
-    设 $E\subset\mathbb{R}^n$，称可数个开矩体 $\{I_k\}$ 为 $E$ 的 $L$-覆盖，若 $E\subset\bigcup_k I_k$。定义
+    称 $I=\prod_{j=1}^n(a_j,b_j)$ 为**开矩体**，$|I|=\prod_{j=1}^n(b_j-a_j)$ 为其体积。设 $E\subset\mathbb{R}^n$，若可数个开矩体 $\{I_k\}$ 满足 $E\subset\bigcup_k I_k$，则称 $\{I_k\}$ 为 $E$ 的 **$L$-覆盖**。定义
 
-    $$m^*(E)=\inf\Big\{\sum_{k=1}^{\infty}|I_k|:\ \{I_k\}\ \text{是}\ E\ \text{的}\ L\text{-覆盖}\Big\}.$$
+    $$m^*(E)=\inf\Big\{\sum_{k=1}^{\infty}|I_k|:\{I_k\}\ \text{是}\ E\ \text{的}\ L\text{-覆盖}\Big\}.$$
 
-对矩体 $I$，直接用自己的覆盖得 $m^*(I)\le|I|$；反向不等式把覆盖中每个矩体稍微放大后取有限子覆盖（紧性）即得，于是 $m^*(I)=|I|$。单点集与 $n-1$ 维超平面块的外测度为 $0$，可数集因而零测。
+    称 $m^*$ 为 **Lebesgue 外测度**（Lebesgue outer measure）。一般地，值在 $[0,\infty]$ 中、满足非负性、单调性与可数次可加性的集函数称为**外测度**（outer measure）。
 
-!!! abstract "定理 2.1（外测度的基本性质）"
-    (i) $m^*(E)\ge0$，$m^*(\varnothing)=0$；(ii) $E_1\subset E_2\Rightarrow m^*(E_1)\le m^*(E_2)$；(iii) $m^*\big(\bigcup_k E_k\big)\le\sum_k m^*(E_k)$。
+对开矩体 $I$ 有 $m^*(I)=|I|$：取自身覆盖得 $\le$；反向对任意 $\varepsilon>0$ 取闭矩体 $K\subset I$ 使 $|K|>|I|-\varepsilon$，把覆盖中的矩体稍微放大后对 $K$ 取有限子覆盖（紧性），再按覆盖矩体的端点细分比较体积和，得 $|K|\le\sum_k|I_k|$，故 $m^*(I)\ge|I|$。单点集外测度为 $0$，可数集因而零测。
+
+!!! abstract "定理 2.1（外测度基本性质）"
+    对一切 $E,E_k\subset\mathbb{R}^n$，(i) $m^*(E)\ge0$，$m^*(\varnothing)=0$；(ii) $E_1\subset E_2\Rightarrow m^*(E_1)\le m^*(E_2)$；(iii) $m^*\big(\bigcup_k E_k\big)\le\sum_k m^*(E_k)$。
 
 ??? note "证明"
-    **要证**：可数次可加性，其余两条由定义直接读出。
+    **要证**：(i)–(iii)。
 
-    **第一步（ε-覆盖）**：对每个 $k$，若 $m^*(E_k)<\infty$，取 $E_k$ 的 $L$-覆盖 $\{I_{k,j}\}_j$ 使 $\sum_j|I_{k,j}|<m^*(E_k)+\varepsilon/2^k$；若某个 $m^*(E_k)=\infty$，结论显然。
+    **第一步（前两条）**：非负性与空集零测由定义给出：覆盖体积和总非负，空集可用空覆盖。单调性是因为 $E_1$ 的任一 $L$-覆盖也盖住 $E_2$。
 
-    **第二步（合并覆盖）**：全体 $\{I_{k,j}\}$ 是可数个开矩体且盖住 $\bigcup_k E_k$，故
+    **第二步（次可加）**：若某个 $m^*(E_k)=\infty$，右端为 $\infty$，不等式自动成立。否则对每个 $k$ 取 $E_k$ 的 $L$-覆盖 $\{I_{k,j}\}_j$，使 $\sum_j|I_{k,j}|<m^*(E_k)+\varepsilon/2^k$。
 
-    $$m^*\Big(\bigcup_k E_k\Big)\le\sum_{k,j}|I_{k,j}|\le\sum_k m^*(E_k)+\varepsilon.$$
+    **第三步（合并覆盖）**：全体 $\{I_{k,j}\}$ 是 $\bigcup_kE_k$ 的可数 $L$-覆盖，故
 
-    **第三步（令 ε 趋于零）**：$\varepsilon$ 任意，得次可加性。$\square$
+    $$m^*\Big(\bigcup_kE_k\Big)\le\sum_{k,j}|I_{k,j}|\le\sum_km^*(E_k)+\varepsilon.$$
 
-条件 $d(E_1,E_2)>0$ 能把次可加加强为等式，这是后文反复使用的工具。
+    令 $\varepsilon\to0$ 得 (iii)。
+
+    **结论**：(i)–(iii) 成立。$\square$
 
 !!! abstract "定理 2.2（距离外测度性质）"
-    若 $d(E_1,E_2)>0$，则 $m^*(E_1\cup E_2)=m^*(E_1)+m^*(E_2)$。
+    设 $E_1,E_2\subset\mathbb{R}^n$，记 $d(E_1,E_2)=\inf\{|x-y|:x\in E_1,y\in E_2\}$。若 $d(E_1,E_2)>0$，则
+    $$m^*(E_1\cup E_2)=m^*(E_1)+m^*(E_2).$$
 
 ??? note "证明"
-    **要证**：$\ge$ 方向，$\le$ 方向由次可加性给出。
+    **要证**：$m^*(E_1\cup E_2)\ge m^*(E_1)+m^*(E_2)$，反向由定理 2.1(iii) 给出。
 
-    **第一步（细分覆盖）**：可只考虑直径小于 $d(E_1,E_2)$ 的覆盖：把每个矩体等分成有限个小矩体，体积不变而直径变小。
+    **第一步（细分覆盖）**：可只考虑直径（最长对角线长度）小于 $d(E_1,E_2)$ 的开矩体：把任一开矩体等分成有限多个小矩体，体积和不变而直径变小。
 
-    **第二步（按落点分组）**：直径小于 $d(E_1,E_2)$ 的矩体不可能同时与 $E_1$、$E_2$ 相交，于是覆盖被分成盖 $E_1$ 与盖 $E_2$ 的两组。
+    **第二步（按落点分组）**：直径小于 $d(E_1,E_2)$ 的开矩体不可能同时与 $E_1$、$E_2$ 相交，故任一 $L$-覆盖被分成盖 $E_1$ 的一组与盖 $E_2$ 的一组。
 
-    **第三步（取下确界）**：两组的体积和分别不小于 $m^*(E_1)$ 与 $m^*(E_2)$，故覆盖总体积不小于 $m^*(E_1)+m^*(E_2)$；对一切覆盖取下确界即得。$\square$
+    **第三步（取下确界）**：两组体积和分别不小于 $m^*(E_1)$ 与 $m^*(E_2)$，故覆盖总体积不小于 $m^*(E_1)+m^*(E_2)$；对一切覆盖取下确界即得。
 
-距离条件不能省。Cantor 集 $C=\bigcap_n F_n$，其中 $F_n$ 是 $2^n$ 个互不相交、长度为 $3^{-n}$ 的闭区间之并，于是 $m^*(C)\le(2/3)^n\to0$：零测集可以不可数，而次可加性在「贴在一起」的集合上可以严格。
+    **结论**：$m^*(E_1\cup E_2)=m^*(E_1)+m^*(E_2)$。$\square$
+
+若没有正距离，一个矩体可以同时与两个集合相交，上述分组论证便失效；证明中没有用到任何可测性假设。
 
 ## 3. Carathéodory 条件与可测集类
 
-$m^*$ 对不交列只满足 $\le$，还不是测度；而且可以证明 $\mathbb{R}^n$ 上不存在定义在**一切**子集上、可数可加且平移不变的测度。所以必须放弃一部分集合。挑法不是「用矩体逼近」，而是 Carathéodory 的判据：用 $E$ 把**任意**试验集 $T$ 切成两半，要求外测度不损失。用一般 $T$ 而不是矩体，使这套判据可以原样搬到抽象测度空间。
+$m^*$ 对不交列只满足 $\le$，还不能当作测度；而要求一切子集都可数可加又与平移不变性冲突。于是必须挑选一部分集合。Carathéodory 的判据不用矩体而用任意试验集分割，这样判据可以原样搬到抽象测度空间。
 
 !!! abstract "定义 3.1（Lebesgue 可测集）"
-    $E\subset\mathbb{R}^n$ 称为可测集，若对任意 $T\subset\mathbb{R}^n$ 有 $m^*(T)=m^*(T\cap E)+m^*(T\cap E^{c})$。可测集全体记 $\mathfrak{M}$。
+    设 $E\subset\mathbb{R}^n$。若对任意 $T\subset\mathbb{R}^n$ 都有
+    $$m^*(T)=m^*(T\cap E)+m^*(T\cap E^c),$$
+    则称 $E$ 为 **Lebesgue 可测集**（Lebesgue measurable set）。可测集全体记作 $\mathcal M$。
 
-由次可加性，只需验证 $\ge$；又两边对 $T$ 单调，只需对 $m^*(T)<\infty$ 验证。零测集自动可测：$m^*(T\cap E)\le m^*(E)=0$，所以 $m^*(T\cap E)+m^*(T\cap E^{c})\le m^*(T)$。零测集的子集仍零测，因而也可测。
+由次可加性，$m^*(T)\le m^*(T\cap E)+m^*(T\cap E^c)$ 自动成立，故只需验证反向不等式；当 $m^*(T)=\infty$ 时由次可加性右端也为 $\infty$，条件自动成立，因此通常只对 $m^*(T)<\infty$ 检验。若 $m^*(E)=0$，则对任意 $T$ 有 $m^*(T\cap E)=0$、$m^*(T\cap E^c)\le m^*(T)$，故 $E$ 可测；零测集的子集仍零测，因而也可测。这样的集合称为**零测集**（null set）。
 
 !!! abstract "定理 3.1（可测集类与可数可加性）"
-    $\varnothing\in\mathfrak{M}$，$\mathfrak{M}$ 对补、有限并、可数并封闭；若 $E_k$ 互不相交，则 $m^*\big(\bigcup_k E_k\big)=\sum_k m^*(E_k)$。
+    $\mathcal M$ 是 $\mathbb{R}^n$ 上的 $\sigma$-代数；若 $E_k\in\mathcal M$ 两两不交，则
+    $$m^*\Big(\bigcup_kE_k\Big)=\sum_km^*(E_k).$$
 
 ??? note "证明"
-    **要证**：可数并与不交列上的可数可加性。
+    **要证**：$\mathcal M$ 对补、有限并与可数并封闭，且在不交列上 $m^*$ 可数可加。
 
-    **第一步（有限并）**：对 $E_1\cup E_2$ 连用两次 Carathéodory 条件，把试验集 $T$ 依次分成 $E_1$、$E_2$ 的四个部分，得有限并可测与有限可加。
+    **已知**：定义 3.1，定理 2.1。
 
-    **第二步（不交列的部分并）**：令 $S_k=E_1\cup\dots\cup E_k$。对任意 $T$，逐次展开得
+    **第一步（补与有限并）**：Carathéodory 条件关于 $E$ 与 $E^c$ 对称，故补封闭。设 $E_1,E_2\in\mathcal M$，对任意 $T$ 先按 $E_1$ 分割，再对 $T\cap E_1^c$ 按 $E_2$ 分割，得
+    $$m^*(T)=m^*(T\cap E_1)+m^*(T\cap E_1^c\cap E_2)+m^*(T\cap(E_1\cup E_2)^c).$$
+    前两项之和不小于 $m^*(T\cap(E_1\cup E_2))$，故 $E_1\cup E_2\in\mathcal M$；当 $E_1,E_2$ 不交时中间项为 $m^*(T\cap E_2)$，取 $T=E_1\cup E_2$ 得有限可加。
 
-    $$m^*(T)=\sum_{j\le k}m^*(T\cap E_j)+m^*(T\cap S_k^{c}).$$
+    **第二步（不交列）**：设 $E_k\in\mathcal M$ 两两不交，$S_k=\bigcup_{j\le k}E_j$，$S=\bigcup_kE_k$。由第一步对任意 $T$ 有
+    $$m^*(T)=\sum_{j\le k}m^*(T\cap E_j)+m^*(T\cap S_k^c).$$
+    令 $k\to\infty$，注意 $S_k^c\supset S^c$，得 $m^*(T)\ge\sum_jm^*(T\cap E_j)+m^*(T\cap S^c)$。
 
-    **第三步（取极限）**：令 $k\to\infty$，注意 $S_k^{c}\supset S^{c}$（$S=\bigcup_k E_k$），得 $m^*(T)\ge\sum_j m^*(T\cap E_j)+m^*(T\cap S^{c})$。再由次可加性，右端不小于 $m^*(T\cap S)+m^*(T\cap S^{c})\ge m^*(T)$，于是全部相等。
+    **第三步（证 $S$ 可测）**：由次可加性 $m^*(T\cap S)\le\sum_jm^*(T\cap E_j)$，于是右端不小于 $m^*(T\cap S)+m^*(T\cap S^c)\ge m^*(T)$，故全部相等，$S\in\mathcal M$。取 $T=S$ 得 $m^*(S)=\sum_jm^*(E_j)$。
 
-    **第四步（两个特例）**：取 $T=S$ 得 $S$ 可测，取 $T=\mathbb{R}^n$ 得 $m^*(S)=\sum_j m^*(E_j)$；一般列用 $S_1=E_1$、$S_k=E_k\setminus\bigcup_{j<k}E_j$ 化为不交列。$\square$
+    **第四步（一般列）**：对任意 $E_k\in\mathcal M$，令 $F_1=E_1$、$F_k=E_k\setminus\bigcup_{j<k}E_j$，则 $F_k\in\mathcal M$ 两两不交且 $\bigcup_kF_k=\bigcup_kE_k$，由第二步即得可数并仍可测。
 
-于是 $(\mathbb{R}^n,\mathfrak{M},m)$ 是测度空间，其中 $m=m^*|_{\mathfrak{M}}$。这并不是 $\mathbb{R}^n$ 的特例：任何环上的可数可加体积都按同一方式扩张，覆盖定义只是把「矩体」换成环中的集合。
+    **结论**：$\mathcal M$ 是 $\sigma$-代数，且 $m^*$ 在其上的不交列上可数可加。$\square$
+
+记 $m=m^*|_{\mathcal M}$，称 $m$ 为 **Lebesgue 测度**（Lebesgue measure）。由定理 2.1 与 $m=m^*$ 知 $m$ 单调、可数次可加；对 $x\in\mathbb{R}^n$，覆盖平移给出 $m^*(E+x)=m^*(E)$，把定义 3.1 中的试验集换成 $T-x$ 即知 $E+x\in\mathcal M$，故 $m$ 平移不变。
 
 !!! abstract "定理 3.2（测度扩张定理）"
-    设 $\mathcal{R}\subset\mathcal{P}(X)$ 是环（对有限并、差封闭），$\mu:\mathcal{R}\to[0,\infty]$ 在 $\mathcal{R}$ 上可数可加且 $\mu(\varnothing)=0$。对 $E\subset X$ 令 $\mu^*(E)=\inf\big\{\sum_k\mu(A_k):\ E\subset\bigcup_kA_k,\ A_k\in\mathcal{R}\big\}$。记 $\mathfrak{M}_{\mu^*}$ 为关于 $\mu^*$ 满足 Carathéodory 条件的集合全体。则 $\mu^*$ 是外测度，$\mathcal{R}\subset\mathfrak{M}_{\mu^*}$，$\mu^*|_{\mathcal{R}}=\mu$，且 $\mu^*$ 在 $\mathfrak{M}_{\mu^*}$ 上可数可加。
+    设 $X\ne\varnothing$，$\mathcal R\subset\mathcal P(X)$ 非空，对有限并、差封闭，$\mu:\mathcal R\to[0,\infty]$ 满足 $\mu(\varnothing)=0$，且当 $A_k\in\mathcal R$ 两两不交、$\bigcup_kA_k\in\mathcal R$ 时 $\mu(\bigcup_kA_k)=\sum_k\mu(A_k)$。对 $E\subset X$ 定义
+    $$\mu^*(E)=\inf\Big\{\sum_k\mu(A_k):E\subset\bigcup_kA_k,\ A_k\in\mathcal R\Big\}$$
+    （无覆盖时取 $\infty$），并记 $\mathcal M_{\mu^*}=\{E\subset X:\mu^*(T)=\mu^*(T\cap E)+\mu^*(T\cap E^c)\ \forall T\subset X\}$。则 $\mu^*$ 是外测度，$\mathcal R\subset\mathcal M_{\mu^*}$，$\mu^*$ 在 $\mathcal R$ 上与 $\mu$ 一致，且 $\mathcal M_{\mu^*}$ 是 $\sigma$-代数、$\mu^*$ 在其上可数可加。
 
 ??? note "证明"
-    **要证**：$\mu^*$ 是外测度、$\mathcal{R}$ 中集合满足 Carathéodory 条件、$\mu^*$ 在 $\mathcal{R}$ 上与 $\mu$ 一致。
+    **要证**：$\mu^*$ 是外测度、$\mathcal R$ 中集合可测且 $\mu^*|_{\mathcal R}=\mu$、$\mathcal M_{\mu^*}$ 是 $\sigma$-代数且 $\mu^*$ 在其上可数可加。
 
-    **第一步（外测度）**：非负性与单调性由定义直接读出；次可加性与定理 2.1 同法，用 $\varepsilon/2^k$ 合并各集合的覆盖。
+    **已知**：定义 3.1，定理 2.1，定理 3.1。
 
-    **第二步（在 $\mathcal{R}$ 上与 $\mu$ 一致）**：$\mu^*(A)\le\mu(A)$ 取覆盖 $\{A\}$ 即得；反向对任意覆盖 $\{A_k\}$ 用可数可加性，$\mu(A)\le\sum_k\mu(A\cap A_k)\le\sum_k\mu(A_k)$。
+    **第一步（外测度）**：非负性由定义；$\mu^*(\varnothing)\le0$ 取空覆盖，故为 $0$；单调性由覆盖的包含关系。次可加性与定理 2.1 同法：对每个 $k$ 取 $E_k$ 的覆盖使体积和小于 $\mu^*(E_k)+\varepsilon/2^k$（若某项为 $\infty$ 则右端为 $\infty$），合并覆盖后令 $\varepsilon\to0$。
 
-    **第三步（$\mathcal{R}$ 中集合可测）**：设 $A\in\mathcal{R}$，$T\subset X$，取 $T$ 的覆盖 $\{A_k\}\subset\mathcal{R}$ 使 $\sum_k\mu(A_k)<\mu^*(T)+\varepsilon$。由 $\mu$ 在 $\mathcal{R}$ 上的可加性，
+    **第二步（在 $\mathcal R$ 上与 $\mu$ 一致）**：$A\in\mathcal R$ 时用单集覆盖得 $\mu^*(A)\le\mu(A)$。对任意 $\mathcal R$-覆盖 $\{A_k\}$，由 $\mu$ 的有限可加性先得其在 $\mathcal R$ 上单调；再把 $A=\bigcup_k(A\cap A_k)$ 不交化，用可数可加得 $\mu(A)\le\sum_k\mu(A_k)$，取下确界得 $\mu(A)\le\mu^*(A)$。
 
-    $$\sum_k\mu(A_k)=\sum_k\mu(A_k\cap A)+\sum_k\mu(A_k\setminus A)\ge\mu^*(T\cap A)+\mu^*(T\cap A^{c}).$$
-
+    **第三步（$\mathcal R$ 中集合可测）**：取 $A\in\mathcal R$ 与 $T\subset X$，设 $\mu^*(T)<\infty$（否则由次可加性条件自动成立），取覆盖 $\{A_k\}\subset\mathcal R$ 使 $\sum_k\mu(A_k)<\mu^*(T)+\varepsilon$。由 $\mu$ 的可加性，
+    $$\sum_k\mu(A_k)=\sum_k\big(\mu(A_k\cap A)+\mu(A_k\setminus A)\big)\ge\mu^*(T\cap A)+\mu^*(T\cap A^c),$$
     令 $\varepsilon\to0$ 即得 Carathéodory 条件。
 
-    **第四步（可数可加）**：把定理 3.1 的第三、四步逐字照搬，只把 $m^*$ 换成 $\mu^*$。$\square$
+    **第四步（$\sigma$-代数与可数可加）**：补封闭由 Carathéodory 条件关于 $E,E^c$ 对称；有限并封闭与不交列上的可数可加性完全重复定理 3.1 的论证（只用到次可加性），得 $\mathcal M_{\mu^*}$ 是 $\sigma$-代数且 $\mu^*$ 在其上可数可加。
 
-取 $\mathcal{R}$ 为 $\mathbb{R}^n$ 中有限个不交矩体之并、$\mu$ 为体积，就得到 Lebesgue 测度；取 $\mathcal{R}$ 为矩形半环（先把有限不交并收进环）、$\mu(I\times J)=|I|\cdot|J|$，就得到乘积测度。这条「先在环上定义可数可加的体积、再扩张到 $\sigma$-代数」的路线，是构造测度的标准方法。
+    **结论**：$\mu^*$ 满足所述扩张性质。$\square$
 
-讨论可测集列的极限还需要连续性，它是可数可加性的直接推论。
+取 $X=\mathbb{R}^n$、$\mathcal R$ 为有限个半开矩体 $\prod_j(a_j,b_j]$ 之并且 $\mu$ 为体积，则半开矩体可用略大的开矩体覆盖、开矩体可分割为可数个总长相同的半开矩体，故 $\mu^*=m^*$，且 $\mathcal R\subset\mathcal M$。取 $\mathcal R$ 为矩形半环的有限并、$\mu(I\times J)=|I|\cdot|J|$，同理得到乘积测度。
 
 !!! abstract "推论 3.3（测度的连续性）"
-    设 $E_k$ 可测。若 $E_k\uparrow E$，则 $m(E)=\lim_k m(E_k)$；若 $m(E_1)<\infty$ 且 $E_k\downarrow E$，则 $m(E)=\lim_k m(E_k)$；若 $\sum_k m(E_k)<\infty$，则 $m\big(\limsup_k E_k\big)=0$。
+    设 $E_k$ 为 Lebesgue 可测集。若 $E_1\subset E_2\subset\cdots$ 且 $E=\bigcup_kE_k$，则 $m(E)=\lim_km(E_k)$；若 $E_1\supset E_2\supset\cdots$、$E=\bigcap_kE_k$ 且 $m(E_1)<\infty$，则 $m(E)=\lim_km(E_k)$；若 $\sum_km(E_k)<\infty$，则 $m(\limsup_kE_k)=0$，其中 $\limsup_kE_k=\bigcap_{N}\bigcup_{k\ge N}E_k$。
 
 ??? note "证明"
     **要证**：三条连续性。
 
-    **第一步（递增列）**：令 $A_1=E_1$，$A_k=E_k\setminus E_{k-1}$，则 $A_k$ 互不相交且 $E=\bigcup_k A_k$，由定理 3.1 得 $m(E)=\sum_k m(A_k)=\lim_K m(E_K)$。
+    **第一步（递增列）**：令 $A_1=E_1$，$A_k=E_k\setminus E_{k-1}$（$k\ge2$），则 $A_k$ 两两不交且 $E=\bigcup_kA_k$，由定理 3.1 得 $m(E)=\sum_km(A_k)=\lim_K\sum_{k\le K}m(A_k)=\lim_Km(E_K)$。
 
-    **第二步（递减列）**：对递增列 $E_1\setminus E_k$ 用第一步，其并为 $E_1\setminus E$，再用 $m(E_1)<\infty$ 作减法。
+    **第二步（递减列）**：令 $B_k=E_1\setminus E_k$，则 $B_k$ 递增且 $\bigcup_kB_k=E_1\setminus E$；第一步给出 $m(E_1\setminus E)=\lim_km(E_1\setminus E_k)$。因 $m(E_1)<\infty$，用 $m(E_1\setminus F)=m(E_1)-m(F)$ 相减得 $m(E)=\lim_km(E_k)$。
 
-    **第三步（上极限集）**：$m\big(\limsup_k E_k\big)\le m\big(\bigcup_{k\ge N}E_k\big)\le\sum_{k\ge N}m(E_k)\to0$。$\square$
+    **第三步（上极限）**：由定理 3.1 得 $m$ 可数次可加；对任意 $N$，$\limsup_kE_k\subset\bigcup_{k\ge N}E_k$，故 $m(\limsup_kE_k)\le\sum_{k\ge N}m(E_k)\to0$（$N\to\infty$），于是 $m(\limsup_kE_k)=0$。
+
+    **结论**：三条连续性成立。$\square$
 
 ## 4. Borel 集、逼近与完备化
 
-$\sigma$-代数已经够大，但还不知道哪些具体集合在里面。拓扑给出的开集、闭集应当可测；一旦闭集可测，Borel 集就可测。再往下，任意可测集与开集、闭集的差别只是一个任意小的测度，这给出「外开内闭」的正则性与等测包。
+$\mathcal M$ 已经很大，但还不知道哪些具体集合在其中。拓扑给出的开集、闭集应当可测；一旦开集可测，Borel 集就可测。再往下，任意可测集与开集、闭集的差别只是一个任意小的测度，这给出「外开内闭」的逼近与等测包。
 
 !!! abstract "定理 4.1（闭集与 Borel 集可测）"
-    非空闭集 $F$ 是可测集；从而一切 Borel 集可测。
+    设 $F\subset\mathbb{R}^n$ 为闭集，则 $F\in\mathcal M$；从而 $\mathcal B(\mathbb{R}^n)\subset\mathcal M$。
 
 ??? note "证明"
-    **要证**：$F$ 满足 Carathéodory 条件。
+    **要证**：闭集与所有 Borel 集都可测。
 
-    **第一步（从内部逼近）**：设 $m^*(T)<\infty$。令 $F_k=\{x\in T\setminus F:\ d(x,F)\ge1/k\}$，则 $d(F_k,F)\ge1/k$，且 $m^*(F_k)\to m^*(T\setminus F)$，因为 $T\setminus F$ 中每点到 $F$ 的距离为正。
+    **已知**：定义 1.2，定理 3.2，定理 3.3 之前的定理 3.1。
 
-    **第二步（距离可加）**：由定理 2.2，$m^*(F_k)+m^*(T\cap F)=m^*\big(F_k\cup(T\cap F)\big)\le m^*(T)$。
+    **第一步（半开矩体可测）**：取定理 3.2 中的 $\mathcal R$ 为有限个半开矩体之并、$\mu$ 为体积；由上面的说明 $\mu^*=m^*$，故 $\mathcal R\subset\mathcal M$。
 
-    **第三步（取极限）**：令 $k\to\infty$，得 $m^*(T\setminus F)+m^*(T\cap F)\le m^*(T)$，即 $F$ 可测。$\square$
+    **第二步（开集可测）**：每个开矩体是可数个半开矩体之并，故开矩体在 $\mathcal M$ 中；每个开集是可数个端点为有理数的开矩体之并，故开集在 $\mathcal M$ 中。
+
+    **第三步（闭集与 Borel 集）**：闭集是开集的补，故在 $\mathcal M$ 中；$\mathcal M$ 是 $\sigma$-代数且包含一切开集，故包含由开集生成的 $\mathcal B(\mathbb{R}^n)$。
+
+    **结论**：闭集与 Borel 集都可测。$\square$
+
+由定义 2.1 的 $m^*(I)=|I|$ 与 $m=m^*|_{\mathcal M}$，现在每个开矩体 $I$ 的 Lebesgue 测度正好是体积 $|I|$，例如 $m((0,1)^n)=1$。
 
 !!! abstract "定理 4.2（等测包、等测核与外开内闭逼近）"
-    设 $E$ 可测。则对任意 $\varepsilon>0$，存在开集 $G\supset E$ 使 $m(G\setminus E)<\varepsilon$，存在闭集 $F\subset E$ 使 $m(E\setminus F)<\varepsilon$；并且存在 $G_\delta$ 集 $H\supset E$、零测集 $Z_1$ 与 $F_\sigma$ 集 $K\subset E$、零测集 $Z_2$，使
-
+    设 $E\in\mathcal M$。则对任意 $\varepsilon>0$，存在开集 $G\supset E$ 使 $m(G\setminus E)<\varepsilon$，存在闭集 $F\subset E$ 使 $m(E\setminus F)<\varepsilon$；并且存在 $G_\delta$ 集 $H\supset E$、零测集 $Z_1$ 与 $F_\sigma$ 集 $K\subset E$、零测集 $Z_2$，使
     $$E=H\setminus Z_1=K\cup Z_2.$$
 
 ??? note "证明"
-    **要证**：逼近性质与两个分解式。
+    **要证**：开逼近、闭逼近与两个分解式。
 
-    **第一步（有界情形）**：$m(E)<\infty$ 时取 $E$ 的覆盖 $\{I_k\}$ 使 $\sum_k|I_k|<m(E)+\varepsilon$，令 $G=\bigcup_k I_k$，则 $G$ 开且 $m(G\setminus E)\le\sum_k|I_k|-m(E)<\varepsilon$。
+    **第一步（$m(E)<\infty$ 时的开逼近）**：取 $E$ 的 $L$-覆盖 $\{I_k\}$ 使 $\sum_k|I_k|<m(E)+\varepsilon$，令 $G=\bigcup_kI_k$。则 $G$ 开、$E\subset G$，且由定理 3.1 与 $m(E)<\infty$，
+    $$m(G\setminus E)=m(G)-m(E)\le\sum_k|I_k|-m(E)<\varepsilon.$$
 
-    **第二步（无界情形）**：令 $E_j=E\cap B(0,j)$，对每个 $E_j$ 取开集 $G_j\supset E_j$ 使 $m(G_j\setminus E_j)<\varepsilon/2^j$，令 $G=\bigcup_j G_j$，则 $m(G\setminus E)<\varepsilon$。
+    **第二步（无界情形）**：令 $E_j=E\cap B(0,j)$，其中 $B(0,j)=\{x:|x|<j\}$。则 $E_j\in\mathcal M$、$m(E_j)<\infty$（$E_j$ 被有限体积的矩体盖住）且 $E_j\uparrow E$。对每个 $j$ 用第一步取开集 $G_j\supset E_j$ 使 $m(G_j\setminus E_j)<\varepsilon/2^j$，令 $G=\bigcup_jG_j$；则 $G\setminus E\subset\bigcup_j(G_j\setminus E_j)$，故 $m(G\setminus E)<\varepsilon$。
 
-    **第三步（内闭）**：对 $E^{c}$ 用前两步得开集 $G\supset E^{c}$，令 $F=G^{c}\subset E$，则 $m(E\setminus F)=m(G\cap E)\le m(G\setminus E^{c})<\varepsilon$。
+    **第三步（内闭逼近）**：对 $E^c$ 用第二步得开集 $G\supset E^c$ 使 $m(G\setminus E^c)<\varepsilon$，令 $F=G^c\subset E$，则 $F$ 闭且 $m(E\setminus F)=m(G\setminus E^c)<\varepsilon$。
 
-    **第四步（两个分解式）**：取 $\varepsilon=1/j$ 得开集 $G_j\supset E$，令 $H=\bigcap_j G_j$，则 $H$ 是 $G_\delta$ 集且 $Z_1=H\setminus E$ 零测；对 $E^{c}$ 重复第一、二步得闭集 $F_j\subset E$，令 $K=\bigcup_j F_j$，则 $K$ 是 $F_\sigma$ 集且 $Z_2=E\setminus K$ 零测。$\square$
+    **第四步（等测包与等测核）**：取 $\varepsilon=1/j$，由第二、三步得开集 $G_j\supset E$ 与闭集 $F_j\subset E$，满足 $m(G_j\setminus E)<1/j$、$m(E\setminus F_j)<1/j$。令
+    $$H=\bigcap_{j=1}^{\infty}G_j,\qquad K=\bigcup_{j=1}^{\infty}F_j.$$
+    则 $H$ 为 $G_\delta$ 集、$K$ 为 $F_\sigma$ 集，$H\supset E$、$K\subset E$；又 $H\setminus E\subset G_j\setminus E$、$E\setminus K\subset E\setminus F_j$，故 $m(H\setminus E)=m(E\setminus K)=0$。令 $Z_1=H\setminus E$、$Z_2=E\setminus K$ 即得两个分解式。
 
-$H$ 与 $K$ 分别称为 $E$ 的等测包与等测核。定理 4.2 说明
+    **结论**：开逼近、闭逼近与两个分解式都成立。$\square$
 
-$$\mathfrak{M}=\{B\cup Z:\ B\in\mathcal{B},\ m(Z)=0\},$$
-
-即 Lebesgue 可测集恰是 Borel 集添上零测集，$\mathfrak{M}$ 是 $\mathcal{B}$ 关于零测集的完备化。这也解释了 $\mathfrak{M}$ 为何比 $\mathcal{B}$ 大：Cantor 集有零测子集不是 Borel 集（基数论证），但它可测。对任意 $E$，还可以取 $G_\delta$ 集 $H\supset E$ 使 $m(H)=m^*(E)$，这是外测度的正则性。
+$H$ 与 $K$ 分别称为 $E$ 的**等测包**与**等测核**。由 $E=K\cup Z_2$ 得每个可测集都是 Borel 集与零测集之并，反之 Borel 集与零测集之并仍可测，故
+$$\mathcal M=\{B\cup Z:B\in\mathcal B(\mathbb{R}^n),\ m(Z)=0\};$$
+也就是说，$\mathcal M$ 是 $\mathcal B(\mathbb{R}^n)$ 关于零测集的完备化。
 
 ## 5. 不可测集：选择公理的角色
 
-如果一切子集都可测，可数可加性与平移不变性 $m(E+x)=m(E)$ 会与 $m([0,1))=1$ 冲突。构造的关键是把 $\mathbb{R}^n$ 按「差为有理点」分成等价类，用选择公理每类取一个代表元：这样的集合无法被任何试验集干净地切开。
+要求一切子集都可测，则平移不变性会把 $[0,1]$ 的测度逼成矛盾。构造不可测集的关键，是把实数按「差为有理数」分成等价类，并用选择公理从每类取一个代表元；这样的集合无法被任何试验集干净地切开。
 
 !!! abstract "定理 5.1（Steinhaus：正测集的差集含球）"
-    若 $E$ 可测且 $m(E)>0$，则存在 $\delta>0$ 使 $B(0,\delta)\subset E-E=\{y-z:\ y,z\in E\}$。
+    设 $E\subset\mathbb{R}^n$ 可测且 $m(E)>0$，记 $E-E=\{y-z:y,z\in E\}$。则存在 $\delta>0$ 使 $B(0,\delta)=\{x:|x|<\delta\}\subset E-E$。
 
 ??? note "证明"
-    **要证**：存在以原点为心的球含于差集。
+    **要证**：存在 $\delta>0$ 使 $B(0,\delta)\subset E-E$。
 
-    **第一步（找矩体）**：正测集在某个矩体中必占正比例。取 $\lambda=3/4$，若对一切矩体 $I$ 都有 $m(I\cap E)\le\lambda|I|$，用矩体覆盖 $E$（无界时先取有界截断）便得 $m(E)\le\lambda m(E)$，与 $m(E)>0$ 矛盾。故存在矩体 $I$ 使 $m(I\cap E)>\tfrac34|I|$。令 $A=I\cap E$。
+    **第一步（取正测的有界子集）**：若对每个 $R>0$ 都有 $m(E\cap B(0,R))=0$，则 $E=\bigcup_{R=1}^{\infty}(E\cap B(0,R))$ 也零测，矛盾。取 $R$ 使 $E_0=E\cap B(0,R)$ 满足 $0<m(E_0)<\infty$（$E_0$ 有界，被体积有限的矩体盖住）。
 
-    **第二步（平移仍相交）**：取 $\delta>0$ 充分小，使 $|x|<\delta$ 时 $m\big((A+x)\cap I\big)>\tfrac34|I|-\eta|I|$，其中 $\eta<1/4$。于是 $A$ 与 $(A+x)\cap I$ 都是 $I$ 的子集，测度之和大于 $|I|$，必有公共点。
+    **第二步（找占比矩体）**：若对每个开矩体 $I$ 都有 $m(I\cap E)\le\frac34|I|$，取 $E_0$ 的 $L$-覆盖 $\{I_k\}$ 使 $\sum_k|I_k|<m(E_0)+\varepsilon$，由定理 3.1 的可数次可加性得
+    $$m(E_0)\le\sum_km(E_0\cap I_k)\le\frac34\sum_k|I_k|<\frac34(m(E_0)+\varepsilon).$$
+    令 $\varepsilon\to0$ 得 $m(E_0)\le\frac34m(E_0)$，矛盾。故存在开矩体 $I$ 使 $m(I\cap E)>\frac34|I|$。令 $A=I\cap E$。
 
-    **第三步（得到差）**：公共点 $y\in A$ 与 $y\in A+x$ 给出 $y=z+x$，$z\in A\subset E$，故 $x=y-z\in E-E$。$\square$
+    **第三步（平移后仍相交）**：由平移不变性 $m(A+x)=m(A)$。取 $\delta>0$ 使 $|x|<\delta$ 时 $m((I+x)\setminus I)<\frac18|I|$；这是可能的，因为 $(I+x)\setminus I$ 落在 $I$ 边界厚 $|x|$ 的邻域内，其测度随 $|x|\to0$ 趋于 $0$。于是
+    $$m((A+x)\cap I)\ge m(A+x)-m((I+x)\setminus I)>m(A)-\frac18|I|>\frac58|I|.$$
+
+    **第四步（得到差向量）**：$A$ 与 $(A+x)\cap I$ 都是 $I$ 的可测子集，测度之和大于 $\frac34|I|+\frac58|I|>|I|=m(I)$，故必有公共点 $y$。于是 $y\in A\subset E$ 且 $y=z+x$ 对某个 $z\in A\subset E$ 成立，即 $x=y-z\in E-E$；因此 $B(0,\delta)\subset E-E$。
+
+    **结论**：存在 $\delta>0$ 使 $B(0,\delta)\subset E-E$。$\square$
 
 !!! abstract "定理 5.2（存在不可测集）"
-    在 $\mathbb{R}^n/\mathbb{Q}^n$ 的每个等价类中取一个代表元得集合 $W$，则 $W$ 不可测，且 $\mathbb{R}^n=\bigcup_k(W+r_k)$，其中 $\{r_k\}=\mathbb{Q}^n$。
+    在 $\mathbb{R}^n$ 上定义等价关系 $x\sim y\iff x-y\in\mathbb{Q}^n$。用选择公理在每个等价类中取一个代表元，组成集合 $W$。则 $W\notin\mathcal M$，且
+    $$\mathbb{R}^n=\bigcup_{r\in\mathbb{Q}^n}(W+r),$$
+    其中 $W+r=\{w+r:w\in W\}$，各平移互不相交。
 
 ??? note "证明"
-    **要证**：$W$ 不满足 Carathéodory 条件。
+    **要证**：$W$ 不可测。
 
-    **第一步（两种情形）**：反设 $W$ 可测，则 $m(W)>0$ 或 $m(W)=0$。
+    **第一步（反设与两类）**：反设 $W\in\mathcal M$，则 $m(W)>0$ 或 $m(W)=0$。
 
-    **第二步（正测矛盾）**：若 $m(W)>0$，由定理 5.1，$W-W$ 含非零球；但同一等价类只取一个代表元，$W-W$ 不含非零有理点，矛盾。
+    **第二步（正测矛盾）**：若 $m(W)>0$，由定理 5.1 存在 $\delta>0$ 使 $B(0,\delta)\subset W-W$。取非零的 $q\in\mathbb{Q}^n$ 使 $|q|<\delta$。则 $q=y-z$ 对某些 $y,z\in W$ 成立，于是 $y\sim z$ 且 $y\ne z$，与 $W$ 每类只取一个代表元矛盾。
 
-    **第三步（零测矛盾）**：若 $m(W)=0$，则每个 $W+r_k$ 零测，可数个零测集之并仍零测，但它们的并是 $\mathbb{R}^n$，矛盾。$\square$
+    **第三步（零测矛盾）**：若 $m(W)=0$，则每个 $m(W+r)=0$（平移不变性），从而由可数次可加性 $m(\mathbb{R}^n)\le\sum_{r\in\mathbb{Q}^n}m(W+r)=0$，与 $m((0,1)^n)=1$ 矛盾。
 
-论证只用到外测度的次可加性与平移不变性，无法靠「换一种测度」修补。进一步，任何正外测度的集合都含不可测子集：把 $W\cap E$ 在 $E$ 内平移即可。要绕过这一点，必须放弃可数可加或平移不变，或者把可测性限制在 Borel 层。
+    **结论**：$W\notin\mathcal M$。$\square$
 
-## 6. 可测函数：把 $\sigma$-代数搬到函数上
+论证只用到外测度的次可加性与平移不变性，以及选择公理；因此不能靠「换一种测度」把可测集扩大到全部子集，后续只对 $\mathcal M$ 中的集合定义可测函数与积分。
 
-积分只关心水平集 $\{x:f(x)>a\}$ 的测度，因此函数的可测性应定义为这些水平集可测，而不是函数的连续性。这样定义的可测函数对可数上确界与极限都封闭，正好配合前面建立的 $\sigma$-代数。
+## 6. 可测函数：把 σ-代数搬到函数上
+
+积分只关心水平集 $\{x:f(x)>a\}$ 的测度，因此函数的可测性应定义为这些水平集可测，而不是连续性。这样定义的可测函数对可数上确界与极限封闭，正好与前面建立的 $\sigma$-代数配合。
 
 !!! abstract "定义 6.1（可测函数）"
-    设 $E$ 可测，$f:E\to\mathbb{R}$。若对每个 $a\in\mathbb{R}$ 都有 $\{x\in E:f(x)>a\}\in\mathfrak{M}$，称 $f$ 在 $E$ 上可测。两个可测空间之间则用「开集的原像可测」定义。
+    设 $E\in\mathcal M$，$f:E\to\mathbb{R}$。若对每个 $a\in\mathbb{R}$ 都有 $\{x\in E:f(x)>a\}\in\mathcal M$，则称 $f$ 为 $E$ 上的 **可测函数**（measurable function）；允许 $f$ 取 $\pm\infty$ 时按同样条件定义。若 $h:\mathbb{R}\to\mathbb{R}$ 满足：对每个 Borel 集 $B$ 都有 $h^{-1}(B)\in\mathcal B(\mathbb{R})$，则称 $h$ 为 **Borel 可测函数**（Borel measurable function）。
 
 !!! abstract "定理 6.1（可测函数的封闭性）"
-    连续函数可测；Borel 可测函数与可测函数的复合可测；可测函数列的上确界、下确界、上极限、下极限，以及有限的极限，都可测。
+    设 $E\in\mathcal M$。则：
+    (i) 定义在 $E$ 上的连续函数可测；
+    (ii) 若 $f_n:E\to[-\infty,\infty]$ 均可测，则 $\sup_nf_n$、$\inf_nf_n$、$\limsup_nf_n$、$\liminf_nf_n$ 都可测，在极限存在处极限也可测；
+    (iii) 若 $f:E\to\mathbb{R}$ 可测且 $h:\mathbb{R}\to\mathbb{R}$ 为 Borel 可测函数，则 $h\circ f$ 可测。
 
 ??? note "证明"
-    **要证**：极限运算保持可测。
+    **要证**：(i)–(iii)。
 
-    **第一步（上确界）**：$\{x:\sup_k f_k(x)>a\}=\bigcup_k\{x:f_k(x)>a\}$，可数并仍可测；下确界用补集。
+    **已知**：定义 1.2，定义 6.1，定理 3.1，定理 4.1。
 
-    **第二步（上下极限）**：$\limsup_k f_k=\inf_j\sup_{k\ge j}f_k$ 是两次可数运算，故可测；$\lim f_k$ 有限时等于 $\limsup_k f_k$。
+    **第一步（Borel 原像）**：设 $f:E\to\mathbb{R}$ 可测。令 $\mathcal C=\{B\subset\mathbb{R}:f^{-1}(B)\in\mathcal M\}$。因 $E\in\mathcal M$ 且原像与补、可数并交换，$\mathcal C$ 是 $\mathbb{R}$ 上的 $\sigma$-代数；由定义 6.1，$(a,\infty)\in\mathcal C$ 对一切 $a$ 成立。半直线生成 $\mathcal B(\mathbb{R})$，故 $\mathcal B(\mathbb{R})\subset\mathcal C$，即每个 Borel 集的原像可测。
 
-    **第三步（连续函数）**：$f$ 连续时 $\{f>a\}$ 是开集，因而是 Borel 集，故可测。$\square$
+    **第二步（上下确界与极限）**：对 $a\in\mathbb{R}$，$\{\sup_nf_n>a\}=\bigcup_n\{f_n>a\}$，$\{\inf_nf_n>a\}=\bigcap_n\{f_n>a\}$，故二者可测。又
+    $$\limsup_nf_n=\inf_k\sup_{n\ge k}f_n,\qquad\liminf_nf_n=\sup_k\inf_{n\ge k}f_n,$$
+    逐次用前面的结论即得可测；极限存在时它等于 $\limsup_nf_n$。
 
-由定理 6.1，简单函数、阶梯函数、单调函数都可测；在零测集上改动函数值不影响可测性，这为下一页的「几乎处处」语言铺路。
+    **第三步（连续与复合）**：若 $f$ 在 $E$ 上连续，则对每个 $a$，$\{x\in E:f(x)>a\}$ 是 $E$ 中相对开集，等于 $E\cap G$ 对某个开集 $G$，故在 $\mathcal M$ 中（定理 4.1）。若 $h$ 为 Borel 可测、$f$ 可测，则对 $a\in\mathbb{R}$，$\{x:h(f(x))>a\}=f^{-1}(h^{-1}((a,\infty)))$；其中 $h^{-1}((a,\infty))$ 是 Borel 集，由第一步其原像可测，故 $h\circ f$ 可测。
+
+    **结论**：(i)–(iii) 成立。$\square$
+
+因此在零测集上改变函数值不改变可测性；后面的积分收敛定理就在几乎处处的意义下使用这些函数。
 
 ## 例题
 
-!!! example "例 1.1（Cantor 集是零测集）"
-    证明 Cantor 集 $C$ 的外测度为 $0$。
+!!! example "例 1（零测集的构造：Cantor 集）"
+    设 $C=\bigcap_{k=1}^{\infty}F_k$，其中 $F_k$ 是 $2^{k-1}$ 个互不相交、长度为 $3^{-(k-1)}$ 的闭区间之并，且 $F_{k+1}\subset F_k$。证明 $m(C)=0$。
 
 ??? note "解答"
-    **第一步（构造覆盖）**：$C=\bigcap_n F_n$，$F_n$ 是 $2^n$ 个互不相交、长度为 $3^{-n}$ 的闭区间之并。
+    **目标**：证明 Cantor 集的外测度为 $0$。
 
-    **第二步（估计）**：$C\subset F_n$，故 $m^*(C)\le m^*(F_n)\le 2^n\cdot3^{-n}=(2/3)^n$。
+    **第一步（写出覆盖）**：$F_k$ 是 $2^{k-1}$ 个长度 $3^{-(k-1)}$ 的闭区间之并，故总长度为 $(2/3)^{k-1}$。
 
-    **第三步（取极限）**：$(2/3)^n\to0$，故 $m^*(C)=0$；零测集可测，所以 $m(C)=0$。$\square$
+    **第二步（估计外测度）**：用略大的开区间盖住 $F_k$ 的每个闭区间，得 $C\subset F_k$ 且 $m^*(C)\le\sum_{j=1}^{2^{k-1}}|I_j|\le(2/3)^{k-1}$。
 
-!!! example "例 1.2（正测集的子集可以取到任意外测度）"
-    设 $E\subset[a,b]$ 且 $m^*(E)>0$，$0<c<m^*(E)$。证明存在 $A\subset E$ 使 $m^*(A)=c$。
+    **第三步（取极限）**：$(2/3)^{k-1}\to0$，故 $m^*(C)=0$；零测集可测，所以 $m(C)=0$。$\square$
 
-??? note "解答"
-    **第一步（造连续函数）**：令 $f(x)=m^*([a,x]\cap E)$。$f$ 单调不减，且 $|f(x)-f(y)|\le|x-y|$：覆盖 $[a,y]$ 后可去掉 $[x,y]$，故 $f$ 连续。
-
-    **第二步（端点值）**：$f(a)=0$，$f(b)=m^*(E)>c$。
-
-    **第三步（中间值）**：存在 $x_0$ 使 $f(x_0)=c$，取 $A=[a,x_0]\cap E$ 即得 $m^*(A)=c$。$\square$
-
-!!! example "例 1.3（差集含球的一个具体用法）"
-    设 $E$ 可测、$m(E)>0$。证明存在 $\delta>0$，使每个满足 $|x|<\delta$ 的 $x$ 都可写成 $E$ 中两点的差。
+!!! example "例 2（外测度的连续变化）"
+    设 $E\subset[a,b]$，$m^*(E)>0$，且 $0<c<m^*(E)$。证明存在 $A\subset E$ 使 $m^*(A)=c$。
 
 ??? note "解答"
-    **第一步（矩体占比）**：同定理 5.1 的第一步，取矩体 $I$ 使 $m(I\cap E)>\tfrac34|I|$，令 $A=I\cap E$。
+    **目标**：构造 $A$ 使 $m^*(A)=c$。
 
-    **第二步（平移相交）**：$|x|<\delta$ 且 $\delta$ 充分小时，$(A+x)\cap I$ 的测度大于 $\tfrac12|I|$，两个子集的测度之和大于 $|I|$，故有公共点。
+    **第一步（造单调函数）**：令 $f(x)=m^*([a,x]\cap E)$，$x\in[a,b]$。则 $f$ 单调不减，且对 $a\le x<y\le b$，由定理 2.1 得
+    $$0\le f(y)-f(x)\le m^*((x,y])\le y-x,$$
+    故 $f$ 连续。
 
-    **第三步（结论）**：公共点给出 $x=y-z$，其中 $y,z\in A\subset E$。$\square$
+    **第二步（端点值）**：$f(a)=m^*(\{a\}\cap E)=0$（单点集外测度为 $0$），而 $f(b)=m^*(E)>c$。
+
+    **第三步（介值）**：由 [R 的拓扑与连续函数](hunter-topology.md) 的定理 6.4（介值定理），存在 $x_0\in[a,b]$ 使 $f(x_0)=c$。取 $A=[a,x_0]\cap E$，则 $A\subset E$ 且 $m^*(A)=c$。$\square$
 
 ## 习题
 
 1. 设 $A_1\subset A_2\subset\mathbb{R}^n$，$A_1$ 可测且 $m(A_1)=m^*(A_2)<\infty$。证明 $A_2$ 可测。
-2. 设 $F\subset[a,b]$ 是闭集且 $F\ne[a,b]$。问：是否可能有 $m(F)=b-a$？
-3. 证明 $E\subset\mathbb{R}^n$ 可测当且仅当对任意 $\varepsilon>0$，存在开集 $G_1\supset E$、$G_2\supset E^{c}$，使 $m(G_1\cap G_2)<\varepsilon$。
+2. 证明 $E\subset\mathbb{R}^n$ 可测当且仅当对任意 $\varepsilon>0$，存在开集 $G_1\supset E$、$G_2\supset E^c$，使 $m(G_1\cap G_2)<\varepsilon$。
 
 ??? note "习题答案"
-    **1.** 以 $A_2$ 为试验集，由 $A_1\subset A_2$ 得 $m^*(A_2)=m^*(A_1)+m^*(A_2\setminus A_1)$，故 $m^*(A_2\setminus A_1)=0$。零测集可测，而 $A_2=A_1\cup(A_2\setminus A_1)$ 是两个可测集之并，故 $A_2$ 可测。
+    **1.** 以 $A_2$ 为试验集，由 $A_1\in\mathcal M$ 与 $A_1\subset A_2$ 得 $m^*(A_2)=m^*(A_1)+m^*(A_2\setminus A_1)$。由 $m(A_1)=m^*(A_2)$ 得 $m^*(A_2\setminus A_1)=0$。零测集可测，且 $A_2=A_1\cup(A_2\setminus A_1)$，故 $A_2$ 可测。
 
-    **2.** 不可能。$[a,b]\setminus F$ 是非空开集，必含一个长度为正的开区间 $(c,d)$，于是 $m(F)\le b-a-(d-c)<b-a$。
-
-    **3.** 若 $E$ 可测，取开集 $G_1\supset E$ 使 $m(G_1\setminus E)<\varepsilon/2$，再对 $E^{c}$ 取开集 $G_2\supset E^{c}$ 使 $m(G_2\setminus E^{c})<\varepsilon/2$。注意 $G_1\cap G_2$ 包含于 $(G_1\setminus E)\cup(G_2\setminus E^{c})$ 的两部分，故测度小于 $\varepsilon$。反之，取 $G_1,G_2$ 后令 $H=\bigcap_j G_1^{(j)}$ 为 $G_\delta$ 集，则 $H\supset E$ 且 $H\setminus E$ 的任一可测子集零测；用定理 4.2 的论证可知 $E$ 可测。
+    **2.** 若 $E$ 可测，由定理 4.2 取开集 $G_1\supset E$ 使 $m(G_1\setminus E)<\varepsilon/2$，再取开集 $G_2\supset E^c$ 使 $m(G_2\setminus E^c)<\varepsilon/2$。注意 $G_1\cap G_2\subset(G_1\setminus E)\cup(G_2\setminus E^c)$，故 $m(G_1\cap G_2)<\varepsilon$。反之，对每个 $j$ 取开集 $G_1^{(j)}\supset E$、$G_2^{(j)}\supset E^c$ 使 $m(G_1^{(j)}\cap G_2^{(j)})<1/j$。令 $H=\bigcap_jG_1^{(j)}$，则 $H$ 是 $G_\delta$ 集、$H\supset E$，且 $H\setminus E\subset G_1^{(j)}\setminus E\subset G_1^{(j)}\cap G_2^{(j)}$，故 $m(H\setminus E)=0$。于是 $E=H\setminus(H\setminus E)$ 可测。
 
 ## 相关页面
 
-- [测度与积分](measure-integral.md)：同一套 $\sigma$-代数与积分构造的另一条叙述线，本页侧重外测度如何**造出**测度，那里侧重在测度上如何**做**积分。
-- [积分收敛定理](convergence-theorems.md)：可测函数加上积分之后，Levi、Fatou 与控制收敛三种换序条件。
-- [乘积测度与重积分](product-measure.md)：用本页的距离外测度性质与 Carathéodory 条件构造 $m\times m$，并证明 Tonelli 与 Fubini 定理。
-- [点集拓扑](hunter-topology.md)：开集、闭集、紧集与可数覆盖，本页的 $L$-覆盖与 $G_\delta$ 逼近都以这些概念为语言。
-- [测度论入门](../probability/foundations-axioms.md)：概率空间就是总测度为 $1$ 的测度空间，可测性在那里叫「事件」。
+- [测度与积分](measure-integral.md)：同一批测度与积分结论的紧凑路线，本页是测度构造的展开版；两页编号独立、不同，那里第 1 节只给 $\sigma$-代数与测度的结论与短证。
+- [积分收敛定理：把极限搬进积分号](convergence-theorems.md)：在本页的 Lebesgue 测度、可测函数与测度连续性上继续，讨论逐点、依测度与平均收敛下的积分换序。
+- [乘积测度与重积分](product-measure.md)：复用本页的 Carathéodory 扩张与距离外测度性质，构造乘积测度并证明 Tonelli 与 Fubini 定理。
+- [R 的拓扑与连续函数](hunter-topology.md)：开集、闭集、紧性与连续函数，本页的 Borel 集、开矩体覆盖与 $G_\delta$ 逼近都以这些概念为语言。
+- [概率空间与条件概率](../probability/foundations-axioms.md)：概率空间是总测度为 $1$ 的测度空间，可测集在那里称为事件。

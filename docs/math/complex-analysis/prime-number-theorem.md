@@ -3,7 +3,7 @@
 记 $\pi(x)$ 为不超过 $x$ 的素数个数，素数定理断言 $\pi(x)\sim x/\log x$。直接分析 $\pi(x)$ 很困难；解析证明把它化归为带权计数函数 $\psi(x)$ 与 $\psi_1(x)$ 的渐近。本页证明 Euler 乘积、$\zeta$ 在直线 $\operatorname{Re}s=1$ 上无零点、$1/\zeta$ 与 $\zeta'/\zeta$ 在附近的增长估计，并通过围道积分得到 $\psi_1(x)\sim x^2/2$，从而完成素数定理的证明。
 
 !!! tip "前置与后续"
-    前置：[Gamma 函数与 Riemann Zeta 函数](gamma-zeta.md)（Euler 乘积、函数方程与增长估计）、[Laurent 展开与残数](laurent-residue.md)、[全纯函数的积分表示](cauchy-integral.md)。后续：本页使用的零点估计与显式公式是进一步研究零点分布、Riemann 假设的入口；可回到[复变函数目录](index.md)查看整个知识框架。
+    前置：[Gamma 函数与 Riemann Zeta 函数](gamma-zeta.md)（Euler 乘积、函数方程与增长估计）、[Laurent 展开与残数定理](laurent-residue.md)、[全纯函数的积分表示](cauchy-integral.md)。后续：本页使用的零点估计与显式公式是进一步研究零点分布、Riemann 假设的入口，也可继续读[椭圆函数与 Theta 函数](elliptic-theta.md)；还可回到[复变函数目录](index.md)查看整个知识框架。
 
 ## 1. 素数计数与 $\zeta$ 的零点
 
@@ -37,7 +37,7 @@ Euler 乘积把 $\zeta$ 的解析性质与素数直接联系起来；$\zeta$ 的
 
 ??? note "证明"
     **要证**：$\zeta(1+it_0)\ne0$ 对一切 $t_0\in\mathbb R$ 成立。
-    **已知**：$\operatorname{Re}s>1$ 时 $\log\zeta(s)=\sum c_nn^{-s}$ 且 $c_n\ge0$；$\zeta$ 在 $s=1$ 有留数为 $1$ 的单极点；$\zeta$ 在 $1+it_0$ 与 $1+2it_0$ 处全纯。
+    **已知**：$\operatorname{Re}s>1$ 时 $\log\zeta(s)=\sum c_nn^{-s}$ 且 $c_n\ge0$；$\zeta$ 在 $s=1$ 有残数为 $1$ 的单极点；$\zeta$ 在 $1+it_0$ 与 $1+2it_0$ 处全纯。
     **第一步**：对 $\sigma>1$ 与 $t\in\mathbb R$，取实部并利用三角恒等式 $3+4\cos\theta+\cos2\theta=2(1+\cos\theta)^2\ge0$，得
 
     $$\log|\zeta(\sigma)^3\zeta(\sigma+it)^4\zeta(\sigma+2it)|=\sum_n c_nn^{-\sigma}\bigl(3+4\cos(t\log n)+\cos(2t\log n)\bigr)\ge0,$$
@@ -57,7 +57,7 @@ Euler 乘积把 $\zeta$ 的解析性质与素数直接联系起来；$\zeta$ 的
 
 ??? note "证明"
     **要证**：上述估计。
-    **已知**：对 $\sigma>1$，$|\zeta(\sigma)^3\zeta(\sigma+it)^4\zeta(\sigma+2it)|\ge1$；$\Gamma$ 页中的估计 $|\zeta(\sigma+2it)|\le c|t|^\varepsilon$（$\sigma\ge1$）与 $|\zeta'(\sigma+it)|\le c|t|^\varepsilon$（$\sigma\ge1$）；$\zeta$ 在 $1$ 处留数为 $1$。
+    **已知**：对 $\sigma>1$，$|\zeta(\sigma)^3\zeta(\sigma+it)^4\zeta(\sigma+2it)|\ge1$；$\Gamma$ 页中的估计 $|\zeta(\sigma+2it)|\le c|t|^\varepsilon$（$\sigma\ge1$）与 $|\zeta'(\sigma+it)|\le c|t|^\varepsilon$（$\sigma\ge1$）；$\zeta$ 在 $1$ 处残数为 $1$。
     **第一步**：由 $|\zeta(\sigma)|^3\le C(\sigma-1)^{-3}$ 与 $|\zeta(\sigma+2it)|\le c|t|^\varepsilon$，得
 
     $$|\zeta(\sigma+it)|^4\ge c'(\sigma-1)^3|t|^{-\varepsilon}\qquad(\sigma>1,\ |t|\ge1).$$
@@ -116,8 +116,8 @@ Euler 乘积把 $\zeta$ 的解析性质与素数直接联系起来；$\zeta$ 的
 
 ??? note "证明"
     **要证**：上述围道积分值。
-    **已知**：留数定理；$|a^s|=a^c$ 在直线 $\operatorname{Re}s=c$ 上成立。
-    **第一步**：$a\ge1$ 时把围道向左闭合（$a^s=e^{s\log a}$ 在左半平面衰减），内部有 $s=0$ 与 $s=-1$ 两个单极点，留数分别为 $1$ 与 $-1/a$；半圆弧上 $|s(s+1)|\ge T^2/2$、$|a^s|\le a^c$，故弧积分 $O(T^{-1})\to0$。
+    **已知**：残数定理；$|a^s|=a^c$ 在直线 $\operatorname{Re}s=c$ 上成立。
+    **第一步**：$a\ge1$ 时把围道向左闭合（$a^s=e^{s\log a}$ 在左半平面衰减），内部有 $s=0$ 与 $s=-1$ 两个单极点，残数分别为 $1$ 与 $-1/a$；半圆弧上 $|s(s+1)|\ge T^2/2$、$|a^s|\le a^c$，故弧积分 $O(T^{-1})\to0$。
     **第二步**：$0<a\le1$ 时向右闭合（$a^s$ 在右半平面衰减），内部无极点，故积分为 $0$；弧积分同样趋于零。
     **结论**：公式成立。$\square$
 
@@ -142,7 +142,7 @@ Euler 乘积把 $\zeta$ 的解析性质与素数直接联系起来；$\zeta$ 的
 ??? note "证明"
     **要证**：$\pi(x)\sim x/\log x$。
     **已知**：命题 4.2 的显式公式；命题 2.2 的 $|\zeta'/\zeta|\le A_\eta|t|^\eta$；定理 1.2 的 $\zeta$ 在直线 $\operatorname{Re}s=1$ 上无零点；$\zeta(s)=1/(s-1)+H(s)$（$H$ 在 $s=1$ 附近全纯）；命题 3.1 与 3.2。
-    **第一步**：固定 $x\ge2$，取 $c=2$。把积分线从 $\operatorname{Re}s=2$ 向左变形到围绕 $\operatorname{Re}s=1$ 的折线：在大 $T$ 处沿 $\operatorname{Re}s=1$ 的上下两段，中间绕 $s=1$ 向左凹进宽度 $\delta$（$T$ 大、$\delta$ 小使 $1-\delta\le\sigma\le1,\ |t|\le T$ 内 $\zeta$ 无零点）。被积函数在 $s=1$ 的留数为 $x^2/2$，故积分等于 $x^2/2$ 加上变形后路径上的积分。
+    **第一步**：固定 $x\ge2$，取 $c=2$。把积分线从 $\operatorname{Re}s=2$ 向左变形到围绕 $\operatorname{Re}s=1$ 的折线：在大 $T$ 处沿 $\operatorname{Re}s=1$ 的上下两段，中间绕 $s=1$ 向左凹进宽度 $\delta$（$T$ 大、$\delta$ 小使 $1-\delta\le\sigma\le1,\ |t|\le T$ 内 $\zeta$ 无零点）。被积函数在 $s=1$ 的残数为 $x^2/2$，故积分等于 $x^2/2$ 加上变形后路径上的积分。
     **第二步**：在 $\operatorname{Re}s=1$、$|t|\ge T$ 的两段上，$|x^{s+1}|=x^2$ 且 $|\zeta'/\zeta|\le A|t|^{1/2}$，积分绝对值不超过 $Cx^2\int_T^\infty|t|^{-2+1/2}dt$；先取 $T$ 充分大使它不超过 $\varepsilon x^2$，再取相应的 $\delta$。绕 $s=1$ 的竖直小段给出 $O(x^{2-\delta})$，两条水平小段给出 $O(x^2/\log x)$（来自 $x^{1+\sigma}$ 在 $\sigma\in[1-\delta,1]$ 上积分）。
     **第三步**：于是对固定的 $\varepsilon>0$ 与足够大的 $x$，$|\psi_1(x)-x^2/2|\le\varepsilon x^2+C_Tx^{2-\delta}+C_T'x^2/\log x$。除以 $x^2/2$ 并令 $x\to\infty$（$\varepsilon$ 任意）得 $\psi_1(x)\sim x^2/2$。
     **第四步**：由命题 3.2 得 $\psi(x)\sim x$，再由命题 3.1 得 $\pi(x)\sim x/\log x$。
@@ -179,7 +179,8 @@ Euler 乘积把 $\zeta$ 的解析性质与素数直接联系起来；$\zeta$ 的
 
 ## 相关页面
 
-- 先修：[Gamma 函数与 Riemann Zeta 函数](gamma-zeta.md)、[Laurent 展开与残数](laurent-residue.md)、[全纯函数的积分表示](cauchy-integral.md)
-- 后续：[整函数的增长与 Hadamard 分解](entire-growth.md)、[Fourier 变换与 Paley–Wiener 定理](fourier-transform.md)
-- 对照：[椭圆函数与 Theta 函数](elliptic-theta.md)、[调和函数与多复变](harmonic.md)
+- 先修：[Gamma 函数与 Riemann Zeta 函数](gamma-zeta.md)、[Laurent 展开与残数定理](laurent-residue.md)、[全纯函数的积分表示](cauchy-integral.md)
+- 后续：[椭圆函数与 Theta 函数](elliptic-theta.md)
+- 回顾：[整函数的增长、Jensen 公式与 Hadamard 分解](entire-growth.md)、[Fourier 变换与 Paley–Wiener 定理](fourier-transform.md)
+- 对照：[调和函数与多复变](harmonic.md)
 - 目录：[复变函数目录](index.md)

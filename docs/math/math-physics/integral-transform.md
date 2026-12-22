@@ -88,18 +88,11 @@ $$G(x,t)=\frac{1}{2a\sqrt{\pi t}}\exp\left(-\frac{x^2}{4a^2t}\right)$$
 
 ## 3. 用 Laplace 变换解初值问题
 
-!!! abstract "定义 3.1（Laplace 变换）"
-    设 $f(t)$ 在 $t\ge0$ 上分段连续且增长不超过指数阶，称
+Laplace 变换的定义、存在性、基本性质与反演公式见[拉普拉斯变换](laplace-transform.md)。本节只使用其中的微分性质与卷积定理：
 
-    $$F(s)=\mathcal{L}[f](s)=\int_0^{\infty}f(t)\mathrm{e}^{-st}\,\mathrm{d}t$$
+$$\mathcal{L}[f']=sF(s)-f(0),\qquad \mathcal{L}[f'']=s^2F(s)-sf(0)-f'(0),\qquad \mathcal{L}[f*g]=F(s)G(s).$$
 
-    为 $f$ 的 **Laplace 变换**（Laplace transform）。其基本性质为
-
-    $$\mathcal{L}[f']=sF(s)-f(0),\qquad \mathcal{L}[f'']=s^2F(s)-sf(0)-f'(0),\qquad \mathcal{L}[f*g]=F(s)G(s).$$
-
-    反演由 Bromwich 积分给出；实际计算常查表或利用部分分式。
-
-用 Laplace 变换解 PDE 的步骤与 Fourier 变换类似，只是对时间 $t$ 变换，把 $x$ 留作参数：变换后得到关于 $x$ 的常微分方程，边界条件也同时变换。下面用一个半无界弦的例子说明。
+用 Laplace 变换解 PDE 的步骤与 Fourier 变换类似，只是对时间 $t$ 变换，把 $x$ 留作参数：变换后得到关于 $x$ 的常微分方程，边界条件也同时变换。下面用一个半无界弦的例子说明（见例 7.2）。
 
 ## 4. $\delta$ 函数
 
@@ -145,13 +138,13 @@ $\delta$ 函数把“点源”这一物理概念变成可运算的数学对象�
 
     $$L(E*f)(\boldsymbol{x})=\int L E(\boldsymbol{x}-\boldsymbol{y})f(\boldsymbol{y})\,\mathrm{d}\boldsymbol{y}=\int\delta(\boldsymbol{x}-\boldsymbol{y})f(\boldsymbol{y})\,\mathrm{d}\boldsymbol{y}=f(\boldsymbol{x}).$$
 
-    这正是 $Lu=f$ 的定义。若还要求满足齐次边界条件，则需把 $E$ 换成相应的 Green 函数。$\square$
+    这就验证了 $Lu=f$。若还要求满足齐次边界条件，则需把 $E$ 换成相应的 Green 函数。$\square$
 
 几个常用的基本解：三维 Laplace 算子 $-\Delta$ 的基本解为 $E=\dfrac{1}{4\pi|\boldsymbol{x}|}$；一维热算子 $\partial_t-a^2\partial_x^2$ 的基本解为 $E=G(x,t)H(t)$，其中 $G$ 是第 2 节的热核，$H$ 为 Heaviside 函数；三维波算子 $\partial_{tt}-a^2\Delta$ 的基本解为
 
 $$E(\boldsymbol{x},t)=\frac{1}{4\pi a^2|\boldsymbol{x}|}\delta\left(t-\frac{|\boldsymbol{x}|}{a}\right).$$
 
-它表示扰动以速度 $a$ 沿球面传播，是下一节推迟势的来源。
+它表示扰动以速度 $a$ 沿球面传播，这一形式在波动方程点源问题的求解中反复出现。
 
 ## 6. Green 函数与积分表示
 
@@ -196,7 +189,7 @@ $$u(x_0,y_0,z_0)=\frac{z_0}{2\pi}\int_{\mathbb{R}^2}\frac{\varphi(\xi,\eta)}{[(x
 
 ## 例题
 
-!!! example "例 2.1（Gauss 初值的热传导）"
+!!! example "例 7.1（Gauss 初值的热传导）"
     求解 $u_t=a^2u_{xx}$（$-\infty<x<\infty$），$u(x,0)=\mathrm{e}^{-x^2}$。
 
 ??? note "解答"
@@ -210,7 +203,7 @@ $$u(x_0,y_0,z_0)=\frac{z_0}{2\pi}\int_{\mathbb{R}^2}\frac{\varphi(\xi,\eta)}{[(x
 
     初始时刻 $t=0$ 时确为 $\mathrm{e}^{-x^2}$，且解关于 $x$ 为偶函数。$\square$
 
-!!! example "例 3.1（半无界弦的 Laplace 变换解）"
+!!! example "例 7.2（半无界弦的 Laplace 变换解）"
     求解 $u_{tt}=a^2u_{xx}$（$x>0$，$t>0$），$u(0,t)=\sin\omega t$，$u(x,0)=u_t(x,0)=0$，并假设 $u$ 在 $x\to\infty$ 时有界。
 
 ??? note "解答"
@@ -228,7 +221,7 @@ $$u(x_0,y_0,z_0)=\frac{z_0}{2\pi}\int_{\mathbb{R}^2}\frac{\varphi(\xi,\eta)}{[(x
 
     边界扰动以速度 $a$ 向右传播，在 $t<x/a$ 时弦尚未振动，体现了波动方程的有限传播速度。$\square$
 
-!!! example "例 6.1（上半空间的 Green 函数）"
+!!! example "例 7.3（上半空间的 Green 函数）"
     求上半空间 $z>0$ 内 Laplace 方程 Dirichlet 问题的 Green 函数，并写出解的积分表示。
 
 ??? note "解答"

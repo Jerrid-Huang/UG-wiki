@@ -3,7 +3,7 @@
 幂级数是「无穷次多项式」：把它当作多项式逐项求导、逐项积分、相乘，结果仍是幂级数，因此每一条多项式恒等式都可能升级成无穷恒等式。本页先掌握幂级数和函数在收敛区间内部与端点处的分析性质，再回答「一个有任意阶导数的函数何时真正等于它的 Taylor 级数」，最后用幂级数乘法处理组合计数中的生成函数。
 
 !!! tip "前置与后续"
-    前置是幂级数的收敛半径与一致收敛的判别法，见 [无穷级数与傅里叶展开](../calculus/series.md) 与 [函数列与度量空间](../real-analysis/lebl-function-sequences.md)；本页将在这些结论上补充端点行为、幂级数相乘与 Taylor 展开的充分条件。读完可去 [解析函数的级数表示](../math-physics/series.md) 看复变情形，或去 [函数逼近与最小二乘拟合](../numerical-analysis/approximation.md) 看不用 Taylor 级数也能一致逼近连续函数的多项式方法。
+    前置是幂级数的收敛半径与一致收敛的判别法，见 [数项级数理论](series-of-numbers.md)、[函数列与函数项级数](function-series.md) 与 [无穷级数与傅里叶展开](../calculus/series.md)；本页将在这些结论上补充端点行为、幂级数相乘与 Taylor 展开的充分条件。读完可去 [解析函数的级数表示](../math-physics/series.md) 看复变情形，或去 [函数逼近与最小二乘拟合](../numerical-analysis/approximation.md) 看不用 Taylor 级数也能一致逼近连续函数的多项式方法。
 
 ## 1. Abel 定理与内闭一致收敛
 

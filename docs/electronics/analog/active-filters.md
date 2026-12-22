@@ -3,7 +3,7 @@
 滤波器的工作是在频域上挑信号：让某个频段原样通过，把其余频段压下去。无源 RC 网络便宜，但它的通带增益与截止频率都会随负载漂移；把 RC 网络与集成运放组合起来，用运放的高输入电阻、低输出电阻把滤波特性锁住，就是有源滤波电路。本页从一阶节推进到压控电压源二阶节，给出传递函数、品质因数与逼近类型之间的完整关系，再用状态变量滤波器与一套可执行的设计步骤收尾。
 
 !!! tip "前置与后续"
-    前置：[运算放大电路](opamp.md) 的虚短虚断与同相比例运算、[频率响应与多级放大](frequency-response.md) 的波特图与一阶极点、[动态电路的 s 域分析](../../physics/circuits/s-domain.md) 的传递函数与极点。后续：[频率响应与谐振](../../physics/circuits/frequency-resonance.md) 从零极点视角看二阶节的四种响应，[信号产生电路](oscillators.md) 讨论同一个正反馈结构的自激边界，[数模与模数转换](../digital/adc-dac.md) 说明抗混叠滤波器为何非用有源节不可。
+    前置：[运算放大电路](opamp.md) 的虚短虚断与同相比例运算、[频率响应与多级放大](frequency-response.md) 的波特图与一阶极点、[动态电路的 s 域分析](../circuits/s-domain.md) 的传递函数与极点。后续：[频率响应与谐振](../circuits/frequency-resonance.md) 从零极点视角看二阶节的四种响应，[信号产生电路](oscillators.md) 讨论同一个正反馈结构的自激边界，[数模与模数转换](../digital/adc-dac.md) 说明抗混叠滤波器为何非用有源节不可。
 
 ## 1. 滤波器的分类与性能指标
 
@@ -287,6 +287,6 @@ $n$ 阶滤波器拆成 $\lceil n/2\rceil$ 个二阶节（$n$ 为奇数时再加�
 ## 相关页面
 
 - 先修：[运算放大电路](opamp.md)、[频率响应与多级放大](frequency-response.md)
-- 频率与极点：[频率响应与谐振](../../physics/circuits/frequency-resonance.md)、[动态电路的 s 域分析](../../physics/circuits/s-domain.md)
+- 频率与极点：[频率响应与谐振](../circuits/frequency-resonance.md)、[动态电路的 s 域分析](../circuits/s-domain.md)
 - 后续：[信号产生电路](oscillators.md)（同一正反馈结构的自激边界）、[数模与模数转换](../digital/adc-dac.md)（抗混叠滤波器）
-- 本区索引：[模拟电路](index.md)
+- 本区索引：[模拟电子技术](index.md)

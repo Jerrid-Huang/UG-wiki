@@ -233,4 +233,3 @@ $$u_1=U_{sm}(1+m\cos\Omega t)\cos\omega_st=U_{sm}\cos\omega_st+\frac{mU_{sm}}{2}
 - 先修：[集成运放应用电路](opamp-applications.md)、[差分放大电路](differential-amplifier.md)、[反馈放大电路](feedback.md)
 - 后续：[小信号调谐放大器](tuned-amplifier.md)、[信号产生电路](oscillators.md)、[有源滤波电路](active-filters.md)
 - 运放与集成：[运算放大电路](opamp.md)、[集成运放内部电路](integrated-opamp.md)、[频率补偿与稳定性](opamp-compensation.md)
-- 附录：[符号表](../../appendix/notation.md)

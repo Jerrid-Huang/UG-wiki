@@ -3,7 +3,10 @@
 单连通域在全纯等价的意义下如何分类？复平面、单位圆盘与 Riemann 球面为什么是三个基本模型？本页从正规族与 Montel 定理出发证明 Riemann 映射定理，讨论 Jordan 边界对应、Painlevé 连续开拓与 Schwarz 对称原理，并介绍 Riemann 曲面与单值化定理，以理解单复变中“拓扑等价推出全纯等价”的根源。
 
 !!! tip "前置与后续"
-    前置：[全纯函数](holomorphic.md)、[Cauchy 积分理论](cauchy-integral.md)、[Taylor 展开](taylor.md) 与 [全纯开拓与整函数构造](continuation.md)。后续：[Picard 定理与微分几何方法](picard-theorems.md) 用正规族与双曲度量讨论值分布，[多复变函数浅引](several-complex-variables.md) 将说明高维中 Riemann 映射定理的失效；[共形映射与 Riemann 映射定理](conformal.md) 侧重 Schwarz–Christoffel 公式。
+    前置：[全纯函数与 Cauchy–Riemann 方程](holomorphic.md)、[全纯函数的积分表示](cauchy-integral.md)、[Taylor 展开、辐角原理与最大模](taylor.md) 与 [全纯开拓与整函数构造](continuation.md)。后续：[Picard 定理与微分几何方法](picard-theorems.md) 用正规族与双曲度量讨论值分布，[多复变函数浅引](several-complex-variables.md) 将说明高维中 Riemann 映射定理的失效；[共形映射与 Riemann 映射定理](conformal.md) 侧重 Schwarz–Christoffel 公式。
+
+!!! info "页面分工"
+    本页与[共形映射与 Riemann 映射定理](conformal.md)共享正规族、Montel 定理与 Riemann 映射定理的核心内容。本页侧重单连通域分类、三个模型域的自同构群、单值化、Painlevé 连续开拓、Schwarz 对称原理与 Riemann 曲面；后者给出边界对应定理的完整证明与 Schwarz–Christoffel 公式。两页的定理 2.1–3.1 为平行证明，可按需要对照阅读。
 
 ## 1. 单连通域的分类与自同构群
 
@@ -73,7 +76,7 @@ Montel 定理把“是否存在极值映射”转化为紧性论证。证明的�
 ??? note "证明"
     **要证**：满足条件的双全纯映射 $f:U\to D$ 存在且唯一。
 
-    **已知**：定理 2.2（Montel）；Hurwitz 定理（见 [Taylor 展开](taylor.md)）；圆盘自同构群、Schwarz 引理与 Cauchy 估计；$U$ 单连通。
+    **已知**：定理 2.2（Montel）；Hurwitz 定理（见 [Taylor 展开、辐角原理与最大模](taylor.md)）；圆盘自同构群、Schwarz 引理与 Cauchy 估计；$U$ 单连通。
 
     **第一步（化为有界域）**：若 $U$ 无界，取有限点 $b\notin U$。因 $U$ 单连通且 $z-b$ 无零点，可取单值全纯分支 $g=\sqrt{z-b}$。若 $g(z_1)=g(z_2)$ 则 $z_1=z_2$；若 $g(z_1)=-g(z_2)$ 则平方得 $z_1=z_2$，从而 $g(z_1)=0$，矛盾。故 $g(U)$ 与 $-g(U)$ 不交。由开映射，取 $\delta>0$ 使 $B(g(z_0),\delta)\subset g(U)$，则 $B(-g(z_0),\delta)\subset\mathbb C\setminus g(U)$。令 $\pi(z)=1/(g(z)+g(z_0))$，则 $|\pi(z)|\le1/\delta$，且 $\pi$ 为 $U$ 到有界域的单叶全纯映射。因此在证明存在性时可设 $U$ 有界；一般情形把所得映射与 $\pi$ 复合，再乘一个模为 $1$ 的常数使导数在 $z_0$ 为正实数。
 
@@ -177,7 +180,7 @@ Riemann 映射定理刻画的是域内部的全纯等价。若域由 Jordan 曲�
 
 ## 例题
 
-!!! example "例 1.1"
+!!! example "例 6.1"
     求把带形域 $S=\{z:0<\operatorname{Im}z<\pi\}$ 双全纯地映为单位圆盘 $D$ 的映射。
 
 ??? note "解答"
@@ -187,17 +190,17 @@ Riemann 映射定理刻画的是域内部的全纯等价。若域由 Jordan 曲�
 
     把 $\mathbb H$ 双全纯地映为 $D$：当 $\operatorname{Im}\zeta>0$ 时 $|\zeta-i|<|\zeta+i|$，故 $|w|<1$；当 $\zeta$ 在实轴上时 $|w|=1$，且 $\zeta=\infty$ 对应 $w=1$。复合即得 $w=(e^z-i)/(e^z+i)$。
 
-!!! example "例 1.2"
+!!! example "例 6.2"
     求 $w=\sqrt{z^2-1}$ 的支点并描述其 Riemann 曲面。
 
 ??? note "解答"
     $z^2-1$ 以 $\pm1$ 为单零点，故 $\pm1$ 为支点；在 $\infty$ 处 $z^2-1$ 有二阶极点，绕充分大的圆周一周 $z^2-1$ 绕原点两周，平方根回到原分支，故 $\infty$ 不是支点。取割线 $[-1,1]$，在 $\mathbb C\setminus[-1,1]$ 上有两个互异的平方根分支（由 $z\to\infty$ 时的符号区分），它们给出两张叶；跨过割线时两支互换，故将两张叶沿 $[-1,1]$ 上下岸交叉粘合即得 Riemann 曲面。$\pm1$ 各联系两叶，均为一阶支点；$\infty$ 上方有两个不同的点，分别对应 $w\sim z$ 与 $w\sim-z$。
 
-!!! example "例 1.3"
+!!! example "例 6.3"
     求上半平面 $\mathbb H=\{z:\operatorname{Im}z>0\}$ 的全部全纯自同构。
 
 ??? note "解答"
-    由例 1.1 中的 Cayley 变换 $T(z)=(z-i)/(z+i)$ 把 $\mathbb H$ 双全纯地映为 $D$，故 $\operatorname{Aut}(\mathbb H)=T^{-1}\operatorname{Aut}(D)T$。把 $w=e^{i\theta}(z-a)/(1-\bar a z)$ 代入 $z=T^{-1}(w)=i(1+w)/(1-w)$ 直接化简，可得 $\operatorname{Aut}(\mathbb H)$ 恰为
+    由例 6.1 中的 Cayley 变换 $T(z)=(z-i)/(z+i)$ 把 $\mathbb H$ 双全纯地映为 $D$，故 $\operatorname{Aut}(\mathbb H)=T^{-1}\operatorname{Aut}(D)T$。把 $w=e^{i\theta}(z-a)/(1-\bar a z)$ 代入 $z=T^{-1}(w)=i(1+w)/(1-w)$ 直接化简，可得 $\operatorname{Aut}(\mathbb H)$ 恰为
 
     $$\left\{z\mapsto\frac{\alpha z+\beta}{\gamma z+\delta}:\alpha,\beta,\gamma,\delta\in\mathbb R,\ \alpha\delta-\beta\gamma>0\right\}.$$
 
@@ -222,7 +225,7 @@ Riemann 映射定理刻画的是域内部的全纯等价。若域由 Jordan 曲�
 
 ## 相关页面
 
-- 先修：[全纯函数](holomorphic.md)、[Cauchy 积分理论](cauchy-integral.md)、[Taylor 展开](taylor.md)、[全纯开拓与整函数构造](continuation.md)
+- 先修：[全纯函数与 Cauchy–Riemann 方程](holomorphic.md)、[全纯函数的积分表示](cauchy-integral.md)、[Taylor 展开、辐角原理与最大模](taylor.md)、[全纯开拓与整函数构造](continuation.md)
 - 后续：[Picard 定理与微分几何方法](picard-theorems.md)、[多复变函数浅引](several-complex-variables.md)
 - 相关：[共形映射与 Riemann 映射定理](conformal.md)、[Weierstrass 因子分解与 Mittag–Leffler 定理](weierstrass-factorization.md)
 - 返回：[复变函数目录](index.md)

@@ -3,7 +3,7 @@
 数项级数的收敛是部分和数列的极限，但仅凭这一等价关系很难判断具体的级数。本页按判别强度递进：先讨论收敛的结合律与正项级数的比较、比值、根值、积分判别法，再进入 Kummer、Raabe、Gauss 的精细比较，随后转向任意项级数的 Dirichlet/Abel 判别法、绝对收敛与 Riemann 重排，最后处理 Cauchy 乘积与无穷乘积。
 
 !!! tip "前置与后续"
-    前置：[实数理论](real-numbers.md) 中的实数完备性与 Cauchy 准则，以及[连续性与收敛性](continuity-convergence.md) 中部分和与绝对收敛的初步讨论。后续：幂级数与 Taylor、Fourier 展开见[无穷级数与傅里叶展开](../calculus/series.md)，复项级数见[解析函数的级数表示](../math-physics/series.md)。
+    前置：[实数理论](real-numbers.md) 中的实数完备性与 Cauchy 准则，[数列极限理论](sequence-limits.md) 中的子列与上极限，以及[连续性与收敛性](continuity-convergence.md) 中部分和与绝对收敛的初步讨论。后续：函数项级数的一致收敛见[函数列与函数项级数](function-series.md)，幂级数与 Fourier 展开见[幂级数与 Taylor 级数](power-series-functions.md) 与 [Fourier 分析](fourier-analysis.md)，计算版本见[无穷级数与傅里叶展开](../calculus/series.md)，复项级数见[解析函数的级数表示](../math-physics/series.md)。
 
 ## 1. 收敛、部分和与结合律
 
@@ -249,3 +249,4 @@
 - [级数与收敛判别](../real-analysis/lebl-reals-sequences-series.md)：从另一条路线复习级数、比较判别与绝对收敛。
 - [解析函数的级数表示](../math-physics/series.md)：复数项级数的绝对收敛与幂级数运算。
 - [函数列与函数项级数](function-series.md) 与 [数列极限理论](sequence-limits.md)：级数判别在函数项与一致收敛中的延伸。
+- [幂级数与 Taylor 级数](power-series-functions.md) 与 [Fourier 分析](fourier-analysis.md)：数项级数的判别法在幂级数与三角级数上的展开。

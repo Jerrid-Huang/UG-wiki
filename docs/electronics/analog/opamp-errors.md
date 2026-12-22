@@ -3,7 +3,7 @@
 集成运放构成的差动电路能放大两个输入之差并抑制共模，三运放仪用放大器把高输入阻抗、高共模抑制比与单端输出结合起来。与此同时，实际运放的开环增益、输入电阻、共模抑制比、失调电压与偏置电流都有限，会在输出端留下误差。本页先计算差动与仪用结构的共模抑制比，再定量分析这些非理想因素。
 
 !!! tip "前置与后续"
-    前置：[运算放大电路](opamp.md) 的理想运放与两条黄金法则，[差分放大电路](differential-amplifier.md) 的共模、差模分解与长尾对，[反馈放大电路](feedback.md) 的负反馈与反馈深度。后续：[集成运放应用电路](opamp-applications.md) 在同一条负反馈思路上实现运算与函数变换，[频率补偿与稳定性](opamp-compensation.md) 把有限带宽纳入闭环稳定性分析，[系统函数与频率响应](system-functions.md) 提供误差项的频域描述。
+    前置：[运算放大电路](opamp.md) 的理想运放与两条黄金法则，[差分放大电路](differential-amplifier.md) 的共模、差模分解与长尾对，[反馈放大电路](feedback.md) 的负反馈与反馈深度。后续：[频率补偿与稳定性](opamp-compensation.md) 把有限带宽纳入闭环稳定性分析。关联：[集成运放应用电路](opamp-applications.md) 在同一条负反馈思路上实现运算与函数变换，[系统函数与频率响应](system-functions.md) 提供误差项的频域描述。
 
 ## 1. 基本差动运放电路
 
@@ -176,7 +176,7 @@
 
 ## 例题
 
-!!! example "例 6.1（电阻失配对共模抑制比的限制）"
+!!! example "例 5.1（电阻失配对共模抑制比的限制）"
     基本差动电路取 $R_{f1}/R_1=100$、$R_{f2}/R_2=99$。求理想运放下的 CMRR；若再改用 $\mathrm{CM}=80\,\mathrm{dB}$ 的运放，电路 CMRR 会等于、高于还是低于 $80\,\mathrm{dB}$？
 
 ??? note "解答"
@@ -186,13 +186,13 @@
 
     外部电阻失配与运放有限 CM 是两个独立误差源。若只是电阻失配而运放理想，CMRR 为 $86\,\mathrm{dB}$；若只是运放有限而其 CM 为 $80\,\mathrm{dB}$ 且电阻比完全匹配，由定理 1.2 电路 CMRR 约为 $80\,\mathrm{dB}$。两者同时存在时误差叠加，实际电路 CMRR 会低于 $80\,\mathrm{dB}$（近似按 $1/\mathrm{CMRR}\approx1/\mathrm{CM}_{\mathrm{运放}}+1/\mathrm{CMRR}_{\mathrm{电阻}}$ 估计约 $76.5\,\mathrm{dB}$），因此不能只取两个数中的较大者。 $\square$
 
-!!! example "例 6.2（三运放仪用放大器的增益与 CMRR）"
+!!! example "例 5.2（三运放仪用放大器的增益与 CMRR）"
     选用 $\mathrm{CM}=80\,\mathrm{dB}$ 的运放组成三运放电路，$R_f/R_1=2$、$R=100\,\mathrm{k\Omega}$，$R_w$ 在 $0.1\sim2\,\mathrm{k\Omega}$ 间调节。求总增益与 CMRR 的范围。
 
 ??? note "解答"
     $A_1=1+\dfrac{2R}{R_w}=1+\dfrac{200\,\mathrm{k\Omega}}{R_w}$，故 $A_1$ 在 $2001$ 到 $101$ 之间。总增益 $A=2A_1$ 在 $4002$ 到 $202$ 之间。由定理 2.2，$\mathrm{CMRR}\approx A_1\mathrm{CM}_3=A_1\times10^4$，在 $2.0\times10^7$ 到 $1.01\times10^6$ 之间，即约 $143\,\mathrm{dB}$ 到 $120\,\mathrm{dB}$。 $\square$
 
-!!! example "例 6.3（失调电压与失调电流的输出误差）"
+!!! example "例 5.3（失调电压与失调电流的输出误差）"
     同相比例电路取 $R=10\,\mathrm{k\Omega}$、$R_f=100\,\mathrm{k\Omega}$，运放 $V_{os}=2\,\mathrm{mV}$、$I_{os}=20\,\mathrm{nA}$。求输出失调电压与输入折算失调；若把 $R_f$ 增大到 $1\,\mathrm{M\Omega}$（保持增益 $11$，并取 $R=100\,\mathrm{k\Omega}$），误差如何变化？
 
 ??? note "解答"
@@ -220,4 +220,4 @@
 - 先修：[运算放大电路](opamp.md)、[差分放大电路](differential-amplifier.md)、[反馈放大电路](feedback.md)
 - 运放应用：[集成运放应用电路](opamp-applications.md)
 - 精度与稳定性：[频率补偿与稳定性](opamp-compensation.md)、[系统函数与频率响应](system-functions.md)
-- 本区索引：[模拟电路](index.md)
+- 本区索引：[模拟电子技术](index.md)

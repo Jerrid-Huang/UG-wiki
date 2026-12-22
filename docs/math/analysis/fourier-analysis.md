@@ -3,7 +3,7 @@
 周期现象可以用不同频率的简谐波叠加来描述，这一分解在数学上就是 Fourier 级数。本页要回答三个层层递进的问题：Fourier 级数在什么意义下还原原函数（逐点、局部与 Cesàro 平均），平方平均误差如何度量并导出 Parseval 等式，以及把周期展开推至全实轴上的 Fourier 积分与 Fourier 变换。贯穿全页的两件工具是 Riemann–Lebesgue 引理与 Fejér 核。
 
 !!! tip "前置与后续"
-    前置：[连续性与收敛性](continuity-convergence.md) 中的 Dirichlet 核与逐点收敛定理、[Riemann 积分](riemann-integral.md) 的可积性与 Fubini 定理、[无穷级数与傅里叶展开](../calculus/series.md) 的级数运算。后续：算子与 $L^2$ 观点见 [L^p 空间与 Fourier 变换](../real-analysis/lp-fourier.md)，物理中的用法见[积分变换方法与 Green 函数](../math-physics/integral-transform.md) 与 [Fourier 级数与偏微分方程](../ode/ode-fourier-pde.md)。
+    前置：[连续性与收敛性](continuity-convergence.md) 中的 Dirichlet 核与逐点收敛定理、[函数列与函数项级数](function-series.md) 的一致收敛判别、[Riemann 积分与重积分](riemann-integral.md) 的可积性与 Fubini 定理、[无穷级数与傅里叶展开](../calculus/series.md) 的级数运算。后续：算子与 $L^2$ 观点见 [L^p 空间与 Fourier 变换](../real-analysis/lp-fourier.md)，物理中的用法见[积分变换方法与 Green 函数](../math-physics/integral-transform.md) 与 [Fourier 级数与偏微分方程](../ode/ode-fourier-pde.md)。
 
 ## 1. Fourier 系数、正交性与 Riemann–Lebesgue 引理
 

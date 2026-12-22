@@ -4,7 +4,7 @@
 
 !!! tip "前置与后续"
     前置：$\mathbb{R}^n$ 的范数、开集、紧致性与压缩映射原理见[度量空间](metric-spaces.md)，一致连续与极限交换见[连续性与收敛性](continuity-convergence.md)，线性映射、矩阵表示与可逆性见[线性映射与矩阵](../linear-algebra/axler-linear-maps.md)。
-    后续：重积分的换元公式直接使用 Jacobi 行列式，见[多元积分](../calculus/multiple-integrals.md)；把微分当作迭代时的线性化来解方程，见[非线性方程求根](../numerical-analysis/nonlinear-equations.md)。
+    后续：重积分的换元公式直接使用 Jacobi 行列式，见[重积分与场论公式](../calculus/multiple-integrals.md)；把微分当作迭代时的线性化来解方程，见[非线性方程求根](../numerical-analysis/nonlinear-equations.md)。
 
 ## 1. 线性映射与算子范数
 
@@ -254,5 +254,5 @@
 - [度量空间](metric-spaces.md)：完备性与压缩映射原理，定理 5.1 的证明只用到这一条。
 - [连续性与收敛性](continuity-convergence.md)：一致连续、一致收敛与极限交换，与本页的 Lipschitz 估计同源。
 - [非线性方程求根](../numerical-analysis/nonlinear-equations.md)：Newton 法与不动点迭代，正是把定理 5.2 的线性化拿来反复求解。
-- [多元积分](../calculus/multiple-integrals.md)：Jacobi 行列式作为重积分换元的伸缩因子。
+- [重积分与场论公式](../calculus/multiple-integrals.md)：Jacobi 行列式作为重积分换元的伸缩因子。
 - [数学分析索引](index.md)：本目录其余页面与阅读顺序。

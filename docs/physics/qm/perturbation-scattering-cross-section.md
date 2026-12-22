@@ -200,8 +200,8 @@ $$C(k)=\frac{1}{k}\int_0^{\infty}e^{ikr}\sin(kr)\,U(r)\,dr,\qquad U(r)=\frac{2m}
 ## 相关页面
 
 - 概览：[定态微扰与散射](perturbation-scattering.md)——本页所属三页的总览。
-- 上一个主题：[定态微扰：非简并与简并](perturbation-scattering-stationary.md)——同一类矩阵元在离散谱上的用法。
 - 上一个主题：[变分法](perturbation-scattering-variational.md)——不依赖小参数的能级上界。
+- 更早主题：[定态微扰：非简并与简并](perturbation-scattering-stationary.md)——同一类矩阵元在离散谱上的用法。
 - 角动量基础：[角动量与对称性](angular-momentum.md)——球谐函数与 Legendre 多项式是分波展开的工具。
 - 数学工具：[特殊函数](../../math/math-physics/special-functions.md)——Legendre 多项式、球谐函数与 Bessel 函数。
 - 栏目：[量子力学](index.md)——本区全部页面的阅读顺序。

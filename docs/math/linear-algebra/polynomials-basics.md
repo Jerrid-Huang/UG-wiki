@@ -3,7 +3,7 @@
 线性代数中处理线性变换时，总要把多项式 $f(T)$ 代入算子；最小多项式、特征多项式乃至 Jordan 标准形都依赖多项式环的整除理论。本页把多项式当作与整数环平行的交换环来讨论：先建立带余除法与最大公因式，再证明唯一析因定理，最后转向实系数、复系数与整系数多项式的不可约判别，以及多元多项式与对称多项式。
 
 !!! tip "前置与后续"
-    前置：[向量空间与基](axler-vector-spaces.md)（域与线性空间）、[特征值与上三角化](axler-eigenvalues.md)（零化多项式与极小多项式）。后续：多项式的 Smith 标准形与不变因子见 [Jordan 标准形与 λ-矩阵](jordan-lambda-matrix.md)；多项式环是[模与代数结构](roman-modules.md)中主理想整环的原型；多项式环上的矩阵运算见[线性变换与矩阵表示](linear-transformations-matrix.md)。
+    前置：[向量空间与基](axler-vector-spaces.md)（域与线性空间）、[特征值与上三角化](axler-eigenvalues.md)（零化多项式与极小多项式）。后续：多项式的 Smith 标准形与不变因子见[λ-矩阵、最小多项式与 Jordan 标准形](jordan-lambda-matrix.md)；多项式环是[模与代数结构](roman-modules.md)中主理想整环的原型；算子上的多项式代入与矩阵表示见[特征值与上三角化](axler-eigenvalues.md)与[线性变换、基变换与对偶空间](linear-transformations-matrix.md)。
 
 ## 1. 数域、整数环与多项式环
 
@@ -311,6 +311,6 @@ $$\sigma_k(c_1,\dots,c_n)=(-1)^k\frac{a_{n-k}}{a_n},\qquad k=1,\dots,n.$$
 
 - [向量空间与基](axler-vector-spaces.md)：域、基与线性空间的起点。
 - [特征值与上三角化](axler-eigenvalues.md)：极小多项式与零化多项式的应用。
-- [Jordan 标准形与 λ-矩阵](jordan-lambda-matrix.md)：多项式环上的 Smith 标准形与不变因子。
-- [线性变换与矩阵表示](linear-transformations-matrix.md)：$f(T)$ 与矩阵多项式。
+- [λ-矩阵、最小多项式与 Jordan 标准形](jordan-lambda-matrix.md)：多项式环上的 Smith 标准形与不变因子。
+- [线性变换、基变换与对偶空间](linear-transformations-matrix.md)：矩阵表示与不变子空间（$p(\mathcal T)$ 的核与像在 $\mathcal T$ 下不变）。
 - [模与代数结构](roman-modules.md)：把 $\mathbb Z$ 与 $F[x]$ 统一为主理想整环。

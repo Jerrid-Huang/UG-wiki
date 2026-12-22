@@ -3,7 +3,7 @@
 向量空间的标量取自域，于是每个非零向量都能除以系数，线性无关、基与维数的理论都非常整齐。把域换成一般的交换环就得到**模**（module）：除法不再可行，许多熟悉的结论随之失效或需要附加条件。本页讨论模与子模、商模与同构定理、自由模与秩、正合列与分裂，最后给出主理想整环上有限生成模的结构定理，它是线性算子 Jordan 型与有理标准形的代数根源。
 
 !!! tip "前置与后续"
-    前置：[向量空间与基](axler-vector-spaces.md)中的基与维数、[线性映射与矩阵](axler-linear-maps.md)中的同态与矩阵。后续：主理想整环上的模分解在算子理论中的应用见[特征值与上三角化](axler-eigenvalues.md)；集合与等价关系的语言见[预备知识：集合、Peano 公理与可数集](../logic/preliminaries.md)。
+    前置：[向量空间与基](axler-vector-spaces.md)中的基与维数、[线性映射与矩阵](axler-linear-maps.md)中的同态与矩阵。后续：主理想整环上的模分解在算子理论中的应用见[λ-矩阵、最小多项式与 Jordan 标准形](jordan-lambda-matrix.md)；集合与等价关系的语言见[预备知识：集合、Peano 公理与可数集](../logic/preliminaries.md)。
 
 ## 1. 模与子模
 
@@ -190,7 +190,20 @@ PID 上还有一条基本事实：自由模的子模仍自由，且其秩不超�
 
     这里 $R^r$ 是自由部分，$d_i$ 称为 $M$ 的**不变因子**（invariant factors）；等价地，$M$ 可分解为若干 $R/(p^{e})$ 的直和，$p^{e}$ 称为初等因子。
 
-证明分三步：先把 $M$ 拆成自由部分与挠部分，再对挠模作准素分解，最后把准素分解合并为不变因子。结构定理把「模的分类」化为「理想中元素的分类」，这正是它在算子理论中如此有用的原因。
+??? note "证明"
+    **要证**：$M\cong R^r\oplus R/(d_1)\oplus\cdots\oplus R/(d_s)$，且 $r$ 与 $d_i$ 在相伴意义下唯一。
+
+    **已知**：$R$ 是主理想整环，$M$ 是有限生成 $R$-模。
+
+    **第一步（自由部分与挠部分）**：先把 $M$ 拆成自由部分与挠部分。
+
+    **第二步（挠模的准素分解）**：再对挠模作准素分解。
+
+    **第三步（合并为不变因子）**：最后把准素分解合并为不变因子 $d_1\mid\cdots\mid d_s$。
+
+    **结论**：结构定理成立。$\square$
+
+结构定理把「模的分类」化为「理想中元素的分类」，这正是它在算子理论中如此有用的原因。
 
 ## 例题
 
@@ -227,8 +240,7 @@ PID 上还有一条基本事实：自由模的子模仍自由，且其秩不超�
 
 - 先修：[向量空间与基](axler-vector-spaces.md)
 - 先修：[线性映射与矩阵](axler-linear-maps.md)
-- 后续：[特征值与上三角化](axler-eigenvalues.md)
+- 后续：[特征值与上三角化](axler-eigenvalues.md)、[λ-矩阵、最小多项式与 Jordan 标准形](jordan-lambda-matrix.md)
 - 相关：[预备知识：集合、Peano 公理与可数集](../logic/preliminaries.md)
-- 相关：[数论算法](../../misc/number-theory.md)
-- 相关：[向量范数与矩阵范数](../numerical-linear-algebra/norms.md)
+- 相关：[数论算法](../../cs/algo/topics/number-theory.md)
 - 矩阵与空间专题：[多项式与代数基础](polynomials-basics.md)、[λ-矩阵、最小多项式与 Jordan 标准形](jordan-lambda-matrix.md)

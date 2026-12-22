@@ -3,7 +3,7 @@
 [向量空间与基](axler-vector-spaces.md)与[线性映射与矩阵](axler-linear-maps.md)已经给出线性映射、矩阵表示与秩–零化度定理。本页处理换基与结构问题：用过渡矩阵刻画坐标与矩阵的变换，引入对偶空间、不变子空间与商空间，并把像、核、单射与满射放进同一条分解链条。这里不重复具体计算，而是补充坐标变换、对偶基、特征子空间与诱导映射这些后续标准形理论反复使用的语言。
 
 !!! tip "前置与后续"
-    前置：[向量空间与基](axler-vector-spaces.md)（基、维数、直和、基扩张）与[线性映射与矩阵](axler-linear-maps.md)（核、像、矩阵表示、秩–零化度）。后续：[特征值与上三角化](axler-eigenvalues.md)与[若尔当标准形与 $\lambda$-矩阵](jordan-lambda-matrix.md)用不变子空间与根子空间推动标准形，[线性方程组与矩阵相抵](linear-systems-equivalence.md)讨论消元；计算方向见[高斯消去、LU 分解与灵敏度分析](../numerical-linear-algebra/gauss-lu.md)。
+    前置：[向量空间与基](axler-vector-spaces.md)（基、维数、直和、基扩张）与[线性映射与矩阵](axler-linear-maps.md)（核、像、矩阵表示、秩–零化度）。后续：[特征值与上三角化](axler-eigenvalues.md)与[λ-矩阵、最小多项式与 Jordan 标准形](jordan-lambda-matrix.md)用不变子空间与根子空间推动标准形，[线性方程组、消元与矩阵的相抵](linear-systems-equivalence.md)讨论消元；计算方向见[高斯消去、LU 分解与灵敏度分析](../numerical-linear-algebra/gauss-lu.md)。
 
 ## 1. 线性映射与线性变换
 
@@ -89,6 +89,8 @@
 
 !!! abstract "定义 3.1（像、核、秩与零度）"
     设 $\mathcal{A}\in L(U,V)$。集合 $\operatorname{Im}\mathcal{A}=\{\mathcal{A}\boldsymbol{u}:\boldsymbol{u}\in U\}$ 称为 $\mathcal{A}$ 的**像**，$\operatorname{Ker}\mathcal{A}=\{\boldsymbol{u}\in U:\mathcal{A}\boldsymbol{u}=0\}$ 称为 $\mathcal{A}$ 的**核**。两者分别是 $V,U$ 的子空间；$\dim\operatorname{Im}\mathcal{A}$ 称为**秩**，$\dim\operatorname{Ker}\mathcal{A}$ 称为**零度**。
+
+这里 $\operatorname{Ker}\mathcal{A}$ 与 $\operatorname{Im}\mathcal{A}$ 也就是[线性映射与矩阵](axler-linear-maps.md)中的零空间与值域，两种记法含义相同。
 
 !!! abstract "定理 3.1（秩–零化度定理）"
     设 $U$ 有限维，则
@@ -288,7 +290,7 @@ $\{0\}$ 与 $V$ 是任何算子的不变子空间。$\operatorname{Ker}p(\mathca
 - 先修：[向量空间与基](axler-vector-spaces.md)
 - 先修：[线性映射与矩阵](axler-linear-maps.md)
 - 后续：[特征值与上三角化](axler-eigenvalues.md)
-- 后续：[若尔当标准形与 $\lambda$-矩阵](jordan-lambda-matrix.md)
+- 后续：[λ-矩阵、最小多项式与 Jordan 标准形](jordan-lambda-matrix.md)
 - 相关：[线性方程组、消元与矩阵的相抵](linear-systems-equivalence.md)
 - 相关：[双线性函数、辛形式与 Hermite 型](bilinear-forms.md)
 - 计算：[高斯消去、LU 分解与灵敏度分析](../numerical-linear-algebra/gauss-lu.md)

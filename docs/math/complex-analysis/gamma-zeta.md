@@ -1,9 +1,9 @@
 # Gamma 函数与 Riemann Zeta 函数
 
-Gamma 函数是阶乘的连续推广，它的倒数 $1/\Gamma$ 是零点为全部非正整数、阶为 $1$ 的最简整函数；Riemann zeta 函数则由 Euler 乘积与 theta 函数的变换律获得解析开拓与函数方程。本页用积分表示、无穷乘积与 theta 积分三种工具刻画这两个函数，并证明 $1/\Gamma$ 的乘积公式以及 $\zeta$ 亚纯开拓、函数方程和在直线 $\operatorname{Re}s=1$ 附近的增长估计。
+Gamma 函数是阶乘的连续推广，它的倒数 $1/\Gamma$ 是零点为全部非正整数、阶为 $1$ 的最简整函数；Riemann zeta 函数则由 Euler 乘积与 theta 函数的变换律获得亚纯开拓与函数方程。本页用积分表示、无穷乘积与 theta 积分三种工具刻画这两个函数，并证明 $1/\Gamma$ 的乘积公式以及 $\zeta$ 亚纯开拓、函数方程和在直线 $\operatorname{Re}s=1$ 附近的增长估计。
 
 !!! tip "前置与后续"
-    前置：[全纯函数](holomorphic.md)、[Taylor 展开](taylor.md)、[Laurent 展开与残数](laurent-residue.md)、[整函数的增长与 Hadamard 分解](entire-growth.md)。后续：[素数定理](prime-number-theorem.md) 用本页的 $\zeta$ 增长估计与无零点性质；[椭圆函数与 Theta 函数](elliptic-theta.md) 进一步研究 theta 函数的模变换；[Fourier 变换](fourier-transform.md)中的 Poisson 求和给出 theta 变换律。
+    前置：[全纯函数与 Cauchy–Riemann 方程](holomorphic.md)、[Taylor 展开、辐角原理与最大模](taylor.md)、[Laurent 展开与残数定理](laurent-residue.md)、[整函数的增长、Jensen 公式与 Hadamard 分解](entire-growth.md)。后续：[Zeta 函数的零点与素数定理](prime-number-theorem.md) 用本页的 $\zeta$ 增长估计与无零点性质；[椭圆函数与 Theta 函数](elliptic-theta.md) 进一步研究 theta 函数的模变换。相关：[Fourier 变换与 Paley–Wiener 定理](fourier-transform.md)中的 Poisson 求和给出 theta 变换律。
 
 ## 1. Gamma 函数：积分表示与亚纯开拓
 
@@ -34,16 +34,16 @@ Gamma 函数是阶乘的连续推广，它的倒数 $1/\Gamma$ 是零点为全�
     $$\operatorname*{Res}_{s=-n}\Gamma(s)=\frac{(-1)^n}{n!}\qquad(n=0,1,2,\dots).$$
 
 ??? note "证明"
-    **要证**：$\Gamma$ 可亚纯开拓到 $\mathbb C$，极点与留数如所述。
-    **已知**：定理 1.1 的函数方程；解析开拓的唯一性。
-    **第一步**：在 $\operatorname{Re}s>-1$ 上定义 $F_1(s)=\Gamma(s+1)/s$。它在该半平面亚纯，唯一可能的极点是 $s=0$；因 $\Gamma(1)=1$，$s=0$ 确为单极点且留数为 $1$。在 $\operatorname{Re}s>0$ 上 $F_1=\Gamma$，故 $F_1$ 是 $\Gamma$ 的开拓。
+    **要证**：$\Gamma$ 可亚纯开拓到 $\mathbb C$，极点与残数如所述。
+    **已知**：定理 1.1 的函数方程；亚纯开拓的唯一性。
+    **第一步**：在 $\operatorname{Re}s>-1$ 上定义 $F_1(s)=\Gamma(s+1)/s$。它在该半平面亚纯，唯一可能的极点是 $s=0$；因 $\Gamma(1)=1$，$s=0$ 确为单极点且残数为 $1$。在 $\operatorname{Re}s>0$ 上 $F_1=\Gamma$，故 $F_1$ 是 $\Gamma$ 的开拓。
     **第二步**：对整数 $m\ge1$，在 $\operatorname{Re}s>-m$ 上定义
 
     $$F_m(s)=\frac{\Gamma(s+m)}{(s+m-1)(s+m-2)\cdots s}.$$
 
     它与 $\Gamma$ 在 $\operatorname{Re}s>0$ 上一致，故给出到 $\operatorname{Re}s>-m$ 的亚纯开拓；由唯一性，各 $F_m$ 在公共定义域上重合，得到整个复平面上的亚纯函数，仍记作 $\Gamma$。
-    **第三步**：$F_m$ 的极点只在 $s=0,-1,\dots,-m+1$。在 $s=-n$（$0\le n<m$）处，分母的简单零点贡献留数 $\Gamma(m-n)/\bigl((-1)^nn!(m-1-n)!\bigr)=(-1)^n/n!$。
-    **结论**：$\Gamma$ 的亚纯开拓与留数公式成立。$\square$
+    **第三步**：$F_m$ 的极点只在 $s=0,-1,\dots,-m+1$。在 $s=-n$（$0\le n<m$）处，分母的简单零点贡献残数 $\Gamma(m-n)/\bigl((-1)^nn!(m-1-n)!\bigr)=(-1)^n/n!$。
+    **结论**：$\Gamma$ 的亚纯开拓与残数公式成立。$\square$
 
 ## 2. Gamma 的对称性与倒数
 
@@ -64,7 +64,7 @@ Gamma 函数是阶乘的连续推广，它的倒数 $1/\Gamma$ 是零点为全�
     $$\Gamma(s)\Gamma(1-s)=\int_0^\infty e^{-t}t^{s-1}\left(t\int_0^\infty e^{-vt}(vt)^{-s}dv\right)dt=\int_0^\infty\int_0^\infty e^{-t(1+v)}v^{-s}\,dv\,dt=\int_0^\infty\frac{v^{-s}}{1+v}\,dv.$$
 
     由已知公式，右端等于 $\pi/\sin\pi(1-s)=\pi/\sin\pi s$。
-    **第二步**：两边都是 $\mathbb C$ 上的亚纯函数，在带形 $0<\operatorname{Re}s<1$ 上相等；由解析开拓的唯一性，公式在整个复平面上成立。
+    **第二步**：两边都是 $\mathbb C$ 上的亚纯函数，在带形 $0<\operatorname{Re}s<1$ 上相等；由亚纯开拓的唯一性，公式在整个复平面上成立。
     **第三步**：令 $s=1/2$，由 $\Gamma(1/2)>0$ 得 $\Gamma(1/2)^2=\pi$，故 $\Gamma(1/2)=\sqrt\pi$。
     **结论**：反射公式与特殊值成立。$\square$
 
@@ -75,9 +75,9 @@ Gamma 函数是阶乘的连续推广，它的倒数 $1/\Gamma$ 是零点为全�
 
 ??? note "证明"
     **要证**：$1/\Gamma$ 的整函数性、阶与乘积公式。
-    **已知**：定理 2.1 与定理 1.1；定理 1.2；Hadamard 分解定理（见 [整函数的增长与 Hadamard 分解](entire-growth.md)）。
+    **已知**：定理 2.1 与定理 1.1；定理 1.2；Hadamard 分解定理（见 [整函数的增长、Jensen 公式与 Hadamard 分解](entire-growth.md)）。
     **第一步**：由反射公式 $\frac{1}{\Gamma(s)}=\Gamma(1-s)\frac{\sin\pi s}{\pi}$。$\Gamma(1-s)$ 的单极点在 $s=1,2,\dots$，恰被 $\sin\pi s$ 的单零点抵消；而 $\sin\pi s$ 在 $s=0,-1,-2,\dots$ 的单零点不再被抵消，故 $1/\Gamma$ 是整函数，零点恰为 $0,-1,-2,\dots$。
-    **第二步**：由积分表示与 $|\sin\pi s|\le e^{\pi|s|}$ 可得 $|1/\Gamma(s)|\le c_1e^{c_2|s|\log|s|}$，故 $1/\Gamma$ 的阶不超过 $1$；它在每个负整数和 $0$ 处有单零点；若阶小于 $1$，则由[整函数的增长与 Hadamard 分解](entire-growth.md)中的零点密度估计有 $n_{1/\Gamma}(r)\le Cr^\rho$（$\rho<1$），与 $n_{1/\Gamma}(r)=r+O(1)$ 矛盾，故阶恰为 $1$。
+    **第二步**：由积分表示与 $|\sin\pi s|\le e^{\pi|s|}$ 可得 $|1/\Gamma(s)|\le c_1e^{c_2|s|\log|s|}$，故 $1/\Gamma$ 的阶不超过 $1$；它在每个负整数和 $0$ 处有单零点；若阶小于 $1$，则由[整函数的增长、Jensen 公式与 Hadamard 分解](entire-growth.md)中的零点密度估计有 $n_{1/\Gamma}(r)\le Cr^\rho$（$\rho<1$），与 $n_{1/\Gamma}(r)=r+O(1)$ 矛盾，故阶恰为 $1$。
     **第三步**：对阶为 $1$ 的整函数 $1/\Gamma$ 用 Hadamard 分解（$k=1$，典型因子 $E_2(w)=(1-w)e^w$），零点为 $0,-1,-2,\dots$，得
 
     $$\frac{1}{\Gamma(s)}=e^{As+B}s\prod_{n=1}^{\infty}E_2\!\left(-\frac{s}{n}\right)=e^{As+B}s\prod_{n=1}^{\infty}\left(1+\frac{s}{n}\right)e^{-s/n}.$$
@@ -85,7 +85,7 @@ Gamma 函数是阶乘的连续推广，它的倒数 $1/\Gamma$ 是零点为全�
     由 $\lim_{s\to0}s\Gamma(s)=1$ 得 $1/\Gamma(s)\sim s$，故 $e^B=1$；令 $s=1$ 并利用 $\Gamma(1)=1$，得 $e^{-A}=\prod_{n=1}^{\infty}(1+1/n)e^{-1/n}=e^{-\gamma}$，故 $A=\gamma$。
     **结论**：三条结论成立。$\square$
 
-## 3. Theta 函数与 Zeta 的解析开拓
+## 3. Theta 函数与 Zeta 的亚纯开拓
 
 对 $\operatorname{Re}s>1$，$\zeta(s)=\sum_{n\ge1}n^{-s}$ 绝对收敛；要把它延拓到左半平面，关键是 theta 函数的变换律与一个积分表示。
 
@@ -200,16 +200,16 @@ Gamma 函数是阶乘的连续推广，它的倒数 $1/\Gamma$ 是零点为全�
 
 1. 用 $\Gamma$ 的积分表示计算 $\Gamma(3/2)$ 与 $\Gamma(5/2)$。
 2. 用反射公式证明 $|\Gamma(1/2+it)|^2=\pi/\cosh(\pi t)$。
-3. 用定理 4.1 说明 $\zeta$ 在 $s=1$ 处的留数为 $1$。
+3. 用定理 4.1 说明 $\zeta$ 在 $s=1$ 处的残数为 $1$。
 
 ??? note "习题答案"
     **1.** $\Gamma(3/2)=\frac12\Gamma(1/2)=\frac{\sqrt\pi}{2}$；$\Gamma(5/2)=\frac32\Gamma(3/2)=\frac{3\sqrt\pi}{4}$。
-    **2.** 由反射公式取 $s=1/2+it$，$\Gamma(1/2+it)\Gamma(1/2-it)=\pi/\sin(\pi/2+i\pi t)=\pi/\cos(i\pi t)=\pi/\cosh(\pi t)$。又 $\overline{\Gamma(1/2+it)}=\Gamma(1/2-it)$（积分表示在实参数下取共轭，再由解析延拓），故左边等于 $|\Gamma(1/2+it)|^2$。
-    **3.** 由定理 4.1，$\zeta(s)-1/(s-1)=H(s)$ 在 $s=1$ 附近全纯，故 $\lim_{s\to1}(s-1)\zeta(s)=\lim_{s\to1}[1+(s-1)H(s)]=1$，即留数为 $1$。
+    **2.** 由反射公式取 $s=1/2+it$，$\Gamma(1/2+it)\Gamma(1/2-it)=\pi/\sin(\pi/2+i\pi t)=\pi/\cos(i\pi t)=\pi/\cosh(\pi t)$。又 $\overline{\Gamma(1/2+it)}=\Gamma(1/2-it)$（积分表示在实参数下取共轭，再由唯一性定理），故左边等于 $|\Gamma(1/2+it)|^2$。
+    **3.** 由定理 4.1，$\zeta(s)-1/(s-1)=H(s)$ 在 $s=1$ 附近全纯，故 $\lim_{s\to1}(s-1)\zeta(s)=\lim_{s\to1}[1+(s-1)H(s)]=1$，即残数为 $1$。
 
 ## 相关页面
 
-- 先修：[全纯函数](holomorphic.md)、[Taylor 展开](taylor.md)、[Laurent 展开与残数](laurent-residue.md)、[整函数的增长与 Hadamard 分解](entire-growth.md)
-- 后续：[素数定理](prime-number-theorem.md)、[椭圆函数与 Theta 函数](elliptic-theta.md)
+- 先修：[全纯函数与 Cauchy–Riemann 方程](holomorphic.md)、[Taylor 展开、辐角原理与最大模](taylor.md)、[Laurent 展开与残数定理](laurent-residue.md)、[整函数的增长、Jensen 公式与 Hadamard 分解](entire-growth.md)
+- 后续：[Zeta 函数的零点与素数定理](prime-number-theorem.md)、[椭圆函数与 Theta 函数](elliptic-theta.md)
 - 对照：[Fourier 变换与 Paley–Wiener 定理](fourier-transform.md)、[调和函数与多复变](harmonic.md)
 - 目录：[复变函数目录](index.md)

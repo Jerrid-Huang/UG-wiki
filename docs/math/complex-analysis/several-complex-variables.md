@@ -3,7 +3,10 @@
 单复变中的 Cauchy 积分公式、最大模原理与 Riemann 映射定理构成了一套完整的理论；进入 $\mathbb C^n$（$n\ge2$）后，一部分结论可以平行推广，另一部分却出现本质差异：单位球与双圆柱不全纯等价，且存在 Hartogs 现象。本页介绍多复变全纯函数的基本工具：双圆柱上的 Cauchy 公式、Cartan 定理、单位球与双圆柱的自同构群、Poincaré 定理及 Reinhardt 域上的 Hartogs 开拓定理。
 
 !!! tip "前置与后续"
-    前置：[全纯函数](holomorphic.md)、[Cauchy 积分理论](cauchy-integral.md)、[Taylor 展开](taylor.md) 与 [Riemann 映射定理与单值化](riemann-mapping.md)。后续：[调和函数与多复变](harmonic.md) 提供多复变与调和函数的对照，[Picard 定理与微分几何方法](picard-theorems.md) 展示度量与正规族方法；单复变的完整构造见 [Weierstrass 因子分解与 Mittag–Leffler 定理](weierstrass-factorization.md)。
+    前置：[全纯函数与 Cauchy–Riemann 方程](holomorphic.md)、[全纯函数的积分表示](cauchy-integral.md)、[Taylor 展开、辐角原理与最大模](taylor.md) 与 [Riemann 映射定理与单值化](riemann-mapping.md)。相关：[调和函数与多复变](harmonic.md) 给出 $\mathbb C^n$ 的一般表述，[Picard 定理与微分几何方法](picard-theorems.md) 展示度量与正规族方法，单复变的完整构造见 [Weierstrass 因子分解与 Mittag–Leffler 定理](weierstrass-factorization.md)；后续：[Fourier 变换与 Paley–Wiener 定理](fourier-transform.md) 回到单复变的分析主线。
+
+!!! info "页面分工"
+    本页是课程的多复变专题详页，以 $\mathbb C^2$ 为框架给出 Cauchy 公式、Cartan 定理、自同构群、Poincaré 定理与 Hartogs 现象的详细证明和例题；[调和函数与多复变](harmonic.md)第 4–6 节给出对应的 $\mathbb C^n$ 简述，并与调和函数、Dirichlet 问题衔接。两页内容有重叠，初读可先看本页，再回[调和函数与多复变](harmonic.md)看一般维数表述。
 
 ## 1. 多复变全纯函数与 Cauchy 积分公式
 
@@ -268,7 +271,7 @@ $D^2$ 与 $B^2$ 作为实四维域是拓扑同胚的，但 Poincaré 定理说�
 
 ## 例题
 
-!!! example "例 1.1"
+!!! example "例 6.1"
     设 $f(z_1,z_2)=z_1z_2^2$ 在单位双圆柱 $D^2(0,1)$ 上。用 Cauchy 积分公式写出其在 $0$ 处的 Taylor 系数，并验证 Cauchy 不等式。
 
 ??? note "解答"
@@ -278,13 +281,13 @@ $D^2$ 与 $B^2$ 作为实四维域是拓扑同胚的，但 Poincaré 定理说�
 
     只有当 $j=1$、$k=2$ 时积分非零，值为 $1$。
 
-!!! example "例 1.2"
+!!! example "例 6.2"
     证明：球壳 $B_r=\{z\in\mathbb C^2:r<|z_1|^2+|z_2|^2<1\}$（$0<r<1$）上的每个全纯函数都可全纯开拓到单位球 $B^2$。
 
 ??? note "解答"
     $B_r$ 是 Reinhardt 域：对每个坐标同时旋转不改变 $|z_1|^2+|z_2|^2$。它含有 $z_1=0$ 的点（取 $|z_2|^2\in(r,1)$）以及 $z_2=0$ 的点；并且由定理 5.2，对应的 $R'$ 恰为 $B^2$（因为对任意 $w\in B^2$，若 $w\ne0$ 取 $z=w$、$\rho_1=\rho_2=1$；若 $w=0$ 取任意 $z\in B_r$、$\rho_1=\rho_2=0$）。故每个 $f\in H(B_r)$ 都可开拓到 $B^2$。
 
-!!! example "例 1.3"
+!!! example "例 6.3"
     证明：若 $f$ 在 $\mathbb C^2\setminus\{0\}$ 上全纯，则 $f$ 可全纯开拓到 $\mathbb C^2$。
 
 ??? note "解答"
@@ -309,6 +312,7 @@ $D^2$ 与 $B^2$ 作为实四维域是拓扑同胚的，但 Poincaré 定理说�
 
 ## 相关页面
 
-- 先修：[全纯函数](holomorphic.md)、[Cauchy 积分理论](cauchy-integral.md)、[Taylor 展开](taylor.md)、[Riemann 映射定理与单值化](riemann-mapping.md)
-- 后续：[调和函数与多复变](harmonic.md)、[Picard 定理与微分几何方法](picard-theorems.md)、[Weierstrass 因子分解与 Mittag–Leffler 定理](weierstrass-factorization.md)
+- 先修：[全纯函数与 Cauchy–Riemann 方程](holomorphic.md)、[全纯函数的积分表示](cauchy-integral.md)、[Taylor 展开、辐角原理与最大模](taylor.md)、[Riemann 映射定理与单值化](riemann-mapping.md)
+- 后续：[Fourier 变换与 Paley–Wiener 定理](fourier-transform.md)
+- 相关：[调和函数与多复变](harmonic.md)、[Picard 定理与微分几何方法](picard-theorems.md)、[Weierstrass 因子分解与 Mittag–Leffler 定理](weierstrass-factorization.md)
 - 返回：[复变函数目录](index.md)

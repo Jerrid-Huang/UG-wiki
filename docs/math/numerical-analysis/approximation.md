@@ -3,7 +3,7 @@
 插值要求曲线**穿过**每个数据点，但数据带误差时穿点反而放大噪声；许多函数又只需在整体上“接近”。逼近问题因此换一个问法：在某个函数类中，选一个使误差**范数**最小的成员。取最大模范数得最佳一致逼近，取平方积分或平方和得最小二乘；本页给出这两条主线的理论核心（Chebyshev 交错定理、正交多项式）与实用算法（法方程、Chebyshev 展开、有理逼近）。
 
 !!! tip "前置与后续"
-    前置：[插值法](interpolation.md)（余项、节点选择）与线性代数（内积、最小二乘）。后续：[数值积分与数值微分](numerical-integration.md)（Gauss 求积由正交多项式导出）、[常微分方程数值解](ode.md)。矩阵视角见 [最小二乘问题](../numerical-linear-algebra/least-squares.md) 与 [奇异值分解与低秩逼近](../numerical-linear-algebra/svd.md)。
+    前置：[插值余项、Runge 现象与插值矩阵](interpolation-error-runge.md)（余项、节点选择）与线性代数（内积、最小二乘）。后续：[数值积分与数值微分](numerical-integration.md)（Gauss 求积由正交多项式导出）、[常微分方程数值解](ode.md)。矩阵视角见 [最小二乘问题](../numerical-linear-algebra/least-squares.md) 与 [奇异值分解与低秩逼近](../numerical-linear-algebra/svd.md)。
 
 ## 1. 最佳一致逼近
 
@@ -85,7 +85,7 @@ $T_n$ 在 $[-1,1]$ 上有 $n$ 个单零点 $x=\cos\frac{(2k-1)\pi}{2n}$，并在
 
     在极值点 $x_k=\cos\frac{k\pi}{n}$ 上，$\tilde T_n(x_k)=2^{1-n}(-1)^{k}$，而 $|q(x_k)|<2^{1-n}$，故 $r(x_k)$ 的符号与 $(-1)^k$ 相同且不为零。于是 $r$ 在 $n+1$ 个点 $x_0,\dots,x_n$ 上符号交替，至少含 $n$ 个互异零点，与 $\deg r\le n-1$ 矛盾。$\square$
 
-这条性质直接给出插值节点的最优选择：由插值余项（见 [插值法](interpolation.md)），误差中含因子 $\omega_{n+1}(x)=\prod(x-x_j)$，若取 $\omega_{n+1}=2^{-n}T_{n+1}$，即节点为 $T_{n+1}$ 的零点 $x_j=\cos\frac{(2j+1)\pi}{2(n+1)}$（**Chebyshev 节点**），则 $|\omega_{n+1}|$ 在 $[-1,1]$ 上一致最小，插值误差随之最小化。
+这条性质直接给出插值节点的最优选择：由插值余项（见 [插值余项、Runge 现象与插值矩阵](interpolation-error-runge.md)），误差中含因子 $\omega_{n+1}(x)=\prod(x-x_j)$，若取 $\omega_{n+1}=2^{-n}T_{n+1}$，即节点为 $T_{n+1}$ 的零点 $x_j=\cos\frac{(2j+1)\pi}{2(n+1)}$（**Chebyshev 节点**），则 $|\omega_{n+1}|$ 在 $[-1,1]$ 上一致最小，插值误差随之最小化。
 
 Chebyshev 多项式还是 $[-1,1]$ 上带权 $\frac{1}{\sqrt{1-x^{2}}}$ 的正交族：$\int_{-1}^{1}\frac{T_mT_n}{\sqrt{1-x^{2}}}\mathrm{d}x=\frac{\pi}{2}\delta_{mn}$（$m=n\neq0$）。因此任何 $f$ 都可展开为
 
@@ -103,7 +103,7 @@ $$\langle f,g\rangle_w=\int_{a}^{b}w(x)f(x)g(x)\,\mathrm{d}x,\qquad\|f\|_w=\sqrt
 
 若 $\langle\phi_j,\phi_k\rangle_w=0$（$j\neq k$）且各 $\phi_k$ 的次数恰为 $k$，称 $\{\phi_k\}$ 为关于 $w$ 的**正交多项式族**（orthogonal polynomials）。
 
-!!! abstract "定理 3.2（最佳平方逼近的系数公式）"
+!!! abstract "定理 3.1（最佳平方逼近的系数公式）"
     设 $\{\phi_0,\dots,\phi_n\}$ 是正交多项式族，$f$ 满足 $\|f\|_w<\infty$。则在 $\operatorname{span}\{\phi_0,\dots,\phi_n\}$ 中使 $\|f-S\|_w$ 最小的 $S=\sum_{k=0}^{n}c_k\phi_k$ 由
 
     $$c_k=\frac{\langle f,\phi_k\rangle_w}{\|\phi_k\|_w^{2}}\qquad(k=0,\dots,n)$$
@@ -130,7 +130,7 @@ $$\langle f,g\rangle_w=\int_{a}^{b}w(x)f(x)g(x)\,\mathrm{d}x,\qquad\|f\|_w=\sqrt
 - **Legendre 多项式**：$w\equiv1$，$[a,b]=[-1,1]$，$P_0=1$、$P_1=x$，递推 $(n+1)P_{n+1}=(2n+1)xP_n-nP_{n-1}$，且 $\|P_n\|^{2}=\frac{2}{2n+1}$；
 - **Chebyshev 多项式**：$w=(1-x^{2})^{-1/2}$，$T_n$ 如 §2，$\|T_0\|^{2}=\pi$、$\|T_n\|^{2}=\frac{\pi}{2}$（$n\ge1$）。
 
-定理 3.2 的 $\sum c_k^2\|\phi_k\|^2\le\|f\|^2$ 称为 Bessel 不等式，它保证展开系数平方可和，从而截断展开在均方意义下收敛。连续区间上的最佳平方逼近还可继续推广到三角基，得到 Fourier 级数与其离散版 DFT。
+定理 3.1 的 $\sum c_k^2\|\phi_k\|^2\le\|f\|^2$ 称为 Bessel 不等式，它保证展开系数平方可和，从而截断展开在均方意义下收敛。连续区间上的最佳平方逼近还可继续推广到三角基，得到 Fourier 级数与其离散版 DFT。
 
 ## 4. 离散最小二乘拟合
 
@@ -197,13 +197,13 @@ $$\mathrm{e}^{x}\approx\frac{12+6x+x^{2}}{12-6x+x^{2}},$$
     求 $f(x)=x^{3}$ 在 $[-1,1]$ 上的一次最佳平方逼近，并算出最小误差。
 
 ??? note "解答"
-    取正交基 $P_0=1$、$P_1=x$，由定理 3.2：
+    取正交基 $P_0=1$、$P_1=x$，由定理 3.1：
 
     $$c_0=\frac{\langle x^{3},1\rangle}{\langle1,1\rangle}=\frac{1}{2}\int_{-1}^{1}x^{3}\mathrm{d}x=0,\qquad c_1=\frac{\langle x^{3},x\rangle}{\langle x,x\rangle}=\frac{\int_{-1}^{1}x^{4}\mathrm{d}x}{\int_{-1}^{1}x^{2}\mathrm{d}x}=\frac{2/5}{2/3}=\frac35 .$$
 
     故最佳一次平方逼近为 $p(x)=\frac35x$。
 
-    最小误差由定理 3.2 的公式给出：
+    最小误差由定理 3.1 的公式给出：
 
     $$\|x^{3}-p\|^{2}=\|x^{3}\|^{2}-c_1^{2}\|x\|^{2}=\frac{2}{7}-\frac{9}{25}\cdot\frac{2}{3}=\frac{2}{7}-\frac{6}{25}=\frac{8}{175}\approx0.0457 .$$
 
@@ -247,7 +247,7 @@ $$\mathrm{e}^{x}\approx\frac{12+6x+x^{2}}{12-6x+x^{2}},$$
 
 ## 相关页面
 
-- 先修：[插值法](interpolation.md)、[误差分析与计算机算术](error-arithmetic.md)
+- 先修：[插值法](interpolation.md)、[插值余项、Runge 现象与插值矩阵](interpolation-error-runge.md)、[误差分析与计算机算术](error-arithmetic.md)
 - 后续：[数值积分与数值微分](numerical-integration.md)、[常微分方程数值解](ode.md)
 - 线性代数：[最小二乘问题](../numerical-linear-algebra/least-squares.md)、[奇异值分解与低秩逼近](../numerical-linear-algebra/svd.md)、[正交变换与 QR 分解](../numerical-linear-algebra/orthogonal-qr.md)、[向量范数与矩阵范数](../numerical-linear-algebra/norms.md)
 - 同区：[线性方程组直接解法](linear-systems-direct.md)

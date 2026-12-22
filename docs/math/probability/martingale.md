@@ -3,9 +3,11 @@
 鞅（martingale）描述“公平游戏”：在已知当前信息的条件下，下一时刻的期望值等于当前值。它把条件期望、停时与可选抽样定理组织成一套强有力的工具，可用于计算吸收概率、证明收敛性，并解释分支过程的灭绝现象。
 
 !!! tip "前置与后续"
-    前置：[随机过程引论](basics.md)的条件期望与[Markov 链](markov-chain.md)的状态分类。后续：[Brown 运动](brownian.md)的鞅性、[Poisson 过程](poisson.md)的补偿过程；金融与序贯分析中的应用可参阅相关文献。
+    前置：[随机过程引论](basics.md)的条件期望；[随机游走与分支过程](random-walk.md)的常返性与灭绝概率。后续：[Brown 运动](brownian.md)的鞅性；[Poisson 过程](poisson.md)的补偿过程。对照：[Markov 链](markov-chain.md)的吸收概率与状态分类；[平稳过程](stationary.md)的时间相依结构。
 
 ## 1. 条件期望与信息流
+
+**分工**：条件期望的初等定义与全期望公式见[随机过程引论](basics.md)第 4 节；这里改用信息流语言重述，并补充投影与最佳预报的解释。
 
 !!! abstract "定义 1.1（给定信息流的条件期望）"
     设 $X$ 可积，$\mathcal{F}$ 为概率空间上的一个 $\sigma$ 域（代表“已知信息”）。称可积随机变量 $Y$ 为 $X$ 在给定 $\mathcal{F}$ 下的**条件期望**，记 $Y=\mathbb{E}(X\mid\mathcal{F})$，若
@@ -112,7 +114,7 @@
     故可交换期望与求和。再由 $\mathbb{E}[X_n\mathbf{1}_{\{T\ge n\}}]=\mathbb{E}X_1\Pr\{T\ge n\}$，求和得 $\mathbb{E}S_T=\mathbb{E}X_1\cdot\mathbb{E}T$。$\square$
 
 !!! example "例 3.1（赌徒输光的期望时长）"
-    设简单对称随机游动 $S_n=\sum_{i=1}^nX_i$，$X_i=\pm1$ 等概率，$S_0=0$。令 $T=\inf\{n:S_n=a\text{ 或 }S_n=-b\}$，$a,b>0$。求 $\mathbb{E}T$。
+    设简单对称随机游走 $S_n=\sum_{i=1}^nX_i$，$X_i=\pm1$ 等概率，$S_0=0$。令 $T=\inf\{n:S_n=a\text{ 或 }S_n=-b\}$，$a,b>0$。求 $\mathbb{E}T$。
 
 ??? note "解答"
     由 $\mathbb{E}(S_{n+1}^2-S_n^2\mid\mathcal{F}_n)=1$ 知 $S_n^2-n$ 是鞅。$T$ 几乎必然有限且可验证可选抽样条件，故 $\mathbb{E}S_T^2=\mathbb{E}T$。而 $S_T$ 以概率 $b/(a+b)$ 取 $a$、以概率 $a/(a+b)$ 取 $-b$，故
@@ -131,7 +133,7 @@
 ??? note "证明（思路）"
     **要证**：若 $\{X_n\}$ 为下鞅且 $\sup_n\mathbb{E}|X_n|\le K<\infty$，则 $X_n$ 几乎必然收敛到某个可积随机变量 $X$，且 $\mathbb{E}|X|\le K$。
 
-    对任意 $a<b$，记 $N_n$ 为 $X_1,\dots,X_n$ 上穿区间 $[a,b]$ 的次数。**上穿不等式**给出 $\mathbb{E}N_n\le\frac{\mathbb{E}|X_n|+a}{b-a}\le\frac{K+a}{b-a}$。
+    对任意 $a<b$，记 $N_n$ 为 $X_1,\dots,X_n$ 上穿区间 $[a,b]$ 的次数。**上穿不等式**给出 $\mathbb{E}N_n\le\frac{\mathbb{E}|X_n|+|a|}{b-a}\le\frac{K+|a|}{b-a}$。
 
     故 $\mathbb{E}N_\infty<\infty$，从而 $N_\infty<\infty$ 几乎必然。
 
@@ -148,12 +150,14 @@
 
 ## 5. 应用：分支过程
 
+**分工**：分支过程的路径计数、母函数迭代与最小根判别在[随机游走与分支过程](random-walk.md)第 4–5 节有完整展开；本节作为鞅论的应用重述同一结论，详细推导以该页为准。
+
 !!! abstract "定义 5.1（Galton–Watson 分支过程）"
     设 $Z_{n,i}$（$n\ge0$，$i\ge1$）独立同分布、取非负整数值，$X_0=1$，并递归定义
 
     $$X_{n+1}=\sum_{i=1}^{X_n}Z_{n,i}.$$
 
-    则称 $\{X_n\}$ 为**分支过程**（branching process），$X_n$ 为第 $n$ 代个体数，$Z_{n,i}$ 为第 $n$ 代第 $i$ 个个体产生的后代数。记 $\mu=\mathbb{E}Z_{1,1}$，$\varphi(s)=\mathbb{E}s^{Z_{1,1}}$ 为后代分布的生成函数。
+    则称 $\{X_n\}$ 为**分支过程**（branching process），$X_n$ 为第 $n$ 代个体数，$Z_{n,i}$ 为第 $n$ 代第 $i$ 个个体产生的后代数。记 $\mu=\mathbb{E}Z_{1,1}$，$\varphi(s)=\mathbb{E}s^{Z_{1,1}}$ 为后代分布的概率母函数。
 
     由随机和公式，$\mathbb{E}X_{n+1}=\mu\mathbb{E}X_n$，故 $\mathbb{E}X_n=\mu^n$；且 $M_n=\mu^{-n}X_n$ 是鞅（$\mu>0$ 时）。
 
@@ -163,7 +167,7 @@
 ??? note "证明"
     **要证**：$q=\lim_{n\to\infty}\Pr\{X_n=0\}$ 是方程 $\varphi(s)=s$ 在 $[0,1]$ 上的最小非负根，且 $q=1$ 当且仅当 $\mu\le1$。
 
-    记 $q_n=\Pr\{X_n=0\}$。由 $X_n$ 的生成函数 $\varphi_n=\varphi\circ\varphi_{n-1}$ 得 $q_n=\varphi(q_{n-1})$，且 $q_n$ 单调递增（因 $\varphi$ 在 $[0,1]$ 上递增、$\varphi(0)=p_0>0$）。故 $q=\lim q_n$ 存在且 $q=\varphi(q)$。
+    记 $q_n=\Pr\{X_n=0\}$。由 $X_n$ 的概率母函数 $\varphi_n=\varphi\circ\varphi_{n-1}$ 得 $q_n=\varphi(q_{n-1})$，且 $q_n$ 单调递增（因 $\varphi$ 在 $[0,1]$ 上递增、$\varphi(0)=p_0>0$）。故 $q=\lim q_n$ 存在且 $q=\varphi(q)$。
 
     设 $x$ 为方程任一非负根。由 $q_1=\varphi(0)<\varphi(x)=x$ 及 $\varphi$ 的单调性，归纳得 $q_n<x$，故 $q\le x$，即 $q$ 是最小根。
 
@@ -179,8 +183,7 @@
 
 对分支过程，$\operatorname{Var}X_{n+1}=\mu^2\operatorname{Var}X_n+\sigma^2\mu^n$（$\sigma^2=\operatorname{Var}Z$），迭代可得 $\operatorname{Var}X_n=\sigma^2\mu^{n-1}(1+\mu+\dots+\mu^{n-1})$。当 $\mu<1$ 时 $\operatorname{Var}X_n=\sigma^2\mu^{n-1}(1-\mu^n)/(1-\mu)\to0$，群体规模最终为 $0$；当 $\mu>1$ 时方差随 $\mu^{2n}$ 爆发，灭绝与小概率爆发并存。
 
-在分支过程的文献中，$\mu=1$ 称为临界分支过程，其灭绝时间虽然有限但期望为无穷。
-临界情形 $\mu=1$ 需要单独说明：此时 $\mathbb{E}X_n=1$ 对一切 $n$ 成立，但 $X_n$ 仍以概率 $1$ 灭绝，只是平均规模被极少数“爆发”的轨道拉高。这再次说明“期望收敛”与“几乎必然收敛”是两种不同的收敛。
+$\mu=1$ 称为**临界分支过程**：此时 $\mathbb{E}X_n=1$ 对一切 $n$ 成立，但 $X_n$ 仍以概率 $1$ 灭绝，灭绝时间有限而期望为无穷；平均规模被极少数“爆发”的轨道拉高。这再次说明“期望收敛”与“几乎必然收敛”是两种不同的收敛。
 
 ## 6. 补偿与分解
 
@@ -219,10 +222,10 @@
 
     **3.** $\mathbb{E}X_n=\mu^n\to0$，故 $\Pr\{X_n\ge1\}\le\mathbb{E}X_n\to0$，于是 $\Pr\{X_n=0\}\to1$，灭绝概率为 $1$，与定理 5.1 中 $\mu\le1$ 的结论一致。
 
-    **4.** 设 $M_n$ 为从 $0$ 出发的对称随机游动，$T=\inf\{n:M_n=1\}$。则 $T<\infty$ a.s.，但 $\mathbb{E}T=\infty$，且 $M_T=1\ne M_0=0$，故无界停时下等式失效。
+    **4.** 设 $M_n$ 为从 $0$ 出发的对称随机游走，$T=\inf\{n:M_n=1\}$。则 $T<\infty$ a.s.，但 $\mathbb{E}T=\infty$，且 $M_T=1\ne M_0=0$，故无界停时下等式失效。
 
 ## 相关页面
 
-- 先修：[随机过程引论](basics.md)、[Markov 链](markov-chain.md)
+- 先修：[随机过程引论](basics.md)、[随机游走与分支过程](random-walk.md)
 - 后续：[Brown 运动](brownian.md)的鞅性、[Poisson 过程](poisson.md)的补偿过程
-- 对照：[平稳过程](stationary.md)、[连续时间 Markov 链与生灭过程](continuous-markov.md)
+- 对照：[Markov 链](markov-chain.md)的吸收概率、[平稳过程](stationary.md)、[连续时间 Markov 链与生灭过程](continuous-markov.md)

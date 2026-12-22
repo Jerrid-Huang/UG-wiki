@@ -263,3 +263,4 @@ Hermite 插值按两端的函数值与切向量构造一段曲线。Coons 把同
 - 收敛性：[连续性与收敛性](../analysis/continuity-convergence.md)
 - 几何：[空间解析几何与向量代数](space-analytic-geometry.md)
 - 级数与逼近后续：[幂级数与 Taylor 级数](../analysis/power-series-functions.md)、[函数列与函数项级数](../analysis/function-series.md)：Bernstein 多项式是 Weierstrass 逼近定理的构造性证明，可与这两页对读。
+- 目录：[微积分](index.md)：本区目录与全部页面的阅读顺序。

@@ -1,9 +1,9 @@
 # 乘积测度与重积分
 
-一元积分把「面积」变成「原函数之差」，多元积分则要先把一维的测度乘成高维的测度。乘积测度的构造只有一种自然选择：矩体的体积必须满足 $|I\times J|=|I|\cdot|J|$，其余由 Carathéodory 扩张决定。真正的问题是换序：重积分能不能拆成两次一元积分？Tonelli 定理对非负函数无条件给出肯定答案，Fubini 定理把它推广到可积函数，而截面测度公式不过是 Tonelli 定理取 $f=\chi_E$ 的特例。
+一元积分把「面积」变成「原函数之差」，多元积分则要先把一维的测度乘成高维的测度。乘积测度的构造只有一种自然选择：矩体的体积必须满足 $|I\times J|=|I|\cdot|J|$，其余由 Carathéodory 扩张决定。真正的问题是换序：重积分能不能拆成两次一元积分？Tonelli 定理对非负函数无条件给出肯定答案，Fubini 定理把它推广到可积函数，而截面测度公式不过是 Tonelli 定理取 $f=\mathbf{1}_E$ 的特例。
 
 !!! tip "前置与后续"
-    - 前置：[测度的构造](measure-construction.md) 的 Carathéodory 扩张与零测集、[积分收敛定理](convergence-theorems.md) 的 Levi 引理与控制收敛，是本页全部证明的工具。
+    - 前置：[测度的构造：从外测度到可测集](measure-construction.md) 的 Carathéodory 扩张与零测集、[积分收敛定理：把极限搬进积分号](convergence-theorems.md) 的 Levi 引理与控制收敛，是本页全部证明的工具。
     - 后续：[L^p 空间与 Fourier 变换](lp-fourier.md) 用本页的换序定理证明卷积不等式与 Plancherel 定理；[多元积分](../calculus/multiple-integrals.md) 的 Riemann 重积分是本页结论在连续函数上的特例。
 
 ## 1. 乘积空间与乘积测度
@@ -32,7 +32,7 @@
 
 ## 2. Tonelli 定理：非负函数可以无条件换序
 
-对非负可测函数，重积分与累次积分相等，不需要任何可积性假设——两边都可能等于 $+\infty$。证明的办法是把函数从特征函数一路「爬」到非负可测函数：矩形上直接算，开集上用不交矩形分解，可测集上用递减开集逼近，简单函数用线性性，最后用 Levi 定理取单调极限。
+对非负可测函数，重积分与累次积分相等，不需要任何可积性假设——两边都可能等于 $+\infty$。证明的办法是把函数从示性函数一路「爬」到非负可测函数：矩形上直接算，开集上用不交矩形分解，可测集上用递减开集逼近，简单函数用线性性，最后用 Levi 定理取单调极限。
 
 !!! abstract "定理 2.1（Tonelli 定理）"
     设 $f(x,y)$ 是 $\mathbb{R}^p\times\mathbb{R}^q$ 上的非负可测函数。则 (A) 对几乎处处的 $x$，$f(x,\cdot)$ 是 $\mathbb{R}^q$ 上的非负可测函数；(B) $F_f(x)=\int_{\mathbb{R}^q}f(x,y)\,dy$ 是 $\mathbb{R}^p$ 上的非负可测函数；(C)
@@ -42,13 +42,13 @@
 ??? note "证明"
     **要证**：满足 (A)(B)(C) 的非负可测函数全体包含一切非负可测函数。
 
-    **第一步（特征函数）**：$f=\chi_{I\times J}$ 时，$F_f=|J|\chi_I$，(A)(B)(C) 直接验证；由线性性，非负简单函数也满足。
+    **第一步（示性函数）**：$f=\mathbf{1}_{I\times J}$ 时，$F_f=|J|\mathbf{1}_I$，(A)(B)(C) 直接验证；由线性性，非负简单函数也满足。
 
     **第二步（开集与可测集）**：开集是半开闭矩体的可数不交并，用 Levi 定理过渡；一般可测集用递减开集逼近，差的测度趋于零。
 
     **第三步（简单函数到一般函数）**：非负可测函数是简单函数渐升列的极限，对 $F_{f_k}$ 用 Levi 定理，两次单调极限保持 (C) 中的等式。$\square$
 
-换序对 Riemann 积分并不成立：在 $[0,1]^2$ 中取一个稠密集 $E$，使任一平行于坐标轴的直线至多与 $E$ 交于一点，令 $f=\chi_E$。则 $f$ 不是 Riemann 可积的，但两个累次 Riemann 积分都等于 $0$。这说明 Tonelli 定理用的是 Lebesgue 积分的可数可加性，而不是连续性。
+换序对 Riemann 积分并不成立：在 $[0,1]^2$ 中取一个稠密集 $E$，使任一平行于坐标轴的直线至多与 $E$ 交于一点，令 $f=\mathbf{1}_E$。则 $f$ 不是 Riemann 可积的，但两个累次 Riemann 积分都等于 $0$。这说明 Tonelli 定理用的是 Lebesgue 积分的可数可加性，而不是连续性。
 
 ## 3. Fubini 定理：可积函数的换序
 
@@ -82,15 +82,15 @@
 
     **第一步（可测性）**：把 $E,F$ 写成可数个有界闭集之并与零测集之并（外开内闭逼近）。有界闭集之积是闭集，可数个这样的积取并仍可测；$E\times F$ 与其余部分的差落在零测集之积中，后者被总测度任意小的矩形覆盖，仍零测。
 
-    **第二步（测度）**：$\chi_{E\times F}(x,y)=\chi_E(x)\chi_F(y)$，对非负可测函数 $\chi_E(x)\chi_F(y)$ 用 Tonelli 定理，得
+    **第二步（测度）**：$\mathbf{1}_{E\times F}(x,y)=\mathbf{1}_E(x)\mathbf{1}_F(y)$，对非负可测函数 $\mathbf{1}_E(x)\mathbf{1}_F(y)$ 用 Tonelli 定理，得
 
-    $$m(E\times F)=\int_{\mathbb{R}^p}\chi_E(x)\,dx\int_{\mathbb{R}^q}\chi_F(y)\,dy=m(E)m(F).$$
+    $$m(E\times F)=\int_{\mathbb{R}^p}\mathbf{1}_E(x)\,dx\int_{\mathbb{R}^q}\mathbf{1}_F(y)\,dy=m(E)m(F).$$
 
     **第三步（无穷情形）**：若 $m(E)$ 或 $m(F)$ 为无穷，先取有界截断再用 Levi 定理取极限。$\square$
 
 ## 4. 截面测度与积分的几何意义
 
-Tonelli 定理取 $f=\chi_E$，就把「重积分」翻译成「截面的测度积分」。这条截面公式是理解重积分几何意义的钥匙：积分的值就是下方图形的测度。
+Tonelli 定理取 $f=\mathbf{1}_E$，就把「重积分」翻译成「截面的测度积分」。这条截面公式是理解重积分几何意义的钥匙：积分的值就是下方图形的测度。
 
 !!! abstract "定义 4.1（截面）"
     设 $E\subset\mathbb{R}^{p+q}$。对 $x\in\mathbb{R}^p$，称 $E(x)=\{y\in\mathbb{R}^q:(x,y)\in E\}$ 为 $E$ 在 $x$ 处的截面；对函数 $f$，称 $f_x(y)=f(x,y)$ 为 $f$ 在 $x$ 处的截函数。
@@ -103,7 +103,7 @@ Tonelli 定理取 $f=\chi_E$，就把「重积分」翻译成「截面的测度�
 ??? note "证明"
     **要证**：截面可测且积分公式成立。
 
-    **第一步（用 Tonelli）**：在 Tonelli 定理中取 $f=\chi_E$，则 $F_f(x)=\int\chi_E(x,y)dy=m(E(x))$。
+    **第一步（用 Tonelli）**：在 Tonelli 定理中取 $f=\mathbf{1}_E$，则 $F_f(x)=\int\mathbf{1}_E(x,y)dy=m(E(x))$。
 
     **第二步（结论）**：由定理 2.1 的 (A)(B)(C) 得 $E(x)$ 几乎处处可测、$m(E(x))$ 可测，且 $m(E)=\int F_f(x)dx=\int m(E(x))dx$。$\square$
 
@@ -149,7 +149,7 @@ Tonelli 定理取 $f=\chi_E$，就把「重积分」翻译成「截面的测度�
 ??? note "证明"
     **要证**：将 $|f|^p$ 写成分布函数的积分。
 
-    **第一步（用 Tonelli）**：对 $E\times(0,\infty)$ 上的非负可测函数 $F(x,\lambda)=p\lambda^{p-1}\chi_{\{|f(x)|>\lambda\}}$ 用 Tonelli 定理，先对 $x$ 积分得 $\int_EF(x,\lambda)dx=p\lambda^{p-1}f_*(\lambda)$。
+    **第一步（用 Tonelli）**：对 $E\times(0,\infty)$ 上的非负可测函数 $F(x,\lambda)=p\lambda^{p-1}\mathbf{1}_{\{|f(x)|>\lambda\}}$ 用 Tonelli 定理，先对 $x$ 积分得 $\int_EF(x,\lambda)dx=p\lambda^{p-1}f_*(\lambda)$。
 
     **第二步（交换）**：$\int_0^{\infty}p\lambda^{p-1}f_*(\lambda)d\lambda=\int_E dx\int_0^{|f(x)|}p\lambda^{p-1}d\lambda$。
 
@@ -240,7 +240,7 @@ Tonelli 定理取 $f=\chi_E$，就把「重积分」翻译成「截面的测度�
 ??? note "习题答案"
     **1.** 三次使用 Tonelli 定理：先对 $z$ 积分，$I_1$ 与 $I_2$ 的乘积写成 $\iint f_1(y,z)f_2(x,z)\,dxdydz$；再对 $y$ 积分，把 $f_3$ 乘进去，得到 $\int_{\mathbb{R}^3}F\,dxdydz$。每一步被积函数都非负，换序合法，故等式成立。
 
-    **2.** 注意 $m((A-\{x\})\cap B)=\int_{\mathbb{R}^n}\chi_A(x+z)\chi_B(z)\,dz$。对 $x$ 积分并用 Tonelli 定理换序得 $\int_{\mathbb{R}^n}\chi_B(z)\,dz\int_{\mathbb{R}^n}\chi_A(x+z)\,dx=m(B)m(A)$。
+    **2.** 注意 $m((A-\{x\})\cap B)=\int_{\mathbb{R}^n}\mathbf{1}_A(x+z)\mathbf{1}_B(z)\,dz$。对 $x$ 积分并用 Tonelli 定理换序得 $\int_{\mathbb{R}^n}\mathbf{1}_B(z)\,dz\int_{\mathbb{R}^n}\mathbf{1}_A(x+z)\,dx=m(B)m(A)$。
 
     **3.** 拆成
 
@@ -250,8 +250,8 @@ Tonelli 定理取 $f=\chi_E$，就把「重积分」翻译成「截面的测度�
 
 ## 相关页面
 
-- [测度的构造](measure-construction.md)：乘积测度是 Carathéodory 扩张的第二个例子，那里建立了扩张定理与零测集。
-- [积分收敛定理](convergence-theorems.md)：Tonelli 定理的证明靠 Levi 引理，Fubini 定理的换序使控制收敛可以逐层使用。
-- [L^p 空间与 Fourier 变换](lp-fourier.md)：本页的 Hölder、Minkowski 不等式在那里用于证明 Riesz–Fischer 定理与 Plancherel 定理。
+- [测度的构造：从外测度到可测集](measure-construction.md)：乘积测度是 Carathéodory 扩张的第二个例子，那里建立了扩张定理与零测集。
+- [积分收敛定理：把极限搬进积分号](convergence-theorems.md)：Tonelli 定理的证明靠 Levi 引理，Fubini 定理的换序使控制收敛可以逐层使用。
+- [L^p 空间与 Fourier 变换](lp-fourier.md)：本页第 6 节只给出 Hölder、Minkowski 不等式的陈述，那里的第 2 节给出 Young 不等式与完整证明，并把它们用于 Riesz–Fischer 定理与 Plancherel 定理。
 - [多元积分](../calculus/multiple-integrals.md)：Riemann 重积分的换序与 Fubini 定理的连续函数特例。
 - [Riemann 积分](../analysis/riemann-integral.md)：对照阅读可看清「可数覆盖」比「分割求和」多出了什么。

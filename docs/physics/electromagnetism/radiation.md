@@ -2,9 +2,11 @@
 
 静电场的库仑定律与稳恒磁场的毕奥–萨伐尔定律都把源与场写在同一时刻，但电磁作用只能以光速 $c$ 传播：源的任何变动都要过 $R/c$ 才被远处的场点感知。本页先把这句话写成推迟势，再在“源尺寸远小于波长”的前提下按多极展开，得到电偶极、磁偶极与电四极三种基本辐射；随后解出任意运动点电荷的 Liénard–Wiechert 势与相对论化的辐射功率，讨论辐射带走的能量如何反过来作用于源（Abraham–Lorentz 力），最后落到最常见的实际天线：半波振子。
 
+本页以宏观电流源的多极辐射与天线为主；单个运动电荷的速度场/加速度场、韧致与同步辐射谱、辐射阻尼与自然线宽见[运动电荷的场：推迟势、辐射与辐射阻尼](moving-charges-fields.md)，两页共享 Liénard–Wiechert 势与辐射反作用的基本结论。
+
 !!! tip "前置与后续"
-    - 前置：[静电场](electrostatics.md)（电势与泊松方程）、[稳恒电流与磁场](magnetostatics.md)（毕奥–萨伐尔定律）、[麦克斯韦方程与电磁波](maxwell-waves.md)（波动方程与坡印廷矢量）、[多极展开与电介质](multipoles-dielectrics.md)（静态多极展开与宏观场）
-    - 后续：[狭义相对论电动力学](relativistic-ed.md)（四维势、场强张量与场的变换）、[波导与谐振腔](waveguides.md)（导行波与馈电结构）
+    - 前置：[静电场](electrostatics.md)（电势与 Poisson 方程）、[稳恒电流与磁场](magnetostatics.md)（毕奥–萨伐尔定律）、[麦克斯韦方程组与电磁波](maxwell-waves.md)（波动方程与坡印廷矢量）、[多极展开、电介质与宏观电磁场](multipoles-dielectrics.md)（静态多极展开与宏观场）
+    - 后续：[狭义相对论电动力学](relativistic-ed.md)（四维势、场强张量与场的变换）、[运动电荷的场](moving-charges-fields.md)（单电荷的场与辐射谱）、[波导与谐振腔](waveguides.md)（导行波与馈电结构）
 
 ## 1. 推迟势与 Lorenz 规范下的解
 
@@ -318,12 +320,14 @@ $$\boldsymbol E_{\rm acc}=\frac{q}{4\pi\varepsilon_0 c}\Big[\frac{\hat{\boldsymb
 
 ## 相关页面
 
-- [麦克斯韦方程与电磁波](maxwell-waves.md)：方程组、波动方程与坡印廷矢量，本页的出发点。
+- [麦克斯韦方程组与电磁波](maxwell-waves.md)：方程组、波动方程与坡印廷矢量，本页的出发点。
 
-- [静电场](electrostatics.md)：电势、泊松方程与库仑场，即推迟势在静态下的极限。
+- [静电场](electrostatics.md)：电势、Poisson 方程与库仑场，即推迟势在静态下的极限。
 
-- [稳恒电流与磁场](magnetostatics.md)：毕奥–萨伐尔定律与磁矩的图像，磁偶极辐射的静态对应。
+- [稳恒电流与磁场：毕奥-萨伐尔定律、安培环路定理与电磁感应](magnetostatics.md)：毕奥–萨伐尔定律与磁矩的图像，磁偶极辐射的静态对应。
 
 - [狭义相对论电动力学](relativistic-ed.md)：四维记号、场强张量与场的变换，理解 Liénard–Wiechert 势与相对论辐射的下一步。
 
 - [波导与谐振腔](waveguides.md)：导行波、模式与馈电结构，天线之前的“最后一公里”。
+
+- [运动电荷的场：推迟势、辐射与辐射阻尼](moving-charges-fields.md)：单个运动电荷的速度场、加速度场、韧致与同步辐射谱，与本页并行阅读。

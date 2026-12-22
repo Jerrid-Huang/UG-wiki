@@ -46,7 +46,7 @@ $$\mathrm{d}i_D=\left.\frac{\partial i_D}{\partial u_{GS}}\right|_{U_{DS}}\mathr
 
 跨导可以写成工作电流的函数，从而看出工作点怎样影响增益。
 
-!!! abstract "定理 2.2（跨导的表达式）"
+!!! abstract "定理 2.1（跨导的表达式）"
     对增强型 MOS 管，饱和区 $I_D=K(U_{GS}-U_{TN})^2$，故
 
     $$g_m=2K(U_{GS}-U_{TN})=2\sqrt{KI_D}.$$
@@ -237,4 +237,3 @@ FET 放大电路的设计可以按“先定 Q 点、再算跨导、最后算三�
 - 先修：[场效应管](mosfet.md)、[基本放大电路](amplifier-basics.md)、[线性电路基础回顾](linear-circuit-review.md)
 - 后续：[频率响应与多级放大](frequency-response.md)、[差分放大电路](differential-amplifier.md)、[电流源与有源负载](current-sources.md)
 - 应用：[小信号调谐放大器](tuned-amplifier.md)、[功率放大与直流稳压电源](power-supply.md)
-- 附录：[符号表](../../appendix/notation.md)

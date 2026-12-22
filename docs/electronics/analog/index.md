@@ -1,10 +1,10 @@
-# 模拟电路
+# 模拟电子技术
 
 本区共 23 个知识点页面，按认知顺序排列。
 
 ## 阅读顺序
 
-电路分析基础（线性电路回顾）→ 器件（半导体、二极管、BJT、MOSFET）→ 单管放大（基本放大、FET 放大）→ 频率响应 → 系统函数与频域指标 → 电流源与有源负载 → 差分放大 → 反馈 → 运放（理想、内部、应用）→ 模拟乘法器 → 仪用放大与误差 → 有源滤波与稳定性 → 信号产生与电源 → 调谐放大。反馈是分水岭：读懂反馈，运放与振荡器都是推论。
+电路分析基础（线性电路基础回顾）→ 器件（半导体、二极管）→ 整流与滤波 → 晶体管（BJT、MOSFET）→ 单管放大（基本放大、FET 放大）→ 频率响应 → 系统函数与频域指标 → 电流源与有源负载 → 差分放大 → 反馈 → 运放（理想、内部、应用）→ 模拟乘法器 → 仪用放大与误差 → 有源滤波与稳定性 → 信号产生与电源 → 调谐放大。反馈是分水岭：读懂反馈，运放与振荡器都是推论。
 
 [线性电路基础回顾](linear-circuit-review.md) → [半导体基础与 PN 结](semiconductor.md) → [二极管及其应用电路](diode.md) → [整流与滤波电路](rectifier-filter.md) → [双极型晶体管](bjt.md) → [场效应管](mosfet.md) → [基本放大电路](amplifier-basics.md) → [场效应管放大电路](fet-amplifier.md) → [频率响应与多级放大](frequency-response.md) → [系统函数与频率响应](system-functions.md) → [电流源与有源负载](current-sources.md) → [差分放大电路](differential-amplifier.md) → [反馈放大电路](feedback.md) → [运算放大电路](opamp.md) → [集成运放内部电路](integrated-opamp.md) → [集成运放应用电路](opamp-applications.md) → [模拟乘法器](analog-multiplier.md) → [仪用放大与运放误差](opamp-errors.md) → [有源滤波电路](active-filters.md) → [频率补偿与稳定性](opamp-compensation.md) → [信号产生电路](oscillators.md) → [功率放大与直流稳压电源](power-supply.md) → [小信号调谐放大器](tuned-amplifier.md)
 

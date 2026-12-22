@@ -3,8 +3,8 @@
 原子核物理研究原子核的组成、性质、结构及其转化规律。本页从核的尺度、自旋与磁矩出发，建立结合能与液滴模型，说明核力与壳层结构，并系统讨论放射性衰变、核反应以及裂变与聚变。它把量子力学的基本工具用于 MeV 量级的核现象，也是理解核能、核技术与核天体物理的起点。
 
 !!! tip "前置与后续"
-    前置：[原子物理](../quantum/atomic-physics.md)、[氢原子与角动量](../quantum/hydrogen.md)、[自旋与泡利矩阵](../quantum/spin.md)、[交换对称性与多电子原子](../quantum/many-electron.md)。
-    后续：[量子力学·形式体系](../qm/formalism.md)、[量子力学·微扰与散射](../qm/perturbation-scattering.md)、[热力学基本定律](../thermal/thermodynamics-laws.md)、[量子技术](../quantum/quantum-tech.md)。
+    前置：[原子模型的发展](atomic-models.md)（α 散射与核式模型）、[单电子原子与光谱](one-electron-atoms.md)（奇特原子与核尺度）、[原子物理](../quantum/atomic-physics.md)、[氢原子与角动量](../quantum/hydrogen.md)、[自旋与泡利矩阵](../quantum/spin.md)、[交换对称性与多电子原子](../quantum/many-electron.md)。
+    后续：[粒子物理与标准模型](particle-physics.md)（夸克、弱作用与 β 衰变）、[量子力学·形式体系](../qm/formalism.md)、[量子力学·微扰与散射](../qm/perturbation-scattering.md)、[热力学定律](../thermal/thermodynamics-laws.md)、[量子技术](../quantum/quantum-tech.md)。
 
 ## 1. 原子核的组成、尺度与量子性质
 
@@ -254,5 +254,5 @@
 - [自旋与泡利矩阵](../quantum/spin.md)：核子自旋、磁矩与自旋–轨道耦合的基础。
 - [交换对称性与多电子原子](../quantum/many-electron.md)：全同粒子与 Pauli 原理，对应核内的配对与统计性。
 - [量子力学·微扰与散射](../qm/perturbation-scattering.md)：β 衰变速率与核反应截面的理论工具。
-- [热力学基本定律](../thermal/thermodynamics-laws.md)：聚变等离子体与核反应堆热循环的背景。
+- [热力学定律](../thermal/thermodynamics-laws.md)：聚变等离子体与核反应堆热循环的背景。
 - 本区：[粒子物理与标准模型](particle-physics.md)（夸克、弱作用与 $\beta$ 衰变）、[X 射线谱与 Moseley 定律](x-rays.md)（内壳层跃迁与核外电子）、[固体物理初步](solid-state.md)（核与凝聚态的尺度对照）

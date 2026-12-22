@@ -1,247 +1,224 @@
 # 对称性与守恒律
 
-量子力学里的对称性有三重后果：给出守恒量、解释能级简并、限制跃迁矩阵元。本页先建立“对称性 ⟺ 与哈密顿量对易的算符”这一语言，再依次处理平移、转动、宇称、时间反演四种变换，导出动量与角动量守恒、Bloch 定理、宇称与转动选择定则，最后说明简并何时出现、对称性破缺时又如何消失。前置是对易关系、本征值问题与定态薛定谔方程。
+量子力学把对称性定义为哈密顿量 $H$ 在变换下的不变性：连续对称变换的生成元与 $H$ 对易，因而是守恒量；离散变换则给出好量子数与选择定则。本页从这条语言出发，依次处理平移、转动、宇称与时间反演，并说明简并的来源、偶然简并与对称破缺。
 
 !!! tip "前置与后续"
-    - 前置：[形式体系与态矢量](formalism.md) 中的厄米算符、共同本征态与 Ehrenfest 定理；[角动量与对称性](angular-momentum.md) 中的角动量代数与球谐函数。
-    - 后续：[近似方法：变分法、WKB 与绝热近似](approximation-methods.md) 中被绝热追踪的“好量子数”；[氢原子与角动量](../quantum/hydrogen.md) 中的 Zeeman 分裂与偶然简并。
+    前置：[形式体系与态矢量](formalism.md) 的对易关系、共同本征态与 Ehrenfest 定理；[角动量与对称性](angular-momentum.md) 的角动量代数与球谐函数（可与本页并行阅读）。
+
+    后续：[定态微扰与散射](perturbation-scattering.md) 中的简并来源与选择定则；[近似方法：变分法、WKB 与绝热近似](approximation-methods.md) 中被绝热追踪的好量子数。
 
 ## 1. 对称变换与守恒量
 
-“系统具有某种对称性”的精确含义只有一句：哈密顿量在该变换下不变。这一步一旦说清楚，守恒律就成了对易性的推论，而不再需要逐条重新证明。
+“系统具有某种对称性”的精确含义是哈密顿量在该变换下不变。由此，守恒律不再需要逐条证明，而是对易性的推论。
 
-!!! abstract "定义 1.1（对称变换与对称性）"
-    设 $U$ 为幺正算符。若 $U^{\dagger}HU=H$，称 $U$ 是系统的一个**对称变换**，系统具有相应的对称性；等价说法是 $[H,U]=0$（因为对幺正 $U$，$U^{\dagger}HU=H$ 两边左乘 $U$ 即得 $HU=UH$）。对连续变换 $U(\alpha)=e^{-i\alpha G/\hbar}$，称厄米算符 $G$ 为该变换的**生成元**。
+!!! abstract "定义 1.1（对称变换与生成元）"
+    设 $U$ 为作用在态空间上的幺正算符。若 $U^\dagger H U=H$，称 $U$ 为系统的一个**对称变换**（symmetry transformation）；两边左乘 $U$ 即得等价形式 $[H,U]=0$。对连续变换族 $U(\alpha)=e^{-\mathrm{i}\alpha G/\hbar}$（$\alpha\in\mathbb R$），称厄米算符 $G$ 为该变换的**生成元**（generator）。
 
-!!! abstract "定理 1.1（守恒量的两种意义）"
-    设可观测量 $Q$ 厄米、不显含时间且 $[H,Q]=0$。则对任意态：(1) $\dfrac{d}{dt}\langle Q\rangle=0$；(2) 测量 $Q$ 得到任一给定本征值的概率不随时间改变；(3) $Q$ 与 $H$ 有共同本征基，$Q$ 的本征值可作为标记能级的好量子数。
+对称性约束的是哈密顿量而不是某个态，因此它的后果对任意态都成立；下面的守恒定理把这一点写成三条可检验的陈述。
+
+!!! abstract "定理 1.1（对称性与守恒量）"
+    设可观测量 $Q$ 厄米、不显含时间且 $[H,Q]=0$，其谱为离散。则对任意态：(1) $\mathrm{d}\langle Q\rangle/\mathrm{d}t=0$；(2) 测得 $Q$ 各本征值的概率不随时间改变；(3) $Q$ 与 $H$ 存在共同本征基，$Q$ 的本征值可用来标记能级。
 
 ??? note "证明"
-    **要证**：(1) 期望值不随时间变；(2) 各本征值的概率分布不随时间变；(3) 存在 $Q,H$ 的共同本征基。
+    **要证**：上述 (1)(2)(3)。
 
-    **已知**：(i) 广义 Ehrenfest 定理 $\frac{d}{dt}\langle Q\rangle=\frac{1}{i\hbar}\langle[Q,H]\rangle+\langle\partial Q/\partial t\rangle$（[形式体系与态矢量](formalism.md) 的定理 5.1）；(ii) $[H,Q]=0$ 且 $\partial Q/\partial t=0$；(iii) 谱分解 $|\Psi(t)\rangle=\sum_m c_me^{-iE_mt/\hbar}|\psi_m\rangle$；(iv) 测量概率 $P(q)=\sum_i|\langle f^{(i)}_q|\Psi(t)\rangle|^2$，$Q|f^{(i)}_q\rangle=q|f^{(i)}_q\rangle$；(v) 对易的厄米算符存在共同本征基。
+    **已知**：Ehrenfest 定理 $\frac{\mathrm{d}}{\mathrm{d}t}\langle Q\rangle=\frac{1}{\mathrm{i}\hbar}\langle[Q,H]\rangle+\left\langle\frac{\partial Q}{\partial t}\right\rangle$（[形式体系与态矢量](formalism.md) 的定理 5.1）；$[H,Q]=0$ 且 $Q$ 不显含时间；由对易厄米算符的共同本征基定理，可取 $H,Q$ 的共同本征基 $|n,q\rangle$，且 $H|n,q\rangle=E_n|n,q\rangle$、$Q|n,q\rangle=q|n,q\rangle$。
 
-    **第一步（期望值）**：由 (i)(ii)，右端两项都为零，故 $d\langle Q\rangle/dt=0$，这是 (1)。
+    **第一步（期望值）**：由 Ehrenfest 定理与已知条件，右端两项都为零，故 $\mathrm{d}\langle Q\rangle/\mathrm{d}t=0$，即 (1)。
 
-    **第二步（概率分布）**：由 (v) 取 $Q$ 与 $H$ 的共同本征矢 $|f^{(i)}_q\rangle=|\psi^{(i)}_q\rangle$，其能量为 $E^{(i)}_q$。则
+    **第二步（概率分布）**：把态按共同本征基展开，
+    $$|\Psi(t)\rangle=\sum_{n,q}c_{nq}e^{-\mathrm{i}E_nt/\hbar}|n,q\rangle ,$$
+    则测得本征值 $q$ 的概率为 $P(q)=\sum_n|c_{nq}|^2$，各相位因子的模为 $1$，$P(q)$ 与 $t$ 无关，即 (2)。
 
-    $$\langle\psi^{(i)}_q|\Psi(t)\rangle=c^{(i)}_qe^{-iE^{(i)}_qt/\hbar},\qquad P(q)=\sum_i\big|c^{(i)}_q\big|^2,$$
+    **第三步（共同本征基）**：$Q$ 与 $H$ 对易保证共同本征基存在（见已知），在这组基下能量相同的态可由 $q$ 区分；$q$ 因此是标记能级的好量子数，即 (3)。
 
-    相位模为 $1$ 被 $|\cdot|^2$ 消去，$P(q)$ 与 $t$ 无关，这是 (2)。
+    **结论**：若 $Q$ 与 $H$ 对易且不显含时间，则 $Q$ 守恒，守恒律等价于对称性。$\square$
 
-    **第三步（共同本征基）**：这正是 (v)，它给出 (3)：能量相同的态可用 $q$ 区分，$q$ 就是好量子数。
-
-    **结论**：对称性与守恒律是同一件事：$[H,Q]=0$ 既保证期望值守恒，也保证概率分布守恒。$\square$
+谱连续时，(2) 中的求和改为对概率密度的积分，结论不变；第 (3) 条只用到对易厄米算符的共同本征基，不依赖具体动力学。测量假设与概率诠释见[物理量的测量与算符](../quantum/measurement.md)。
 
 ## 2. 平移、转动与生成元
 
-平移与转动都是连续变换，因而可由无穷小形式生成；生成元分别是动量与角动量。对称性要求哈密顿量对“每一个”参数值都不变，于是无穷小形式直接给出对易关系——这就是守恒律的来源。离散平移则是例外：它不给出动量守恒，而给出 Bloch 定理。
+平移与转动都是连续变换，由无穷小形式生成；生成元分别是动量与角动量。对称性要求对每个参数值都不变，于是无穷小展开直接给出对易关系，这正是守恒律的来源。
 
 !!! abstract "定义 2.1（平移算子与转动算子）"
-    平移算子由 $T(a)\psi(x)=\psi(x-a)$ 定义，即被平移的函数在新点 $x$ 的取值等于原函数在 $x-a$ 处的取值。把它按 Taylor 级数展开得
+    设单粒子质量为 $m$、势能为 $V(x)$，哈密顿量为 $H=p^2/2m+V(x)$，其中 $p=-\mathrm{i}\hbar\,\mathrm{d}/\mathrm{d}x$ 为动量算符。一维平移算子由 $T(a)\psi(x)=\psi(x-a)$ 定义；把右端按 Taylor 级数展开得
 
-    $$T(a)=\exp\Big(-\frac{i}{\hbar}a\,p\Big),\qquad T^{\dagger}(a)=T^{-1}(a)=T(-a).$$
+    $$T(a)=\exp\left(-\frac{\mathrm{i}}{\hbar}ap\right),\qquad T^\dagger(a)=T^{-1}(a)=T(-a).$$
 
-    绕单位轴 $\mathbf n$ 转 $\varphi$ 角的转动算子为 $R_{\mathbf n}(\varphi)=\exp(-i\varphi\,\mathbf n\cdot\mathbf L/\hbar)$，其作用为 $R_{\mathbf n}(\varphi)\psi(\mathbf r)=\psi(\mathcal R^{-1}\mathbf r)$，$\mathcal R$ 为对应的三维转动矩阵。$p$ 与 $\mathbf L$ 分别称为平移与转动的**生成元**。
+    绕单位轴 $\boldsymbol n$ 转 $\varphi$ 角的转动算子为 $R_{\boldsymbol n}(\varphi)=\exp(-\mathrm{i}\varphi\,\boldsymbol n\cdot\boldsymbol L/\hbar)$，作用为 $R_{\boldsymbol n}(\varphi)\psi(\boldsymbol r)=\psi(\mathcal R^{-1}\boldsymbol r)$，$\boldsymbol r$ 为位置矢量，$\mathcal R$ 为对应的三维转动矩阵，$\boldsymbol L$ 为轨道角动量。$p$ 与 $\boldsymbol L$ 分别称为平移与转动的生成元。
+
+连续参数下只需检查一阶项，因为 $\alpha$ 的任意性把一阶对易关系提升为整个变换族的对称性。
 
 !!! abstract "定理 2.1（连续对称性给出守恒律）"
-    设 $V(x)$ 连续平移不变的充要条件是 $V(x+a)=V(x)$ 对一切 $a$ 成立（一维中即 $V$ 为常数）。此时 $[H,p]=0$，动量守恒。若 $V(\mathbf r)=V(r)$ 为中心势，则 $[H,L_i]=0$（$i=1,2,3$），角动量守恒，且每个能级至少含 $2\ell+1$ 个简并态。
+    设 $V(x+a)=V(x)$ 对一切 $a$ 成立（一维中即 $V$ 为常数），则 $[H,p]=0$，动量守恒。若 $V(\boldsymbol r)=V(r)$ 为中心势，则 $[H,L_i]=0$（$i=1,2,3$），角动量守恒；同一轨道量子数 $l$ 的 $2l+1$ 个磁子态具有相同能量。
 
 ??? note "证明"
-    **要证**：平移不变 $\Rightarrow[H,p]=0$；中心势 $\Rightarrow[H,L_i]=0$ 与 $2\ell+1$ 重简并。
+    **要证**：平移不变给出 $[H,p]=0$；中心势给出 $[H,L_i]=0$ 及同一 $l$ 的 $2l+1$ 重简并。
 
-    **已知**：(i) 定义 2.1 的 $T(a)=e^{-ia p/\hbar}$、$R_z(\varphi)=e^{-i\varphi L_z/\hbar}$；(ii) 幺正 $U$ 使 $U^{\dagger}HU=H$ 等价于 $[H,U]=0$；(iii) 无穷小展开 $T(\delta)=1-\frac{i\delta}{\hbar}p+O(\delta^2)$；(iv) $[L_i,L_j]=i\hbar\epsilon_{ijk}L_k$，$L_{\pm}=L_x\pm iL_y$；(v) 定理 1.1 的守恒判据。
+    **已知**：定义 2.1 的 $T(a)$ 与 $R_{\boldsymbol n}(\varphi)$；幺正 $U$ 满足 $U^\dagger HU=H$ 等价于 $[H,U]=0$；$T(\delta)=1-\mathrm{i}\delta p/\hbar+O(\delta^2)$；$[L_i,L_j]=\mathrm{i}\hbar\epsilon_{ijk}L_k$（$\epsilon_{ijk}$ 为 Levi-Civita 符号），$L_\pm=L_x\pm\mathrm{i}L_y$（[角动量与对称性](angular-momentum.md) 的角动量代数）；定理 1.1。
 
-    **第一步（平移）**：$V(x+a)=V(x)$ 对一切 $a$ 成立给 $T^{\dagger}(a)HT(a)=H$，由 (ii) 得 $[H,T(a)]=0$ 对一切 $a$。
+    **第一步（平移）**：由 $V(x+a)=V(x)$，算子
+    $$T^\dagger H T=\frac{p^2}{2m}+V(x+a)=\frac{p^2}{2m}+V(x)=H ,$$
+    故 $[H,T(a)]=0$ 对一切 $a$ 成立。
 
-    **第二步（取无穷小）**：把 $a=\delta$ 代入 (iii)，$[H,T(\delta)]=-\frac{i\delta}{\hbar}[H,p]+O(\delta^2)=0$ 对任意 $\delta$ 成立，故 $[H,p]=0$；再由 (v) 得动量守恒。中心势对绕任意轴的转动都不变，对 $x,y,z$ 三根轴逐个重复上面的论证（每根轴各对应一个幺正算子 $R_{z}$, $R_{x}$, $R_{y}$），得 $[H,L_x]=[H,L_y]=[H,L_z]=0$。
+    **第二步（取无穷小与转动）**：令 $a=\delta$，用已知的展开式，
+    $$[H,T(\delta)]=-\frac{\mathrm{i}\delta}{\hbar}[H,p]+O(\delta^2)=0 ,$$
+    对任意小 $\delta$ 成立，故 $[H,p]=0$；由定理 1.1，动量期望值守恒。对中心势，绕任意单位轴 $\boldsymbol n$ 的转动都不改变 $H$，即 $[H,R_{\boldsymbol n}(\varphi)]=0$；取无穷小 $\varphi$ 得 $[H,\boldsymbol n\cdot\boldsymbol L]=0$，令 $\boldsymbol n$ 取三个坐标轴即得 $[H,L_i]=0$。
 
-    **第三步（简并）**：若 $H|n\ell m\rangle=E|n\ell m\rangle$，则 $H L_{\pm}|n\ell m\rangle=L_{\pm}H|n\ell m\rangle=E L_{\pm}|n\ell m\rangle$，而 $L_{\pm}$ 把 $m$ 改变 $\pm1$、保持 $\ell$ 不变，故同一 $\ell$ 下 $m=-\ell,\dots,\ell$ 的 $2\ell+1$ 个态同能量。
+    **第三步（简并）**：由 $[H,L_i]=0$ 得 $[H,L^2]=[H,L_z]=0$，可取共同本征态 $|nlm\rangle$（$m$ 为磁量子数）。于是 $[H,L_\pm]=0$ 给出 $H L_\pm|nlm\rangle=E L_\pm|nlm\rangle$；$L_\pm$ 把 $m$ 改变 $\pm1$ 而保持 $l$，从 $m=-l$ 到 $m=l$ 共 $2l+1$ 个态同能量。
 
-    **结论**：连续对称性把“哈密顿量不变”翻译成“生成元与 $H$ 对易”，再由定理 1.1 得到守恒量；转动不变性同时给出 $2\ell+1$ 重简并。$\square$
+    **结论**：连续对称性的生成元与 $H$ 对易并守恒；转动不变性同时把能级组织成 $2l+1$ 重多重态。$\square$
 
-!!! abstract "定理 2.2（Bloch 定理）"
-    设 $V(x+a)=V(x)$ 只在离散平移下成立（例如晶体势）。则 $H$ 的本征态可取为
-
-    $$\psi_q(x)=e^{iqx}u_q(x),\qquad u_q(x+a)=u_q(x),$$
-
-    其中实参数 $q$ 称为**晶体动量**，取值可限制在 $[-\pi/a,\pi/a]$（第一布里渊区）。离散平移不守恒 $p$，但守恒 $q$。
-
-??? note "证明"
-    **要证**：$H$ 的本征态满足 $\psi(x+a)=e^{iqa}\psi(x)$，并可写成“平面波乘周期函数”的形式。
-
-    **已知**：(i) $[H,T(a)]=0$（定理 2.1 第一步的同一论证，只需一个 $a$）；(ii) $T(a)$ 幺正，故本征值模为 $1$；(iii) 对易算符存在共同本征基；(iv) $T(a)\psi(x)=\psi(x-a)$。
-
-    **第一步（共同本征态）**：由 (iii) 取 $T(a)\psi=\lambda\psi$，由 (ii) 记 $\lambda=e^{-iqa}$（$q$ 为实参数）。由 (iv) 得 $\psi(x-a)=e^{-iqa}\psi(x)$，令 $x\to x+a$ 即 $\psi(x+a)=e^{iqa}\psi(x)$。
-
-    **第二步（提出平面波）**：令 $\psi(x)=e^{iqx}u(x)$，代入上式得 $e^{iq(x+a)}u(x+a)=e^{iqa}e^{iqx}u(x)$，两边约去 $e^{iq(x+a)}$ 得 $u(x+a)=u(x)$。
-
-    **第三步（$q$ 的范围）**：$q$ 与 $q+2\pi/a$ 给出同一 $\psi$（相差 $u$ 的定义），故只需 $|q|\le\pi/a$。
-
-    **结论**：周期性势的定态是行波乘周期调制，因而携带非零的群速度而不被理想晶格散射；离散对称性的守恒量是 $q$，不是 $p$。$\square$
+上述推导只保留小参数 $\delta$ 的一阶项，$O(\delta^2)$ 在 $\delta\to0$ 时消失；计算有限平移或有限转角时应使用完整指数式，不能把一阶展开当作精确式。中心势的 $2l+1$ 重简并是转动不变性的直接后果；并非每个对称性都产生简并，第 5 节将说明何时必然简并。
 
 ## 3. 宇称
 
-空间反演是最简单的离散变换，却决定了原子光谱最基本的“允许/禁戒”。它的算符只有两个本征值，因而把态空间干净地分成偶、奇两类。
+空间反演是最简单的离散变换，只有两个本征值，却决定原子光谱最基本的“允许/禁戒”。它把态空间分成偶、奇两部分，并为中心势本征态提供 $l$ 的奇偶分类。
 
 !!! abstract "定义 3.1（宇称算子与奇偶算符）"
-    宇称算子由 $P\psi(\mathbf r)=\psi(-\mathbf r)$ 定义，满足 $P^2=1$、$P=P^{\dagger}=P^{-1}$，本征值只能为 $\pm1$。算符按 $Q\mapsto P^{\dagger}QP$ 变换：若 $P^{\dagger}QP=Q$（即 $[P,Q]=0$）称 $Q$ **偶**；若 $P^{\dagger}QP=-Q$（即 $\{P,Q\}=0$）称 $Q$ **奇**。$\mathbf r$、$\mathbf p$ 为奇；$\mathbf L=\mathbf r\times\mathbf p$ 与自旋 $\mathbf S$ 为偶（称赝矢量）；$\mathbf r\cdot\mathbf r$ 偶（真标量），$\mathbf r\cdot\mathbf L$ 奇（赝标量）。
+    宇称算子由 $P\psi(\boldsymbol r)=\psi(-\boldsymbol r)$ 定义，满足 $P^2=1$、$P=P^\dagger=P^{-1}$，本征值只能为 $\pm1$。算符按 $Q\mapsto P^\dagger QP$ 变换：若 $[P,Q]=0$ 称 $Q$ 为**偶**算符，若 $\{P,Q\}=0$ 称 $Q$ 为**奇**算符（$\{P,Q\}=PQ+QP$）。位置 $\boldsymbol r$、动量 $\boldsymbol p$ 为奇；$\boldsymbol L=\boldsymbol r\times\boldsymbol p$ 与自旋 $\boldsymbol S$ 为偶（赝矢量）；$\boldsymbol r\cdot\boldsymbol r$ 为偶（真标量），$\boldsymbol r\cdot\boldsymbol L$ 为奇（赝标量）。
+
+宇称只有两个本征子空间，单个对称算符并不强制简并；它真正的作用是给本征态贴标签并约束矩阵元。
 
 !!! abstract "定理 3.1（中心势定态的宇称）"
-    若 $V(-\mathbf r)=V(\mathbf r)$（中心势自动满足），则 $[H,P]=0$，宇称守恒；且可分离开的本征态 $\psi_{n\ell m}=R_{n\ell}(r)Y_{\ell m}(\theta,\varphi)$ 是全空间宇称本征态
-
-    $$P\psi_{n\ell m}=(-1)^{\ell}\psi_{n\ell m}.$$
+    若 $V(-\boldsymbol r)=V(\boldsymbol r)$（中心势自动满足），则 $[H,P]=0$，宇称是守恒量；中心势的定态 $\psi_{nlm}=R_{nl}(r)Y_{lm}(\theta,\varphi)$（$n$ 标记能级）是宇称本征态，
+    $$P\psi_{nlm}=(-1)^l\psi_{nlm}.$$
 
 ??? note "证明"
-    **要证**：$P\psi_{n\ell m}=(-1)^{\ell}\psi_{n\ell m}$。
+    **要证**：$P\psi_{nlm}=(-1)^l\psi_{nlm}$。
 
-    **已知**：(i) 在球坐标下 $\mathbf r\to-\mathbf r$ 即 $(r,\theta,\varphi)\to(r,\pi-\theta,\varphi+\pi)$；(ii) $Y_{\ell m}$ 是 $\ell$ 次齐次调和多项式在单位球面上的限制，故 $Y_{\ell m}(-\hat{\mathbf r})=(-1)^{\ell}Y_{\ell m}(\hat{\mathbf r})$；(iii) $R_{n\ell}$ 只依赖 $r$。
+    **已知**：球坐标下 $\boldsymbol r\to-\boldsymbol r$ 对应 $(r,\theta,\varphi)\to(r,\pi-\theta,\varphi+\pi)$；$Y_{lm}(-\hat{\boldsymbol r})=(-1)^lY_{lm}(\hat{\boldsymbol r})$（取自球谐函数的定义，$\hat{\boldsymbol r}=\boldsymbol r/|\boldsymbol r|$）；$R_{nl}$ 只依赖 $r$。
 
-    **第一步（径向部分）**：由 (i)(iii)，$r\to r$ 不变，故 $P$ 只作用在角度部分：$P\psi_{n\ell m}=R_{n\ell}(r)P Y_{\ell m}$。
+    **第一步（径向部分）**：因 $r$ 在反演下不变，$P$ 只作用在角度部分：$P\psi_{nlm}=R_{nl}(r)PY_{lm}$。
 
-    **第二步（角度部分）**：由 (ii) 与 $-\hat{\mathbf r}$ 对应 $\hat{\mathbf r}$ 的球坐标 $(\pi-\theta,\varphi+\pi)$，得 $P Y_{\ell m}=Y_{\ell m}(-\hat{\mathbf r})=(-1)^{\ell}Y_{\ell m}$。
+    **第二步（角度部分）**：由 $-\hat{\boldsymbol r}$ 对应的球坐标与 $Y_{lm}$ 的 $l$ 次齐次性，
+    $$PY_{lm}=Y_{lm}(-\hat{\boldsymbol r})=(-1)^lY_{lm}.$$
 
-    **第三步（守恒）**：$V$ 偶给 $[H,P]=0$，由定理 1.1 宇称的测量概率不随时间变；这正是跃迁选择定则的基础。
+    **第三步（守恒）**：$V$ 偶即 $[H,P]=0$，由定理 1.1，宇称的概率分布不随时间改变；$(-1)^l$ 就是 $\psi_{nlm}$ 的宇称。
 
-    **结论**：$\ell$ 的奇偶直接给出态的宇称，这是中心势问题中最有用的分类。$\square$
+    **结论**：中心势定态的宇称只由 $l$ 的奇偶决定。$\square$
+
+因此 $l$ 的奇偶直接给出态在反演下的行为；宇称守恒使偶极算符的选择定则只取决于两端宇称是否相反。
 
 ## 4. 选择定则
 
-选择定则回答“哪些矩阵元必然为零”。它的来源不是计算，而是对称性：把 $P$ 或 $L_z$ 插入矩阵元，让本征值从两侧给出一个必须满足的代数条件。
+选择定则回答“哪些矩阵元必然为零”。它不依赖具体积分或势形，而来自对称性：把 $P$ 或 $L_z$ 插入矩阵元，让本征值从两侧给出一个代数条件。
 
 !!! abstract "定理 4.1（宇称选择定则）"
-    设 $|a\rangle,|b\rangle$ 是宇称本征态，$P|a\rangle=\varepsilon_a|a\rangle$、$P|b\rangle=\varepsilon_b|b\rangle$，$\varepsilon_{a,b}=\pm1$；设算符满足 $P^{\dagger}QP=\sigma Q$，$\sigma=\pm1$。则
-
+    设 $|a\rangle,|b\rangle$ 是宇称本征态，$P|a\rangle=\varepsilon_a|a\rangle$、$P|b\rangle=\varepsilon_b|b\rangle$，$\varepsilon_{a,b}=\pm1$；设算符 $Q$ 满足 $P^\dagger QP=\sigma Q$，$\sigma=\pm1$。则
     $$\langle b|Q|a\rangle=0\quad\text{除非}\quad\varepsilon_a\varepsilon_b=\sigma .$$
-
-    对电偶极算符 $\mathbf p_e=q\mathbf r$（$\sigma=-1$）即得 **Laporte 定则**：矩阵元 $\langle n'\ell'm'|\mathbf r|n\ell m\rangle=0$ 除非 $\ell+\ell'$ 为奇数。
+    对电偶极算符 $\boldsymbol d=q\boldsymbol r$（$q$ 为电荷，$\sigma=-1$），这就是 **Laporte 定则**：$\langle n'l'm'|\boldsymbol r|nlm\rangle$ 非零要求 $l+l'$ 为奇数。
 
 ??? note "证明"
-    **要证**：非零的必要条件 $\varepsilon_a\varepsilon_b=\sigma$，及其对电偶极算符的推论。
+    **要证**：非零的必要条件 $\varepsilon_a\varepsilon_b=\sigma$，以及电偶极情形的 $l+l'$ 为奇数。
 
-    **已知**：(i) $P^2=1$，$P=P^{\dagger}=P^{-1}$，故 $Q=(PP^{\dagger})Q(PP^{\dagger})=P(P^{\dagger}QP)P^{\dagger}=\sigma PQP^{\dagger}$；(ii) $P|a\rangle=\varepsilon_a|a\rangle$ 给出 $\langle a|P^{\dagger}=\varepsilon_a\langle a|$，同法 $P|b\rangle=\varepsilon_b|b\rangle$；(iii) 定理 3.1 的 $\varepsilon=(-1)^{\ell}$。
+    **已知**：$P^2=1$、$P=P^\dagger=P^{-1}$；$P^\dagger QP=\sigma Q$；$P|a\rangle=\varepsilon_a|a\rangle$、$P|b\rangle=\varepsilon_b|b\rangle$；定理 3.1 的 $\varepsilon=(-1)^l$。
 
-    **第一步（插入宇称）**：由 (i)，$\langle b|Q|a\rangle=\sigma\langle b|PQP^{\dagger}|a\rangle$；由 (ii) 把 $P^{\dagger}$ 向右、$P$ 向左作用，得
-
-    $$\langle b|Q|a\rangle=\sigma\varepsilon_a\varepsilon_b\langle b|Q|a\rangle .$$
+    **第一步（插入宇称）**：由 $P^2=1$，左乘 $P$、右乘 $P^\dagger$ 得 $Q=\sigma PQP^\dagger$，于是
+    $$\langle b|Q|a\rangle=\sigma\langle b|PQP^\dagger|a\rangle=\sigma\varepsilon_a\varepsilon_b\langle b|Q|a\rangle .$$
 
     **第二步（非零条件）**：若 $\sigma\varepsilon_a\varepsilon_b\ne1$，则 $(1-\sigma\varepsilon_a\varepsilon_b)\langle b|Q|a\rangle=0$ 迫使矩阵元为零，故非零要求 $\varepsilon_a\varepsilon_b=\sigma$。
 
-    **第三步（电偶极）**：$\mathbf r$ 奇即 $\sigma=-1$，由 (iii) 得 $(-1)^{\ell+\ell'}=-1$，即 $\ell+\ell'$ 为奇数，同宇称态之间的偶极矩阵元为零。
+    **第三步（电偶极）**：$\boldsymbol r$ 为奇算符，$\sigma=-1$，两端宇称乘积必须为 $-1$，即 $(-1)^{l+l'}=-1$，故 $l+l'$ 为奇数。
 
-    **结论**：宇称把矩阵元分成“必为零”与“可能非零”两类；这是原子光谱中选择定则的最粗一层。$\square$
+    **结论**：宇称把矩阵元分成必为零与可能非零两类，这是原子光谱选择定则最粗的一层。$\square$
+
+宇称只约束 $l+l'$ 的奇偶；“$\Delta l$ 只能取 $\pm1$、$\Delta m$ 只能取 $0,\pm1$”来自转动对称性。
 
 !!! abstract "定理 4.2（转动选择定则）"
-    设 $|n\ell m\rangle$ 是 $L^2,L_z$ 的本征态。(1) 对转动标量算符 $f$（$[f,L_i]=0$）：$\langle n'\ell'm'|f|n\ell m\rangle=0$ 除非 $\Delta m=0$ 且 $\Delta\ell=0$。(2) 对矢量算符 $V_i$（$[V_i,L_j]=i\hbar\epsilon_{ijk}V_k$）：矩阵元为零除非 $\Delta m=0,\pm1$ 且 $\Delta\ell=0,\pm1$。(3) 与定理 4.1 合用：电偶极跃迁只能 $\Delta\ell=\pm1$、$\Delta m=0,\pm1$。
+    设 $|nlm\rangle$ 是 $L^2,L_z$ 的本征态，记 $\Delta m=m'-m$、$\Delta l=l'-l$。(1) 对转动标量算符 $f$（$[f,L_i]=0$），$\langle n'l'm'|f|nlm\rangle=0$ 除非 $\Delta m=0$ 且 $\Delta l=0$。(2) 对矢量算符 $V_i$（即秩 1 球张量，$[V_i,L_j]=\mathrm{i}\hbar\epsilon_{ijk}V_k$），矩阵元非零要求 $\Delta m=0,\pm1$ 且 $\Delta l=0,\pm1$。(3) 与定理 4.1 合用，电偶极跃迁只能 $\Delta l=\pm1$、$\Delta m=0,\pm1$。
 
 ??? note "推导"
-    **要证**：(1) 的 $\Delta m=0$；(2) 的 $\Delta m=0,\pm1$ 与 $\Delta\ell$ 的取值范围。
+    **要证**：(1) 中 $\Delta m=0,\Delta l=0$；(2) 中 $\Delta m=0,\pm1,\Delta l=0,\pm1$；(3) 的组合结论。
 
-    **已知**：(i) $[L_z,f]=0$；(ii) $[L_z,V_z]=0$、$[L_z,V_{\pm}]=\pm\hbar V_{\pm}$，$V_{\pm}=V_x\pm iV_y$；(iii) $L_z|n\ell m\rangle=m\hbar|n\ell m\rangle$；(iv) 球张量的秩决定 $\Delta\ell$（Wigner–Eckart 定理的内容）。
+    **已知**：$[L_z,f]=0$、$[L^2,f]=0$；$[L_z,V_z]=0$、$[L_z,V_\pm]=\pm\hbar V_\pm$，$V_\pm=V_x\pm\mathrm{i}V_y$；$L_z|nlm\rangle=m\hbar|nlm\rangle$、$L^2|nlm\rangle=l(l+1)\hbar^2|nlm\rangle$；秩 1 球张量的矩阵元只有当 $|l'-l|\le1$ 才可能非零（角动量耦合的三角条件，见[角动量相加与 Clebsch–Gordan 系数](angular-momentum-coupling.md)）；定理 4.1。
 
-    **第一步（标量算符）**：把 (i) 夹在 $\langle n'\ell'm'|$ 与 $|n\ell m\rangle$ 之间，左端 $L_z$ 取 $m'\hbar$、右端取 $m\hbar$，得 $(m'-m)\hbar\langle f\rangle=0$，故 $\Delta m=0$。对 $[L^2,f]=0$ 作同样的夹入，左端取 $\ell'(\ell'+1)\hbar^2$、右端取 $\ell(\ell+1)\hbar^2$，得 $\big[\ell'(\ell'+1)-\ell(\ell+1)\big]\hbar^2\langle f\rangle=0$，故 $\ell'=\ell$（非负），即 $\Delta\ell=0$。
+    **第一步（标量算符）**：把 $[L_z,f]=0$ 夹在 $\langle n'l'm'|$ 与 $|nlm\rangle$ 之间，左端 $L_z$ 取 $m'\hbar$、右端取 $m\hbar$，得 $(m'-m)\hbar\langle f\rangle=0$，故 $\Delta m=0$。对 $[L^2,f]=0$ 同样夹入，得 $[l'(l'+1)-l(l+1)]\hbar^2\langle f\rangle=0$，故 $l'=l$，即 $\Delta l=0$。
 
-    **第二步（矢量的 $\Delta m$）**：对 $V_z$ 重复第一步得 $m'=m$。对 $V_{\pm}$，由 (ii) 得 $(m'-m)\hbar\langle V_{\pm}\rangle=\pm\hbar\langle V_{\pm}\rangle$，即 $(m'-m\mp1)\langle V_{\pm}\rangle=0$，故非零要求 $m'=m\pm1$，而 $V_x=\frac12(V_++V_-)$、$V_y=\frac1{2i}(V_+-V_-)$ 允许 $\Delta m=\pm1$。
+    **第二步（矢量的 $\Delta m$）**：对 $V_z$ 重复第一步得 $\Delta m=0$；对 $V_\pm$，夹入 $[L_z,V_\pm]=\pm\hbar V_\pm$ 得 $(m'-m)\hbar\langle V_\pm\rangle=\pm\hbar\langle V_\pm\rangle$，即 $(m'-m\mp1)\langle V_\pm\rangle=0$，故 $\Delta m=\pm1$。$V_x,V_y$ 是 $V_\pm$ 的组合，因此矢量算符允许 $\Delta m=0,\pm1$。
 
-    **第三步（$\Delta\ell$ 的上界）**：由 (ii) 的 $V_{\pm},V_z$ 与 $L_z,L_{\pm}$ 的对易子与秩 $1$ 球张量完全相同，矩阵元与 $\langle\ell\,m;1\,q|\ell'\,m'\rangle$ 型 Clebsch–Gordan 系数成比例；CG 系数只在 $|\ell'-\ell|\le1$ 时非零，故 $\Delta\ell=0,\pm1$。再用定理 4.1，奇算符要求 $\ell+\ell'$ 奇，两种限制合起来给 $\Delta\ell=\pm1$。
+    **第三步（$\Delta l$ 与电偶极）**：矢量算符是秩 1 球张量，其矩阵元只有当 $|l'-l|\le1$ 才可能非零，故 $\Delta l=0,\pm1$；电偶极 $\boldsymbol r$ 是奇算符，由定理 4.1 要求 $l+l'$ 为奇，排除 $\Delta l=0$，只剩 $\Delta l=\pm1$。
 
-    **结论**：转动对称性管 $\Delta\ell,\Delta m$，宇称再削去 $\Delta\ell=0$，两者合用就是原子光谱的偶极选择定则。$\square$
+    **结论**：转动对称性限制 $\Delta l,\Delta m$，宇称削去 $\Delta l=0$，两者合起来给出原子光谱的偶极选择定则。$\square$
+
+于是单光子电偶极跃迁只连接 $\Delta l=\pm1$、$\Delta m=0,\pm1$ 且宇称相反的能级；这些是必要条件而非充分条件，具体强度仍取决于径向积分。
 
 ## 5. 简并与对称破缺
 
-对称性是简并的主要来源，但并非任何对称性都给简并：若对称算符只有一个，本征态可以同时是它的本征态，简并便不出现。真正保证简并的是两个与 $H$ 对易、彼此却不对易的算符。
+对称性是简并的主要来源，但并非任何对称性都给简并：若只有一个与 $H$ 对易的对称算符，本征态可以同时是它的本征态，简并便不出现。真正保证简并的是两个都与 $H$ 对易、彼此却不对易的算符。
 
-!!! abstract "定理 5.1（非对易对称性必然带来简并）"
-    设厄米算符 $Q,\tilde Q$ 都与 $H$ 对易，但 $[Q,\tilde Q]\ne0$。则 $H$ 至少有一个本征值存在二重以上的简并。
+!!! abstract "定理 5.1（非对易对称性带来简并）"
+    设厄米算符 $Q,\tilde Q$ 都与 $H$ 对易，但 $[Q,\tilde Q]\ne0$，且 $H,Q$ 有共同本征基。则 $H$ 至少有一个本征值存在二重以上的简并。
 
 ??? note "证明"
-    **要证**：存在 $H$ 的本征态 $|\psi\rangle$，使 $\tilde Q|\psi\rangle$ 与 $|\psi\rangle$ 线性无关且能量相同。
+    **要证**：存在 $H$ 的本征态 $|\psi_k\rangle$，使 $\tilde Q|\psi_k\rangle$ 与 $|\psi_k\rangle$ 线性无关且能量相同。
 
-    **已知**：(i) $[H,Q]=[H,\tilde Q]=0$，$[Q,\tilde Q]\ne0$；(ii) 若三个算符有共同本征基，则 $Q,\tilde Q$ 在该基下同时对角，必对易；(iii) $Q$ 与 $H$ 对易，故有共同本征基 $\{|\psi_k\rangle\}$，$Q|\psi_k\rangle=q_k|\psi_k\rangle$、$H|\psi_k\rangle=E_k|\psi_k\rangle$。
+    **已知**：$[H,Q]=[H,\tilde Q]=0$，$[Q,\tilde Q]\ne0$；$\{|\psi_k\rangle\}$ 是 $H,Q$ 的共同本征基，$H|\psi_k\rangle=E_k|\psi_k\rangle$、$Q|\psi_k\rangle=q_k|\psi_k\rangle$；若一组基同时对角化 $Q,\tilde Q$，则 $[Q,\tilde Q]=0$。
 
-    **第一步（$\tilde Q|\psi\rangle$ 仍同能量）**：$H\tilde Q|\psi_k\rangle=\tilde QH|\psi_k\rangle=E_k\tilde Q|\psi_k\rangle$，故 $\tilde Q|\psi_k\rangle$ 是能量 $E_k$ 的（可能为零的）态。
+    **第一步（同能量）**：$H\tilde Q|\psi_k\rangle=\tilde QH|\psi_k\rangle=E_k\tilde Q|\psi_k\rangle$，故 $\tilde Q|\psi_k\rangle$ 仍是能量 $E_k$ 的态（可能为零）。
 
-    **第二步（反证线性相关不可能普遍成立）**：若对每个 $k$ 都有 $\tilde Q|\psi_k\rangle=c_k|\psi_k\rangle$，则 $\{|\psi_k\rangle\}$ 同时是 $Q$ 与 $\tilde Q$ 的本征基，由 (ii) 得 $[Q,\tilde Q]=0$，与 (i) 矛盾。
+    **第二步（反证不能全成比例）**：若对每个 $k$ 都有 $\tilde Q|\psi_k\rangle=c_k|\psi_k\rangle$，则同一组基同时对角化 $Q$ 与 $\tilde Q$，由已知得 $[Q,\tilde Q]=0$，与 $[Q,\tilde Q]\ne0$ 矛盾。
 
     **第三步（得到简并）**：故存在某个 $k$，$\tilde Q|\psi_k\rangle$ 与 $|\psi_k\rangle$ 不成比例；两者同属能量 $E_k$，该能级至少二重简并。
 
-    **结论**：中心势中 $[H,L_x]=[H,L_y]=0$ 而 $[L_x,L_y]=i\hbar L_z\ne0$，故旋转不变性必然给出简并，简并度恰为 $2\ell+1$。反之，谐振子只靠宇称这一个对称算符，不产生简并。$\square$
+    **结论**：两个与 $H$ 对易但彼此不对易的算符必然迫使某个能级简并。$\square$
 
-简并度超出对称性所能解释的部分称为**偶然简并**。氢原子的 $n^2$ 重简并（$1,4,9,\dots$）大于旋转对称性给的 $2\ell+1$（$1,3,5,\dots$），多出的部分来自 $1/r$ 势特有的额外对称性：Runge–Lenz 矢量 $\mathbf M$ 与 $\mathbf L$ 共同生成 $\mathrm{SO}(4)$，使能级只依赖 $n$。对称破缺则反向工作：加入只保留部分对称性的项，简并便部分或全部解除。沿 $z$ 轴加均匀磁场后 $[H,L_z]=0$ 而 $[H,L_x]\ne0$：$m$ 仍是好量子数，但不同 $m$ 的能级分裂，$2\ell+1$ 重简并被解除；$1/r$ 特有的 $n^2$ 重偶然简并失去了对称性依据，一阶微扰下仅因 $m=0$ 恰好同能而残留（如 $2s$ 与 $2p$ 的 $m=0$ 态）；立方晶场把转动对称性降到立方群的八个操作，$\ell$ 简并只在不可约表示内保留；若势破坏宇称（$V(-\mathbf r)\ne V(\mathbf r)$），本征态不再有确定宇称，Laporte 定则随之失效。
+中心势中 $[H,L_x]=[H,L_y]=0$ 而 $[L_x,L_y]=\mathrm{i}\hbar L_z\ne0$，转动不变性因此必然给出简并，简并度正是定理 2.1 的 $2l+1$；一维谐振子只有宇称这一个对称算符，不产生简并。简并度超出对称性所能解释的部分称为**偶然简并**。氢原子的 $n^2=\sum_{l=0}^{n-1}(2l+1)$ 重简并中，转动对称性只解释每个 $l$ 子空间内的 $2l+1$ 重简并；不同 $l$ 之间的简并（如 $2s$ 与 $2p$）来自 $1/r$ 势特有的 Runge–Lenz 动力学对称性（对应四维转动群 $SO(4)$），使能级只依赖 $n$。对称破缺反向工作：对轨道运动，沿 $z$ 加均匀磁场后 $[H,L_z]=0$ 而 $[H,L_x]\ne0$，$m$ 仍是好量子数，不同 $m$ 的能级分裂，$2l+1$ 重简并被解除；$n^2$ 重偶然简并失去对称性依据，一阶微扰（忽略自旋）下只剩 $m=0$ 的部分同能（如 $2s$ 与 $2p$ 的 $m=0$ 态）；立方晶场把转动对称性降到立方群，$l$ 简并只在不可约表示内保留；若势破坏宇称 $V(-\boldsymbol r)\ne V(\boldsymbol r)$，本征态不再有确定宇称，Laporte 定则随之失效。
 
 ## 6. 时间反演与 Kramers 简并
 
-时间反演是“让所有运动量倒转”的变换：位置不变、动量变号、自旋变号。它不是幺正算符而是反幺正算符，这一细节带来一个纯量子的后果：半整数自旋系统的能级必二重简并。
+时间反演让所有运动量倒转：位置不变、动量变号、自旋变号。它不是幺正算符而是反幺正算符，这一细节带来一个纯量子后果：半整数自旋系统的能级必二重简并。
 
 !!! abstract "定义 6.1（时间反演算子）"
-    无自旋粒子的时间反演算符由复共轭给出：$\theta\,\psi(\mathbf r,t)=\psi^{*}(\mathbf r,t)$，从而 $\theta\,\mathbf r\,\theta^{-1}=\mathbf r$、$\theta\,\mathbf p\,\theta^{-1}=-\mathbf p$。$\theta$ 是**反幺正**的：$\theta(a|\alpha\rangle+b|\beta\rangle)=a^{*}\theta|\alpha\rangle+b^{*}\theta|\beta\rangle$，$\langle\theta f|\theta g\rangle=\langle f|g\rangle^{*}$。对自旋 $1/2$，矩阵形式为 $\theta\binom{a}{b}=\binom{-b^{*}}{a^{*}}$，因而 $\theta\,\mathbf S\,\theta^{-1}=-\mathbf S$ 且 $\theta^2=-1$。称系统**时间反演不变**，若 $\theta H\theta^{-1}=H$（无外磁场时成立；外磁场把 $\theta H\theta^{-1}$ 变成 $\neq H$）。
+    对无自旋粒子，时间反演算符由复共轭给出：$\theta\psi(\boldsymbol r)=\psi^*(\boldsymbol r)$，从而 $\theta\boldsymbol r\theta^{-1}=\boldsymbol r$、$\theta\boldsymbol p\theta^{-1}=-\boldsymbol p$。$\theta$ 是**反幺正**的：
+    $$\theta(a|\alpha\rangle+b|\beta\rangle)=a^*\theta|\alpha\rangle+b^*\theta|\beta\rangle,\qquad \langle\theta\alpha|\theta\beta\rangle=\langle\alpha|\beta\rangle^*.$$
+    对自旋 $1/2$，在 $S_z$ 本征基（$|+\rangle,|-\rangle$ 的本征值分别为 $\pm\hbar/2$）下取 $\theta|+\rangle=|-\rangle$、$\theta|-\rangle=-|+\rangle$，则 $\theta\boldsymbol S\theta^{-1}=-\boldsymbol S$ 且 $\theta^2=-1$。若 $\theta H\theta^{-1}=H$，称系统**时间反演不变**；无外磁场时成立，外磁场固定时被破坏。
+
+反幺正性来自时间反演把 $t\mapsto-t$、从而把概率幅取复共轭；$\theta$ 没有厄米生成元，因此不能像平移或转动那样写成一参数的指数。自旋 $1/2$ 的矩阵表示见[自旋与泡利矩阵](../quantum/spin.md)。
 
 !!! abstract "定理 6.1（Kramers 简并）"
     设系统时间反演不变，即 $\theta H\theta^{-1}=H$，且 $\theta^2=-1$（总自旋为半整数，例如奇数个电子）。则每个能级至少二重简并。
 
 ??? note "证明"
-    **要证**：$H|\psi\rangle=E|\psi\rangle$ 时，$\theta|\psi\rangle$ 与 $|\psi\rangle$ 线性无关且同能量。
+    **要证**：若 $H|\psi\rangle=E|\psi\rangle$，则 $\theta|\psi\rangle$ 与 $|\psi\rangle$ 线性无关且同能量。
 
-    **已知**：(i) $\theta H\theta^{-1}=H$，故 $\theta H=H\theta$；(ii) $\theta$ 反幺正，$\theta(c|\psi\rangle)=c^{*}\theta|\psi\rangle$；(iii) $\theta^2=-1$。
+    **已知**：$\theta H\theta^{-1}=H$，故 $\theta H=H\theta$；$\theta$ 反幺正，$\theta(c|\psi\rangle)=c^*\theta|\psi\rangle$；$\theta^2=-1$；能量 $E$ 为实数。
 
-    **第一步（同能量）**：$H\big(\theta|\psi\rangle\big)=\theta H|\psi\rangle=\theta\big(E|\psi\rangle\big)=E^{*}\theta|\psi\rangle=E\,\theta|\psi\rangle$（$E$ 实），故 $\theta|\psi\rangle$ 也是能量 $E$ 的本征态。
+    **第一步（同能量）**：$H\big(\theta|\psi\rangle\big)=\theta H|\psi\rangle=\theta\big(E|\psi\rangle\big)=E^*\theta|\psi\rangle=E\theta|\psi\rangle$，故 $\theta|\psi\rangle$ 也是能量 $E$ 的本征态。
 
-    **第二步（反证线性无关）**：若 $\theta|\psi\rangle=c|\psi\rangle$，则由 (ii) $\theta^2|\psi\rangle=\theta(c|\psi\rangle)=c^{*}\theta|\psi\rangle=|c|^2|\psi\rangle$；而由 (iii) $\theta^2|\psi\rangle=-|\psi\rangle$，故 $|c|^2=-1$，无解。
+    **第二步（线性无关）**：若 $\theta|\psi\rangle=c|\psi\rangle$，则 $\theta^2|\psi\rangle=\theta(c|\psi\rangle)=c^*\theta|\psi\rangle=|c|^2|\psi\rangle$，而 $\theta^2|\psi\rangle=-|\psi\rangle$，故 $|c|^2=-1$，无解；且 $\theta|\psi\rangle\ne0$。
 
-    **第三步（结论）**：$\theta|\psi\rangle$ 与 $|\psi\rangle$ 线性无关且同能量，$E$ 至少二重简并。
+    **第三步（结论）**：$\theta|\psi\rangle$ 与 $|\psi\rangle$ 同能量且线性无关，$E$ 至少二重简并。
 
-    **结论**：只要 $\theta^2=-1$，简并与具体哈密顿量的细节无关，它由变换的反幺正性本身保证。$\square$
+    **结论**：只要 $\theta^2=-1$，简并与哈密顿量细节无关，由反幺正性本身保证。$\square$
+
+Kramers 简并对每个能级都成立，与具体哈密顿量无关；$\theta^2=+1$（偶数个电子）时不保证简并。外磁场固定时（如自旋 $1/2$ 电子的 $H=\frac{e}{m}\boldsymbol B\cdot\boldsymbol S$）有 $\theta H\theta^{-1}=-H$，Kramers 前提失效，Zeeman 分裂即其表现；下面的例题检验电偶极选择定则。
 
 ## 例题
 
-!!! example "例 1（氢原子偶极跃迁的允许与禁戒）"
-    判断 $2p\to1s$、$2s\to1s$ 与 $3d\to1s$ 的单光子电偶极跃迁是否允许，并求 $\langle 210|z|100\rangle$ 的值。
+!!! example "例 1（氢原子电偶极跃迁的允许与禁戒）"
+    判断 $2p\to1s$、$2s\to1s$ 与 $3d\to1s$ 的单光子电偶极跃迁是否允许，并求 $\langle 210|z|100\rangle$。
 
 ??? note "解答"
-    宇称 $\varepsilon=(-1)^{\ell}$：$1s$ 为 $+$，$2p,3d$ 为 $-$，$2s$ 为 $+$。由定理 4.1，电偶极矩阵元非零要求两端宇称相反，故 $2s\to1s$ 被宇称禁戒（只能双光子衰变），而 $2p\to1s$、$3d\to1s$ 宇称这一关能通过。再加上定理 4.2 的 $\Delta\ell=\pm1$：$2p\to1s$ 的 $\Delta\ell=-1$ 满足，$3d\to1s$ 的 $\Delta\ell=-2$ 被禁戒。所以三者的结论是：允许、禁戒、禁戒。
+    宇称 $\varepsilon=(-1)^l$：$1s$ 为 $+$，$2p$ 为 $-$，$2s,3d$ 为 $+$。由定理 4.1，电偶极矩阵元非零要求两端宇称相反，故 $2s\to1s$ 与 $3d\to1s$ 都被宇称禁戒，而 $2p\to1s$ 通过宇称这一关。再由定理 4.2 的 $\Delta l=\pm1$：$2p\to1s$ 的 $\Delta l=-1$ 满足，$3d\to1s$ 的 $\Delta l=-2$ 也不允许。所以三者的结论是：允许、禁戒、禁戒。
 
-    对 $2p\to1s$ 的 $m=0$ 分量，$z=r\cos\theta$ 使积分分离为径向与角度两个因子（$R_{10}=2a^{-3/2}e^{-r/a}$，$R_{21}=\frac{1}{2\sqrt6}a^{-3/2}\frac{r}{a}e^{-r/2a}$）：
-
-    $$\langle 210|z|100\rangle=\Big(\int_0^\infty r^3R_{21}R_{10}\,dr\Big)\Big(\int Y_{10}\cos\theta\,Y_{00}\,d\Omega\Big)=\frac{768}{243\sqrt6}\,a\cdot\frac{1}{\sqrt3}=-\frac{128\sqrt2}{3^{5}}a\approx-0.745\,a,$$
-
-    其中用到了 $\int_0^\infty r^4e^{-3r/2a}dr=4!\,(2a/3)^5$ 与 $\int\cos^2\theta\,d\Omega=4\pi/3$；$a$ 为玻尔半径，负号来自 $R_{21}$ 取全正常数相位时的约定。矩阵元非零说明该跃迁有非零的偶极强度，光谱中可见莱曼 $\alpha$ 线；而 $2s\to1s$ 的矩阵元严格为零，所以 $2s$ 是亚稳态。
-
-!!! example "例 2（自由粒子的 $\pm p$ 简并需要两个对称性）"
-    自由粒子 $H=p^2/2m$ 同时有平移对称性与宇称对称性。说明 $\pm p$ 的简并必须用两者共同解释，并验证平移与宇称的对称算符不对易。
-
-??? note "解答"
-    取动量本征态 $f_p(x)=e^{ipx/\hbar}/\sqrt{2\pi\hbar}$。平移给 $T(a)f_p=e^{-ipa/\hbar}f_p$，宇称给 $Pf_p=f_{-p}$，两者都不改变能量 $p^2/2m$。宇称直接解释了 $E(p)=E(-p)$：它把 $f_p$ 变成 $f_{-p}$，两态必须同能量。但宇称自己的本征态 $\cos(px/\hbar)$ 与 $\sin(px/\hbar)$ 也是同能量的简并对，这一对只能由平移对称性解释（平移把余弦与正弦混合）。缺任何一方，都有一部分简并无法用对称性说明。
-
-    验证不对易：$PT(a)f_p=e^{-ipa/\hbar}f_{-p}$，而 $T(a)Pf_p=e^{ipa/\hbar}f_{-p}$，比值 $e^{2ipa/\hbar}\ne1$（一般 $a$），故 $[T(a),P]\ne0$。按定理 5.1 的图像，正是这两个与 $H$ 对易却彼此不对易的算符保证了 $\pm p$ 简并；若只保留平移（去掉宇称），就没有理由要求 $E(p)=E(-p)$。
-
-!!! example "例 3（外磁场破坏时间反演）"
-    自旋 $1/2$ 电子置于沿 $z$ 的均匀磁场 $\mathbf B$ 中，$H=\frac{e}{m}\mathbf B\cdot\mathbf S$。验证该哈密顿量不具时间反演不变性，并说明本页定理 6.1 为何在此失效、能级为何能分裂。
-
-??? note "解答"
-    $\theta\,\mathbf S\,\theta^{-1}=-\mathbf S$，而 $\mathbf B$ 由外部线圈固定、在时间反演下不变，故
-
-    $$\theta H\theta^{-1}=\frac{e}{m}\mathbf B\cdot\theta\mathbf S\theta^{-1}=-\frac{e}{m}\mathbf B\cdot\mathbf S=-H\ne H .$$
-
-    时间反演不变性被破坏，定理 6.1 的前提不成立，简并无保障。实际能级为 $E_\pm=\pm\frac{\hbar}{2}\omega_1$，$\omega_1=eB/m$，分裂量 $\hbar\omega_1$，正是 Stern–Gerlach 型实验测到的塞曼分裂。注意若同时反转产生磁场的电流（另一套装置），则 $\mathbf B\to-\mathbf B$ 而系统整体仍时间反演不变——破坏不变性的是“只反转粒子而固定外场”这一操作。
+    对 $2p\to1s$ 的 $m=0$ 分量（$a$ 为玻尔半径），用 $R_{10}=2a^{-3/2}e^{-r/a}$、$R_{21}=\frac{1}{2\sqrt6}a^{-3/2}\frac{r}{a}e^{-r/2a}$、$Y_{00}=1/\sqrt{4\pi}$、$Y_{10}=\sqrt{3/(4\pi)}\cos\theta$，径向与角度积分分离：
+    $$\langle 210|z|100\rangle=\frac{1}{\sqrt6\,a^4}\left(\int_0^\infty r^4e^{-3r/(2a)}\,\mathrm dr\right)\frac{1}{\sqrt3}=\frac{128\sqrt2}{243}a\approx0.745\,a ,$$
+    其中用了 $\int_0^\infty r^4e^{-3r/(2a)}\mathrm dr=4!\,(2a/3)^5$。取 $R_{21}>0$ 与 $Y_{10}$ 的标准相位时结果为正，整体相位约定不影响矩阵元的模。矩阵元非零说明 $2p\to1s$ 有偶极强度，对应莱曼 $\alpha$ 线；$2s\to1s$ 的矩阵元严格为零，故 $2s$ 是亚稳态。
 
 ## 习题
 
-1. 设一维 $V(x)=V(-x)$，且基态非简并。证明基态波函数为偶函数，并说明若基态为奇函数会导出什么矛盾。
-2. 用 $[L_z,V_z]=0$、$[L_z,V_{\pm}]=\pm\hbar V_{\pm}$ 判断 $V=(x,y,z)$ 三个分量允许的 $\Delta m$；再用宇称说明 $\langle n00|z|n00\rangle=0$。
-3. 三个自旋 $1/2$ 粒子组成时间反演不变的系统，求 $\theta^2$ 并判断 Kramers 简并是否适用；若换成两个自旋 $1/2$，结论有何变化？
+1. 设 $V(x)=V(-x)$，某能量本征态 $|\psi\rangle$ 非简并。证明 $|\psi\rangle$ 有确定宇称；再举一个能量二重简并、其中存在无确定宇称本征态的一维例子。
+2. 三个自旋 $1/2$ 粒子组成时间反演不变的系统，求 $\theta^2$ 并判断 Kramers 简并是否适用；若换成两个自旋 $1/2$，结论有何变化？
 
 ??? note "习题答案"
-    **1.** 由 $[H,P]=0$，$P|0\rangle$ 与 $|0\rangle$ 同为能量 $E_0$ 的态；基态非简并迫使 $P|0\rangle=c|0\rangle$，而 $P^2=1$ 给 $c^2=1$，$c=\pm1$。若 $c=-1$，则 $\psi_0$ 为奇函数。此时 $|\psi_0|$ 与 $\psi_0$ 能量相同（动能只依赖 $|\psi_0'|^2$、势能只依赖 $|\psi_0|^2$，逐点比较两个积分即得），故 $|\psi_0|$ 也是基态；非简并迫使 $|\psi_0|=c'\psi_0$，但偶函数与奇函数成比例只能是零函数，矛盾。故 $c=+1$，基态为偶函数，与谐振子、对称方势阱的结论一致。
+    **1.** 由 $[H,P]=0$，$P|\psi\rangle$ 与 $|\psi\rangle$ 同能量；非简并迫使 $P|\psi\rangle=c|\psi\rangle$，而 $P^2=1$ 给 $c=\pm1$。简并例：一维自由粒子 $H=p^2/2m$ 在能量 $E=p^2/2m>0$ 有 $\pm p$ 两态 $e^{\pm\mathrm{i}px/\hbar}$，它们不是宇称本征态，$P$ 把两者互换。
 
-    **2.** $z$ 分量：$[L_z,z]=0$ 给 $\Delta m=0$。由 $x=\frac12(V_++V_-)$、$y=\frac1{2i}(V_+-V_-)$（此处 $V$ 就是 $\mathbf r$），$V_{\pm}=x\pm iy$ 满足 $[L_z,V_{\pm}]=\pm\hbar V_{\pm}$，故 $x,y$ 分量允许 $\Delta m=\pm1$。至于 $\langle n00|z|n00\rangle$：两端都是 $\ell=0$ 的偶宇称态，$z$ 为奇算符，由定理 4.1 需要 $\varepsilon_a\varepsilon_b=-1$ 而实际为 $+1$，故矩阵元为零——$s$ 态的永久偶极矩必须为零。
-
-    **3.** 时间反演对每个自旋 $1/2$ 因子都是 $\theta_i^2=-1$，且不同粒子的因子对易，故 $\theta^2=(\theta_1\theta_2\theta_3)^2=(-1)^3=-1$，Kramers 定理适用，每个能级至少二重简并。两个自旋 $1/2$ 时 $\theta^2=+1$，不满足 $\theta^2=-1$，Kramers 简并不成立：事实上单重态与三重态之间可以有能隙（例如海森堡二聚体），能级无需简并。
+    **2.** 每个自旋 $1/2$ 因子的 $\theta_i^2=-1$，不同粒子的因子对易，故 $\theta^2=(-1)^3=-1$，Kramers 定理适用，每个能级至少二重简并。两个自旋 $1/2$ 时 $\theta^2=+1$，不满足前提，能级可以不必简并（如单重态与三重态可有能隙）。
 
 ## 相关页面
 
-- [角动量与对称性](angular-momentum.md)：角动量代数、$L_{\pm}$ 与球谐函数，本页选择定则的计算基础。
-- [近似方法：变分法、WKB 与绝热近似](approximation-methods.md)：绝热演化中哪些量子数保持不变，几何相位与对称性的关系。
-- [形式体系与态矢量](formalism.md)：对易关系、共同本征态与 Ehrenfest 定理，本页全部推理的语言。
-- [氢原子与角动量](../quantum/hydrogen.md)：库仑势的 $n^2$ 重简并、Zeeman 效应与轨道磁矩。
-- [测量与算符](../quantum/measurement.md)：守恒量的测量意义与本征值概率的物理诠释。
-- [自旋与角动量](../quantum/spin.md)：泡利矩阵与自旋在外场中的演化，对应本页时间反演部分。
+- 概览：[角动量与对称性](angular-momentum.md)——本页对称性论证在角动量代数与球谐函数上的展开。
+- 后续：[定态微扰与散射](perturbation-scattering.md)——简并子空间、微扰选择定则与散射分波。
+- 入门图像：[氢原子与角动量](../quantum/hydrogen.md)——库仑势的 $n^2$ 重简并、Zeeman 效应与轨道磁矩。
+- 栏目：[量子力学](index.md)——本区全部页面的阅读顺序。

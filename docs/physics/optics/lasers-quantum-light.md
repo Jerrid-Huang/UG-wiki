@@ -3,7 +3,7 @@
 热辐射、光电效应与康普顿散射的实验规律表明，光的能量与动量只能一份一份地交换，能量量子化是微观世界的普遍特征。本页由黑体辐射建立普朗克能量子与光子图像，进而讨论原子能级间的受激辐射，导出激光产生的条件，最后说明激光器的输出特性及其在精密测量、加工与量子信息技术中的应用。
 
 !!! tip "前置与后续"
-    前置：[光的电磁理论与叠加](electromagnetic-waves.md)、[光的吸收、色散与散射](absorption-dispersion-scattering.md)与[光的干涉](interference.md)；黑体辐射、光电效应作为量子论建立动机的概述见[光的特性](../quantum/light.md)。后续：[非线性光学](nonlinear-optics.md)、[傅里叶变换光学与传递函数](fourier-optics.md)、[全息术](holography.md)；原子能级与波粒二象性的系统讨论见[原子物理](../quantum/atomic-physics.md)与[波粒二象性与不确定关系](../quantum/wave-particle.md)。
+    前置：[光的电磁理论与叠加](electromagnetic-waves.md)、[光的吸收、色散与散射](absorption-dispersion-scattering.md)与[光的干涉](interference.md)；黑体辐射、光电效应作为量子论建立动机的概述见[光的特性](../quantum/light.md)。后续：[非线性光学](nonlinear-optics.md)；原子能级与波粒二象性的系统讨论见[原子物理](../quantum/atomic-physics.md)与[波粒二象性与不确定关系](../quantum/wave-particle.md)。
 
 ## 1. 热辐射与普朗克量子假说
 

@@ -3,8 +3,8 @@
 在惯性系中，牛顿第二定律把加速度与真实的力直接联系起来；一旦观察者站在加速的车厢或自转的地球上，质点相对观察者的加速度就不再满足这一形式。解决办法是把动系的牵连加速度与科氏加速度折算成惯性力，使相对运动的方程重新具有牛顿第二定律的外形。本页建立相对运动微分方程，分解牵连惯性力与科氏惯性力，讨论相对平衡、地球自转的力学效应和傅科摆的进动。
 
 !!! tip "前置与后续"
-    - 前置：[运动学](kinematics.md) 中的速度、加速度合成公式；[动力学基本定理](dynamics-theorems.md) 中的牛顿第二定律与惯性系概念。
-    - 后续：[分析力学](analytical-mechanics.md) 用广义势处理惯性力；[刚体力学](rigid-body.md) 在本体坐标系中写欧拉方程；[小振动与简正模](oscillations.md) 处理加速系中的受迫振动。
+    - 前置：[点的运动学与刚体运动学](kinematics.md) 中的速度、加速度合成公式；[动力学基本定理：动量、动量矩与动能](dynamics-theorems.md) 中的牛顿第二定律与惯性系概念。
+    - 后续：[拉格朗日力学与哈密顿正则形式](analytical-mechanics.md) 用广义势处理惯性力；[小振动与简正模](oscillations.md) 处理加速系中的受迫振动；[变质量体动力学与陀螺近似理论](variable-mass-gyroscope.md) 的陀螺效应在旋转参考系中描述。
 
 ## 1. 相对运动微分方程
 
@@ -261,24 +261,24 @@ $$g=978.03\left(1+0.0052884\sin^2\varphi-0.0000059\sin^2(2\varphi)\right),$$
 
 1. 一平板以恒定加速度 $a<g$ 竖直向下运动，板上悬一长为 $l$ 的单摆。求摆的微振动周期。
 2. 一圆盘以恒定角速度 $\omega$ 绕竖直轴转动，盘上沿半径开一光滑细槽。质量为 $m$ 的小球在槽内距轴 $a$ 处相对圆盘静止释放。求小球相对圆盘的运动方程 $r(t)$ 及槽对小球的侧向反力大小。
-3. 在北纬 $\lambda$ 处，炮弹以初速 $v_0$、仰角 $\alpha$ 向东发射，忽略空气阻力。证明落地时炮弹相对发射点向南偏移
+3. 在北纬 $\varphi$ 处，炮弹以初速 $v_0$、仰角 $\alpha$ 向东发射，忽略空气阻力。证明落地时炮弹相对发射点向南偏移
 
-   $s=\frac{4\omega v_0^3}{g^2}\sin^2\alpha\cos\alpha\sin\lambda.$
+   $s=\frac{4\omega v_0^3}{g^2}\sin^2\alpha\cos\alpha\sin\varphi.$
 
 ??? note "习题答案"
     **1.** 在随平板向下加速的平动系中，牵连惯性力为向上的 $ma$，有效重力为 $m(g-a)$ 向下。单摆的小振动方程为 $\ddot\theta+\frac{g-a}{l}\theta=0$，故周期 $T=2\pi\sqrt{l/(g-a)}$。若 $a\ge g$，等效重力反向，铅垂平衡位置失稳。
 
     **2.** 在随盘转动的系中，沿槽方向只剩离心惯性力，$m\ddot r=m\omega^2r$，即 $\ddot r=\omega^2r$。取 $r(0)=a$、$\dot r(0)=0$，解得 $r(t)=a\cosh(\omega t)$。侧向反力用于平衡科氏惯性力，其大小为 $N=2m\omega\dot r=2m\omega^2a\sinh(\omega t)$，方向沿槽的法向。
 
-    **3.** 忽略自转时，飞行时间 $T=2v_0\sin\alpha/g$，东向速度 $v_E=v_0\cos\alpha$。由定义 5.1 中的科氏惯性力分量，东向速度在北半球产生向南的加速度 $2\omega v_E\sin\lambda$，故南偏量为
+    **3.** 忽略自转时，飞行时间 $T=2v_0\sin\alpha/g$，东向速度 $v_E=v_0\cos\alpha$。由定义 5.1 中的科氏惯性力分量，东向速度在北半球产生向南的加速度 $2\omega v_E\sin\varphi$，故南偏量为
 
-    $$s=\frac12(2\omega v_0\cos\alpha\sin\lambda)\left(\frac{2v_0\sin\alpha}{g}\right)^2=\frac{4\omega v_0^3}{g^2}\sin^2\alpha\cos\alpha\sin\lambda.$$
+    $$s=\frac12(2\omega v_0\cos\alpha\sin\varphi)\left(\frac{2v_0\sin\alpha}{g}\right)^2=\frac{4\omega v_0^3}{g^2}\sin^2\alpha\cos\alpha\sin\varphi.$$
 
 ## 相关页面
 
-- [运动学](kinematics.md)：速度与加速度合成，定义了牵连、相对和科氏加速度，是本页方程的运动学基础。
-- [动力学基本定理](dynamics-theorems.md)：惯性系中的牛顿第二定律、动量定理与质心运动定理。
-- [刚体力学](rigid-body.md)：定点转动时在本体系中写欧拉方程，正是本页方法的应用。
+- [点的运动学与刚体运动学](kinematics.md)：速度与加速度合成，定义了牵连、相对和科氏加速度，是本页方程的运动学基础。
+- [动力学基本定理：动量、动量矩与动能](dynamics-theorems.md)：惯性系中的牛顿第二定律、动量定理与质心运动定理。
+- [刚体运动学与定点转动](rigid-body.md)：定点转动时在本体系中写欧拉方程，正是本页方法的应用。
 - [小振动与简正模](oscillations.md)：加速参考系中的等效重力会改变振动频率，见习题 1。
 - [中心力场与开普勒问题](central-force.md)：旋转参考系中的离心惯性力与离心势垒同源。
 - [流体力学](fluid-mechanics.md)：旋转液面、静压分布与有效重力场。

@@ -3,7 +3,7 @@
 实轴上的函数若能全纯延拓到包含实轴的带状域，它的 Fourier 变换就会在无穷远处指数衰减；反之，Fourier 变换在紧区间外为零，也迫使函数延拓为具有指数增长界的整函数。本页以移动围道为主线证明 Fourier 反演、Poisson 求和与 Paley–Wiener 定理，并说明单边带 Fourier 变换与上半平面有界全纯函数的对应。
 
 !!! tip "前置与后续"
-    前置：[全纯函数与 Cauchy–Riemann 方程](holomorphic.md)、[全纯函数的积分表示](cauchy-integral.md)与 [Laurent 展开与残数定理](laurent-residue.md)，特别是 Cauchy 积分公式、留数公式与 Weierstrass 收敛定理。后续：[Gamma 与 Zeta 函数](gamma-zeta.md) 用 Poisson 求和导出 theta 恒等式，[椭圆函数与 Theta 函数](elliptic-theta.md) 使用 Theta 的变换律，[素数定理](prime-number-theorem.md) 中的围道估计与本页方法同源。
+    前置：[全纯函数与 Cauchy–Riemann 方程](holomorphic.md)、[全纯函数的积分表示](cauchy-integral.md)与 [Laurent 展开与残数定理](laurent-residue.md)，特别是 Cauchy 积分公式、残数公式与 Weierstrass 收敛定理。后续：[Gamma 函数与 Riemann Zeta 函数](gamma-zeta.md) 用 Poisson 求和导出 theta 恒等式，[椭圆函数与 Theta 函数](elliptic-theta.md) 使用 Theta 的变换律，[Zeta 函数的零点与素数定理](prime-number-theorem.md) 中的围道估计与本页方法同源。
 
 ## 1. 适度衰减与全纯带类
 
@@ -41,7 +41,7 @@
 
 ## 2. 反演公式与 Poisson 求和
 
-定理 1.1 使反演积分绝对收敛；证明的关键是把正、负频率的积分分别化成实轴上下方两条直线上的 Cauchy 型积分，再用留数公式合拢。同一类围道作用在 $f(z)/(e^{2\pi iz}-1)$ 上就给出 Poisson 求和公式。
+定理 1.1 使反演积分绝对收敛；证明的关键是把正、负频率的积分分别化成实轴上下方两条直线上的 Cauchy 型积分，再用残数公式合拢。同一类围道作用在 $f(z)/(e^{2\pi iz}-1)$ 上就给出 Poisson 求和公式。
 
 !!! abstract "定理 2.1（Fourier 反演公式）"
     设 $f\in\mathfrak F$。则对一切 $x\in\mathbb R$，
@@ -56,7 +56,7 @@
     $$\int_0^\infty\hat f(\xi)e^{2\pi i x\xi}\,d\xi=\frac{1}{2\pi i}\int_{L_1}\frac{f(\zeta)}{\zeta-x}\,d\zeta,\qquad L_1=\{u-ib:u\in\mathbb R\}.$$
 
     **第二步**：对 $\xi<0$ 把围道上移 $b$，同理得到 $\int_{-\infty}^0\hat f(\xi)e^{2\pi i x\xi}\,d\xi=-\frac{1}{2\pi i}\int_{L_2}\frac{f(\zeta)}{\zeta-x}\,d\zeta$，其中 $L_2=\{u+ib:u\in\mathbb R\}$。
-    **第三步**：$L_1$、$L_2$ 与左右两条竖边围成矩形，内部只含 $f(\zeta)/(\zeta-x)$ 在 $\zeta=x$ 处的单极点，留数为 $f(x)$。令竖边趋于无穷，由适度衰减它们对积分的贡献为零，于是
+    **第三步**：$L_1$、$L_2$ 与左右两条竖边围成矩形，内部只含 $f(\zeta)/(\zeta-x)$ 在 $\zeta=x$ 处的单极点，残数为 $f(x)$。令竖边趋于无穷，由适度衰减它们对积分的贡献为零，于是
 
     $$f(x)=\frac{1}{2\pi i}\left(\int_{L_1}-\int_{L_2}\right)\frac{f(\zeta)}{\zeta-x}\,d\zeta.$$
 
@@ -69,8 +69,8 @@
 
 ??? note "证明"
     **要证**：上述两个和相等。
-    **已知**：$f\in\mathfrak F_a$，取 $0<b<a$；留数公式；定理 2.1 中的围道移动技术。
-    **第一步**：函数 $g(z)=f(z)/(e^{2\pi iz}-1)$ 在整数 $n$ 处有单极点，留数为 $f(n)/(2\pi i)$。取高 $2b$、宽 $2N$ 的矩形围道 $\gamma_N$，由留数公式
+    **已知**：$f\in\mathfrak F_a$，取 $0<b<a$；残数公式；定理 2.1 中的围道移动技术。
+    **第一步**：函数 $g(z)=f(z)/(e^{2\pi iz}-1)$ 在整数 $n$ 处有单极点，残数为 $f(n)/(2\pi i)$。取高 $2b$、宽 $2N$ 的矩形围道 $\gamma_N$，由残数公式
 
     $$\sum_{|n|\le N}f(n)=\int_{\gamma_N}\frac{f(z)}{e^{2\pi iz}-1}\,dz;$$
 
@@ -98,7 +98,7 @@
 
 ## 3. Paley–Wiener 定理
 
-现在反过来考察：$\hat f$ 的衰减或支集能迫使 $f$ 具有怎样的解析延拓？定理 1.1 的逆命题给出带状域中的全纯延拓；若 $\hat f$ 的支集紧，则 $f$ 能延拓为整函数。必要方向的关键技术是把 $|z|$ 型增长压成 $|y|$ 型增长，这正是 Phragmén–Lindelöf 原理。
+现在反过来考察：$\hat f$ 的衰减或支集能迫使 $f$ 具有怎样的全纯开拓？定理 1.1 的逆命题给出带状域中的全纯延拓；若 $\hat f$ 的支集紧，则 $f$ 能延拓为整函数。必要方向的关键技术是把 $|z|$ 型增长压成 $|y|$ 型增长，这正是 Phragmén–Lindelöf 原理。
 
 !!! abstract "定理 3.1（指数衰减的逆命题）"
     设 $f$ 连续且适度衰减，且 $\hat f(\xi)=O(e^{-2\pi a|\xi|})$ 对某个 $a>0$ 成立；假设 Fourier 反演公式成立。则对任意 $0<b<a$，$f$ 可全纯延拓到 $S_b$。
@@ -147,7 +147,7 @@
 
 ## 4. 单边带与上半平面
 
-Fourier 变换只在正频率非零，这一条件等价于函数的解析延拓只出现在上半平面。它与单位圆盘中 Fourier 级数只出现非负次幂的现象平行，是 Hardy 空间理论的出发点。
+Fourier 变换只在正频率非零，这一条件等价于函数的全纯开拓只出现在上半平面。它与单位圆盘中 Fourier 级数只出现非负次幂的现象平行，是 Hardy 空间理论的出发点。
 
 !!! abstract "定理 4.1（单边带与上半平面）"
     设 $f$ 与 $\hat f$ 都适度衰减，且 Fourier 反演公式成立。则 $\hat f(\xi)=0$ 对一切 $\xi<0$ 成立，当且仅当 $f$ 可延拓为闭上半平面上的连续有界函数，并在开上半平面全纯。
@@ -166,11 +166,11 @@ Fourier 变换只在正频率非零，这一条件等价于函数的解析延拓
     求 Poisson 核 $P_y(x)=\frac{1}{\pi}\frac{y}{x^2+y^2}$（$y>0$）的 Fourier 变换。
 
 ??? note "解答"
-    $P_y(z)=\frac{1}{\pi}\frac{y}{(z-iy)(z+iy)}$ 在上、下半平面各有一个单极点。对 $\xi\ge0$，把积分围道向下闭合，取 $z=-iy$，留数为 $\frac{1}{\pi}\frac{y}{-2iy}=\frac{i}{2\pi}$，顺时针方向给出
+    $P_y(z)=\frac{1}{\pi}\frac{y}{(z-iy)(z+iy)}$ 在上、下半平面各有一个单极点。对 $\xi\ge0$，把积分围道向下闭合，取 $z=-iy$，残数为 $\frac{1}{\pi}\frac{y}{-2iy}=\frac{i}{2\pi}$，顺时针方向给出
 
     $$\hat P_y(\xi)=-2\pi i\cdot\frac{i}{2\pi}e^{-2\pi i(-iy)\xi}=e^{-2\pi y\xi}.$$
 
-    对 $\xi<0$，向上闭合，取 $z=iy$，留数为 $-\frac{i}{2\pi}$，得 $e^{2\pi y\xi}=e^{-2\pi y|\xi|}$。故
+    对 $\xi<0$，向上闭合，取 $z=iy$，残数为 $-\frac{i}{2\pi}$，得 $e^{2\pi y\xi}=e^{-2\pi y|\xi|}$。故
 
     $$\hat P_y(\xi)=e^{-2\pi y|\xi|}.$$
 
@@ -204,6 +204,6 @@ Fourier 变换只在正频率非零，这一条件等价于函数的解析延拓
 ## 相关页面
 
 - 先修：[全纯函数与 Cauchy–Riemann 方程](holomorphic.md)、[全纯函数的积分表示](cauchy-integral.md)、[Laurent 展开与残数定理](laurent-residue.md)
-- 后续：[Gamma 与 Zeta 函数](gamma-zeta.md)、[椭圆函数与 Theta 函数](elliptic-theta.md)、[素数定理](prime-number-theorem.md)
-- 对照：[调和函数与多复变](harmonic.md)、[Laplace 变换](../math-physics/laplace-transform.md)
+- 后续：[Gamma 函数与 Riemann Zeta 函数](gamma-zeta.md)、[椭圆函数与 Theta 函数](elliptic-theta.md)、[Zeta 函数的零点与素数定理](prime-number-theorem.md)
+- 对照：[调和函数与多复变](harmonic.md)、[拉普拉斯变换](../math-physics/laplace-transform.md)
 - 目录：[复变函数目录](index.md)

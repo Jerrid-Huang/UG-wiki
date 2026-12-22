@@ -3,8 +3,8 @@
 函数列在每一点收敛，只保证每个单独的数列 $\{f_n(x)\}$ 有极限；要把 $\lim_{n\to\infty}$ 与 $\lim_{x\to x_0}$、积分、求导交换，则需要同一个 $N$ 对一切 $x$ 有效，这就是一致收敛。本页用 Cauchy 准则以及 Weierstrass、Abel、Dirichlet 判别法判定一致收敛，证明和函数的连续、逐项积分与逐项求导，并用一致收敛构造 Weierstrass 多项式逼近、处处连续处处不可微的函数与填满正方形的连续曲线。
 
 !!! tip "前置与后续"
-    - 前置：[实数理论](real-numbers.md)中的完备性与 Cauchy 准则，[无穷级数与傅里叶展开](../calculus/series.md)中的数项级数判别法，[函数列与度量空间](../real-analysis/lebl-function-sequences.md)中的逐点收敛、一致收敛与一致范数。
-    - 后续：[连续性与收敛性](continuity-convergence.md)中的 Dini 定理、Arzelà–Ascoli 定理与 Fourier 级数，[函数逼近与最小二乘拟合](../numerical-analysis/approximation.md)中的数值逼近与误差估计。
+    - 前置：[实数理论](real-numbers.md)中的完备性与 Cauchy 准则，[连续性与收敛性](continuity-convergence.md)中的一致收敛定义与 $\sup$ 范数，[数项级数理论](series-of-numbers.md)中的正项级数判别法，[函数列与度量空间](../real-analysis/lebl-function-sequences.md)中的一致范数。
+    - 后续：[幂级数与 Taylor 级数](power-series-functions.md)、[Fourier 分析](fourier-analysis.md)中的和函数性质与级数展开，[函数逼近与最小二乘拟合](../numerical-analysis/approximation.md)中的数值逼近与误差估计。
 
 ## 1. 逐点收敛与一致收敛
 

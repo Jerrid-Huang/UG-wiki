@@ -3,7 +3,7 @@
 平稳过程的概率性质在时间平移下不变，因此特别适合描述没有固定起点的物理信号与噪声。本页讨论严平稳与宽平稳、相关函数的性质、遍历性（各态历经定理），以及功率谱密度与线性滤波的频域描述。
 
 !!! tip "前置与后续"
-    前置：[随机过程引论](basics.md)的均值、协方差函数与 Gauss 过程；[Poisson 过程](poisson.md)提供了独立增量的直观。后续：[Brown 运动](brownian.md)的增量具有平稳性；[鞅过程](martingale.md)给出另一类时间相依结构。算法中的随机分析见[概率分析与随机化算法](../../algo/probabilistic.md)。
+    前置：[随机过程引论](basics.md)的均值、协方差函数与 Gauss 过程；[Poisson 过程](poisson.md)提供了独立增量的直观。后续：[Brown 运动](brownian.md)的增量具有平稳性；[鞅过程](martingale.md)给出另一类时间相依结构。算法中的随机分析见[概率分析与随机化算法](../../cs/algo/probabilistic.md)。
 
 ## 1. 严平稳与宽平稳
 
@@ -204,7 +204,7 @@ $$Y(t)=\int_{-\infty}^{\infty}h(u)X(t-u)\,du,$$
 ??? note "习题答案"
     **1.** $\mathbb{E}X_n=0$，$R(\tau)=\sigma^2\sum_{j}a_ja_{j+\tau}$（超出范围取 $0$），只依赖 $\tau$，故宽平稳。
 
-    **2.** $\rho(\tau)=e^{-\alpha|\tau|}$。非负定性可由 $R(\tau)$ 是概率密度 $\frac{\alpha}{\pi(\alpha^2+\omega^2)}$ 的特征函数（或由例 4.1 的谱密度非负）得到。
+    **2.** $\rho(\tau)=e^{-\alpha|\tau|}$。非负定性可由 $\rho$ 是概率密度 $\frac{\alpha}{\pi(\alpha^2+\omega^2)}$ 的特征函数（或由例 4.1 的谱密度非负）得到。
 
     **3.** 由 $\big|\frac1T\int_0^{2T}(1-\tau/(2T))R(\tau)d\tau\big|\le\frac1T\int_0^{\infty}|R(\tau)|d\tau\to0$，再用定理 3.1。
 
@@ -215,4 +215,5 @@ $$Y(t)=\int_{-\infty}^{\infty}h(u)X(t-u)\,du,$$
 
 - 先修：[随机过程引论](basics.md)、[Poisson 过程](poisson.md)
 - 后续：[Brown 运动](brownian.md)、[鞅过程](martingale.md)
-- 应用：[概率分析与随机化算法](../../algo/probabilistic.md)
+- 对照：[Markov 链](markov-chain.md)（平稳分布与极限分布）
+- 应用：[概率分析与随机化算法](../../cs/algo/probabilistic.md)

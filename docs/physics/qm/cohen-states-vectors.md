@@ -173,3 +173,4 @@ Dirac 记号的好处是把“态”与“对偶态”分开：ket 是矢量，b
 - 位置基的应用：[一维定态与能谱](cohen-states-stationary.md)——三角函数形式的正交归一基与完备性。
 - 数学工具：[内积空间与谱定理](../../math/linear-algebra/axler-inner-product.md)——内积空间、正交基与酉变换。
 - 入门图像：[波粒二象性与不确定关系](../quantum/wave-particle.md)——波函数统计诠释的物理来源。
+- 栏目：[量子力学](index.md)——本区全部页面的阅读顺序。

@@ -3,8 +3,8 @@
 静电场与稳恒磁场各自满足高斯定理与环流定理，但只要电荷或电流随时间变化，安培环路定理就与电荷守恒冲突。本页说明麦克斯韦如何用位移电流修补这一冲突，得到统一的方程组，再由方程组导出电磁波，讨论平面波的性质、能量的输运，以及导体对电磁波的衰减与波谱划分。
 
 !!! tip "前置与后续"
-    - 前置：[静电场：库仑定律、高斯定理与电势](electrostatics.md)、[稳恒电流与磁场：毕奥-萨伐尔定律、安培环路定理与电磁感应](magnetostatics.md)
-    - 后续：[光的特性](../quantum/light.md)（干涉、衍射与偏振）、[波粒二象性](../quantum/wave-particle.md)；波动方程的解法见[数学物理方程](../../math/math-physics/pde-modeling.md)
+    - 前置：[静电场：库仑定律、高斯定理与电势](electrostatics.md)、[稳恒电流与磁场：毕奥-萨伐尔定律、安培环路定理与电磁感应](magnetostatics.md)、[电磁感应与暂态过程](induction-transients.md)（涡旋电场）、[多极展开、电介质与宏观电磁场](multipoles-dielectrics.md)（$\varepsilon,\mu$ 与宏观方程组）
+    - 后续：[电磁辐射：推迟势、多极辐射与辐射反作用](radiation.md)、[波导与谐振腔](waveguides.md)、[光的特性](../quantum/light.md)（干涉、衍射与偏振）、[波粒二象性](../quantum/wave-particle.md)；波动方程的解法见[数学物理方程](../../math/math-physics/pde-modeling.md)
 
 ## 1. 位移电流与安培-麦克斯韦定律
 
@@ -286,7 +286,7 @@
 
 - [波导与谐振腔](waveguides.md)：导行电磁波、模式与截止频率。
 
-- [稳恒电流与磁场](magnetostatics.md)：毕奥-萨伐尔定律、安培环路定理与电磁感应。
+- [稳恒电流与磁场：毕奥-萨伐尔定律、安培环路定理与电磁感应](magnetostatics.md)：毕奥-萨伐尔定律、安培环路定理与电磁感应。
 
 - [光的特性](../quantum/light.md)：光作为电磁波的干涉、衍射与偏振。
 

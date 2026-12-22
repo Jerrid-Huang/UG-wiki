@@ -3,8 +3,8 @@
 流体没有固定形状，只能谈「一团物质怎么运动」。把这一团看成连续介质，用质量、动量、能量三个守恒律就能写出全部方程；剩下的工作只是按黏性与压缩性做近似——Euler、Bernoulli、Navier–Stokes 都是同一个动量方程的不同简化。
 
 !!! tip "前置与后续"
-    前置：[多元函数微分学](../../math/calculus/multivariable-differential.md)（梯度、散度）、[牛顿力学与守恒律](central-force.md)；能量方程见[热力学定律与循环](../thermal/thermodynamics-laws.md)。
-    后续：电磁场中的流体（等离子体）见[电磁学](../electromagnetism/index.md)，数值求解见[数值分析](../../math/numerical-analysis/index.md)。
+    - 前置：[多元函数微分学](../../math/calculus/multivariable-differential.md)（梯度、散度）、[动力学基本定理：动量、动量矩与动能](dynamics-theorems.md)（质量、动量与能量守恒）；能量方程见[热力学定律与循环](../thermal/thermodynamics-laws.md)。
+    - 后续：电磁场中的流体（等离子体）见[电磁学](../electromagnetism/index.md)，数值求解见[数值分析](../../math/numerical-analysis/index.md)。
 
 ## 1. 连续介质与描述方式
 
@@ -79,6 +79,7 @@
 $\mathrm{Re}\ll1$ 时黏性主导（Stokes 流、细菌游动、润滑），$\mathrm{Re}\gg1$ 时惯性主导（飞机、管道湍流）。圆管转捩约 $\mathrm{Re}\approx2300$；平板边界层约 $5\times10^5$。
 
 边界层：高 $\mathrm Re$ 下黏性只在厚 $\delta\sim L/\sqrt{\mathrm{Re}}$ 的薄层内重要，层外可当理想流体。这解释了为什么 $\mathrm{Re}$ 很大时 Bernoulli 仍能用于外流。
+
 ??? note "推导（边界层厚度标度）"
     **要证**：$\delta/L\sim\mathrm{Re}^{-1/2}$。
     
@@ -99,7 +100,7 @@ $\mathrm{Re}\ll1$ 时黏性主导（Stokes 流、细菌游动、润滑），$\ma
 
 ## 例题
 
-!!! example "例 6.1（文丘里管）"
+!!! example "例 2.1（文丘里管）"
     水平管截面 $A_1=4\ \mathrm{cm^2}$、$A_2=1\ \mathrm{cm^2}$，压差 $\Delta p=3\ \mathrm{kPa}$，水密度 $1000\ \mathrm{kg/m^3}$。求流量。
 
 ??? note "解答"
@@ -107,7 +108,7 @@ $\mathrm{Re}\ll1$ 时黏性主导（Stokes 流、细菌游动、润滑），$\ma
     
     $Q=A_2v_2=1\times10^{-4}\times2.53\approx2.5\times10^{-4}\ \mathrm{m^3/s}=0.25\ \mathrm{L/s}$。
 
-!!! example "例 6.2（Poiseuille 与 Reynolds 数）"
+!!! example "例 3.1（Poiseuille 与 Reynolds 数）"
     半径 $1\ \mathrm{mm}$ 的圆管输水，压降 $1\ \mathrm{kPa/m}$，$\mu=10^{-3}\ \mathrm{Pa\cdot s}$。求流量与 $\mathrm{Re}$，判断流态。
 
 ??? note "解答"
@@ -128,8 +129,8 @@ $\mathrm{Re}\ll1$ 时黏性主导（Stokes 流、细菌游动、润滑），$\ma
 
 ## 相关页面
 
-- [中心力场与开普勒问题](central-force.md)：质点力学基础。
-- [分析力学](analytical-mechanics.md)：连续介质的拉格朗日描述。
+- [动力学基本定理：动量、动量矩与动能](dynamics-theorems.md)：质量、动量与能量守恒，是本页守恒律的力学来源。
+- [拉格朗日力学与哈密顿正则形式](analytical-mechanics.md)：变分原理与拉格朗日表述，是流体力学变分形式的出发点。
 - [热力学定律与循环](../thermal/thermodynamics-laws.md)：能量方程与焓。
 - [多元函数微分学](../../math/calculus/multivariable-differential.md)：梯度与散度。
-
+- [物理](../index.md)：本模块的入口与阅读顺序。

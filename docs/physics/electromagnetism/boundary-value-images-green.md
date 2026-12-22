@@ -4,7 +4,7 @@
 
 !!! tip "前置与后续"
     - 前置：[边值问题的表述：三类边界条件与唯一性定理](boundary-value-formulation.md)（唯一性定理是本页每一次"验一个面就收工"的许可证）；[静电场](electrostatics.md)（点电荷电势、高斯定理与导体静电平衡）
-    - 后续：[分离变量与电容矩阵](boundary-value-separation-capacitance.md)（边界不能反射时改用级数）；[多极展开与电介质](multipoles-dielectrics.md)（介质极化与偶极矩的进一步讨论）
+    - 后续：[分离变量与电容矩阵](boundary-value-separation-capacitance.md)（边界不能反射时改用级数）；[多极展开、电介质与宏观电磁场](multipoles-dielectrics.md)（介质极化与偶极矩的进一步讨论）
 
 ## 1. 镜像法的思想
 
@@ -207,8 +207,8 @@
 
 - [静电场：库仑定律、高斯定理与电势](electrostatics.md)：点电荷电势、高斯定理与导体的静电平衡。
 
-- [多极展开与电介质](multipoles-dielectrics.md)：偶极矩、极化与介质界面的进一步讨论。
+- [多极展开、电介质与宏观电磁场](multipoles-dielectrics.md)：偶极矩、极化与介质界面的进一步讨论。
 
-- [稳恒电流与磁场](magnetostatics.md)：磁场边值问题可用镜像电流处理，思路与这里一致。
+- [稳恒电流与磁场：毕奥-萨伐尔定律、安培环路定理与电磁感应](magnetostatics.md)：磁场边值问题可用镜像电流处理，思路与这里一致。
 
 - [电磁学索引](index.md)：本区各页的总览与阅读顺序。

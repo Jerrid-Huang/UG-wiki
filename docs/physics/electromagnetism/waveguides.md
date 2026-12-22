@@ -1,10 +1,10 @@
 # 波导与谐振腔
 
-自由空间中的平面波可以朝任意方向、以任意频率传播；一旦用导体壁把场围进一根管子，横向的自由度就被取消，只剩有限几种横截面形状能沿轴传下去，而且每种形状各有自己的最低频率。本页先从麦克斯韦方程把这些形状（模式）与横截面几何的关系推出来，得到截止频率、相速与群速度、模式计数；再把两端封闭的波导变成谐振腔，用品质因数衡量它在导体损耗下储存能量的能力。
+自由空间中的平面波可以朝任意方向、以任意频率传播；一旦用导体壁把场围进一根管子，横向的自由度就被取消，只剩有限几种横截面形状能沿轴传下去，而且每种形状各有自己的最低频率。本页先从麦克斯韦方程组把这些形状（模式）与横截面几何的关系推出来，得到截止频率、相速与群速度、模式计数；再把两端封闭的波导变成谐振腔，用品质因数衡量它在导体损耗下储存能量的能力。
 
 !!! tip "前置与后续"
     - 前置：[麦克斯韦方程组与电磁波](maxwell-waves.md)（波动方程、平面波与坡印廷矢量）、[数学物理方程](../../math/math-physics/pde-modeling.md)（分离变量与边值问题）。
-    - 后续：一维化之后就是传输线理论，见[分布参数电路与传输线](../circuits/distributed.md)；柱坐标下解出的贝塞尔函数见[特殊函数](../../math/math-physics/special-functions.md)。
+    - 后续：一维化之后就是传输线理论，见[分布参数电路与传输线](../../electronics/circuits/distributed.md)；柱坐标下解出的贝塞尔函数见[特殊函数](../../math/math-physics/special-functions.md)。
     
 ## 1. 波导中的波动方程与导体壁边界条件
 
@@ -27,7 +27,7 @@
 ??? note "证明"
     **要证**：上两式、$\nabla_t^2\Phi+k_c^2\Phi=0$，以及两类模在壁面上的条件。
     
-    **已知**：(1) 无源麦克斯韦方程 $\nabla\times\boldsymbol E=i\omega\boldsymbol B$、$\nabla\times\boldsymbol B=-i\omega\mu\varepsilon\boldsymbol E$（时谐形式，见[麦克斯韦方程组](maxwell-waves.md)定义 2.2）；(2) $\nabla=\nabla_t+i\beta\hat{\boldsymbol z}$ 以及 $\nabla\cdot\boldsymbol E=\nabla\cdot\boldsymbol B=0$；(3) 理想导体内 $\boldsymbol E=0$，且切向电场跨过壁面连续；(4) $\hat{\boldsymbol z}\times(\hat{\boldsymbol z}\times\boldsymbol V)=-\boldsymbol V$（$\boldsymbol V\perp\hat{\boldsymbol z}$）。
+    **已知**：(1) 无源麦克斯韦方程组 $\nabla\times\boldsymbol E=i\omega\boldsymbol B$、$\nabla\times\boldsymbol B=-i\omega\mu\varepsilon\boldsymbol E$（时谐形式，见[麦克斯韦方程组](maxwell-waves.md)定义 2.2）；(2) $\nabla=\nabla_t+i\beta\hat{\boldsymbol z}$ 以及 $\nabla\cdot\boldsymbol E=\nabla\cdot\boldsymbol B=0$；(3) 理想导体内 $\boldsymbol E=0$，且切向电场跨过壁面连续；(4) $\hat{\boldsymbol z}\times(\hat{\boldsymbol z}\times\boldsymbol V)=-\boldsymbol V$（$\boldsymbol V\perp\hat{\boldsymbol z}$）。
     
     **第一步**（拆分算子）：把 (2) 代入法拉第定律并按横向、轴向分离，横向部分得 $\nabla_tE_z\times\hat{\boldsymbol z}+i\beta\hat{\boldsymbol z}\times\boldsymbol E_t=i\omega\boldsymbol B_t$，轴向部分得 $\hat{\boldsymbol z}\cdot(\nabla_t\times\boldsymbol E_t)=i\omega B_z$；对安培定律做同样的拆分。
     
@@ -288,7 +288,7 @@ TEM 模的 $k_c=0$：截止频率为零、任何频率都能传，也没有波�
 - [麦克斯韦方程组与电磁波](maxwell-waves.md)：波动方程、平面波与能量输运，本页的出发点。
 - [静电场的边值问题：唯一性与镜像法](boundary-value.md)：唯一性定理与分离变量，横截面本征问题的解法基础。
 - [电磁辐射：推迟势、多极辐射与辐射反作用](radiation.md)：波导把能量关在管内、天线把能量放到外面，两侧是同一套方程的不同边界条件。
-- [分布参数电路与传输线](../circuits/distributed.md)：把波导与同轴线一维化之后的语言，特性阻抗与驻波在其中重现。
+- [分布参数电路与传输线](../../electronics/circuits/distributed.md)：把波导与同轴线一维化之后的语言，特性阻抗与驻波在其中重现。
 - [静电场：库仑定律、高斯定理与电势](electrostatics.md)：导体表面电场为零与唯一性，壁面条件的来源。
-- [稳恒电流与磁场](magnetostatics.md)：安培环路定理，同轴 TEM 模的磁场由它直接给出。
+- [稳恒电流与磁场：毕奥-萨伐尔定律、安培环路定理与电磁感应](magnetostatics.md)：安培环路定理，同轴 TEM 模的磁场由它直接给出。
 - [特殊函数](../../math/math-physics/special-functions.md)：贝塞尔函数及其零点表，圆波导的截止频率就查这张表。

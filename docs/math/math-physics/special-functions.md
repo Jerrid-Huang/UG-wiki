@@ -3,7 +3,7 @@
 在圆柱域与球域上用分离变量法求解 Laplace 方程、波动方程和热传导方程时，径向或角向的常微分方程不再是简单的三角方程，而是 Bessel 方程与 Legendre 方程。它们的解——Bessel 函数、Legendre 多项式以及由后者构造的球谐函数——构成这些区域上的正交函数系。本页介绍这些特殊函数的定义、递推关系、正交性与渐近行为。
 
 !!! tip "前置与后续"
-    前置：[分离变量法](separation.md)与[数学物理方程与定解问题](pde-modeling.md)；级数与广义积分的基本运算。后续：[积分变换方法与 Green 函数](integral-transform.md)用这些函数表示高维问题的解。物理应用见[氢原子与角动量](../../physics/quantum/hydrogen.md)；正交多项式的数值计算见[函数逼近与最小二乘拟合](../numerical-analysis/approximation.md)。
+    前置：[分离变量法](separation.md)与[数学物理方程与定解问题](pde-modeling.md)；级数与广义积分的基本运算。后续：[积分变换方法与 Green 函数](integral-transform.md)从无界区域出发给出另一类解法，可与本页的分离变量结果对照。物理应用见[氢原子与角动量](../../physics/quantum/hydrogen.md)；正交多项式的数值计算见[函数逼近与最小二乘拟合](../numerical-analysis/approximation.md)。
 
 ## 1. 从分离变量到特殊函数
 
@@ -128,9 +128,9 @@ Legendre 方程可写成自伴形式 $\dfrac{\mathrm{d}}{\mathrm{d}x}\bigl[(1-x^
 !!! abstract "定义 4.2（球谐函数）"
     在球坐标的角变量 $(\theta,\varphi)$ 上，定义
 
-    $$Y_l^m(\theta,\varphi)=(-1)^m\sqrt{\frac{2l+1}{4\pi}\frac{(l-m)!}{(l+m)!}}\,P_l^m(\cos\theta)\,\mathrm{e}^{\mathrm{i}m\varphi},\qquad -l\le m\le l,$$
+    $$Y_l^m(\theta,\varphi)=\sqrt{\frac{2l+1}{4\pi}\frac{(l-m)!}{(l+m)!}}\,P_l^m(\cos\theta)\,\mathrm{e}^{\mathrm{i}m\varphi},\qquad -l\le m\le l,$$
 
-    称为 **$l$ 阶 $m$ 次球谐函数**（spherical harmonic）。这里采用含 $(-1)^m$ 的 Condon–Shortley 相位约定；不同相位约定之间可能相差一个常数，但正交性与展开公式不变。它们在单位球面上构成标准正交系：
+    称为 **$l$ 阶 $m$ 次球谐函数**（spherical harmonic）。其中负 $m$ 的连带 Legendre 函数按 $P_l^{-|m|}=(-1)^{|m|}\frac{(l-|m|)!}{(l+|m|)!}P_l^{|m|}$ 理解；这里采用 Condon–Shortley 相位约定（$(-1)^m$ 已含在 $P_l^m$ 的定义中）。不同相位约定之间相差一个符号或相位因子，但正交性与展开公式不变。它们在单位球面上构成标准正交系：
 
     $$\int_0^{2\pi}\int_0^{\pi}Y_l^m(\theta,\varphi)\overline{Y_{l'}^{m'}(\theta,\varphi)}\sin\theta\,\mathrm{d}\theta\,\mathrm{d}\varphi=\delta_{ll'}\delta_{mm'}.$$
 
@@ -157,7 +157,7 @@ $$J_\nu(x)\sim\sqrt{\frac{2}{\pi x}}\cos\left(x-\frac{\nu\pi}{2}-\frac{\pi}{4}\r
 
 ## 例题
 
-!!! example "例 2.1（半整数阶 Bessel 函数）"
+!!! example "例 6.1（半整数阶 Bessel 函数）"
     证明 $J_{1/2}(x)=\sqrt{\dfrac{2}{\pi x}}\sin x$。
 
 ??? note "解答"
@@ -167,7 +167,7 @@ $$J_\nu(x)\sim\sqrt{\frac{2}{\pi x}}\cos\left(x-\frac{\nu\pi}{2}-\frac{\pi}{4}\r
 
     右端的级数正是 $\sin x$ 的 Taylor 展开，故结论成立。同理可得 $J_{-1/2}(x)=\sqrt{\dfrac{2}{\pi x}}\cos x$。$\square$
 
-!!! example "例 3.1（Legendre 展开）"
+!!! example "例 6.2（Legendre 展开）"
     将 $f(x)=x^2$ 在 $[-1,1]$ 上按 Legendre 多项式展开。
 
 ??? note "解答"
@@ -181,7 +181,7 @@ $$J_\nu(x)\sim\sqrt{\frac{2}{\pi x}}\cos\left(x-\frac{\nu\pi}{2}-\frac{\pi}{4}\r
 
     代回 $P_0=1$、$P_2=(3x^2-1)/2$，右端确为 $x^2$。$\square$
 
-!!! example "例 5.1（Bessel 级数）"
+!!! example "例 6.3（Bessel 级数）"
     将 $f(x)=1$ 在 $(0,a)$ 上按 $\left\{J_0(\mu_{0,m}x/a)\right\}$ 展开。
 
 ??? note "解答"
@@ -213,7 +213,7 @@ $$J_\nu(x)\sim\sqrt{\frac{2}{\pi x}}\cos\left(x-\frac{\nu\pi}{2}-\frac{\pi}{4}\r
 
     **3.** $x^3=\dfrac35P_1(x)+\dfrac25P_3(x)$。
 
-    **4.** $Y_1^0=\sqrt{\dfrac{3}{4\pi}}\cos\theta$；由定义，$Y_1^1=(-1)\sqrt{\dfrac{3}{8\pi}}(-\sin\theta)\mathrm{e}^{\mathrm{i}\varphi}=\sqrt{\dfrac{3}{8\pi}}\sin\theta\,\mathrm{e}^{\mathrm{i}\varphi}$。
+    **4.** $Y_1^0=\sqrt{\dfrac{3}{4\pi}}\cos\theta$；由定义，$Y_1^1=\sqrt{\dfrac{3}{8\pi}}(-\sin\theta)\mathrm{e}^{\mathrm{i}\varphi}=-\sqrt{\dfrac{3}{8\pi}}\sin\theta\,\mathrm{e}^{\mathrm{i}\varphi}$。
 
 ## 相关页面
 

@@ -3,7 +3,10 @@
 单连通域在全纯等价的意义下如何分类？除整个复平面外，它们是否都与单位圆盘等价？Riemann 映射定理对此给出肯定而明确的回答，从而把单连通域上的许多共形问题归结为圆盘上的问题。本页围绕这一中心定理，依次讨论证明所需的正规族理论、边界对应定理，以及多边形域上具体写出映射的 Schwarz–Christoffel 公式。
 
 !!! tip "前置与后续"
-    前置：[解析函数](holomorphic.md)、[复积分与 Cauchy 定理](cauchy-integral.md)与[解析函数的级数表示](taylor.md)。后续：[调和函数](harmonic.md)；旧版对照可参看[保形变换](../math-physics/conformal.md)与[解析函数](../math-physics/analytic.md)。
+    前置：[全纯函数与 Cauchy–Riemann 方程](holomorphic.md)、[全纯函数的积分表示](cauchy-integral.md)与[Taylor 展开、辐角原理与最大模](taylor.md)。后续：[调和函数与多复变](harmonic.md)；数学物理方法对照可参看[保形变换](../math-physics/conformal.md)与[解析函数](../math-physics/analytic.md)。
+
+!!! info "页面分工"
+    本页与[Riemann 映射定理与单值化](riemann-mapping.md)共享正规族、Montel 定理与 Riemann 映射定理的核心内容。本页侧重 Carathéodory 边界对应定理及 Schwarz–Christoffel 显式公式；后者侧重三个模型域及其自同构群、单值化、Painlevé 连续开拓、Schwarz 对称原理与 Riemann 曲面。两页的定理 2.1–3.1 为平行证明，可按需要对照阅读。
 
 ## 1. 全纯等价与分类问题
 
@@ -178,7 +181,7 @@ Riemann 映射定理只保证映射存在，并不给出解析表达式。当 $G
 
     $$g(z)=\frac{f''(z)}{f'(z)}=\frac{\alpha_k-1}{z-a_k}+\text{全纯项},$$
 
-    即 $a_k$ 是 $g$ 的一阶极点，留数为 $\alpha_k-1$。另一方面，$\infty$ 对应边界上的非顶点，$f$ 在 $\infty$ 处全纯且 $f(z)=b_0+b_m z^{-m}+\cdots$，从而 $g(z)\to0$（$z\to\infty$）。
+    即 $a_k$ 是 $g$ 的一阶极点，残数为 $\alpha_k-1$。另一方面，$\infty$ 对应边界上的非顶点，$f$ 在 $\infty$ 处全纯且 $f(z)=b_0+b_m z^{-m}+\cdots$，从而 $g(z)\to0$（$z\to\infty$）。
 
     **第三步（确定 $g$）**：函数 $g(z)-\sum_{k=1}^{n}\frac{\alpha_k-1}{z-a_k}$ 在 $\mathbb{C}$ 上全纯且在 $\infty$ 处趋于 $0$，故恒为零。于是
 
@@ -236,6 +239,7 @@ Riemann 映射定理只保证映射存在，并不给出解析表达式。当 $G
 
 ## 相关页面
 
-- 先修：[复变函数目录](index.md)、[解析函数](holomorphic.md)、[复积分与 Cauchy 定理](cauchy-integral.md)、[解析函数的级数表示](taylor.md)
-- 相关：[解析延拓](continuation.md)、[调和函数](harmonic.md)
-- 旧版对照：[保形变换](../math-physics/conformal.md)、[解析函数](../math-physics/analytic.md)
+- 先修：[复变函数目录](index.md)、[全纯函数与 Cauchy–Riemann 方程](holomorphic.md)、[全纯函数的积分表示](cauchy-integral.md)、[Taylor 展开、辐角原理与最大模](taylor.md)
+- 相关：[全纯开拓与整函数构造](continuation.md)、[调和函数与多复变](harmonic.md)
+- 数学物理方法对照：[保形变换](../math-physics/conformal.md)、[解析函数](../math-physics/analytic.md)
+- 返回：[复变函数目录](index.md)

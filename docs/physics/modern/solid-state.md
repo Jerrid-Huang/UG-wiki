@@ -3,8 +3,8 @@
 固体由大量原子、离子或分子结合而成，其宏观性质既取决于微观粒子的种类，也取决于它们在空间中的排列方式。这一页从晶体结构与结合能出发，建立晶格、倒格子与衍射的语言，再用自由电子气模型和能带论解释金属、半导体与绝缘体的差别，最后说明掺杂与 PN 结的基本物理。
 
 !!! tip "前置与后续"
-    前置：[薛定谔方程](../quantum/schrodinger.md)、[交换对称性与多电子原子](../quantum/many-electron.md)、[热力学定律](../thermal/thermodynamics-laws.md)。
-    后续：[原子物理](../quantum/atomic-physics.md)、[量子技术](../quantum/quantum-tech.md)、[量子比特](../quantum/qubit.md)。
+    前置：[双原子分子的结构与光谱](molecular-spectra.md)（化学键与分子光谱）、[X 射线谱与 Moseley 定律](x-rays.md)（内壳层谱学）、[薛定谔方程](../quantum/schrodinger.md)、[交换对称性与多电子原子](../quantum/many-electron.md)、[热力学定律](../thermal/thermodynamics-laws.md)。
+    后续：[原子物理](../quantum/atomic-physics.md)、[量子技术](../quantum/quantum-tech.md)、[二能级体系与量子信息](../quantum/qubit.md)。
 
 ## 1. 固体的分类与结合
 

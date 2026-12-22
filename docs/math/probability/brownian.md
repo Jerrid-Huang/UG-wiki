@@ -3,7 +3,7 @@
 Brown 运动（又称 Wiener 过程）是连续时间、连续状态的随机过程，也是随机分析的核心对象。本页给出它的公理化定义与 Gauss 刻画，讨论样本轨道的性质、反射原理与首达时间，并介绍其 Markov 性、鞅性与随机积分初步。
 
 !!! tip "前置与后续"
-    前置：[随机过程引论](basics.md)的独立增量与 Gauss 过程；[平稳过程](stationary.md)的相关函数与谱密度。后续：[鞅过程](martingale.md)以 Brown 运动为主要例子；[连续时间 Markov 链与生灭过程](continuous-markov.md)提供离散状态的对照。
+    前置：[随机过程引论](basics.md)的独立增量与 Gauss 过程。后续：[鞅过程](martingale.md)以 Brown 运动为主要例子。对照：[平稳过程](stationary.md)的相关函数与谱密度；[连续时间 Markov 链与生灭过程](continuous-markov.md)提供离散状态对照。
 
 ## 1. 定义与基本性质
 
@@ -41,7 +41,7 @@ Brown 运动有两条引人注目的轨道性质：几乎每条样本轨道连�
 
     $$\Pr\Big\{\Big|\frac{W(t+\Delta t)-W(t)}{\Delta t}\Big|\le M\Big\}\to0,$$
 
-    即 $W$ 在 $t$ 处存在有限导数的概率为 $0$；对每个固定时刻 $t$ 都如此，故样本轨道处处不可微。
+    即 $W$ 在 $t$ 处存在有限导数的概率为 $0$；对每个固定时刻 $t$ 都如此。进一步的标准结论是：样本轨道几乎必然处处不可微（这里只证明固定时刻处的版本）。
 
 ??? note "推导（不可微性）"
     **目标**：证明 $\Delta t\downarrow0$ 时 $\Pr\big\{\big|\frac{W(t+\Delta t)-W(t)}{\Delta t}\big|\le M\big\}\to0$，从而 $W$ 在 $t$ 处没有有限导数。
@@ -83,7 +83,7 @@ $$W(s)\mid W(t)=B\sim N\Big(\frac stB,\ \frac{s(t-s)}{t}\Big).$$
 
 Brown 桥就是“给定两端为零”的 Brown 运动，在统计中有重要应用：经验分布函数的极限过程正是 Brown 桥。它也是 Gauss 过程，因而由均值与协方差完全确定。
 
-## 3. 反射原理与首次击中时间
+## 3. 反射原理与首达时间
 
 !!! abstract "定义 3.1（首达时间）"
     设 $\{W(t),t\ge0\}$ 为标准 Brown 运动，$a\in\mathbb{R}$。称
@@ -120,7 +120,7 @@ $$\Pr\Big\{\max_{0\le s\le t}W(s)\ge a\Big\}=2\Pr\{W(t)\ge a\}=\sqrt{\frac{2}{\p
 ??? note "解答"
     由定理 3.1，$\Pr\{T_1\le1\}=2\Pr\{W(1)\ge1\}=2(1-\Phi(1))\approx2\times0.1587=0.3174$。中位数 $m$ 满足 $2(1-\Phi(\sqrt m))=1/2$，即 $\Phi(\sqrt m)=3/4$，$\sqrt m\approx0.6745$，故 $m\approx0.455$。$\square$
 
-## 4. 马氏性与鞅性
+## 4. Markov 性与鞅性
 
 !!! abstract "定理 4.1（Markov 性与鞅性）"
     标准 Brown 运动 $\{W(t)\}$ 关于其自然信息流 $\mathcal{F}_t=\sigma(W(s),0\le s\le t)$ 是齐次 Markov 过程，且以下三个过程都是鞅：
@@ -226,6 +226,6 @@ Itô 积分与普通积分的关键差别在于二次变差：Brown 运动的 $(
 
 ## 相关页面
 
-- 先修：[随机过程引论](basics.md)、[平稳过程](stationary.md)
+- 先修：[随机过程引论](basics.md)
 - 后续：[鞅过程](martingale.md)
-- 对照：[连续时间 Markov 链与生灭过程](continuous-markov.md)
+- 对照：[平稳过程](stationary.md)、[连续时间 Markov 链与生灭过程](continuous-markov.md)

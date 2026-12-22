@@ -93,7 +93,6 @@ tree=[
    ("编译原理",["compiler/index.md"]+files_of("compiler")),
  ]),
  ("附录",["appendix/index.md"]+files_of("appendix")),
- ("关于本站","about.md"),
 ]
 L=[]
 def emit(node, depth):

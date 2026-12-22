@@ -3,8 +3,8 @@
 机器学习要回答的不是「模型在训练集上多准」，而是「换一批数据还准不准」。这一页把从数据到模型的五个环节串起来：先用经验风险与模型选择定义「学得好」的标准，再给出线性回归与岭回归的闭式解，然后用最大方差与重构误差两种视角建立 PCA（并推广到核 PCA），接着用 EM 在含隐变量的高斯混合模型上做最大似然，最后用对偶与核技巧把最大间隔分类器变成可计算的 SVM。
 
 !!! tip "前置与后续"
-    前置：概率、期望与高斯运算见[概率、分布与推断](probability-distributions.md)；梯度、Hessian 与 KKT 见[机器学习的连续优化](continuous-optimization.md)；特征分解与谱定理见[线性代数](../linear-algebra/index.md)、[奇异值分解与低秩逼近](../numerical-linear-algebra/svd.md)。
-    后续：把混合模型用于密度估计见[密度估计与 EM 算法](../../ml/density-estimation.md)；PCA 的概率版本见[潜变量与线性因子模型](../../ml/latent-variable-models.md)；最小二乘的数值解法见[最小二乘问题](../numerical-linear-algebra/least-squares.md)；对偶的完整理论见[Lagrange 函数与弱对偶](../../opt/duality-basics.md)与[最优性条件](../../opt/optimality.md)。
+    前置：概率、期望与高斯运算见[概率、分布与推断](probability-distributions.md)；梯度、Hessian 与 KKT 见[机器学习的连续优化](continuous-optimization.md)；特征分解与谱定理见[线性代数与矩阵分解](linear-algebra.md)（系统处理见[线性代数](../linear-algebra/index.md)）、[奇异值分解与低秩逼近](../numerical-linear-algebra/svd.md)。
+    后续：把混合模型用于密度估计见[密度估计与 EM 算法](../../cs/ml/density-estimation.md)；PCA 的概率版本见[潜变量与线性因子模型](../../cs/ml/latent-variable-models.md)；最小二乘的数值解法见[最小二乘问题](../numerical-linear-algebra/least-squares.md)；对偶的完整理论见[Lagrange 函数与弱对偶](../opt/duality-basics.md)与[最优性条件](../opt/optimality.md)。
 
 ## 1. 经验风险最小化与模型选择
 
@@ -80,7 +80,7 @@ $$L(\boldsymbol{\theta})=\frac{1}{2\sigma^2}\|\boldsymbol{y}-\boldsymbol{\Phi}\b
 
     **结论**：$\lambda\to0$ 时回到最小二乘，$\lambda\to\infty$ 时 $\hat{\boldsymbol{\theta}}_\lambda\to\boldsymbol{0}$；岭回归是「用高斯先验做收缩」的确定性版本。$\square$
 
-用 SVD $\boldsymbol{\Phi}=\boldsymbol{U}\boldsymbol{\Sigma}\boldsymbol{V}^\top$ 可以把岭解写成 $\hat{\boldsymbol{\theta}}_\lambda=\sum_k\frac{\sigma_k}{\sigma_k^2+\lambda}\boldsymbol{u}_k^\top\boldsymbol{y}\,\boldsymbol{v}_k$：小奇异值方向被压得最狠，条件数从 $\sigma_{\max}/\sigma_{\min}$ 变成 $(\sigma_{\max}^2+\lambda)/(\sigma_{\min}^2+\lambda)$。$\lambda$ 通常由交叉验证选择；这两条对应的概率版本（高斯噪声 $\Rightarrow$ 最小二乘、高斯先验 $\Rightarrow$ 岭回归）见[线性回归的概率视角](../../ml/bishop-probabilistic.md)。
+用 SVD $\boldsymbol{\Phi}=\boldsymbol{U}\boldsymbol{\Sigma}\boldsymbol{V}^\top$ 可以把岭解写成 $\hat{\boldsymbol{\theta}}_\lambda=\sum_k\frac{\sigma_k}{\sigma_k^2+\lambda}\boldsymbol{u}_k^\top\boldsymbol{y}\,\boldsymbol{v}_k$：小奇异值方向被压得最狠，条件数从 $\sigma_{\max}/\sigma_{\min}$ 变成 $(\sigma_{\max}^2+\lambda)/(\sigma_{\min}^2+\lambda)$。$\lambda$ 通常由交叉验证选择；这两条对应的概率版本（高斯噪声 $\Rightarrow$ 最小二乘、高斯先验 $\Rightarrow$ 岭回归）见[概率分布与推断](../../cs/ml/bishop-probabilistic.md)；本子模块内[概率、分布与推断](probability-distributions.md)第 5 节的定理 5.2 给出同一 MAP 对应的贝叶斯推导。
 
 ## 3. PCA 的两种视角与核 PCA
 
@@ -209,7 +209,7 @@ EM 为什么可靠？关键恒等式把对数似然拆成「完全数据项」�
 
 ## 5. SVM 与核技巧
 
-分类器若能把两类分开，往往有无数条分界线；SVM 选其中离最近样本最远的那条。最大化间隔等价于最小化 $\|\boldsymbol{w}\|$，而「允许个别样本越界」的软间隔版本正是经验风险最小化加上 $\ell_2$ 正则。
+分类器若能把两类分开，往往有无数条分界线；SVM 选其中离最近样本最远的那条。最大化间隔等价于最小化 $\|\boldsymbol{w}\|$，而「允许个别样本越界」的软间隔版本正是经验风险最小化加上 $\ell_2$ 正则。对偶与 KKT 的一般理论见[机器学习的连续优化](continuous-optimization.md)第 4 节。
 
 !!! abstract "定义 5.1（硬间隔与软间隔 SVM）"
     **硬间隔 SVM**：$\min_{\boldsymbol{w},b}\frac12\|\boldsymbol{w}\|_2^2$，约束 $y_n(\langle\boldsymbol{w},\boldsymbol{x}_n\rangle+b)\ge1$，$n=1,\dots,N$。**软间隔 SVM**：$\min_{\boldsymbol{w},b,\boldsymbol{\xi}}\frac12\|\boldsymbol{w}\|_2^2+C\sum_n\xi_n$，约束 $y_n(\langle\boldsymbol{w},\boldsymbol{x}_n\rangle+b)\ge1-\xi_n$、$\xi_n\ge0$，$C>0$ 为惩罚参数。
@@ -300,7 +300,7 @@ EM 为什么可靠？关键恒等式把对数似然拆成「完全数据项」�
 
 ## 相关页面
 
-- 同模块：[机器学习数学基础](index.md)、[概率、分布与推断](probability-distributions.md)、[机器学习的连续优化](continuous-optimization.md)
+- 同模块：[机器学习数学基础](index.md)、[线性代数与矩阵分解](linear-algebra.md)、[概率、分布与推断](probability-distributions.md)、[机器学习的连续优化](continuous-optimization.md)
 - 线性代数与数值：[线性代数](../linear-algebra/index.md)、[最小二乘问题](../numerical-linear-algebra/least-squares.md)、[奇异值分解与低秩逼近](../numerical-linear-algebra/svd.md)
-- 最优化：[Lagrange 函数与弱对偶](../../opt/duality-basics.md)、[最优性条件](../../opt/optimality.md)
-- 机器学习：[密度估计与 EM 算法](../../ml/density-estimation.md)、[潜变量与线性因子模型](../../ml/latent-variable-models.md)、[机器学习与深度学习](../../ml/index.md)
+- 最优化：[Lagrange 函数与弱对偶](../opt/duality-basics.md)、[最优性条件](../opt/optimality.md)
+- 机器学习：[密度估计与 EM 算法](../../cs/ml/density-estimation.md)、[潜变量与线性因子模型](../../cs/ml/latent-variable-models.md)、[机器学习与深度学习](../../cs/ml/index.md)

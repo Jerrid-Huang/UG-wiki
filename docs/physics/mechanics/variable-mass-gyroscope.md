@@ -3,8 +3,8 @@
 火箭喷出燃气时质量不断减小，高速旋转的陀螺被迫改变自转轴方向时又会对支撑物施加反作用力矩。本页用同一套动量语言处理这两类问题：先由质点系动量定理导出含质量变化率的运动方程与火箭的速度公式，再在自转角速度远大于进动角速度的条件下建立陀螺近似理论，说明定向性、进动与陀螺力矩。精确的定点转动方程与对称陀螺的严格解见[刚体运动学与定点转动](rigid-body.md)，本页只取它的高速自转极限。
 
 !!! tip "前置与后续"
-    - 前置：[动力学基本定理](dynamics-theorems.md) 中的动量定理与动量矩定理，[刚体运动学与定点转动](rigid-body.md) 中的转动惯量、极转动惯量与定点转动的角动量。
-    - 后续：[非惯性系与相对运动](non-inertial.md) 用惯性力处理动量矩的变化，[拉格朗日力学与哈密顿正则形式](analytical-mechanics.md) 把欧拉角作为广义坐标，可作陀螺的精确分析。
+    - 前置：[动力学基本定理：动量、动量矩与动能](dynamics-theorems.md) 中的动量定理与动量矩定理，[刚体运动学与定点转动](rigid-body.md) 中的转动惯量、极转动惯量与定点转动的角动量。
+    - 后续：[拉格朗日力学与哈密顿正则形式](analytical-mechanics.md) 把欧拉角作为广义坐标，可作陀螺的精确分析。
 
 ## 1. 变质量体与密歇尔斯基方程
 
@@ -213,11 +213,11 @@ $$v=\sqrt{\frac{2gx}{3}}.$$
 ??? note "推导"
     **要证**：$\Delta\alpha=\frac{Fl\Delta t}{I_z\omega}$ 与 $\Omega_p=\frac{mgl}{I_z\omega}$。
 
-    **已知**：（i）赖柴尔定理（定理 5.1）$\boldsymbol L_O=\mathrm d\boldsymbol H_O/\mathrm dt$；（ii）近似理论 $H_O=I_z\omega$，方向沿自转轴；（iii）冲力作用时间极短且偏角很小；（iv）重力矩大小为 $mgl\sin\vartheta$，方向水平（$\vartheta$ 为自转轴与铅直方向的夹角）。
+    **已知**：（i）赖柴尔定理（定理 5.1）$\boldsymbol L_O=\mathrm d\boldsymbol H_O/\mathrm dt$；（ii）近似理论 $H_O=I_z\omega$，方向沿自转轴；（iii）冲力作用时间极短且偏角很小；（iv）重力矩大小为 $mgl\sin\theta$，方向水平（$\theta$ 为自转轴与铅直方向的夹角）。
 
     **第一步（冲击偏转）**：由（i）（iii），冲量矩 $Fl\Delta t$ 使动量矩矢端移动 $|\Delta\boldsymbol H_O|=Fl\Delta t$；又矢端沿圆周，$|\Delta\boldsymbol H_O|\approx H_O\Delta\alpha$，故 $\Delta\alpha=Fl\Delta t/(I_z\omega)$。
 
-    **第二步（重力进动）**：由（iv）与定理 5.2，$mgl\sin\vartheta=I_z\omega\Omega_p\sin\vartheta$，两边约去 $\sin\vartheta$ 得 $\Omega_p=mgl/(I_z\omega)$。
+    **第二步（重力进动）**：由（iv）与定理 5.2，$mgl\sin\theta=I_z\omega\Omega_p\sin\theta$，两边约去 $\sin\theta$ 得 $\Omega_p=mgl/(I_z\omega)$。
 
     **结论**：$\omega$ 越大，同样的冲击造成的偏转越小，重力引起的进动越慢。$\square$
 
@@ -283,7 +283,7 @@ $$v=\sqrt{\frac{2gx}{3}}.$$
 ## 相关页面
 
 - [刚体运动学与定点转动](rigid-body.md)：定点转动的精确欧拉方程、对称陀螺与章动，是本页近似理论在高自转极限下的严格版本。
-- [动力学基本定理](dynamics-theorems.md)：动量定理、动量矩定理与质心运动定理，是密歇尔斯基方程与赖柴尔定理的直接来源。
-- [非惯性系与相对运动](non-inertial.md)：用惯性力和惯性力矩处理动参考系中的运动，可解释陀螺效应中支撑结构受到的附加惯性力矩。
+- [动力学基本定理：动量、动量矩与动能](dynamics-theorems.md)：动量定理、动量矩定理与质心运动定理，是密歇尔斯基方程与赖柴尔定理的直接来源。
+- [非惯性系动力学](non-inertial.md)：用惯性力和惯性力矩处理动参考系中的运动，可解释陀螺效应中支撑结构受到的附加惯性力矩。
 - [拉格朗日力学与哈密顿正则形式](analytical-mechanics.md)：把欧拉角作为广义坐标处理对称陀螺，给出精确的进动与章动方程。
 - [物理](../index.md)：本模块的入口与阅读顺序。
