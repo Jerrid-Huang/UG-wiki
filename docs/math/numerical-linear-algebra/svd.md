@@ -204,5 +204,5 @@ $$T_2=\begin{pmatrix}\delta_{n-1}^2+\gamma_{n-2}^2&\delta_{n-1}\gamma_{n-1}\\\de
 ## 相关页面
 
 - 先修：[最小二乘问题](least-squares.md)、[特征值问题的数值方法](eigenvalue.md)
-- 相关：[Krylov 子空间方法与共轭梯度法](krylov-cg.md)
+- 相关：[Krylov 子空间方法与共轭梯度法](krylov-cg.md)、[线性方程组直接解法](../numerical-analysis/linear-systems-direct.md)
 - 应用：[函数逼近与最小二乘拟合](../numerical-analysis/approximation.md)、[图矩阵与图空间](../graph/graph-matrix.md)

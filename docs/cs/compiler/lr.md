@@ -27,7 +27,7 @@ LR(k)（left-to-right, rightmost derivation）表示从左到右扫描输入、�
     
     在 $G'$ 每条产生式右部某位置加一个圆点，得 **LR(0) 项目**（item），如 $A\to\alpha\cdot\beta$ 表示已识别 $\alpha$、期望识别 $\beta$。圆点后是终结符的称**移进项目**，圆点后是非终结符的称**待约项目**，圆点在右部末尾的称**归约项目**，$S'\to S\cdot$ 称**接受项目**。
     
-    对项目集 $I$，$\text{CLOSURE}(I)$ 是包含 $I$ 且对规则「若 $A\to\alpha\cdot B\beta\in I$，则对每条 $B\to\lambda\in P$ 加入 $B\to\cdot\lambda$」封闭的最小集合；$\text{GOTO}(I,X)=\text{CLOSURE}(\{A\to\alpha X\cdot\beta\mid A\to\alpha\cdot X\beta\in I\})$，其中 $X$ 为文法符号。
+    对项目集 $I$，$\text{CLOSURE}(I)$ 是包含 $I$ 且对规则「若 $A\to\alpha\cdot B\beta\in I$，则对每条 $G'$ 的产生式 $B\to\lambda$ 加入 $B\to\cdot\lambda$」封闭的最小集合；$\text{GOTO}(I,X)=\text{CLOSURE}(\{A\to\alpha X\cdot\beta\mid A\to\alpha\cdot X\beta\in I\})$，其中 $X$ 为文法符号。
     
     设 $\gamma$ 为活前缀。若存在最右推导 $S'\Rightarrow^*_{rm}\delta A w\Rightarrow_{rm}\delta\alpha\beta w$（$w\in V_T^*$，$\delta\in(V_N\cup V_T)^*$）且 $\gamma=\delta\alpha$，称项目 $A\to\alpha\cdot\beta$ 对 $\gamma$ **有效**（valid）；若 $I$ 中每个项目都对 $\gamma$ 有效，称 $I$ 为 $\gamma$ 的有效项目集。以下假定 $G'$ 已删去无用符号。
 
@@ -37,7 +37,7 @@ LR(k)（left-to-right, rightmost derivation）表示从左到右扫描输入、�
 ??? note "证明"
     **要证**：闭包新加入的项目对 $\gamma$ 有效；圆点移过 $X$ 所得项目对 $\gamma X$ 有效，再取闭包仍有效。
     
-    若 $A\to\alpha\cdot B\beta$ 对 $\gamma=\delta\alpha$ 有效，则有 $S'\Rightarrow^*_{rm}\delta A w\Rightarrow_{rm}\delta\alpha B\beta w$。把 $B$ 右侧的符号继续作最右推导，得到终结符串 $w'$，使 $S'\Rightarrow^*_{rm}\delta\alpha B w'$；再按 $P$ 中的某条 $B\to\lambda$ 一步展开 $B$，得 $S'\Rightarrow^*_{rm}\delta\alpha B w'\Rightarrow_{rm}\delta\alpha\lambda w'$，故 $B\to\cdot\lambda$ 对 $\gamma=\delta\alpha$ 有效；对闭包中新出现的项目重复此论证，即得闭包中所有项目都对 $\gamma$ 有效。
+    若 $A\to\alpha\cdot B\beta$ 对 $\gamma=\delta\alpha$ 有效，则有 $S'\Rightarrow^*_{rm}\delta A w\Rightarrow_{rm}\delta\alpha B\beta w$。把 $B$ 右侧的符号继续作最右推导，得到终结符串 $w'$，使 $S'\Rightarrow^*_{rm}\delta\alpha B w'$；再按 $G'$ 中的某条 $B\to\lambda$ 一步展开 $B$，得 $S'\Rightarrow^*_{rm}\delta\alpha B w'\Rightarrow_{rm}\delta\alpha\lambda w'$，故 $B\to\cdot\lambda$ 对 $\gamma=\delta\alpha$ 有效；对闭包中新出现的项目重复此论证，即得闭包中所有项目都对 $\gamma$ 有效。
     
     若 $A\to\alpha\cdot X\beta$ 对 $\gamma=\delta\alpha$ 有效，则 $S'\Rightarrow^*_{rm}\delta A w\Rightarrow_{rm}\delta\alpha X\beta w$，故 $A\to\alpha X\cdot\beta$ 对 $\gamma X=\delta\alpha X$ 有效；再取闭包由上一段知仍有效。$\square$
 
@@ -98,7 +98,7 @@ SLR(1) 没有增加状态，只用全局的 FOLLOW 集；它比 LR(0) 强，但�
 SLR(1) 对所有上下文共用 FOLLOW 集；LR(1) 把向前看符号精确到项目，LALR(1) 再合并同核项目集以控制状态数。
 
 !!! abstract "定义 4.1（LR(1) 项目与 LALR(1) 文法）"
-    **LR(1) 项目**形如 $[A\to\alpha\cdot\beta,\ a]$，其中 $a\in V_T\cup\{\#\}$ 称为**向前看符号**（lookahead），表示圆点后为 $\beta$，且只有当下一个输入是 $a$ 时才可按 $A\to\alpha$ 归约。闭包规则：若 $[A\to\alpha\cdot B\beta,\ a]\in I$，则对每条 $B\to\lambda$ 与每个 $b\in\text{FIRST}(\beta a)$，把 $[B\to\cdot\lambda,\ b]$ 加入 $I$；$\text{FIRST}(\beta a)$ 按 [自顶向下语法分析](ll.md) 的 FIRST 定义计算（$a$ 视作终结符，若 $\beta\Rightarrow^*\varepsilon$ 则 $a$ 在其首符号集中）。GOTO 仍按圆点移过 $X$ 后取闭包定义。
+    **LR(1) 项目**形如 $[A\to\alpha\cdot\beta,\ a]$，其中 $a\in V_T\cup\{\#\}$ 称为**向前看符号**（lookahead），表示圆点后为 $\beta$，且只有当下一个输入是 $a$ 时才可按 $A\to\alpha$ 归约。闭包规则：若 $[A\to\alpha\cdot B\beta,\ a]\in I$，则对每条 $B\to\lambda$ 与每个 $b\in\text{FIRST}(\beta a)$，把 $[B\to\cdot\lambda,\ b]$ 加入 $I$，反复应用至不再加入新项目；$\text{FIRST}(\beta a)$ 按 [自顶向下语法分析](ll.md) 的 FIRST 定义计算（$a$ 视作终结符，若 $\beta\Rightarrow^*\varepsilon$ 则 $a$ 在其首符号集中）。GOTO 仍按圆点移过 $X$ 后取闭包定义。
     
     两个 LR(1) 项目集若所含项目的产生式与圆点位置完全相同、仅向前看符号可不同，称它们**同心**。把同心项目集合并、向前看符号取并，再按 LR(1) 规则填表，所得表称为 **LALR(1)**（lookahead LR）分析表；表无冲突时 $G$ 为 **LALR(1) 文法**。
 
@@ -120,7 +120,7 @@ LR(1) 项目总数有限，项目集族有限，合并只会减少状态，故�
     
     **$\text{LR}(0)\subseteq\text{SLR}(1)$**：SLR(1) 表只是在 LR(0) 表上删去 $a\notin\text{FOLLOW}(A)$ 的归约表项，删表项不会产生新冲突。严格性由 $G_1$：$S\to Ab\mid ac$，$A\to a$ 给出。$\text{GOTO}(I_0,a)=\{S\to a\cdot c,\ A\to a\cdot\}$ 中，LR(0) 表在 $c$ 上同时移进和归约；$\text{FOLLOW}(A)=\{b\}$，SLR(1) 只在 $b$ 上归约，故 $G_1\in\text{SLR}(1)\setminus\text{LR}(0)$。
     
-    **$\text{SLR}(1)\subseteq\text{LALR}(1)$**：圆点在末尾的 LR(1) 项目 $[A\to\alpha\cdot,a]$ 的向前看符号必在 $\text{FOLLOW}(A)$ 中（它是某个规范句型中紧跟 $A$ 的符号）；合并同心项目集只是把这些集合取并，故 LALR(1) 的每个归约表项所用向前看集合仍是相应 FOLLOW 集的子集。若 SLR(1) 表无冲突，则同一状态中移进符号不在 FOLLOW 集中、不同归约项目的 FOLLOW 集不交，取子集后仍无冲突。严格性由 $G_2$：$S\to L=R\mid R$，$L\to *R\mid \text{id}$，$R\to L$ 给出。读入 $L$ 后状态含 $S\to L\cdot=R$ 与 $R\to L\cdot$，$\text{FOLLOW}(L)=\text{FOLLOW}(R)=\{=,\#\}$，故 SLR(1) 在 $=$ 上冲突；LR(1) 中该归约项目为 $[R\to L\cdot,\#]$，只对 $\#$ 归约，合并同心项目集后仍无冲突，故 $G_2\in\text{LALR}(1)\setminus\text{SLR}(1)$。
+    **$\text{SLR}(1)\subseteq\text{LALR}(1)$**：圆点在末尾的 LR(1) 项目 $[A\to\alpha\cdot,a]$ 的向前看符号必在 $\text{FOLLOW}(A)$ 中（它是某个规范句型中紧跟 $A$ 的符号）；合并同心项目集只是把这些集合取并，故 LALR(1) 的每个归约表项所用向前看集合仍是相应 FOLLOW 集的子集。若 SLR(1) 表无冲突，则同一状态中移进符号不在 FOLLOW 集中、不同归约项目的 FOLLOW 集不交，取子集后仍无冲突。严格性由 $G_2$：$S\to L=R\mid R$，$L\to *R\mid \text{id}$，$R\to L$ 给出。读入 $L$ 后状态含 $S\to L\cdot=R$ 与 $R\to L\cdot$，由 $S\to L=R$ 得 $=\in\text{FOLLOW}(L)$，由 $S\to R$ 得 $\#\in\text{FOLLOW}(R)$，再由 $L\to *R$ 与 $R\to L$ 得 $\text{FOLLOW}(L)=\text{FOLLOW}(R)=\{=,\#\}$，故 SLR(1) 在 $=$ 上冲突；LR(1) 中该归约项目为 $[R\to L\cdot,\#]$，只对 $\#$ 归约，合并同心项目集后仍无冲突，故 $G_2\in\text{LALR}(1)\setminus\text{SLR}(1)$。
     
     **$\text{LALR}(1)\subseteq\text{LR}(1)$**：若某规范 LR(1) 状态有冲突，LALR(1) 合并后的状态保留该状态的全部项目及其向前看符号，冲突仍存在；故 LALR(1) 无冲突蕴含 LR(1) 无冲突。严格性由 $G_3$：$S\to aAd\mid bBd\mid aBe\mid bAe$，$A\to c$，$B\to c$ 给出。读入 $a$ 后读 $c$ 得 $\{[A\to c\cdot,d],[B\to c\cdot,e]\}$，读入 $b$ 后读 $c$ 得 $\{[A\to c\cdot,e],[B\to c\cdot,d]\}$，两个状态各自无冲突，其余状态均为单一移进或单一归约，故 $G_3$ 为 LR(1)；它们同心，LALR(1) 合并后 $A\to c\cdot$ 与 $B\to c\cdot$ 的向前看都含 $d,e$，在 $d$ 和 $e$ 上出现归约-归约冲突，故 $G_3\in\text{LR}(1)\setminus\text{LALR}(1)$。$\square$
 
@@ -204,5 +204,5 @@ expr : expr '+' expr
 ## 相关页面
 
 - 先修：[文法和语言](grammar.md)、[自顶向下语法分析](ll.md)
-- 后续：[语法制导翻译与中间代码](sdt.md)、[代码优化与目标代码生成](optimize.md)
-- 延伸：[词法分析与有穷自动机](lexer.md)、[运行时存储组织与符号表](runtime.md)、[术语表（中英对照）](../../appendix/glossary.md)
+- 后续：[语法制导翻译与中间代码](sdt.md)、[代码优化与目标代码生成](optimize.md)、[运行时存储组织与符号表](runtime.md)
+- 延伸：[词法分析与有穷自动机](lexer.md)、[术语表（中英对照）](../../appendix/glossary.md)

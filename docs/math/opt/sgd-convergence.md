@@ -1,151 +1,213 @@
 # 随机梯度的收敛性
 
-随机梯度只是全梯度的无偏估计，噪声不随步数消失，因此收敛结论与确定性梯度法不同：误差分解为「几何衰减的初值项」与「由噪声决定、不随迭代消失的邻域」。本页给出这个分解的三条标准结论——强凸固定步长、强凸递减步长、凸问题加权平均——用它们比较随机与全梯度法的计算量，并反推学习率调度与批大小的做法。
+随机梯度只是全梯度的无偏估计，噪声不随步数消失，因此误差会分成「按几何因子衰减的初值项」与「由噪声决定、不随迭代缩小的邻域」。本页给出这个分解的三条标准结论——强凸固定步长、强凸递减步长、凸问题加权平均——并用它们比较随机与全梯度法的计算量。
 
 !!! tip "前置与后续"
-    前置：SGD 的格式与命题 1.1 的无偏性见[随机梯度与采样](sgd-sampling.md)；$\mu$-强凸、$L$-光滑与一阶判别见[凸函数](convex-functions.md)；双期望定理见[鞅过程](../probability/martingale.md)，「迭代格式加收敛速率」的分析套路见[古典迭代法](../numerical-linear-algebra/classical-iteration.md)。后续：本页的误差结构是[方差缩减与前沿](variance-reduction.md)的出发点，那里把方差项直接消掉；把方向换成动量或逐分量步长后要证明什么，见[动量与自适应步长](sgd-momentum-adaptive.md)。
+    前置：随机梯度下降（stochastic gradient descent, SGD）的迭代格式与无偏性见[随机梯度与采样](sgd-sampling.md)；$\mu$-强凸、$L$-光滑与一阶判别见[凸函数](convex-functions.md)。后续：本页的邻域项是[方差缩减与前沿](variance-reduction.md)的出发点；改变方向与逐分量步长后的结论见[动量与自适应步长](sgd-momentum-adaptive.md)。
 
-## 1. 假设与误差分解
+## 1. 假设与误差结构
 
-确定性梯度法的误差按 $(1-\alpha\mu)^{t}$ 整体几何衰减；随机梯度法做不到这一点，因为每一步都在梯度里注入新噪声，收敛到最后会停在某个邻域里。下面的假设把三件事写清楚：问题本身的凸性、梯度估计的无偏性与噪声的大小。
+确定性梯度法的误差整体按几何级数衰减；随机梯度每一步都在方向里注入新噪声，所以最后的误差分成「按几何因子衰减的初值项」与「不随迭代缩小的噪声邻域」。下面先把问题、梯度估计与迭代格式写成一套共用的假设。
 
 !!! abstract "假设 1.1（强凸、光滑与有界方差）"
-    考虑 $\min_{\boldsymbol{x}}F(\boldsymbol{x})=\mathbb{E}[f(\boldsymbol{x};\xi)]$，设 $F$ 是 $\mu$-强凸且 $L$-光滑的；$\boldsymbol{g}(\boldsymbol{x}_t;\xi_t)$ 是给定 $\{\xi_0,\dots,\xi_{t-1}\}$ 时 $\nabla F(\boldsymbol{x}_t)$ 的无偏估计；并存在 $\sigma_g,c_g\ge0$，使对一切 $\boldsymbol{x}$
+    考虑 $\min_{\boldsymbol{x}\in\mathbb{R}^n}F(\boldsymbol{x})=\mathbb{E}[f(\boldsymbol{x};\xi)]$，设 $F$ 是 $\mu$-强凸且 $L$-光滑的，其唯一最小值点与最小值记作 $\boldsymbol{x}^*$、$F^*$。给定初值 $\boldsymbol{x}_0$，按
 
-    $$\mathbb{E}\big[\|\boldsymbol{g}(\boldsymbol{x};\xi)\|_2^{2}\big]\le\sigma_g^{2}+c_g\|\nabla F(\boldsymbol{x})\|_2^{2}.$$
+    $$\boldsymbol{x}_{t+1}=\boldsymbol{x}_t-\eta_t\boldsymbol{g}_t,\qquad \boldsymbol{g}_t=\boldsymbol{g}(\boldsymbol{x}_t;\xi_t),\quad \eta_t>0$$
 
-第二项 $c_g\|\nabla F\|_2^{2}$ 不是多余的：小批量或重要性采样下，梯度越大的位置噪声也越大，$c_g=0$ 对应噪声方差有全局上界 $\sigma_g^{2}$ 的强假设。三个定理的差别全在步长怎么取、以及是否需要加权平均。
+    迭代。设 $\boldsymbol{g}(\boldsymbol{x};\xi)$ 是 $\nabla F(\boldsymbol{x})$ 的无偏估计，即对一切 $\boldsymbol{x}$ 有 $\mathbb{E}_\xi[\boldsymbol{g}(\boldsymbol{x};\xi)]=\nabla F(\boldsymbol{x})$，且 $\xi_t$ 与 $\{\xi_0,\dots,\xi_{t-1}\}$ 独立；存在 $\sigma_g^2,c_g\ge0$ 使对一切 $\boldsymbol{x}$
+
+    $$\mathbb{E}\big[\|\boldsymbol{g}(\boldsymbol{x};\xi)\|_2^2\big]\le\sigma_g^2+c_g\|\nabla F(\boldsymbol{x})\|_2^2.$$
+
+读法：独立性保证以 $\boldsymbol{x}_t$ 为条件时 $\mathbb{E}[\boldsymbol{g}_t\mid\boldsymbol{x}_t]=\nabla F(\boldsymbol{x}_t)$，于是可以先对 $\xi_t$ 取条件期望、再对 $\boldsymbol{x}_t$ 取全期望；后面所有证明都只用这一条与二阶矩界。$c_g=0$ 时二阶矩由 $\sigma_g^2$ 全局控制（即 $\mathbb{E}\|\boldsymbol{g}\|_2^2\le\sigma_g^2$），后面讨论递减步长时需要这个更强的假设；$c_g>0$ 时噪声允许随梯度一起增长。
 
 ## 2. 强凸问题的固定步长
 
+固定步长下，收敛界由两项相加：初值项按几何因子衰减，噪声项不随 $t$ 衰减。下面先把这条界证出来，下一节再说明如何用递减步长消掉噪声项。
+
 !!! abstract "定理 2.1（强凸问题的固定步长收敛率）"
-    在假设 1.1 下，若 $\eta_t\equiv\eta\le\frac{1}{Lc_g}$，则 SGD 的迭代序列满足
+    设假设 1.1 成立，取 $\eta_t\equiv\eta$，其中 $0<\eta\le\min\big\{\frac{1}{Lc_g},\frac{1}{2\mu}\big\}$（$c_g=0$ 时视 $\frac{1}{Lc_g}=+\infty$）。则对一切 $t\ge0$
 
-    $$\mathbb{E}[F(\boldsymbol{x}_t)-F(\boldsymbol{x}^{*})]\le\frac{\eta L\sigma_g^{2}}{2\mu}+(1-\eta\mu)^{t}\big[F(\boldsymbol{x}_0)-F(\boldsymbol{x}^{*})\big].$$
+    $$\mathbb{E}\big[F(\boldsymbol{x}_t)-F^*\big]\le(1-\eta\mu)^t\big[F(\boldsymbol{x}_0)-F^*\big]+\frac{\eta L\sigma_g^2}{2\mu}.$$
 
-这个界在强凸情形下是标准结论（Bottou–Curtis–Nocedal，2018），本页不展开完整证明，只解释它的结构。第二项按 $1-\eta\mu$ 几何衰减，第一项与 $t$ 无关，是噪声造成的**不消失邻域**（neighborhood）：$\eta$ 越小邻域越小，但衰减因子越接近 $1$、进入邻域越慢。$\sigma_g=0$ 时退化为线性收敛。
+??? note "证明"
+    **要证**：在假设 1.1 与上述步长条件下，对一切 $t\ge0$ 有
 
-这条「精度与速度此消彼长」的结论解释了实践中最常用的两级策略：先用固定步长跑到停滞，再把步长减半继续，反复几次就得到一条阶梯状的下降曲线。
+    $$\mathbb{E}[F(\boldsymbol{x}_t)-F^*]\le(1-\eta\mu)^t[F(\boldsymbol{x}_0)-F^*]+\frac{\eta L\sigma_g^2}{2\mu}.$$
+
+    **已知**：假设 1.1；$L$-光滑的二次上界
+
+    $$F(\boldsymbol{y})\le F(\boldsymbol{x})+\langle\nabla F(\boldsymbol{x}),\boldsymbol{y}-\boldsymbol{x}\rangle+\frac{L}{2}\|\boldsymbol{y}-\boldsymbol{x}\|_2^2,$$
+
+    $\mu$-强凸性给出 $\langle\nabla F(\boldsymbol{x}),\boldsymbol{x}-\boldsymbol{x}^*\rangle\ge\mu\|\boldsymbol{x}-\boldsymbol{x}^*\|_2^2$ 与 $\|\nabla F(\boldsymbol{x})\|_2^2\ge2\mu(F(\boldsymbol{x})-F^*)$；步长满足 $\eta\le\frac{1}{Lc_g}$ 与 $\eta\le\frac{1}{2\mu}$。
+
+    **第一步（把二次上界与无偏性代进去）**：把 $\boldsymbol{x}=\boldsymbol{x}_t$、$\boldsymbol{y}=\boldsymbol{x}_{t+1}$ 代入二次上界，并对 $\xi_t$ 取条件期望；交叉项利用 $\mathbb{E}[\boldsymbol{g}_t\mid\boldsymbol{x}_t]=\nabla F(\boldsymbol{x}_t)$，二次项利用二阶矩界，得
+
+    $$\mathbb{E}[F(\boldsymbol{x}_{t+1})\mid\boldsymbol{x}_t]\le F(\boldsymbol{x}_t)-\eta\|\nabla F(\boldsymbol{x}_t)\|_2^2+\frac{L\eta^2}{2}\big(\sigma_g^2+c_g\|\nabla F(\boldsymbol{x}_t)\|_2^2\big).$$
+
+    **第二步（用强凸性把梯度范数换成函数值）**：由 $\|\nabla F(\boldsymbol{x}_t)\|_2^2\ge2\mu(F(\boldsymbol{x}_t)-F^*)$，上式右端减去 $F^*$ 后为
+
+    $$\mathbb{E}[F(\boldsymbol{x}_{t+1})\mid\boldsymbol{x}_t]-F^*\le\Big[1-2\mu\eta\Big(1-\frac{L\eta c_g}{2}\Big)\Big]\big(F(\boldsymbol{x}_t)-F^*\big)+\frac{L\eta^2\sigma_g^2}{2}.$$
+
+    **第三步（把系数压到 $1-\eta\mu$ 并求和）**：由 $\eta\le\frac{1}{Lc_g}$ 得 $1-\frac{L\eta c_g}{2}\ge\frac12$，故 $1-2\mu\eta(1-\frac{L\eta c_g}{2})\le1-\mu\eta$；再由 $\eta\le\frac{1}{2\mu}$ 得 $0<1-\eta\mu<1$。对 $\boldsymbol{x}_t$ 取全期望，记 $\Delta_t=\mathbb{E}[F(\boldsymbol{x}_t)-F^*]$，得
+
+    $$\Delta_{t+1}\le(1-\eta\mu)\Delta_t+\frac{L\eta^2\sigma_g^2}{2}.$$
+
+    展开递推得
+
+    $$\Delta_t\le(1-\eta\mu)^t\Delta_0+\frac{L\eta^2\sigma_g^2}{2}\sum_{j=0}^{t-1}(1-\eta\mu)^j,$$
+
+    再用 $\sum_{j=0}^{t-1}(1-\eta\mu)^j\le\frac{1}{\eta\mu}$，得
+
+    $$\Delta_t\le(1-\eta\mu)^t\Delta_0+\frac{\eta L\sigma_g^2}{2\mu}.$$
+
+    **结论**：$\mathbb{E}[F(\boldsymbol{x}_t)-F^*]\le(1-\eta\mu)^t[F(\boldsymbol{x}_0)-F^*]+\frac{\eta L\sigma_g^2}{2\mu}$，即初值项几何衰减、噪声项停在邻域 $\frac{\eta L\sigma_g^2}{2\mu}$。$\square$
+
+第二项是**不消失邻域**（neighborhood）：$\eta$ 越小邻域越小，但因子 $1-\eta\mu$ 越接近 $1$，进入邻域越慢；若 $\sigma_g=0$，第二项消失，界退化为 $(1-\eta\mu)^t$ 的几何衰减。
+
+步长上界中的 $\frac{1}{Lc_g}$ 正是 $c_g$ 进入结论的方式：$c_g$ 越大，允许的步长越小；$c_g=0$ 时这一条自动成立。
 
 ## 3. 强凸问题的递减步长
 
-固定步长只能收敛到邻域，而邻域不可能为零；把步长按 $1/t$ 递减就能让邻域随时间缩小。代价是几何衰减变成代数衰减。
+固定步长的邻域不可能为零；把步长按 $1/t$ 递减能消掉噪声项，代价是几何衰减变成代数衰减。
 
 !!! abstract "定理 3.1（强凸问题的递减步长收敛率）"
-    设 $F$ 是 $\mu$-强凸的，假设 1.1 中 $c_g=0$（即 $\mathbb{E}[\|\boldsymbol{g}(\boldsymbol{x};\xi)\|_2^{2}]\le\sigma_g^{2}$）。取 $\eta_t=\frac{\theta}{t+1}$ 且 $\theta>\frac{1}{2\mu}$，则
+    设假设 1.1 成立且 $c_g=0$。取 $\eta_t=\frac{1}{\mu(t+2)}$，则对一切 $t\ge0$
 
-    $$\mathbb{E}\big[\|\boldsymbol{x}_t-\boldsymbol{x}^{*}\|_2^{2}\big]\le\frac{c_\theta}{t+1},\qquad c_\theta=\max\Big\{\frac{2\theta^{2}\sigma_g^{2}}{2\mu\theta-1},\ \|\boldsymbol{x}_0-\boldsymbol{x}^{*}\|_2^{2}\Big\}.$$
+    $$\mathbb{E}\big[\|\boldsymbol{x}_t-\boldsymbol{x}^*\|_2^2\big]\le\frac{c}{t+1},\qquad c=\max\Big\{\|\boldsymbol{x}_0-\boldsymbol{x}^*\|_2^2,\ \frac{\sigma_g^2}{\mu^2}\Big\}.$$
 
 ??? note "证明"
-    **要证**：在 $\eta_t=\frac{\theta}{t+1}$、$\theta>\frac{1}{2\mu}$ 时，对一切 $t\ge0$ 有 $\mathbb{E}\|\boldsymbol{x}_t-\boldsymbol{x}^{*}\|_2^{2}\le\frac{c_\theta}{t+1}$。
+    **要证**：在 $c_g=0$、$\eta_t=\frac{1}{\mu(t+2)}$ 时，对一切 $t\ge0$ 有 $\mathbb{E}\|\boldsymbol{x}_t-\boldsymbol{x}^*\|_2^2\le\frac{c}{t+1}$。
 
-    **已知**：$F$ 是 $\mu$-强凸的，$\boldsymbol{x}^{*}$ 为唯一最小值点，故 $\nabla F(\boldsymbol{x}^{*})=\boldsymbol{0}$；更新式 $\boldsymbol{x}_{t+1}=\boldsymbol{x}_t-\eta_t\boldsymbol{g}_t$；无偏性 $\mathbb{E}[\boldsymbol{g}_t\mid\boldsymbol{x}_t]=\nabla F(\boldsymbol{x}_t)$ 与方差界 $\mathbb{E}\|\boldsymbol{g}_t\|_2^{2}\le\sigma_g^{2}$ 都来自假设 1.1（后者取 $c_g=0$），其中无偏性之所以可以「以 $\boldsymbol{x}_t$ 为条件」，是因为 $\boldsymbol{x}_t$ 只依赖 $\xi_0,\dots,\xi_{t-1}$；记 $D_t=\mathbb{E}\|\boldsymbol{x}_t-\boldsymbol{x}^{*}\|_2^{2}$，$c_\theta=\max\big\{\frac{2\theta^{2}\sigma_g^{2}}{2\mu\theta-1},\ \|\boldsymbol{x}_0-\boldsymbol{x}^{*}\|_2^{2}\big\}$。
+    **已知**：假设 1.1 且 $c_g=0$，故 $\mathbb{E}\|\boldsymbol{g}_t\|_2^2\le\sigma_g^2$；更新式；无偏性 $\mathbb{E}[\boldsymbol{g}_t\mid\boldsymbol{x}_t]=\nabla F(\boldsymbol{x}_t)$；$\mu$-强凸性给出 $\langle\boldsymbol{x}_t-\boldsymbol{x}^*,\nabla F(\boldsymbol{x}_t)\rangle\ge\mu\|\boldsymbol{x}_t-\boldsymbol{x}^*\|_2^2$；记 $D_t=\mathbb{E}\|\boldsymbol{x}_t-\boldsymbol{x}^*\|_2^2$、$c=\max\{D_0,\sigma_g^2/\mu^2\}$。
 
-    **第一步：展开平方，得到单步递推。** 这一步把相邻两步的距离平方联系起来；没有它，后面的归纳无从下手。由 $\boldsymbol{x}_{t+1}-\boldsymbol{x}^{*}=(\boldsymbol{x}_t-\boldsymbol{x}^{*})-\eta_t\boldsymbol{g}_t$ 展开：
+    **第一步（展开距离平方并取期望）**：由 $\boldsymbol{x}_{t+1}-\boldsymbol{x}^*=(\boldsymbol{x}_t-\boldsymbol{x}^*)-\eta_t\boldsymbol{g}_t$ 展开
 
-    $$\|\boldsymbol{x}_{t+1}-\boldsymbol{x}^{*}\|_2^{2}=\|\boldsymbol{x}_t-\boldsymbol{x}^{*}\|_2^{2}-2\eta_t(\boldsymbol{x}_t-\boldsymbol{x}^{*})^{\top}\boldsymbol{g}_t+\eta_t^{2}\|\boldsymbol{g}_t\|_2^{2}.$$
+    $$\|\boldsymbol{x}_{t+1}-\boldsymbol{x}^*\|_2^2=\|\boldsymbol{x}_t-\boldsymbol{x}^*\|_2^2-2\eta_t\langle\boldsymbol{x}_t-\boldsymbol{x}^*,\boldsymbol{g}_t\rangle+\eta_t^2\|\boldsymbol{g}_t\|_2^2.$$
 
-    **第二步：逐项取期望，代入无偏性与强凸性。** 交叉项不能直接换成全梯度，需用双期望定理：先对 $\xi_t$ 取条件期望，此时 $\boldsymbol{x}_t-\boldsymbol{x}^{*}$ 可当作常数提出，得 $\mathbb{E}[(\boldsymbol{x}_t-\boldsymbol{x}^{*})^{\top}\boldsymbol{g}_t]=\mathbb{E}[(\boldsymbol{x}_t-\boldsymbol{x}^{*})^{\top}\nabla F(\boldsymbol{x}_t)]$；再用 $\mu$-强凸性 $(\boldsymbol{x}_t-\boldsymbol{x}^{*})^{\top}\nabla F(\boldsymbol{x}_t)\ge\mu\|\boldsymbol{x}_t-\boldsymbol{x}^{*}\|_2^{2}$ 与 $\mathbb{E}\|\boldsymbol{g}_t\|_2^{2}\le\sigma_g^{2}$，得到
+    先对 $\xi_t$ 取条件期望，用无偏性、二阶矩界与强凸性，得
 
-    $$D_{t+1}\le(1-2\mu\eta_t)D_t+\eta_t^{2}\sigma_g^{2}.$$
+    $$\mathbb{E}[\|\boldsymbol{x}_{t+1}-\boldsymbol{x}^*\|_2^2\mid\boldsymbol{x}_t]\le(1-2\mu\eta_t)\|\boldsymbol{x}_t-\boldsymbol{x}^*\|_2^2+\eta_t^2\sigma_g^2,$$
 
-    **第三步：对 $t$ 归纳，把递推积成 $O(1/t)$。** 归纳的实质是把因子 $1-2\mu\eta_t$ 乘到假设 $D_t\le\frac{c_\theta}{t+1}$ 上。$t=0$ 时由 $c_\theta$ 的定义 $D_0\le c_\theta$，成立；设 $t$ 时成立，代入 $\eta_t=\frac{\theta}{t+1}$ 并通分：
+    再对 $\boldsymbol{x}_t$ 取全期望，得
 
-    $$D_{t+1}\le\frac{(t+1-2\mu\theta)c_\theta+\theta^{2}\sigma_g^{2}}{(t+1)^{2}}.$$
+    $$D_{t+1}\le(1-2\mu\eta_t)D_t+\eta_t^2\sigma_g^2.$$
 
-    **第四步：验证归纳所需的代数不等式。** 要上式不超过 $\frac{c_\theta}{t+2}$，等价于两边乘以正数 $(t+1)^{2}(t+2)$、再把含 $c_\theta$ 的项全部移到右边：
+    **第二步（代入步长并用归纳）**：$\eta_t=\frac{1}{\mu(t+2)}$ 给出 $1-2\mu\eta_t=\frac{t}{t+2}$。$t=0$ 时 $D_0\le c$ 由 $c$ 的定义成立；设 $D_t\le\frac{c}{t+1}$，则
 
-    $$(t+2)\theta^{2}\sigma_g^{2}\le c_\theta\big[(t+1)^{2}-(t+2)(t+1-2\mu\theta)\big]=c_\theta\big[2\mu\theta(t+2)-(t+1)\big],$$
+    $$D_{t+1}\le\frac{t}{t+2}\cdot\frac{c}{t+1}+\frac{\sigma_g^2}{\mu^2(t+2)^2}\le\frac{t}{t+2}\cdot\frac{c}{t+1}+\frac{c}{(t+2)^2}=\frac{c\,[t(t+2)+(t+1)]}{(t+1)(t+2)^2}.$$
 
-    最后一步用了 $(t+1)^{2}-(t+2)(t+1)=-(t+1)$ 与 $(t+2)\cdot2\mu\theta=2\mu\theta(t+2)$。现在验证右端确实不小于左端：由 $\theta>\frac{1}{2\mu}$ 得 $2\mu\theta-1>0$，故括号 $2\mu\theta(t+2)-(t+1)$ 比 $(t+2)(2\mu\theta-1)$ 大 $1$，从而为正；又 $c_\theta\ge\frac{2\theta^{2}\sigma_g^{2}}{2\mu\theta-1}$，故右端不小于 $(t+2)\cdot2\theta^{2}\sigma_g^{2}>(t+2)\theta^{2}\sigma_g^{2}$，不等式成立，归纳完成。
+    由 $t(t+2)+(t+1)=t^2+3t+1<(t+1)(t+2)=t^2+3t+2$ 得 $D_{t+1}\le\frac{c}{t+2}$，归纳完成。
 
-    **结论**：$\mathbb{E}\|\boldsymbol{x}_t-\boldsymbol{x}^{*}\|_2^{2}\le\frac{c_\theta}{t+1}$，即步长取 $O(1/t)$ 时，$\boldsymbol{x}_t$ 到最优解的距离平方为 $O(1/t)$。$\square$
+    **结论**：$D_t\le\frac{c}{t+1}$，即距离平方为 $\mathcal{O}(1/t)$。$\square$
+
+再用 $L$-光滑给出的 $F(\boldsymbol{x}_t)-F^*\le\frac L2\|\boldsymbol{x}_t-\boldsymbol{x}^*\|_2^2$，这个距离界也给出函数值的 $\mathcal{O}(1/t)$ 界，后面的计算量比较据此统计样本复杂度。与定理 2.1 相比，定理 3.1 把 $c_g$ 限制为 $0$：证明直接用了 $\mathbb{E}\|\boldsymbol{g}_t\|_2^2\le\sigma_g^2$ 的逐点上界，此时 $\sigma_g^2$ 也控制着梯度的二阶矩。
 
 ## 4. 凸问题的加权平均
 
-失去强凸性后，只能保证函数值（而非范数）收敛，并且必须对迭代点取加权平均：迭代点本身会在最优解附近摆动，平均之后摆动互相抵消。
+去掉强凸性后，梯度范数不再控制函数值，迭代点本身也可能不收敛；对迭代点取加权平均后，摆动相互抵消，仍能得到函数值的次线性收敛。
 
 !!! abstract "定理 4.1（凸问题的加权平均收敛率）"
-    设 $F$ 是凸函数（$F$ 不可微时把 $\nabla F$ 理解为次梯度），$\boldsymbol{g}(\boldsymbol{x};\xi)$ 是 $\nabla F$ 的无偏估计且 $\mathbb{E}\|\boldsymbol{g}(\boldsymbol{x};\xi)\|_2^{2}\le\sigma_g^{2}$。取加权平均 $\bar{\boldsymbol{x}}_t=\frac{\sum_{k=0}^{t}\eta_k\boldsymbol{x}_k}{\sum_{k=0}^{t}\eta_k}$，则
+    设 $F$ 是凸函数，$\boldsymbol{x}^*$ 是它的一个极小点，$F^*=F(\boldsymbol{x}^*)$；若 $F$ 可微，取 $\boldsymbol{s}_i=\nabla F(\boldsymbol{x}_i)$，否则取 $\boldsymbol{s}_i\in\partial F(\boldsymbol{x}_i)$，其中 $\partial F$ 为**次微分**（subdifferential），$\boldsymbol{s}_i$ 为**次梯度**（subgradient）。按 $\boldsymbol{x}_{i+1}=\boldsymbol{x}_i-\eta_i\boldsymbol{g}_i$ 迭代，设 $\mathbb{E}[\boldsymbol{g}_i\mid\boldsymbol{x}_i]=\boldsymbol{s}_i$、$\mathbb{E}\|\boldsymbol{g}_i\|_2^2\le\sigma_g^2$，取 $\eta_i>0$ 与
 
-    $$\mathbb{E}\big[F(\bar{\boldsymbol{x}}_t)-F(\boldsymbol{x}^{*})\big]\le\frac{\frac{1}{2}\mathbb{E}\|\boldsymbol{x}_0-\boldsymbol{x}^{*}\|_2^{2}+\frac{1}{2}\sigma_g^{2}\sum_{k=0}^{t}\eta_k^{2}}{\sum_{k=0}^{t}\eta_k}.$$
+    $$\bar{\boldsymbol{x}}_t=\frac{\sum_{i=0}^t\eta_i\boldsymbol{x}_i}{\sum_{i=0}^t\eta_i}.$$
+
+    则对一切 $t\ge0$
+
+    $$\mathbb{E}\big[F(\bar{\boldsymbol{x}}_t)-F^*\big]\le\frac{\frac12\mathbb{E}\|\boldsymbol{x}_0-\boldsymbol{x}^*\|_2^2+\frac12\sigma_g^2\sum_{i=0}^t\eta_i^2}{\sum_{i=0}^t\eta_i}.$$
 
 ??? note "证明"
-    **要证**：加权平均点的次优间隙被「初值项加噪声项」除以 $\sum_{k=0}^{t}\eta_k$ 所控制，即命题中的不等式成立。
+    **要证**：对一切 $t\ge0$ 有定理 4.1 中的不等式。
 
-    **已知**：$F$ 凸（不可微时 $\nabla F$ 为次梯度）且 $\boldsymbol{0}\in\partial F(\boldsymbol{x}^{*})$，故 $F(y)\ge F(\boldsymbol{x}^{*})+\langle\nabla F(\boldsymbol{x}^{*}),y-\boldsymbol{x}^{*}\rangle$；更新式 $\boldsymbol{x}_{k+1}=\boldsymbol{x}_k-\eta_k\boldsymbol{g}_k$；无偏性 $\mathbb{E}[\boldsymbol{g}_k\mid\boldsymbol{x}_k]=\nabla F(\boldsymbol{x}_k)$ 与方差界 $\mathbb{E}\|\boldsymbol{g}_k\|_2^{2}\le\sigma_g^{2}$ 由命题陈述给出；$\bar{\boldsymbol{x}}_t=\sum_k\eta_k\boldsymbol{x}_k/\sum_k\eta_k$ 是权重 $v_k=\eta_k/\sum_j\eta_j$ 的凸组合。
+    **已知**：$F$ 凸，$\boldsymbol{x}^*$ 为极小点；$\boldsymbol{s}_i\in\partial F(\boldsymbol{x}_i)$、$\mathbb{E}[\boldsymbol{g}_i\mid\boldsymbol{x}_i]=\boldsymbol{s}_i$；$\mathbb{E}\|\boldsymbol{g}_i\|_2^2\le\sigma_g^2$；更新式 $\boldsymbol{x}_{i+1}=\boldsymbol{x}_i-\eta_i\boldsymbol{g}_i$；$\bar{\boldsymbol{x}}_t$ 的定义；记 $D_i=\mathbb{E}\|\boldsymbol{x}_i-\boldsymbol{x}^*\|_2^2$。
 
-    **第一步：用凸性把函数值换成一次内积。** 这一步把待估的 $F(\boldsymbol{x}_k)-F(\boldsymbol{x}^{*})$ 线性化；只有线性化之后，才能用第二步的范数恒等式去对接。由 $F$ 在 $\boldsymbol{x}^{*}$ 处的一阶下界（凸性）与 $\boldsymbol{x}^{*}$ 的最优性 $\nabla F(\boldsymbol{x}^{*})=\boldsymbol{0}$，对每个 $k$ 有
+    **第一步（凸性把函数值换成内积）**：由凸性的一阶条件，对每个 $i$
 
-    $$F(\boldsymbol{x}_k)-F(\boldsymbol{x}^{*})\le\langle\nabla F(\boldsymbol{x}_k),\boldsymbol{x}_k-\boldsymbol{x}^{*}\rangle.$$
+    $$F(\boldsymbol{x}_i)-F^*\le\langle\boldsymbol{s}_i,\boldsymbol{x}_i-\boldsymbol{x}^*\rangle.$$
 
-    **第二步：由更新式解出范数恒等式。** 这一步把交叉项 $\langle\boldsymbol{g}_k,\boldsymbol{x}_k-\boldsymbol{x}^{*}\rangle$ 表示成两段范数之差，是后面望远镜求和的伏笔。把 $\boldsymbol{x}_{k+1}=\boldsymbol{x}_k-\eta_k\boldsymbol{g}_k$ 代入 $\|\boldsymbol{x}_{k+1}-\boldsymbol{x}^{*}\|_2^{2}$、展开平方后移项：
+    **第二步（展开更新式）**：展开 $\|\boldsymbol{x}_{i+1}-\boldsymbol{x}^*\|_2^2$ 并移项，得
 
-    $$2\eta_k\langle\boldsymbol{x}_k-\boldsymbol{x}^{*},\boldsymbol{g}_k\rangle=\|\boldsymbol{x}_k-\boldsymbol{x}^{*}\|_2^{2}-\|\boldsymbol{x}_{k+1}-\boldsymbol{x}^{*}\|_2^{2}+\eta_k^{2}\|\boldsymbol{g}_k\|_2^{2}.$$
+    $$2\eta_i\langle\boldsymbol{x}_i-\boldsymbol{x}^*,\boldsymbol{g}_i\rangle=\|\boldsymbol{x}_i-\boldsymbol{x}^*\|_2^2-\|\boldsymbol{x}_{i+1}-\boldsymbol{x}^*\|_2^2+\eta_i^2\|\boldsymbol{g}_i\|_2^2.$$
 
-    **第三步：取期望并把 $\boldsymbol{g}_k$ 换成 $\nabla F(\boldsymbol{x}_k)$。** 第一步右端的内积与第二步左端只差一次无偏性代换：由双期望定理 $\mathbb{E}\langle\boldsymbol{x}_k-\boldsymbol{x}^{*},\boldsymbol{g}_k\rangle=\mathbb{E}\langle\boldsymbol{x}_k-\boldsymbol{x}^{*},\nabla F(\boldsymbol{x}_k)\rangle$，故两式可以合并；再用 $\mathbb{E}\|\boldsymbol{g}_k\|_2^{2}\le\sigma_g^{2}$：
+    **第三步（取期望，合并两式）**：由无偏性 $\mathbb{E}[\boldsymbol{g}_i\mid\boldsymbol{x}_i]=\boldsymbol{s}_i$，有 $\mathbb{E}\langle\boldsymbol{x}_i-\boldsymbol{x}^*,\boldsymbol{g}_i\rangle=\mathbb{E}\langle\boldsymbol{x}_i-\boldsymbol{x}^*,\boldsymbol{s}_i\rangle$；结合第一步与二阶矩界，得
 
-    $$2\eta_k\mathbb{E}\big[F(\boldsymbol{x}_k)-F(\boldsymbol{x}^{*})\big]\le\mathbb{E}\|\boldsymbol{x}_k-\boldsymbol{x}^{*}\|_2^{2}-\mathbb{E}\|\boldsymbol{x}_{k+1}-\boldsymbol{x}^{*}\|_2^{2}+\eta_k^{2}\sigma_g^{2}.$$
+    $$2\eta_i\mathbb{E}[F(\boldsymbol{x}_i)-F^*]\le D_i-D_{i+1}+\eta_i^2\sigma_g^2.$$
 
-    **第四步：对 $k$ 求和，望远镜式抵消。** 这一步消掉全部中间项。把上式从 $k=0$ 加到 $k=t$：每个 $\mathbb{E}\|\boldsymbol{x}_{k}-\boldsymbol{x}^{*}\|^2$（$1\le k\le t$）既是第 $k$ 步的被减数、又是第 $k-1$ 步的减数，恰好抵消，只剩 $k=0$ 的被减数与 $k=t+1$ 的减数；后者 $\le0$，直接丢弃：
+    **第四步（求和与望远镜抵消）**：把上式从 $i=0$ 加到 $t$，中间项相消并丢弃 $-\mathbb{E}\|\boldsymbol{x}_{t+1}-\boldsymbol{x}^*\|_2^2\le0$：
 
-    $$\sum_{k=0}^{t}2\eta_k\mathbb{E}\big[F(\boldsymbol{x}_k)-F(\boldsymbol{x}^{*})\big]\le\mathbb{E}\|\boldsymbol{x}_0-\boldsymbol{x}^{*}\|_2^{2}+\sigma_g^{2}\sum_{k=0}^{t}\eta_k^{2}.$$
+    $$2\sum_{i=0}^t\eta_i\mathbb{E}[F(\boldsymbol{x}_i)-F^*]\le\mathbb{E}\|\boldsymbol{x}_0-\boldsymbol{x}^*\|_2^2+\sigma_g^2\sum_{i=0}^t\eta_i^2.$$
 
-    **第五步：用权重 $v_k$ 把左端换成 $F(\bar{\boldsymbol{x}}_t)$。** $v_k=\frac{\eta_k}{\sum_j\eta_j}$ 满足 $v_k\ge0$、$\sum_k v_k=1$，由凸性 $F(\bar{\boldsymbol{x}}_t)=F\big(\sum_k v_k\boldsymbol{x}_k\big)\le\sum_k v_kF(\boldsymbol{x}_k)$，故左端 $=2\big(\sum_k\eta_k\big)\sum_k v_k\mathbb{E}[F(\boldsymbol{x}_k)-F(\boldsymbol{x}^{*})]\ge2\big(\sum_k\eta_k\big)\mathbb{E}[F(\bar{\boldsymbol{x}}_t)-F(\boldsymbol{x}^{*})]$；因为 $\eta_k>0$，因子 $2\sum_k\eta_k$ 为正，两边除以它就得到命题中的不等式。
+    **第五步（加权平均与 Jensen 不等式）**：令 $v_i=\eta_i/\sum_{j=0}^t\eta_j$，则 $v_i\ge0$、$\sum_iv_i=1$，由 $F$ 的凸性
 
-    **结论**：$\mathbb{E}[F(\bar{\boldsymbol{x}}_t)-F(\boldsymbol{x}^{*})]\le\frac{\mathbb{E}\|\boldsymbol{x}_0-\boldsymbol{x}^{*}\|_2^{2}+\sigma_g^{2}\sum_k\eta_k^{2}}{2\sum_k\eta_k}$；取 $\eta_k\approx\frac{1}{\sqrt{k}}$ 时 $\sum_k\eta_k\approx2\sqrt{t}$、$\sum_k\eta_k^{2}\approx\ln t$，右端为 $O\big(\frac{\ln t}{\sqrt{t}}\big)$。$\square$
+    $$F(\bar{\boldsymbol{x}}_t)\le\sum_{i=0}^t v_iF(\boldsymbol{x}_i).$$
+
+    故第四步不等式左端不小于 $2(\sum_i\eta_i)\mathbb{E}[F(\bar{\boldsymbol{x}}_t)-F^*]$，从而该量不超过第四步的右端；两边除以 $2\sum_i\eta_i$ 即得定理中的不等式。
+
+    **结论**：$\mathbb{E}[F(\bar{\boldsymbol{x}}_t)-F^*]\le\frac{\mathbb{E}\|\boldsymbol{x}_0-\boldsymbol{x}^*\|_2^2+\sigma_g^2\sum_i\eta_i^2}{2\sum_i\eta_i}$，凸问题的平均点因此有次线性收敛。$\square$
+
+取 $\eta_i=\frac{1}{\sqrt{i+1}}$ 时，$\sum_{i=0}^t\eta_i$ 约为 $2\sqrt t$、$\sum_{i=0}^t\eta_i^2$ 约为 $\ln t$，右端为 $\mathcal{O}\big(\frac{\ln t}{\sqrt t}\big)$；取不随 $i$ 变化的步长 $\eta$ 并令 $\eta$ 与 $t^{-1/2}$ 同阶，则得 $\mathcal{O}(t^{-1/2})$。这就是强凸与只凸的分界：强凸且光滑时距离平方可按 $1/t$ 收缩，只假设凸性时，只能让加权平均的函数值按 $1/\sqrt t$ 量级下降，且步长必须随 $t$ 调整。
+
+若 $\eta_i$ 恒为常数，$\bar{\boldsymbol{x}}_t$ 就是前 $t+1$ 个迭代点的简单平均；若 $\eta_i$ 递减，早期迭代点的权重更大。
 
 ## 5. 计算量比较与学习率调度
 
-把两个定理与全梯度法放在一起，以「达到精度 $\varepsilon$ 所需的梯度计算量」为口径：
+三条结论的假设、步长与误差口径并排如下：
 
-| 问题类型 | 随机算法 | 普通算法 |
-| :--- | :--- | :--- |
-| $F$ 凸（次梯度） | $O(1/\varepsilon^{2})$ | $O(N/\varepsilon^{2})$ |
-| $F$ 可微强凸 | $O(1/\varepsilon)$ | $O(N/\varepsilon)$ |
-| $F$ 可微强凸且 $L$-光滑 | $O(1/\varepsilon)$ | $O(N\ln(1/\varepsilon))$ |
+| 结论 | 额外假设 | 步长 | 误差口径与速率 |
+| :--- | :--- | :--- | :--- |
+| 定理 2.1 | 假设 1.1 | 固定 $\eta$ | $\mathbb{E}[F(\boldsymbol{x}_t)-F^*]$：几何衰减加不消失邻域 |
+| 定理 3.1 | $c_g=0$ | $\eta_t=\frac{1}{\mu(t+2)}$ | $\mathbb{E}\|\boldsymbol{x}_t-\boldsymbol{x}^*\|_2^2=\mathcal{O}(1/t)$ |
+| 定理 4.1 | $F$ 凸（不可微时用次梯度） | 加权平均，$\eta_i=\frac{1}{\sqrt{i+1}}$ | $\mathbb{E}[F(\bar{\boldsymbol{x}}_t)-F^*]=\mathcal{O}(\ln t/\sqrt t)$ |
 
-前两行 SGD 只赢在「每步只算一个样本」，阶数与梯度法相同；第三行全梯度法依赖 $\ln(1/\varepsilon)$，只有当求解精度不高、即 $1/\varepsilon<N\ln(1/\varepsilon)$ 时 SGD 才更快——而大数据场景下这个条件很容易满足。另一方面，强凸问题用含噪声的一阶信息、查询 $t$ 次，任何算法的精度都不可能优于 $1/t$（Nemirovski–Yudin，1983；Agarwal 等，2011），所以 $\eta_t\approx1/t$ 已是最优步长，定理 3.1 的界在阶上不可改进。
+把阶换算成达到精度 $\varepsilon$ 所需的样本梯度数。记 $N$ 为样本总数，$\varepsilon>0$ 为目标精度（$F(\boldsymbol{x})-F^*\le\varepsilon$）；全梯度法每步用 $N$ 个样本梯度，随机梯度法每步用 $B$ 个，表中取 $B=1$ 并把噪声统一取为 $c_g=0$。
 
-于是学习率调度只剩「怎么把理论上的 $1/t$ 变成有限步内好用的曲线」这件事。定理 2.1–3.1 说步长同时决定两件事：收敛的**速度**（因子 $1-\eta\mu$）与噪声决定的**精度**（邻域半径正比于 $\eta$）。实践在「先大步快跑、再小步收敛」之间折中：分段常数（每隔若干 epoch 乘以 $0.1$）、余弦退火，以及训练初期用 warmup 把步长从 $0$ 线性升到 $\alpha$。批大小与步长的配合（线性缩放规则）见[随机梯度与采样](sgd-sampling.md)第 4 节。
+| 问题类型 | 随机梯度法 | 全梯度法 |
+| :--- | :---: | :---: |
+| $F$ 凸（次梯度） | $\mathcal{O}(1/\varepsilon^2)$ | $\mathcal{O}(N/\varepsilon^2)$ |
+| $F$ 可微且强凸 | $\mathcal{O}(1/\varepsilon)$ | $\mathcal{O}(N/\varepsilon)$ |
+| $F$ 可微、强凸且 $L$-光滑 | $\mathcal{O}(1/\varepsilon)$ | $\mathcal{O}(N\ln(1/\varepsilon))$ |
+
+前两行随机法只赢在每步只用一个样本，阶数与全梯度法相同；第三行的全梯度法用每步 $N$ 个样本梯度换来了 $\mathcal{O}(\ln(1/\varepsilon))$ 的迭代次数，而随机法每步只用一个样本、却需要 $\mathcal{O}(1/\varepsilon)$ 步。因此第三行中随机法在 $1/\varepsilon<N\ln(1/\varepsilon)$ 时更快，大数据下这个条件通常成立。
+
+强凸且 $L$-光滑的问题在标准有界方差模型下还有一个匹配的下界：任何只用含噪一阶信息的算法，查询 $t$ 次后的函数值精度都不可能优于某个 $C/t$（$C>0$ 为常数），所以定理 3.1 的 $\mathcal{O}(1/t)$ 在阶上不可改进。
+
+若每步用 $B$ 个样本，记单样本梯度的均方偏差为 $\sigma^2$；[随机梯度与采样](sgd-sampling.md) 的命题 4.1 给出有放回时小批量梯度的均方偏差 $\sigma^2/B$，于是 $\mathbb{E}\|\boldsymbol{g}\|_2^2\le\|\nabla F\|_2^2+\sigma^2/B$：定理 2.1 中可取 $c_g=1$、$\sigma_g^2=\sigma^2/B$，邻域项成为 $\frac{\eta L\sigma^2}{2\mu B}$。增大 $B$ 或减小 $\eta$ 都能压噪声，但每步代价随 $B$ 线性增长，且 $\eta$ 太小时因子 $1-\eta\mu$ 接近 $1$。
+
+邻域只通过比值 $\eta/B$ 依赖这两个量，这正是[随机梯度与采样](sgd-sampling.md) 中线性缩放规则（linear scaling rule）的定量来源。
+
+定理 2.1 与定理 3.1 还给出步长的两种用法：固定步长同时决定收敛速度（因子 $1-\eta\mu$）与噪声精度（邻域半径正比于 $\eta$）；按 $1/t$ 量级递减则把噪声项压到零。实践中的分段常数步长、余弦退火与预热（warmup）都是在「先大步快跑、再小步收敛」之间折中；批大小与步长的配合见[随机梯度与采样](sgd-sampling.md)。
 
 ## 例题
 
-!!! example "例 2.1（固定步长的邻域与速度）"
-    某强凸光滑问题的 $\mu=1$、$L=4$、$c_g=1$、$\sigma_g^{2}=2$，初始间隙 $F(x_0)-F(x^{*})=10$。取 $\eta=\frac{1}{Lc_g}$ 与 $\eta=0.125$，用定理 2.1 估计不消失邻域与进入该邻域所需的步数。
+!!! example "例 1（固定步长的邻域与速度）"
+    某强凸光滑问题满足 $\mu=1$、$L=4$、$c_g=1$、$\sigma_g^2=2$，初始间隙 $F(\boldsymbol{x}_0)-F^*=10$。取 $\eta=\frac{1}{Lc_g}$ 与 $\eta=0.125$，用定理 2.1 估计不消失邻域与进入该邻域所需的步数。
 
 ??? note "解答"
-    $\eta=0.25$ 时 $1-\eta\mu=0.75$，邻域半径 $\frac{\eta L\sigma_g^{2}}{2\mu}=\frac{0.25\times4\times2}{2}=1$，需 $0.75^{t}\times10\le1$，即 $t\ge\frac{\ln10}{\ln(4/3)}\approx8$ 步。
+    $\eta=\frac{1}{Lc_g}=0.25$ 时 $1-\eta\mu=0.75$，邻域半径 $\frac{\eta L\sigma_g^2}{2\mu}=1$。把「进入邻域」理解为初值项 $10(1-\eta\mu)^t$ 降到噪声项 $1$ 以下，则需 $10\times0.75^t\le1$，即 $t\ge\lceil\ln10/\ln(4/3)\rceil=9$ 步。
 
-    步长减半到 $\eta=0.125$ 时邻域缩小到 $0.5$，但 $1-\eta\mu=0.875$，需 $t\ge\frac{\ln10}{\ln(8/7)}\approx17$ 步。精度与速度此消彼长，这正是用递减步长替代固定步长的动机。
+    步长减半到 $\eta=0.125$ 时邻域缩小到 $0.5$，但 $1-\eta\mu=0.875$；同理需 $10\times0.875^t\le0.5$，即 $t\ge\lceil\ln20/\ln(8/7)\rceil=23$ 步。精度与速度此消彼长，这正是用递减步长替代固定步长的动机。
 
-!!! example "例 3.1（递减步长的 $O(1/t)$ 界）"
-    设 $F$ 是 $1$-强凸的，$\sigma_g^{2}=2$，$\|\boldsymbol{x}_0-\boldsymbol{x}^{*}\|_2^{2}=10$。取 $\theta=1$，求定理 3.1 的常数 $c_\theta$ 以及 $t=99$ 与 $t=999$ 时的误差界。
+!!! example "例 2（递减步长的 $\mathcal{O}(1/t)$ 界）"
+    设 $F$ 满足假设 1.1 且 $c_g=0$，$\mu=1$、$\sigma_g^2=2$，$\|\boldsymbol{x}_0-\boldsymbol{x}^*\|_2^2=10$。取 $\eta_t=\frac{1}{t+2}$，求定理 3.1 的常数 $c$ 以及 $t=99$ 与 $t=999$ 时的误差界。
 
 ??? note "解答"
-    $\theta=1>\frac{1}{2\mu}=\frac{1}{2}$ 满足条件。系数 $\frac{2\theta^{2}\sigma_g^{2}}{2\mu\theta-1}=\frac{2\times1\times2}{2\times1\times1-1}=4$，故 $c_\theta=\max\{4,10\}=10$：初值项占优，说明误差界的瓶颈在最开始的几步。
-
-    于是 $\mathbb{E}\|\boldsymbol{x}_t-\boldsymbol{x}^{*}\|_2^{2}\le\frac{10}{t+1}$：$t=99$ 时为 $0.1$，$t=999$ 时为 $0.01$。误差每降一个数量级要十倍步数，与 $O(1/t)$ 的阶一致；而例 2.1 的固定步长无论如何都停在半径 $1$ 的邻域内。
+    $\mu=1$，故 $c=\max\{10,2\}=10$：初值项占优。由定理 3.1，$\mathbb{E}\|\boldsymbol{x}_t-\boldsymbol{x}^*\|_2^2\le\frac{10}{t+1}$；$t=99$ 时为 $0.1$，$t=999$ 时为 $0.01$。误差每降一个数量级需要十倍步数，与 $\mathcal{O}(1/t)$ 的阶一致；而例 1 的固定步长无论迭代多久，界里都保留不消失的噪声项。
 
 ## 习题
 
-1. 设 $f(x_1,x_2)=\frac{1}{2}\big(x_1^{2}+100x_2^{2}\big)$，用步长 $\alpha=\frac{2}{L+\mu}$ 的梯度下降法，求 $x_2$ 方向的误差缩小到 $10^{-3}$ 所需的步数。
-2. 用定理 2.1 与[随机梯度与采样](sgd-sampling.md)的命题 3.1 说明：把有放回采样的批量从 $B$ 扩大到 $64B$，噪声造成的不消失邻域变为原来的几分之几？为什么实践中不建议无限增大批大小？
-3. 取 $N=10^{6}$、$\varepsilon=10^{-3}$，问题可微强凸且 $L$-光滑。用上表估算随机算法与全梯度法达到精度 $\varepsilon$ 各需多少个样本梯度，并解释差距的来源。
+1. 用积分比较证明：在定理 4.1 中取 $\eta_i=\frac{1}{\sqrt{i+1}}$ 时，右端为 $\mathcal{O}\big(\frac{\ln t}{\sqrt t}\big)$。
+2. 设单样本梯度的均方偏差为 $\sigma^2$，采样有放回。把批量从 $B$ 扩大到 $64B$，噪声造成的不消失邻域（由定理 2.1 给出）变为原来的几分之几？为什么实践中不建议无限增大批大小？
+3. 取 $N=10^{6}$、$\varepsilon=10^{-3}$，问题可微、强凸且 $L$-光滑。用上文的计算量表估算随机梯度法与全梯度法达到精度 $\varepsilon$ 各需多少个样本梯度，并解释差距的来源。
 
 ??? note "习题答案"
-    **1.** 此处 $\mu=1$、$L=100$，$\alpha=\frac{2}{101}$，$x_2$ 方向的收缩因子为 $\lvert1-\alpha L\rvert=\frac{99}{101}\approx0.9802$，需 $\big(\frac{99}{101}\big)^{t}\le10^{-3}$，即 $t\ge\frac{\ln10^{-3}}{\ln(99/101)}\approx346$ 步。病态方向几乎不前进，需要动量方法或预条件才能加速。
+    **1.** 记 $n=t+1$。由积分比较，$\sum_{j=1}^{n}\frac1{\sqrt j}\ge\int_1^{n+1}\frac{dx}{\sqrt x}=2(\sqrt{n+1}-1)$，且 $\sum_{j=1}^{n}\frac1j\le1+\ln n$。代入定理 4.1，分子为 $\mathcal{O}(1+\ln(t+1))$，而分母至少为 $2(\sqrt{t+2}-1)$，故右端为 $\mathcal{O}(\ln t/\sqrt t)$。
 
-    **2.** 由命题 3.1，均方噪声按 $1/B$ 衰减；代入定理 2.1 的邻域项 $\frac{\eta L\sigma_g^{2}}{2\mu B}$，邻域变为原来的 $\frac{1}{64}$。但每步代价正比于 $B$，且小批量噪声有助于逃离鞍点、改善泛化（大批量常伴随更大的测试误差），故批大小存在实际的最优区间，而不是越大越好。
+    **2.** 由[随机梯度与采样](sgd-sampling.md) 的命题 4.1，有放回时均方噪声为 $\sigma^2/B$；把定理 2.1 中的 $\sigma_g^2$ 换成 $\sigma^2/B$（同时取 $c_g=1$），邻域项为 $\frac{\eta L\sigma^2}{2\mu B}$，故批量从 $B$ 变为 $64B$ 时邻域变为原来的 $\frac{1}{64}$。每步代价正比于 $B$，且经验上大批量训练的测试误差往往更大，故批大小存在实际的最优区间。
 
-    **3.** 随机算法需 $O(1/\varepsilon)=10^{3}$ 个样本梯度；全梯度法需 $O(N\ln(1/\varepsilon))=10^{6}\times6.9\approx7\times10^{6}$ 个，相差约 $7\times10^{3}$ 倍。差距来自 $\ln(1/\varepsilon)$ 与 $\varepsilon$ 的反比：精度每提高一个数量级，全梯度法要多算一趟数据，而随机算法只需十倍步数。
+    **3.** 随机梯度法需 $\mathcal{O}(1/\varepsilon)=10^{3}$ 个样本梯度；全梯度法需 $\mathcal{O}(N\ln(1/\varepsilon))=10^{6}\times\ln(10^{3})\approx6.9\times10^{6}$ 个，约为随机法的 $7\times10^{3}$ 倍。差距来自每步代价：随机法每步只算一个样本，全梯度法每步要遍历全部 $N$ 个样本，即使迭代次数只有 $\mathcal{O}(\ln(1/\varepsilon))$，样本梯度总数仍远大于随机法。
 
 ## 相关页面
 
-- 前置：[随机梯度与采样](sgd-sampling.md)（无偏性与批大小方差）
+- 栏目索引：[随机优化算法](sgd.md)、[最优化](index.md)
+- 前置：[鞅过程](../probability/martingale.md)（双期望定理）、[古典迭代法](../numerical-linear-algebra/classical-iteration.md)（迭代格式加收敛速率的分析套路）
 - 对照：[梯度下降法](gradient-descent.md)（确定性情形的收敛率与线搜索）、[梯度类方法与加速](gradient-accelerated.md)
-- 后续：[动量与自适应步长](sgd-momentum-adaptive.md)（改方向与逐分量步长后的结论）
-- 后续：[方差缩减与前沿](variance-reduction.md)（把方差项消掉，恢复线性收敛）
-- 工具：[古典迭代法](../numerical-linear-algebra/classical-iteration.md)、[鞅过程](../probability/martingale.md)
-- 同栏目：[随机优化算法](sgd.md)、[最优化](index.md)
-
+- 后续：[方差缩减与前沿](variance-reduction.md)、[动量与自适应步长](sgd-momentum-adaptive.md)

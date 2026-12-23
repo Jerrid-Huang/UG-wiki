@@ -1,231 +1,223 @@
 # Brown 运动
 
-Brown 运动（又称 Wiener 过程）是连续时间、连续状态的随机过程，也是随机分析的核心对象。本页给出它的公理化定义与 Gauss 刻画，讨论样本轨道的性质、反射原理与首达时间，并介绍其 Markov 性、鞅性与随机积分初步。
+Brown 运动（Brownian motion）是时间参数 $t\ge0$、状态空间为 $\mathbb{R}$ 的连续轨道随机过程，也是随机分析的基本对象。本页从独立正态增量出发给出公理化定义与 Gauss 刻画，讨论样本轨道、首达时间、Markov 性与鞅性，并介绍 Itô 积分与 Itô 公式的初步形式。
 
 !!! tip "前置与后续"
-    前置：[随机过程引论](basics.md)的独立增量与 Gauss 过程。后续：[鞅过程](martingale.md)以 Brown 运动为主要例子。对照：[平稳过程](stationary.md)的相关函数与谱密度；[连续时间 Markov 链与生灭过程](continuous-markov.md)提供离散状态对照。
+    前置：独立增量、平稳增量与 Gauss 过程见[随机过程引论](basics.md)。
+    后续：[鞅过程](martingale.md)；对照：[Poisson 过程](poisson.md)的计数轨道与[平稳过程](stationary.md)的相关函数。
 
-## 1. 定义与基本性质
+## 1. 定义与 Gauss 刻画
 
-!!! abstract "定义 1.1（Brown 运动）"
-    随机过程 $\{W(t),t\ge0\}$ 称为**Brown 运动**（Brownian motion），若
+!!! abstract "定义 1.1（标准 Brown 运动）"
+    设 $\{W(t),t\ge0\}$ 是取值于 $\mathbb{R}$ 的随机过程。若
 
-    (i) $W(0)=0$；
+    (i) 初始条件 $W(0)=0$；
 
-    (ii) 有平稳独立增量：对 $0\le t_1<\dots<t_n$，增量 $W(t_2)-W(t_1),\dots,W(t_n)-W(t_{n-1})$ 相互独立，且分布只依赖区间长度；
+    (ii) 独立增量：对任意 $0\le t_0<t_1<\cdots<t_n$，增量 $W(t_1)-W(t_0),\dots,W(t_n)-W(t_{n-1})$ 相互独立；
 
-    (iii) 对每个 $t>0$，$W(t)\sim N(0,c^2t)$。
+    (iii) 正态增量：对任意 $0\le s<t$，$W(t)-W(s)\sim N(0,t-s)$；
 
-    当 $c=1$ 时称为**标准 Brown 运动**。对一般的 $c$，$\{W(t)/c\}$ 是标准 Brown 运动，故通常只讨论 $c=1$。
+    (iv) 样本轨道几乎处处连续，
+
+    则称 $\{W(t),t\ge0\}$ 为**标准 Brown 运动**（standard Brownian motion）；把 (iii) 中 $t-s$ 换成 $c^2(t-s)$（$c>0$）所得过程称为 Brown 运动，其轨道除以 $c$ 即得标准 Brown 运动。以下只讨论标准情形。
+
+由 (i)(iii) 得 $\mathbb{E}W(t)=0$、$\operatorname{Var}W(t)=t$；由 (ii)(iii) 与 $s\le t$ 得 $\operatorname{Cov}(W(s),W(t))=\operatorname{Var}W(s)=\min(s,t)$。条件 (ii) 与 (iii) 分别约束不同区间增量之间的关系与单个增量对区间长度的依赖，二者互不推出。
 
 !!! abstract "定理 1.1（Gauss 刻画）"
-    随机过程 $\{W(t),t\ge0\}$ 是标准 Brown 运动，当且仅当它是 Gauss 过程，且
-
-    $$\mathbb{E}W(t)=0,\qquad \operatorname{Cov}(W(s),W(t))=\min(s,t).$$
+    设 $\{W(t),t\ge0\}$ 是零均值 Gauss 过程（任意有限维分布均为多元正态，见[随机过程引论](basics.md)），协方差 $\operatorname{Cov}(W(s),W(t))=\min(s,t)$，且轨道几乎处处连续。则 $\{W(t)\}$ 是标准 Brown 运动；反之，任一标准 Brown 运动是零均值 Gauss 过程，协方差为 $\min(s,t)$。
 
 ??? note "证明"
-    **要证**：$\{W(t)\}$ 是标准 Brown 运动当且仅当它是 Gauss 过程、$\mathbb{E}W(t)=0$ 且 $\operatorname{Cov}(W(s),W(t))=\min(s,t)$。
+    **要证**：所述 Gauss 过程满足定义 1.1 的 (i)–(iv)，且标准 Brown 运动是零均值、协方差 $\min(s,t)$ 的 Gauss 过程。
 
-    必要性：由独立增量性，任意有限维向量 $(W(t_1),\dots,W(t_n))$ 是独立正态增量（加上 $W(t_1)$）的线性变换，故服从多元正态分布。对 $s\le t$，$W(t)=W(s)+[W(t)-W(s)]$，后一项与 $W(s)$ 独立、均值为 $0$，故 $\operatorname{Cov}(W(s),W(t))=\operatorname{Var}W(s)=s$。
-
-    充分性：若 $W$ 是零均值 Gauss 过程且协方差为 $\min(s,t)$，则 $W(t)\sim N(0,t)$。对 $t_1<\dots<t_n$，增量 $\Delta_i=W(t_i)-W(t_{i-1})$ 是联合正态的；当 $i<j$ 时
+    **第一步**（推出定义 1.1）：由 $\operatorname{Cov}(W(0),W(0))=0$ 得 $W(0)=0$ 几乎必然。对 $0\le t_0<t_1<\cdots<t_n$ 令 $\Delta_i=W(t_i)-W(t_{i-1})$；各 $\Delta_i$ 联合正态，且当 $i<j$ 时
 
     $$\operatorname{Cov}(\Delta_i,\Delta_j)=\min(t_i,t_j)-\min(t_{i-1},t_j)-\min(t_i,t_{j-1})+\min(t_{i-1},t_{j-1})=0,$$
 
-    故各增量两两不相关。联合正态下不相关即独立，且 $\Delta_i\sim N(0,t_i-t_{i-1})$，分布只依赖区间长度，故 $W$ 为 Brown 运动。$\square$
+    故它们两两不相关、从而相互独立；又 $\mathbb{E}\Delta_i=0$、$\operatorname{Var}\Delta_i=t_i-t_{i-1}$，故 $\Delta_i\sim N(0,t_i-t_{i-1})$。结合轨道连续性即得 (i)–(iv)。
 
-Brown 运动有两条引人注目的轨道性质：几乎每条样本轨道连续，但几乎处处不可微。后者的直观理由是 $W(t+\Delta t)-W(t)\sim N(0,\Delta t)$，其差商的标准差为 $1/\sqrt{\Delta t}\to\infty$，因此不存在有限的瞬时速度。这一性质的定量形式如下。
+    **第二步**（必要性）：若 $W$ 是标准 Brown 运动，则 $(W(t_1),\dots,W(t_n))$ 是独立正态变量 $W(t_1)$ 与 $W(t_k)-W(t_{k-1})$（$k\ge2$）的线性变换，故为 Gauss 过程。对 $s\le t$，由 $W(t)=W(s)+[W(t)-W(s)]$ 及增量独立性，
 
-!!! abstract "命题 1.1（样本轨道的不可微性）"
-    设 $\{W(t),t\ge0\}$ 是标准 Brown 运动，$t\ge0$ 固定。则对任意 $M>0$，当 $\Delta t\downarrow0$ 时
+    $$\operatorname{Cov}(W(s),W(t))=\operatorname{Var}W(s)=s=\min(s,t),$$
 
-    $$\Pr\Big\{\Big|\frac{W(t+\Delta t)-W(t)}{\Delta t}\Big|\le M\Big\}\to0,$$
-
-    即 $W$ 在 $t$ 处存在有限导数的概率为 $0$；对每个固定时刻 $t$ 都如此。进一步的标准结论是：样本轨道几乎必然处处不可微（这里只证明固定时刻处的版本）。
-
-??? note "推导（不可微性）"
-    **目标**：证明 $\Delta t\downarrow0$ 时 $\Pr\big\{\big|\frac{W(t+\Delta t)-W(t)}{\Delta t}\big|\le M\big\}\to0$，从而 $W$ 在 $t$ 处没有有限导数。
-
-    对任意 $M>0$，
-
-    $$\Pr\Big\{\Big|\frac{W(t+\Delta t)-W(t)}{\Delta t}\Big|\le M\Big\}=\Pr\{|Z|\le M\sqrt{\Delta t}\}\to0\qquad(\Delta t\to0),$$
-
-    其中 $Z\sim N(0,1)$。故差商在任一时刻有限的概率为 $0$，即轨道几乎处处没有导数。$\square$
+    且均值为零。$\square$
 
 ## 2. 样本轨道与有限维分布
 
-!!! abstract "定理 2.1（有限维密度）"
-    设 $W$ 为标准 Brown 运动，$0<t_1<\dots<t_n$。记 $f_t(x)=\frac{1}{\sqrt{2\pi t}}e^{-x^2/(2t)}$，则 $(W(t_1),\dots,W(t_n))$ 的联合密度为
+**分工**：Gauss 过程与有限维分布的一般理论见[随机过程引论](basics.md)第 1–3 节；本节只讨论 Brown 运动的轨道性质与密度。
 
-    $$f_{t_1,\dots,t_n}(x_1,\dots,x_n)=f_{t_1}(x_1)f_{t_2-t_1}(x_2-x_1)\cdots f_{t_n-t_{n-1}}(x_n-x_{n-1}).$$
+!!! abstract "命题 2.1（样本轨道的连续性与固定时刻不可微性）"
+    标准 Brown 运动的样本轨道几乎处处连续。对固定 $t\ge0$ 与 $M>0$，
+
+    $$\Pr\Big\{\Big|\frac{W(t+\Delta t)-W(t)}{\Delta t}\Big|\le M\Big\}\to0\qquad(\Delta t\downarrow0),$$
+
+    即 $W$ 在固定时刻 $t$ 处存在有限导数的概率为 $0$；几乎每条轨道处处不可微的完整结论超出本页范围。
+
+??? note "推导"
+    **目标**：证明固定 $t$ 时差商绝对值不超过 $M$ 的概率趋于 $0$。
+
+    **第一步**：由定义 1.1(iii)，$W(t+\Delta t)-W(t)\sim N(0,\Delta t)$，故差商服从 $N(0,1/\Delta t)$，标准差为 $1/\sqrt{\Delta t}\to\infty$。
+
+    **第二步**：记 $Z\sim N(0,1)$，则
+
+    $$\Pr\Big\{\Big|\frac{W(t+\Delta t)-W(t)}{\Delta t}\Big|\le M\Big\}=\Pr\{|Z|\le M\sqrt{\Delta t}\}\to0\qquad(\Delta t\downarrow0),$$
+
+    因为 $M\sqrt{\Delta t}\to0$ 且 $N(0,1)$ 的分布连续。$\square$
+
+时间步长 $\Delta t$ 内位移的标准差为 $\sqrt{\Delta t}$，远大于 $\Delta t$，所以轨道虽然连续却没有有限的瞬时速度。
+
+!!! abstract "定理 2.1（有限维密度）"
+    设 $0<t_1<\cdots<t_n$，记 $\varphi_t(x)=\frac{1}{\sqrt{2\pi t}}\mathrm{e}^{-x^2/(2t)}$，并以 $\Phi$ 表示标准正态分布函数。则标准 Brown 运动的 $(W(t_1),\dots,W(t_n))$ 有联合密度
+
+    $$f(x_1,\dots,x_n)=\varphi_{t_1}(x_1)\varphi_{t_2-t_1}(x_2-x_1)\cdots\varphi_{t_n-t_{n-1}}(x_n-x_{n-1}).$$
 
 ??? note "证明"
-    **要证**：$(W(t_1),\dots,W(t_n))$ 的联合密度为 $f_{t_1}(x_1)f_{t_2-t_1}(x_2-x_1)\cdots f_{t_n-t_{n-1}}(x_n-x_{n-1})$，其中 $f_t(x)=\frac{1}{\sqrt{2\pi t}}e^{-x^2/(2t)}$。
+    **要证**：$(W(t_1),\dots,W(t_n))$ 的联合密度为上式。
 
-    对 $n$ 归纳。$n=2$ 时，给定 $W(t_1)=x_1$，由独立增量性 $W(t_2)-W(t_1)\sim N(0,t_2-t_1)$，故条件密度为 $f_{t_2-t_1}(x_2-x_1)$，乘以边缘密度 $f_{t_1}(x_1)$ 即得 $f_{t_1,t_2}(x_1,x_2)=f_{t_1}(x_1)f_{t_2-t_1}(x_2-x_1)$。
+    **第一步**：对 $n$ 归纳。$n=1$ 时 $W(t_1)\sim N(0,t_1)$，结论成立。设结论对 $n$ 成立，记 $f_n$ 为 $(W(t_1),\dots,W(t_n))$ 的联合密度，令 $\Delta=W(t_{n+1})-W(t_n)$；它与 $(W(t_1),\dots,W(t_n))$ 独立且服从 $N(0,t_{n+1}-t_n)$，故二者的联合密度为 $f_n(x_1,\dots,x_n)\varphi_{t_{n+1}-t_n}(\delta)$。
 
-    设结论对 $n$ 成立。给定 $W(t_n)=x_n$ 后，$W(t_{n+1})-W(t_n)$ 与 $(W(t_1),\dots,W(t_n))$ 独立，条件密度仍为 $f_{t_{n+1}-t_n}(x_{n+1}-x_n)$。
-
-    再乘以前 $n$ 维联合密度并归纳，即得 $f_{t_1,\dots,t_{n+1}}=f_{t_1}(x_1)\cdots f_{t_{n+1}-t_n}(x_{n+1}-x_n)$。$\square$
-
-由定理 2.1 可求给定终点的条件分布。设 $s<t$，在 $W(t)=B$ 下，
-
-$$W(s)\mid W(t)=B\sim N\Big(\frac stB,\ \frac{s(t-s)}{t}\Big).$$
-
-条件均值是端点值的线性内插，条件方差只依赖 $s,t$ 而不依赖 $B$。若令 $s/t=\alpha$，则方差为 $\alpha(1-\alpha)t$，在中间时刻最大。
-
-!!! abstract "定义 2.1（Brown 桥）"
-    设 $\{W(t),0\le t\le1\}$ 为标准 Brown 运动，令
-
-    $$B(t)=W(t)-tW(1),\qquad0\le t\le1,$$
-
-    则称 $\{B(t)\}$ 为**Brown 桥**（Brownian bridge）。它满足 $B(0)=B(1)=0$，且 $\mathbb{E}B(t)=0$、$\operatorname{Cov}(B(s),B(t))=s(1-t)$（$s\le t$）。
-
-Brown 桥就是“给定两端为零”的 Brown 运动，在统计中有重要应用：经验分布函数的极限过程正是 Brown 桥。它也是 Gauss 过程，因而由均值与协方差完全确定。
+    **第二步**：变换 $(x_1,\dots,x_n,\delta)\mapsto(x_1,\dots,x_n,x_n+\delta)$ 的 Jacobi 行列式为 $1$，故 $(W(t_1),\dots,W(t_{n+1}))$ 的密度为 $f_n(x_1,\dots,x_n)\varphi_{t_{n+1}-t_n}(x_{n+1}-x_n)$，由归纳假设即得。$\square$
 
 ## 3. 反射原理与首达时间
 
 !!! abstract "定义 3.1（首达时间）"
-    设 $\{W(t),t\ge0\}$ 为标准 Brown 运动，$a\in\mathbb{R}$。称
+    设 $\{W(t)\}$ 是标准 Brown 运动，$a>0$。称
 
     $$T_a=\inf\{t\ge0:W(t)=a\}$$
 
-    为首次击中 $a$ 的**首达时间**（first hitting time），约定若集合为空则 $T_a=\infty$。
+    为首次击中水平 $a$ 的**首达时间**（first hitting time）；若 $W$ 永不取到 $a$，约定 $T_a=\infty$。
+
+由轨道连续性，$\{T_a\le t\}=\{\max_{0\le s\le t}W(s)\ge a\}$。
 
 !!! abstract "定理 3.1（反射原理）"
-    对 $a>0$ 与 $t>0$，
+    设 $\{W(t)\}$ 是标准 Brown 运动，$a>0$、$t>0$，$T_a$ 如定义 3.1。则
 
-    $$\Pr\{T_a\le t\}=2\Pr\{W(t)\ge a\}=\sqrt{\frac{2}{\pi}}\int_{a/\sqrt t}^{\infty}e^{-y^2/2}\,dy.$$
+    $$\Pr\{T_a\le t\}=2\Pr\{W(t)\ge a\}=2\Big(1-\Phi\Big(\frac{a}{\sqrt t}\Big)\Big),$$
 
-    因而 $T_a$ 的密度为 $f_{T_a}(t)=\frac{a}{\sqrt{2\pi t^3}}e^{-a^2/(2t)}$，且 $\mathbb{E}T_a=\infty$。
+    且 $T_a$ 的密度为 $f_{T_a}(t)=\frac{a}{\sqrt{2\pi t^3}}\mathrm{e}^{-a^2/(2t)}$（$t>0$），$\mathbb{E}T_a=\infty$。
 
 ??? note "证明"
-    **要证**：$\Pr\{T_a\le t\}=2\Pr\{W(t)\ge a\}=\sqrt{\frac{2}{\pi}}\int_{a/\sqrt t}^{\infty}e^{-y^2/2}dy$，并由对 $t$ 求导得 $f_{T_a}(t)=\frac{a}{\sqrt{2\pi t^3}}e^{-a^2/(2t)}$。
+    **要证**：上述反射原理等式，以及由它得到的 $T_a$ 的密度与 $\mathbb{E}T_a=\infty$。
 
-    事件 $\{T_a\le t\}$ 表示在 $[0,t]$ 内某时刻首次到达 $a$。把轨道在 $T_a$ 之后关于水平线 $y=a$ 反射，得到一条新的 Brown 运动 $\widetilde W$：当 $t\ge T_a$ 时 $\widetilde W(t)=2a-W(t)$。由对称性，给定 $T_a\le t$ 时 $W(t)\ge a$ 与 $W(t)\le a$ 等可能，故
+    **第一步**（反射保测）：把轨道在 $T_a$ 之后关于水平线 $a$ 反射，即令 $\widetilde W(s)=W(s)$（$s\le T_a$）、$\widetilde W(s)=2a-W(s)$（$s>T_a$）。增量独立且对称（$\Delta W$ 与 $-\Delta W$ 同分布），故该反射是 $[0,t]$ 上轨道空间的保测对合，并把 $\{T_a\le t,W(t)>a\}$ 一一对应到 $\{T_a\le t,W(t)<a\}$。
 
-    $$\Pr\{W(t)\ge a\}=\Pr\{W(t)\ge a\mid T_a\le t\}\Pr\{T_a\le t\}+0=\frac12\Pr\{T_a\le t\}.$$
+    **第二步**（事件分解）：由连续性 $\{W(t)\ge a\}\subset\{T_a\le t\}$，又 $\Pr\{W(t)=a\}=0$，故由第一步
 
-    即 $\Pr\{T_a\le t\}=2\Pr\{W(t)\ge a\}$。对 $t$ 求导得密度；再由 $\mathbb{E}T_a=\int_0^\infty\Pr\{T_a>t\}dt$ 及尾部估计可得 $\mathbb{E}T_a=\infty$。$\square$
+    $$\Pr\{W(t)\ge a\}=\Pr\{T_a\le t,W(t)\ge a\}=\frac12\Pr\{T_a\le t\}.$$
 
-由 $\{T_a\le t\}=\{\max_{0\le s\le t}W(s)\ge a\}$，反射原理立即给出最大值分布：
+    **第三步**（密度与期望）：对 $2(1-\Phi(a/\sqrt t))$ 关于 $t$ 求导得 $f_{T_a}(t)$。又 $\Pr\{T_a>t\}=2\Phi(a/\sqrt t)-1$；对 $0\le x\le1$ 有 $\Phi(x)-\frac12\ge\varphi_1(1)x$，取 $x=a/\sqrt t$，则 $t\ge a^2$ 时 $\Pr\{T_a>t\}\ge 2\varphi_1(1)a/\sqrt t$，故 $\mathbb{E}T_a=\int_0^\infty\Pr\{T_a>t\}\,\mathrm{d}t=\infty$。$\square$
 
-$$\Pr\Big\{\max_{0\le s\le t}W(s)\ge a\Big\}=2\Pr\{W(t)\ge a\}=\sqrt{\frac{2}{\pi}}\int_{a/\sqrt t}^{\infty}e^{-y^2/2}dy.$$
-
-因此 $\max_{0\le s\le t}W(s)$ 与 $|W(t)|$ 同分布，其密度为 $\frac{2}{\sqrt{2\pi t}}e^{-a^2/(2t)}$（$a\ge0$）。
-
-!!! example "例 3.1（首达时间的数值）"
-    求标准 Brown 运动在 $1$ 个单位时间内到达水平 $1$ 的概率，以及 $T_1$ 的中位数。
-
-??? note "解答"
-    由定理 3.1，$\Pr\{T_1\le1\}=2\Pr\{W(1)\ge1\}=2(1-\Phi(1))\approx2\times0.1587=0.3174$。中位数 $m$ 满足 $2(1-\Phi(\sqrt m))=1/2$，即 $\Phi(\sqrt m)=3/4$，$\sqrt m\approx0.6745$，故 $m\approx0.455$。$\square$
+因此 $\max_{0\le s\le t}W(s)$ 与 $|W(t)|$ 同分布：两者对 $a>0$ 的尾概率都等于 $2\Pr\{W(t)\ge a\}$。
 
 ## 4. Markov 性与鞅性
 
-!!! abstract "定理 4.1（Markov 性与鞅性）"
-    标准 Brown 运动 $\{W(t)\}$ 关于其自然信息流 $\mathcal{F}_t=\sigma(W(s),0\le s\le t)$ 是齐次 Markov 过程，且以下三个过程都是鞅：
+**分工**：鞅的一般定义、停时与可选抽样见[鞅过程](martingale.md)第 2–3 节；这里只给连续时间版本并验证 Brown 运动。
 
-    $$W(t),\qquad W^2(t)-t,\qquad e^{\theta W(t)-\theta^2t/2}\ (\theta\in\mathbb{R}).$$
+!!! abstract "定义 4.1（连续时间鞅）"
+    设 $\{\mathcal{F}_t,t\ge0\}$ 是递增的 $\sigma$ 域族（信息流，filtration），$\{X(t),t\ge0\}$ 中每个 $X(t)$ 关于 $\mathcal{F}_t$ 可测（适应）且 $\mathbb{E}|X(t)|<\infty$。若对任意 $0\le s<t$，
+
+    $$\mathbb{E}[X(t)\mid\mathcal{F}_s]=X(s)\qquad\text{几乎必然},$$
+
+    则称 $\{X(t)\}$ 为**鞅**（martingale）；把等号换成 $\ge$ 或 $\le$ 分别称为下鞅、上鞅。
+
+鞅刻画“公平游戏”：已知到时刻 $s$ 的信息后，$X(t)$ 的条件期望仍等于 $X(s)$；Brown 运动是最基本的连续时间鞅。
+
+!!! abstract "定理 4.1（Brown 运动的 Markov 性与鞅性）"
+    设 $\{W(t)\}$ 是标准 Brown 运动，$\mathcal{F}_t=\sigma(W(u),0\le u\le t)$。则对 $0\le s<t$：
+
+    (i) $W(t)-W(s)$ 与 $\mathcal{F}_s$ 独立且服从 $N(0,t-s)$，故给定 $\mathcal{F}_s$ 时 $W(t)\sim N(W(s),t-s)$，只依赖 $W(s)$ 与 $t-s$；即 $\{W(t)\}$ 是关于 $\{\mathcal{F}_t\}$ 的齐次 Markov 过程；
+
+    (ii) $W(t)$、$W^2(t)-t$ 与 $\mathrm{e}^{\theta W(t)-\theta^2t/2}$（$\theta\in\mathbb{R}$）都是关于 $\{\mathcal{F}_t\}$ 的鞅。
 
 ??? note "证明"
-    **要证**：$\{W(t)\}$ 关于 $\mathcal{F}_t=\sigma(W(s),0\le s\le t)$ 是齐次 Markov 过程，并且 $W(t)$、$W^2(t)-t$、$e^{\theta W(t)-\theta^2t/2}$（$\theta\in\mathbb{R}$）都是鞅。
+    **要证**：Markov 性以及 (ii) 中三个过程的鞅性。
 
-    Markov 性由独立增量性直接得到：给定 $W(s)=x$ 后，$W(t+s)-W(s)$ 与 $\mathcal{F}_s$ 独立，故条件分布只依赖 $x$ 与 $t$。
+    **第一步**（Markov 性）：由独立增量性，$W(t)-W(s)$ 与 $\mathcal{F}_s$ 独立且服从 $N(0,t-s)$，故 $W(t)=W(s)+[W(t)-W(s)]$ 给定 $\mathcal{F}_s$ 时服从 $N(W(s),t-s)$，只依赖 $W(s)$ 与 $t-s$，得齐次 Markov 性。
 
-    鞅性：对 $s<t$，$W(t)-W(s)$ 与 $\mathcal{F}_s$ 独立、均值为 $0$，故 $\mathbb{E}[W(t)\mid\mathcal{F}_s]=W(s)$。又
+    **第二步**（$W$ 与 $W^2-t$）：第一步给出 $\mathbb{E}[W(t)\mid\mathcal{F}_s]=W(s)$。又 $W(t)-W(s)$ 与 $\mathcal{F}_s$ 独立，故
 
-    $$\mathbb{E}[W^2(t)\mid\mathcal{F}_s]=\mathbb{E}[(W(s)+[W(t)-W(s)])^2\mid\mathcal{F}_s]=W^2(s)+(t-s),$$
+    $$\mathbb{E}[W^2(t)\mid\mathcal{F}_s]=W^2(s)+\mathbb{E}[(W(t)-W(s))^2\mid\mathcal{F}_s]=W^2(s)+(t-s),$$
 
-    故 $\mathbb{E}[W^2(t)-t\mid\mathcal{F}_s]=W^2(s)-s$。指数鞅同理：由增量独立与正态矩母函数 $\mathbb{E}e^{\theta(W(t)-W(s))}=e^{\theta^2(t-s)/2}$，把 $e^{\theta W(t)}$ 分解为 $e^{\theta W(s)}\cdot e^{\theta(W(t)-W(s))}$，得 $\mathbb{E}[e^{\theta W(t)-\theta^2t/2}\mid\mathcal{F}_s]=e^{\theta W(s)-\theta^2s/2}$，故该过程是鞅。$\square$
+    即 $\mathbb{E}[W^2(t)-t\mid\mathcal{F}_s]=W^2(s)-s$。
 
-鞅性给出了许多“公平性”结论：例如 $\mathbb{E}W^2(t)=t$ 说明 Brown 运动的方差随时间线性增长；$W^2(t)-t$ 是鞅则说明这一增长被“抵消”后没有系统漂移。这些性质是随机积分与金融数学的起点。
+    **第三步**（指数鞅）：由增量独立且服从 $N(0,t-s)$，$\mathbb{E}\mathrm{e}^{\theta(W(t)-W(s))}=\mathrm{e}^{\theta^2(t-s)/2}$。利用
 
-!!! example "例 4.1（条件二阶矩）"
-    设 $0<s<t$，求 $\mathbb{E}[W^2(t)\mid\mathcal{F}_s]$ 与 $\operatorname{Var}[W(t)\mid\mathcal{F}_s]$。
+    $$\mathrm{e}^{\theta W(t)-\theta^2t/2}=\mathrm{e}^{\theta W(s)-\theta^2s/2}\cdot\mathrm{e}^{\theta(W(t)-W(s))-\theta^2(t-s)/2}$$
 
-??? note "解答"
-    由定理 4.1 的证明，$\mathbb{E}[W^2(t)\mid\mathcal{F}_s]=W^2(s)+(t-s)$。又 $\mathbb{E}[W(t)\mid\mathcal{F}_s]=W(s)$，故
-
-    $$\operatorname{Var}[W(t)\mid\mathcal{F}_s]=\mathbb{E}[W^2(t)\mid\mathcal{F}_s]-W^2(s)=t-s.$$
-
-    条件方差只依赖时间差，与已观测的轨道无关。$\square$
+    及后一因子与 $\mathcal{F}_s$ 独立，得 $\mathbb{E}[\mathrm{e}^{\theta W(t)-\theta^2t/2}\mid\mathcal{F}_s]=\mathrm{e}^{\theta W(s)-\theta^2s/2}$。三个过程都适应且可积（正态分布各阶矩有限），故都是鞅。$\square$
 
 ## 5. 随机积分初步
 
-对简单可料过程 $H(t)=\sum_{i=1}^{n}h_i\mathbf{1}_{(t_{i-1},t_i]}(t)$，定义 **Itô 积分**为
+!!! abstract "定义 5.1（Itô 积分）"
+    设 $\{W(t)\}$ 是标准 Brown 运动，$\{\mathcal{F}_t\}$ 是定理 4.1 中的自然信息流，固定 $T>0$。对分点 $0=t_0<\cdots<t_n=T$ 与取常值 $h_i$ 的简单过程 $H(s)=h_i$（$t_{i-1}<s\le t_i$），其中 $h_i$ 关于 $\mathcal{F}_{t_{i-1}}$ 可测且平方可积，定义
 
-$$\int_0^tH(s)\,dW(s)=\sum_{i=1}^{n}h_i\big(W(t_i)-W(t_{i-1})\big).$$
+    $$\int_0^tH(s)\,\mathrm{d}W(s)=\sum_{i=1}^{n}h_i\big(W(t_i\wedge t)-W(t_{i-1}\wedge t)\big),\qquad 0\le t\le T,$$
 
-当 $H$ 适应于 $\mathcal{F}_t$ 且 $\mathbb{E}\int_0^tH^2(s)ds<\infty$ 时，可用简单过程在 $L^2$ 中逼近，定义仍成立，并满足 **Itô 等距**：
+    其中 $u\wedge v=\min(u,v)$。对适应且满足 $\mathbb{E}\int_0^TH^2(s)\,\mathrm{d}s<\infty$ 的 $H$，取简单过程 $H_k$ 使 $\mathbb{E}\int_0^T|H-H_k|^2\,\mathrm{d}s\to0$，定义 $\int_0^tH\,\mathrm{d}W$ 为 $\int_0^tH_k\,\mathrm{d}W$ 的 $L^2$ 极限。
 
-$$\mathbb{E}\Big(\int_0^tH(s)dW(s)\Big)^2=\mathbb{E}\int_0^tH^2(s)\,ds.$$
+适应条件使 $h_i$ 只使用 $t_{i-1}$ 前的信息，从而与未来增量独立；$L^2$ 条件保证上述极限存在。这正是 Itô 积分与路径意义下普通积分的关键区别。
 
-Itô 积分与普通积分的关键差别在于二次变差：Brown 运动的 $(dW)^2$ 在均方意义下等于 $dt$，而普通可微函数的 $(dt)^2$ 是高阶小量。这一事实导致 Itô 公式中多出一个二阶修正项。
+!!! abstract "命题 5.1（Itô 等距）"
+    设 $H$ 如定义 5.1，且 $\mathbb{E}\int_0^TH^2(s)\,\mathrm{d}s<\infty$。则
 
-!!! abstract "定理 5.1（Itô 公式）"
-    设 $f(x,t)$ 关于 $x$ 二阶连续可微、关于 $t$ 一阶连续可微，$\{W(t)\}$ 为标准 Brown 运动，则
+    $$\mathbb{E}\Big(\int_0^TH(s)\,\mathrm{d}W(s)\Big)^2=\mathbb{E}\int_0^TH^2(s)\,\mathrm{d}s,$$
 
-    $$df(W(t),t)=\frac{\partial f}{\partial x}dW(t)+\Big(\frac{\partial f}{\partial t}+\frac12\frac{\partial^2f}{\partial x^2}\Big)dt.$$
-
-    等价地，$f(W(t),t)-f(W(0),0)=\int_0^t f_x dW+\int_0^t(f_t+\frac12f_{xx})ds$。
+    且 $\mathbb{E}\int_0^TH(s)\,\mathrm{d}W(s)=0$。
 
 ??? note "证明"
-    **要证**：$df(W(t),t)=f_x\,dW(t)+\big(f_t+\tfrac12f_{xx}\big)dt$，其中偏导数在 $(W(t),t)$ 处取值。
+    **要证**：上述等距关系与零均值。
 
-    由 Taylor 展开，
+    **第一步**（简单过程）：设 $H$ 在 $(t_{i-1},t_i]$ 上取 $h_i$，$\Delta W_i=W(t_i)-W(t_{i-1})$。由 $h_i$ 关于 $\mathcal{F}_{t_{i-1}}$ 可测，它与 $\Delta W_i$ 独立，故 $\mathbb{E}[h_i\Delta W_i\mid\mathcal{F}_{t_{i-1}}]=h_i\mathbb{E}\Delta W_i=0$。对 $i<j$，$h_i\Delta W_i$ 关于 $\mathcal{F}_{t_{j-1}}$ 可测，而 $\mathbb{E}[h_j\Delta W_j\mid\mathcal{F}_{t_{j-1}}]=0$，故交叉项期望为 $0$。于是
 
-    $$\Delta f=f_x\Delta W+f_t\Delta t+\frac12f_{xx}(\Delta W)^2+f_{xt}\Delta W\Delta t+\frac12f_{tt}(\Delta t)^2+o(\Delta t).$$
+    $$\mathbb{E}\Big(\sum_ih_i\Delta W_i\Big)^2=\sum_i\mathbb{E}h_i^2\,\Delta t_i=\mathbb{E}\int_0^TH^2(s)\,\mathrm{d}s.$$
 
-    由二次变差，$(\Delta W)^2\to dt$（均方收敛）；而 $\Delta W\Delta t=o(\Delta t)$、$(\Delta t)^2=o(\Delta t)$。将 $\Delta W$ 写成 $dW$、把 $dt$ 的两个一阶项合并，并舍去所有 $o(\Delta t)$ 项，得 $df(W(t),t)=f_xdW(t)+\big(f_t+\frac12f_{xx}\big)dt$。$\square$
+    **第二步**（一般 $H$）：取简单过程 $H_k$ 使 $\mathbb{E}\int_0^T|H-H_k|^2\,\mathrm{d}s\to0$。由第一步，每个 $\int_0^TH_k\,\mathrm{d}W$ 均值为 $0$ 且为 $L^2$ 柯西列；其极限即 $\int_0^TH\,\mathrm{d}W$，令 $k\to\infty$ 得等距关系，并由 $L^2$ 收敛推出均值为 $0$。$\square$
 
-!!! example "例 5.1（两个基本微分）"
-    求 $dW^2(t)$ 与 $d(e^{\sigma W(t)})$。
+!!! abstract "定理 5.1（Itô 公式）"
+    设 $\{W(t)\}$ 是标准 Brown 运动，$f(x,t)$ 关于 $x$ 二阶连续可微、关于 $t$ 一阶连续可微。则
 
-??? note "解答"
-    取 $f(x)=x^2$，$f_x=2x$，$f_{xx}=2$，$f_t=0$，由 Itô 公式
+    $$\mathrm{d}f(W(t),t)=f_x(W(t),t)\,\mathrm{d}W(t)+\Big(f_t(W(t),t)+\frac12f_{xx}(W(t),t)\Big)\mathrm{d}t,$$
 
-    $$dW^2(t)=2W(t)dW(t)+dt.$$
+    其中下标表示偏导数；等价地，
 
-    取 $f(x)=e^{\sigma x}$，$f_x=f_{xx}=\sigma e^{\sigma x}$，故
+    $$f(W(t),t)-f(W(0),0)=\int_0^tf_x(W(s),s)\,\mathrm{d}W(s)+\int_0^t\Big(f_t+\frac12f_{xx}\Big)(W(s),s)\,\mathrm{d}s.$$
 
-    $$d(e^{\sigma W(t)})=\sigma e^{\sigma W(t)}dW(t)+\frac{\sigma^2}{2}e^{\sigma W(t)}dt.$$
+??? note "证明"
+    **要证**：上述 Itô 公式。
 
-    后者说明 $e^{\sigma W(t)-\sigma^2t/2}$ 的微分为 $\sigma e^{\sigma W(t)-\sigma^2t/2}dW(t)$，即它是鞅。$\square$
+    **第一步**（Taylor 展开）：取分割 $0=t_0<\cdots<t_n=t$，记 $\Delta W_i=W(t_i)-W(t_{i-1})$、$\Delta t_i=t_i-t_{i-1}$。对每个小区间展开并求和得
+
+    $$f(W(t),t)-f(W(0),0)=\sum_i\Big[f_x(W(t_{i-1}),t_i)\Delta W_i+\tfrac12f_{xx}(W(t_{i-1}),t_i)(\Delta W_i)^2+f_t(W(t_{i-1}),t_{i-1})\Delta t_i\Big]+R_n,$$
+
+    其中余项之和 $R_n\to0$。
+
+    **第二步**（取极限）：由增量独立及 $\Delta W_i\sim N(0,\Delta t_i)$，$\sum_i(\Delta W_i)^2$ 的均值为 $t$、方差为 $2\sum_i(\Delta t_i)^2\to0$，故 $\sum_i(\Delta W_i)^2\to t$（均方）。结合 $f_{xx}$ 沿轨道的连续性与有界性，加权二次变差收敛到 $\int_0^tf_{xx}(W(s),s)\,\mathrm{d}s$；同理 $\sum_if_t\Delta t_i\to\int_0^tf_t\,\mathrm{d}s$，而 $\sum_if_x(W(t_{i-1}),t_i)\Delta W_i\to\int_0^tf_x\,\mathrm{d}W$。令分割加密即得结论。$\square$
+
+多出的 $\frac12f_{xx}\,\mathrm{d}t$ 正是二次变差 $(\mathrm{d}W)^2=\mathrm{d}t$ 的贡献，普通链式法则中没有这一项。
 
 ## 例题
 
-!!! example "例 6.1（Brown 桥的协方差）"
-    设 $B(t)=W(t)-tW(1)$，$0\le t\le1$。求 $\operatorname{Cov}(B(s),B(t))$（$s\le t$）。
+!!! example "例 6.1（首达时间的数值）"
+    设 $\{W(t)\}$ 是标准 Brown 运动，$T_1=\inf\{t\ge0:W(t)=1\}$。求 $\Pr\{T_1\le1\}$、$T_1$ 的中位数，以及 $\Pr\{\max_{0\le s\le2}W(s)\ge1\}$。
 
 ??? note "解答"
-    展开并利用 $\operatorname{Cov}(W(u),W(v))=\min(u,v)$：
+    由定理 3.1，$\Pr\{T_1\le1\}=2(1-\Phi(1))\approx2\times0.15866=0.3173$。中位数 $m$ 满足 $2(1-\Phi(\sqrt m))=1/2$，即 $\Phi(\sqrt m)=3/4$，故 $\sqrt m\approx0.6745$，$m\approx0.4551$。
 
-    $$\operatorname{Cov}(B(s),B(t))=\min(s,t)-t\min(s,1)-s\min(t,1)+st\min(1,1).$$
+    又 $\Pr\{\max_{0\le s\le2}W(s)\ge1\}=\Pr\{T_1\le2\}=2(1-\Phi(1/\sqrt2))\approx2\times0.23975=0.4795$。
 
-    当 $s\le t$ 时 $\min(s,t)=s$，$\min(s,1)=s$，$\min(t,1)=t$，故
-
-    $$\operatorname{Cov}(B(s),B(t))=s-st-st+st=s(1-t).$$
-
-    特别地 $B(s)$ 的方差为 $s(1-s)$，在 $s=1/2$ 处最大。$\square$
+    尽管 $\mathbb{E}W(2)=0$，最大值超过 $1$ 的概率仍接近 $0.48$；$T_1$ 的中位数约 $0.455$，但尾部下降缓慢，故 $\mathbb{E}T_1=\infty$。$\square$
 
 ## 习题
 
-1. 设 $W$ 为标准 Brown 运动。求 $\mathbb{E}[W(2)\mid W(1)=1]$ 与 $\operatorname{Var}[W(2)\mid W(1)=1]$。
-2. 证明：对 $a>0$，$T_a$ 的分布满足 $\Pr\{T_a\le t\}=2\Pr\{W(t)\ge a\}$。
-3. 利用 Itô 公式求 $\int_0^t s\,dW(s)$ 的表达式，并计算其方差。
-4. 设 $X(t)=W(t)+ct$（带漂移的 Brown 运动）。判断 $X(t)$ 是否为鞅；若不是，求一个使 $X(t)-\lambda t$ 成为鞅的 $\lambda$。
+1. 设 $\{W(t)\}$ 是标准 Brown 运动。求 $\Pr\{W(2)\le0\mid W(1)=1\}$ 与 $\operatorname{Var}(W(2)\mid W(1)=1)$。
+2. 设 $T_1=\inf\{t\ge0:W(t)=1\}$。求 $\Pr\{T_1>1\}$ 与 $f_{T_1}(1)$，并解释为何 $\mathbb{E}T_1=\infty$。
 
 ??? note "习题答案"
-    **1.** $\mathbb{E}[W(2)\mid W(1)=1]=1$；条件方差为 $2-1=1$（线性内插的条件分布为 $N(1,1)$）。
+    **1.** 给定 $W(1)=1$ 时，$W(2)=1+[W(2)-W(1)]$，而 $W(2)-W(1)\sim N(0,1)$ 与 $W(1)$ 独立，故 $W(2)\mid W(1)=1\sim N(1,1)$；于是 $\Pr\{W(2)\le0\mid W(1)=1\}=\Phi(-1)\approx0.1587$，条件方差为 $1$。
 
-    **2.** 同定理 3.1 的反射论证：把到达 $a$ 后的轨道关于 $a$ 反射，得 $\Pr\{W(t)\ge a\}=\frac12\Pr\{T_a\le t\}$。
-
-    **3.** 取 $f(x,t)=tx$，由 Itô 公式得 $d(tW(t))=W(t)dt+t\,dW(t)$，故 $\int_0^t s\,dW(s)=tW(t)-\int_0^tW(s)ds$。其方差由 Itô 等距为 $\int_0^ts^2ds=t^3/3$。
-
-    **4.** $X(t)$ 有漂移，$\mathbb{E}[X(t)\mid\mathcal{F}_s]=X(s)+c(t-s)\ne X(s)$，故不是鞅；取 $\lambda=c$ 时 $X(t)-\lambda t=W(t)$ 是鞅，即减去漂移项后恢复鞅性。
+    **2.** $\Pr\{T_1>1\}=2\Phi(1)-1\approx0.6827$；$f_{T_1}(1)=\frac{1}{\sqrt{2\pi}}\mathrm{e}^{-1/2}\approx0.2420$。由 $\Pr\{T_1>t\}=2\Phi(1/\sqrt t)-1$ 在 $t$ 大时约为 $2/\sqrt{2\pi t}$，其积分发散，故 $\mathbb{E}T_1=\infty$。
 
 ## 相关页面
 
 - 先修：[随机过程引论](basics.md)
 - 后续：[鞅过程](martingale.md)
-- 对照：[平稳过程](stationary.md)、[连续时间 Markov 链与生灭过程](continuous-markov.md)
+- 对照：[Poisson 过程](poisson.md)、[平稳过程](stationary.md)、[连续时间 Markov 链与生灭过程](continuous-markov.md)

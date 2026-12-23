@@ -1,221 +1,233 @@
 # 光的电磁理论与叠加
 
-从麦克斯韦方程组看光是电磁波，但干涉、衍射与偏振的定量计算几乎都只用到“定态简谐波 + 复振幅 + 叠加”这一套语言。本页先给出平面波、球面波与高斯光束的数学描述以及傍轴、远场条件，再讨论叠加原理、相干条件与衬比度，随后介绍偏振态与界面上的菲涅耳公式，最后回到麦克斯韦方程组与相位梯度超表面。希望先看全景时，可对照[光的特性：几何光学、干涉、衍射与偏振](../quantum/light.md)，本页在其基础上补足推导与数值关系。
+光是电磁波。几何光学之外，干涉、衍射与偏振都要求把光写成时空中的场，而不只是追踪光线。本页在单色、定态、线性与均匀各向同性介质的模型下，先给出复振幅、平面波与球面波以及傍轴和远场条件，再由叠加原理讨论相干条件与可见度，随后讨论偏振态与界面菲涅耳公式，最后进入相位梯度超表面；更浅的全景可对照[光的特性：几何光学、干涉、衍射与偏振](../quantum/light.md)。
 
 !!! tip "前置与后续"
-    前置：[小振动与简正模](../mechanics/oscillations.md)与[麦克斯韦方程组与电磁波](../electromagnetism/maxwell-waves.md)，几何近似见[几何光学与光度学](geometric-optics.md)。后续：[光的干涉](interference.md)、[光的衍射](diffraction.md)、[偏振与双折射](polarization.md)、[傅里叶变换光学与传递函数](fourier-optics.md)、[光的吸收、色散与散射](absorption-dispersion-scattering.md)；量子层面见[光的特性](../quantum/light.md)。
+    前置：简谐振动与波见[小振动与简正模](../mechanics/oscillations.md)，电磁波方程与界面条件见[麦克斯韦方程组与电磁波](../electromagnetism/maxwell-waves.md)。后续：相干装置与条纹见[光的干涉](interference.md)，晶体偏振与波片见[偏振与双折射](polarization.md)。
 
-## 1. 简谐光波的数学描述
+## 1. 定态简谐光波与复振幅
 
-波动光学的研究对象是定态波场：各点作同频简谐振动，振幅不随时间变化。引入复振幅后，时间因子可从计算中整体分离，叠加、微分与相位比较都化为复数运算；平面波与球面波则是构成任意波场的两种基本“积木”。
+在无源、线性、各向同性介质中，麦克斯韦方程组给出波动方程，单色平面波的电场与波矢垂直，故光波是横波；界面切向场连续则给出反射与折射定律。完整推导与能量流见[麦克斯韦方程组与电磁波](../electromagnetism/maxwell-waves.md)。波动光学只保留其中的定态简谐部分，用复振幅统一处理振幅与相位，平面波与球面波是构成波场的两种基本波前。
 
 !!! abstract "定义 1.1（定态光波与复振幅）"
-    空间各点扰动同频简谐、振幅不随时间变化的波场称定态波场。标量波函数为 $U(P,t)=A(P)\cos[\omega t-\varphi(P)]$；写成复指数并采用 $e^{-i\omega t}$ 约定：
+    各点扰动同频简谐、振幅不随时间变化的波场称定态波场。标量波函数为 $U(P,t)=A(P)\cos[\omega t-\varphi(P)]$（$\omega$ 为角频率）；采用 $e^{-i\omega t}$ 约定后可写
 
     $$U(P,t)=A(P)e^{i[\varphi(P)-\omega t]},\qquad \tilde U(P)=A(P)e^{i\varphi(P)},$$
 
-    略去公共时间因子的 $\tilde U(P)$ 称复振幅，其模为振幅、辐角为空间相位；光强取相对单位 $I=\tilde U^*\tilde U=A^2$。矢量波需按两个正交横向分量分别叠加后再求强度和 $I=A_x^2+A_y^2$；与物质相互作用以电场为主，故常取电矢量 $\boldsymbol E$ 为光矢量。
+    略去公共时间因子的 $\tilde U(P)$ 称复振幅，其模为振幅、辐角为空间相位。光强取相对单位 $I=\tilde U^*\tilde U=A^2$。与物质相互作用以电矢量 $\boldsymbol E$ 为主，故常取 $\boldsymbol E$ 为光矢量；矢量波的两个正交横向分量分别处理后，强度为两者强度之和。
 
-!!! abstract "定义 1.2（平面波、球面波与共轭波）"
-    平面波的振幅为常数、相位是坐标的线性函数：$\tilde U=Ae^{i(\boldsymbol k\cdot\boldsymbol r+\varphi_0)}$，$|\boldsymbol k|=2\pi/\lambda$，$\boldsymbol k$ 指向传播方向，等相面为平面；球面波振幅为 $a/r$、相位为 $kr+\varphi_0$，$\tilde U=(a/r)e^{i(kr+\varphi_0)}$，等相面是以波源为中心的球面。复振幅互为共轭的一对波称共轭波：沿 $z$ 轴的平面波与反向波共轭，发散球面波与会聚球面波共轭；波矢在 $x$-$z$ 面内、与 $z$ 轴成 $\theta$ 角的平面波在 $z=0$ 平面上为 $\tilde U=Ae^{ikx\sin\theta}$。
+!!! abstract "定义 1.2（平面波、球面波与波矢）"
+    平面波的振幅 $A$ 为常数、相位是坐标的线性函数：$\tilde U=Ae^{i(\boldsymbol k\cdot\boldsymbol r+\varphi_0)}$，其中 $\varphi_0$ 为初相位，$\boldsymbol r$ 为位置矢量，$\boldsymbol k$ 指向传播方向，$|\boldsymbol k|=k=2\pi/\lambda$，等相面为平面。球面波的振幅为 $a/r$、相位为 $kr+\varphi_0$：$\tilde U=(a/r)e^{i(kr+\varphi_0)}$，$r$ 为到波源的距离，等相面是以波源为中心的球面。这里 $\lambda=\lambda_0/n$ 为介质中波长，$\lambda_0$ 为真空波长，$n$ 为折射率，$k_0=2\pi/\lambda_0$。若 $\boldsymbol k$ 在 $x$-$z$ 平面内与 $z$ 轴成 $\theta$ 角，则 $z=0$ 平面上 $\tilde U=Ae^{i(kx\sin\theta+\varphi_0)}$。
 
-在非铁磁介质中，振幅为 $E_0$ 的单色平面波的磁场振幅 $H_0$ 满足 $E_0/H_0=\sqrt{\mu/\epsilon}$（$\mu=\mu_0$），平均能流密度为
+在非铁磁介质中，振幅为 $E_0$ 的单色平面波的平均能流密度为
 
-$$\langle S\rangle=\tfrac12E_0H_0=\frac{n}{2c\mu_0}E_0^2\propto nE_0^2,$$
+$$\langle S\rangle=\frac{n}{2c\mu_0}E_0^2,$$
 
-故光强用 $I\propto n|E|^2$ 度量（$n$ 为折射率、$c$ 为真空光速），同种介质中常取 $I=|E|^2$。光程差与相位差的关系为 $\Delta\varphi=2\pi\Delta L/\lambda_0=k_0\Delta L$，其中 $\Delta L=n(r_2-r_1)$、$\lambda_0$ 为真空波长、$k_0=2\pi/\lambda_0$；同频同振向的两波在同一场点叠加时只需比较这一相位差。
+其中 $\mu_0$ 为真空磁导率、$c$ 为真空光速；相对光强 $I\propto nE_0^2$，同种介质中常略去共同常数而直接取 $I=E_0^2$。复振幅的模与辐角运算即复数运算，见[复变函数](../../math/complex-analysis/index.md)。
 
-## 2. 傍轴条件、远场条件与高斯光束
+## 2. 傍轴、远场条件与高斯光束
 
-点光源发出的球面波到达远处的接收面时，若横向尺度远小于距离，波前局部近于平面。但“近于平面”有振幅与相位两重含义，所需条件不同；真实的激光束既非严格平面波也非严格球面波，高斯光束给出二者之间的连续过渡。
+点光源的球面波到达远处接收面时，若横向尺度远小于距离，局域波前近于平面；但振幅与相位对尺度的要求不同。真实激光束既非严格平面波也非严格球面波，高斯光束给出二者的连续过渡，薄透镜则用二次相位把平面波前变为球面波前。
 
 !!! abstract "定义 2.1（傍轴条件与远场条件）"
-    点源到相距 $z$ 的接收面，场点横向距离 $\rho=\sqrt{x^2+y^2}$，$r=\sqrt{z^2+\rho^2}\approx z+\rho^2/(2z)+\cdots$。使振幅可视为常数需 $\rho^2\ll z^2$，称傍轴条件；使二次相因子 $k\rho^2/(2z)\ll\pi$，即 $z\gg\rho^2/\lambda$，称远场条件；二者同时满足时球面波在局部化为垂直入射的平面波。对轴外物点，物面与接收面的横向尺度各自需满足同样不等式；交叉项 $\exp[-ik(xx'+yy')/z]$ 保留，正是傅里叶变换的线性相位核。光学中波长极短，远场条件通常强于傍轴条件；用透镜把球面波变成平面波，可在有限距离内实现远场条件。
+    点源到相距 $z$ 的接收面，场点横向距离 $\rho=\sqrt{x^2+y^2}$，有
 
-!!! abstract "定理 2.1（高斯光束的轮廓与传播）"
-    激光束的复振幅可写成 $\tilde U=\frac{A}{w(z)}\exp[-\rho^2/w^2(z)]\exp[-ik(\rho^2/(2r(z))+z)+i\varphi(z)]$，其中束腰半径为 $w_0$、腰位于 $z=0$，$z_R=\pi w_0^2/\lambda$ 为瑞利长度，
+    $$r=\sqrt{z^2+\rho^2}\approx z+\frac{\rho^2}{2z}+\cdots.$$
 
-    $$w(z)=w_0\sqrt{1+\left(\frac{\lambda z}{\pi w_0^2}\right)^2},\qquad r(z)=z\left[1+\left(\frac{\pi w_0^2}{\lambda z}\right)^2\right].$$
+    使振幅可视为常数需 $\rho^2\ll z^2$，称傍轴条件；使二次相因子 $k\rho^2/(2z)\ll\pi$，即 $z\gg\rho^2/\lambda$，称远场条件；二者同时满足时球面波在局部化为垂直入射的平面波。光学中远场条件通常强于傍轴条件。
 
-    半径 $w$ 处振幅降为轴上的 $1/e$、强度降为 $e^{-2}$；腰处等相面为平面。$z\gg\pi w_0^2/\lambda$ 时 $w\approx\lambda z/(\pi w_0)$、$r\approx z$，过渡为球面波，远场发散半角 $\theta\approx\lambda/(\pi w_0)$；束腰越细，发散越快。
+!!! abstract "定理 2.1（高斯光束的束宽与波前）"
+    单色、傍轴、完全相干、均匀介质中的高斯光束，设束腰半径为 $w_0$、腰位于 $z=0$，瑞利长度 $z_R=\pi w_0^2/\lambda$。其横向振幅按 $\exp[-\rho^2/w^2(z)]$ 分布，光束半径 $w(z)$ 与等相面曲率半径 $R_c(z)$ 为
+
+    $$w(z)=w_0\sqrt{1+\left(\frac{z}{z_R}\right)^2},\qquad R_c(z)=z\left[1+\left(\frac{z_R}{z}\right)^2\right].$$
+
+    在半径 $w(z)$ 处振幅降为轴上的 $1/e$、强度降为 $e^{-2}$；腰处等相面为平面。$z\gg z_R$ 时 $w\approx\lambda z/(\pi w_0)$、$R_c\approx z$，光束过渡为球面波，远场发散半角 $\theta\approx\lambda/(\pi w_0)$；束腰越细，发散越快。
 
 ??? note "推导"
-    **目标**：由 $w(z),r(z)$ 求高斯光束的远场发散角与等相面极限。
+    **目标**：由 $w(z),R_c(z)$ 求高斯光束的远场发散半角与等相面极限。
 
-    **已知**：
-    (1) $w(z)=w_0[1+(\lambda z/(\pi w_0^2))^2]^{1/2}$；
-    (2) $r(z)=z[1+(\pi w_0^2/(\lambda z))^2]$；
-    (3) 远场条件 $z\gg\pi w_0^2/\lambda$。
+    **已知**：$w(z)=w_0[1+(z/z_R)^2]^{1/2}$，$R_c(z)=z[1+(z_R/z)^2]$，$z_R=\pi w_0^2/\lambda$，远场条件 $z\gg z_R$。
 
-    **第一步**：远场时根号内第二项远大于 1，故 $w(z)\approx w_0\cdot\lambda z/(\pi w_0^2)=\lambda z/(\pi w_0)$，光斑随距离线性展宽。
+    **第一步（取远场极限）**：$z\gg z_R$ 时根号内第二项远大于 1，故 $w(z)\approx w_0 z/z_R=\lambda z/(\pi w_0)$，光斑随距离线性展宽。
 
-    **第二步**：同一极限下 $r(z)\approx z$，二次相因子化为 $-k\rho^2/(2z)$，与点源球面波的傍轴相位相同；把 $w(z)$ 视为光斑半径即得 $\theta=w/z\approx\lambda/(\pi w_0)$。
+    **第二步（确定波前与发散角）**：同一极限下 $R_c(z)\approx z$，等相面曲率半径随距离线性增大，局部近于以束腰中心为球心的球面波；由 $\theta\approx w/z$ 得 $\theta\approx\lambda/(\pi w_0)$。
 
-    **结论**：远场高斯光束近似为球面波，发散半角反比于束腰，这是衍射极限的直接体现。$\square$
+    **结论**：远场高斯光束近似为球面波，发散半角反比于束腰。$\square$
 
 !!! abstract "定义 2.2（薄透镜的相位变换）"
-    薄透镜在傍轴范围内把平面波前变成球面波前：若入射复振幅为 $\tilde U(x,y)$，紧贴透镜后的场为 $\tilde U'(x,y)=\tilde U(x,y)\exp[-ik(x^2+y^2)/(2f)]$，其中 $f$ 为焦距。抛物型相位因子 $k\rho^2/(2f)$ 正是傍轴球面波的二次相因子；在傅里叶光学中，透镜把平行光会聚到后焦面，成为二维傅里叶变换的物理实现，详见[傅里叶变换光学与传递函数](fourier-optics.md)。
+    薄透镜在傍轴范围内把平面波前变为球面波前：入射复振幅为 $\tilde U(x,y)$ 时，紧贴透镜后的场为
+
+    $$\tilde U'(x,y)=\tilde U(x,y)\exp\left[-i\frac{k(x^2+y^2)}{2f}\right],$$
+
+    其中 $f$ 为焦距，透镜厚度相对于其曲率半径与物距、像距可忽略。抛物型相位因子 $k\rho^2/(2f)$ 正是傍轴球面波的二次相因子，透镜把平行光会聚到后焦面，成为二维傅里叶变换的物理实现，见[傅里叶变换光学与传递函数](fourier-optics.md)与[数学物理方法](../../math/math-physics/index.md)。当波长远小于孔径时，这套相位变换退化为几何光学的薄透镜成像，见[几何光学与光度学](geometric-optics.md)。
 
 ## 3. 光波的叠加与相干条件
 
-光波满足独立传播定律与叠加原理，但叠加的是场量而不是光强；交叉项是否保留，决定了是否出现干涉。普通光源的发光是大量原子随机、断续的自发辐射，因此相干条件必须单独讨论，而由同一波列分出的两束光才能形成稳定条纹。
+线性介质中几列波相遇时，场点的瞬时振动是各列波单独振动的矢量和，但探测器记录的是时间平均光强；交叉项是否保留，决定是否出现干涉。普通光源由大量原子的随机、断续自发辐射组成，相干条件不能自动满足；要得到稳定条纹，通常必须由同一波列分出两束光。
 
-!!! abstract "定义 3.1（叠加原理与三种叠加方法）"
-    线性介质中，各列波在交叠区独立传播，场点的瞬时振动是各列波单独引起振动的矢量和；同频、同振向时可用代数法（瞬时值相加）、复数法（复振幅相加 $\tilde U=\sum_j\tilde U_j$）或振幅矢量法（复平面上依次首尾相接），三者等价。介质须为线性、光强不很大；叠加的是场量而不是光强，光强还须对交叉项取时间平均。
+!!! abstract "定义 3.1（叠加原理与复数法）"
+    线性介质中，各列波在交叠区独立传播，场点的瞬时振动是各列波单独引起振动的矢量和；介质须为线性、光强不很高（无非线性效应），叠加的是场量而不是光强。同频、同振向时可用代数法（瞬时值相加）、复数法（复振幅相加 $\tilde U=\sum_j\tilde U_j$）或振幅矢量法（复平面上首尾相接），三者等价；光强须对交叉项取时间平均。
 
 !!! abstract "定理 3.1（两列同频同振向光波的干涉强度）"
-    两列波在场点的振幅为 $A_1,A_2$、相位差为 $\Delta\varphi=\varphi_1-\varphi_2$ 时，合成光强为
+    在线性介质中，设两列波同频、同振向，在观测时间内相位差稳定，在场点的振幅为 $A_1,A_2$、相位差为 $\Delta\varphi=\varphi_1-\varphi_2$ 时，合成光强为
 
-    $$I=I_1+I_2+2\sqrt{I_1I_2}\cos\Delta\varphi=I_0(1+\gamma\cos\Delta\varphi),\qquad I_0=I_1+I_2,$$
+    $$I=I_1+I_2+2\sqrt{I_1I_2}\cos\Delta\varphi=I_{\mathrm b}(1+\gamma\cos\Delta\varphi),\qquad I_{\mathrm b}=I_1+I_2,$$
 
-    其中衬比度 $\gamma=(I_M-I_m)/(I_M+I_m)=2A_1A_2/(A_1^2+A_2^2)$。$\Delta\varphi=2m\pi$ 时相长、$I=(A_1+A_2)^2$；$\Delta\varphi=(2m+1)\pi$ 时相消、$I=(A_1-A_2)^2$；等振幅时 $\gamma=1$，振幅比悬殊时 $\gamma\to0$。两列同频平面波以夹角 $2\alpha$ 相交时，干涉场是平行于角平分线的直条纹，相邻间距 $\Delta=\lambda/(2\sin\alpha)$。
+    其中 $I_j=A_j^2$，可见度（衬比度）$\gamma=(I_{\max}-I_{\min})/(I_{\max}+I_{\min})=2A_1A_2/(A_1^2+A_2^2)$，$I_{\max},I_{\min}$ 为干涉场中的极大、极小光强。
 
 ??? note "证明"
-    **要证**：合光强 $I=|\tilde U_1+\tilde U_2|^2=I_1+I_2+2\sqrt{I_1I_2}\cos\Delta\varphi$。
-    **已知**：
-    (1) $\tilde U_j=A_je^{i\varphi_j}$，$I_j=|\tilde U_j|^2=A_j^2$；
-    (2) 两波同频、同振向，可用标量叠加；
-    (3) $I=|\tilde U|^2$。
-    **第一步**：$\tilde U=\tilde U_1+\tilde U_2$，故 $I=A_1^2+A_2^2+\tilde U_1\tilde U_2^*+\tilde U_1^*\tilde U_2$。
-    **第二步**：交叉项为 $A_1A_2(e^{i\Delta\varphi}+e^{-i\Delta\varphi})=2A_1A_2\cos\Delta\varphi$，与 $A_j^2=I_j$ 合并得 $I=I_1+I_2+2\sqrt{I_1I_2}\cos\Delta\varphi$。
-    **结论**：只有相位差项依赖场点位置，因而出现稳定的亮暗重分布；对 $I$ 求极大、极小即得衬比度公式。$\square$
+    **要证**：$I=|\tilde U_1+\tilde U_2|^2=I_1+I_2+2\sqrt{I_1I_2}\cos\Delta\varphi$。
 
-!!! abstract "定义 3.2（相干条件与普通光源的发光）"
-    产生稳定干涉的必要条件是：(1) 频率相同；(2) 存在相互平行的振动分量；(3) 场点相位差稳定。普通光源由大量原子的自发辐射组成，每次波列持续时间不超过约 $10^{-8}\,\mathrm{s}$，各原子、各次辐射的初相位与振动方向都随机，故不同光源乃至同一光源不同部分发出的光相位差迅速随机变化，$\langle\cos\Delta\varphi\rangle=0$，为非相干叠加 $I=I_1+I_2$。观测时间远大于波列寿命时，只有同一波列自身分出的两束光才能相干；正交振动分量与不同频率的交叉项时间平均均为零。
+    **已知**：$\tilde U_j=A_je^{i\varphi_j}$，$I_j=|\tilde U_j|^2=A_j^2$；两波同频、同振向，可用标量叠加；$I=|\tilde U|^2$。
 
-两列频率相近、振幅相等的波叠加为 $2A_0\cos(k_mz-\omega_mt)\cos(\bar kz-\bar\omega t)$（其中 $k_m=(k_1-k_2)/2$、$\omega_m=(\omega_1-\omega_2)/2$、$\bar k=(k_1+k_2)/2$、$\bar\omega=(\omega_1+\omega_2)/2$），光强以角频率 $|\omega_1-\omega_2|$ 周期性变化，称光学拍。准单色波（波矢在 $k_0\pm\Delta k/2$ 内）叠加成波包，有效长度与群速度为
+    **第一步（相加）**：$\tilde U=\tilde U_1+\tilde U_2$，故 $I=A_1^2+A_2^2+\tilde U_1\tilde U_2^*+\tilde U_1^*\tilde U_2$。
 
-$$L_0=\frac{2\pi}{\Delta k}=\frac{\lambda^2}{\Delta\lambda}=\frac{c}{\Delta\nu},\qquad v_g=\frac{\mathrm d\omega}{\mathrm dk}=v_p-\lambda\frac{\mathrm dv_p}{\mathrm d\lambda},$$
+    **第二步（取交叉项）**：交叉项为 $A_1A_2(e^{i\Delta\varphi}+e^{-i\Delta\varphi})=2A_1A_2\cos\Delta\varphi$，与 $A_j^2=I_j$ 合并即得所求；对 $I$ 求极大、极小即得 $\gamma$ 公式。
 
-其中 $\nu=\omega/(2\pi)$ 为频率。单色成分以相速度 $v_p=\omega/k$ 传播；真空中无色散，$v_g=v_p=c$；正常色散时 $v_g<v_p$。色散介质中能量与信息由波包传播，实验测得的光速通常是群速度。
+    **结论**：交叉项只由相位差决定，因而场点出现稳定的亮暗重分布。$\square$
 
-本节建立的复振幅叠加、相干条件与衬比度公式是后续干涉、衍射与偏振计算的共同语言；杨氏双孔、时空相干性、薄膜与多光束干涉及典型干涉仪等装置与实验见[光的干涉](interference.md)。
+$\Delta\varphi=2m\pi$（$m$ 为整数）时 $I=(A_1+A_2)^2$，$\Delta\varphi=(2m+1)\pi$ 时 $I=(A_1-A_2)^2$；等振幅时 $\gamma=1$，振幅比悬殊时 $\gamma\to0$。两列同频、同振向波的相位差由光程差决定：
 
-## 4. 偏振态与偏振光的产生
+$$\Delta\varphi=2\pi\frac{\Delta L}{\lambda_0}=k_0\Delta L,\qquad L=\int n\,\mathrm ds,\quad \Delta L=L_2-L_1,$$
 
-干涉与衍射只证明光具有波动性，偏振现象才证明光是横波。电矢量在与传播方向垂直的平面内有两个自由度；如何描述这两个分量的合成，以及如何从自然光中获得线偏振光，是波动光学的基本问题。
+其中 $L$ 为光程，$L_1,L_2$ 为两波各自的光程；稳定条纹的装置与时空相干性见[光的干涉](interference.md)。
 
-!!! abstract "定义 4.1（五种偏振态与偏振度）"
-    横波在与传播方向垂直的平面内有两个自由度，电矢量端点随时间的变化方式称偏振态。自然光由大量原子随机辐射，各方向振幅相等且无固定相位关系，可分解为两个振幅相等、振动垂直、相位无关的线偏振光；线偏振光的电矢量始终在同一振动面内；部分偏振光某一方向占优，偏振度 $P=(I_M-I_m)/(I_M+I_m)$，自然光 $P=0$、线偏振光 $P=1$；圆偏振光的两垂直分量振幅相等、相位差 $\delta=\varphi_y-\varphi_x=\pm\pi/2$（$\varphi_x,\varphi_y$ 为两分量的初相位）；椭圆偏振光振幅不等或相位差非 $\pm\pi/2$。在 $e^{-i\omega t}$ 约定下，迎着传播方向看，$\delta=+\pi/2$ 时电矢量逆时针旋转（左旋），$\delta=-\pi/2$ 时顺时针旋转（右旋）；圆偏振光经偏振片后光强恒为入射的 $1/2$。
+!!! abstract "定义 3.2（相干条件与普通光源）"
+    产生稳定干涉的必要条件是：(1) 频率相同；(2) 存在相互平行的振动分量；(3) 场点相位差稳定。普通光源的波列持续时间不超过约 $10^{-8}\,\mathrm{s}$，各原子、各次辐射的初相位与振动方向随机，故不同光源乃至同一光源不同部分的相位差迅速随机变化，时间平均后交叉项为零，为非相干叠加 $I=I_1+I_2$；不同频率与正交振动分量的交叉项平均也为零。
+
+两列频率相近的等幅波叠加时，合振幅随时间缓慢变化，形成光学拍；准单色波包的相干长度与群速度为
+
+$$l_c=\frac{2\pi}{\Delta k_0}=\frac{\lambda_0^2}{\Delta\lambda_0},\qquad n_g=n-\lambda_0\frac{\mathrm dn}{\mathrm d\lambda_0},\qquad v_g=\frac{c}{n_g},\qquad v_p=\frac{c}{n}.$$
+
+其中 $\Delta k_0,\Delta\lambda_0$ 为真空波矢与真空波长的谱宽，$n_g$ 为群折射率。真空中 $v_g=v_p=c$；正常色散（$n$ 随 $\lambda_0$ 增大而减小）时 $v_g<v_p$。色散介质中能量与信息沿波包传播，实验通常测得群速度，色散与相速度的细节见[光的吸收、色散与散射](absorption-dispersion-scattering.md)。
+
+## 4. 偏振态与马吕斯定律
+
+干涉与衍射只证明光有波动性，偏振现象才证明光是横波：电矢量在垂直于传播方向的平面内有两个自由度。旋转检偏器时透射光强的变化是最直接的偏振检验，但并非所有偏振态都能仅凭它区分。
+
+!!! abstract "定义 4.1（偏振态与偏振度）"
+    电矢量端点随时间的变化方式称偏振态。自然光各振动方向的振幅相等且无固定相位关系，可分解为两个振幅相等、振动垂直、相位无关的线偏振光。设两正交横向分量的初相位为 $\varphi_x,\varphi_y$，相位差 $\delta=\varphi_y-\varphi_x$：线偏振光的电矢量始终在同一振动面内（两分量同相、反相或一个分量为零）；圆偏振光的两正交分量振幅相等、相位差 $\delta=\pm\pi/2$；其余情形（两分量的振幅与相位差取其他值）下电矢量端点描出椭圆，称椭圆偏振光。部分偏振光某一方向占优；转动检偏器时测得的最大、最小透射光强为 $I_{\max},I_{\min}$，偏振度 $P=(I_{\max}-I_{\min})/(I_{\max}+I_{\min})$，自然光 $P=0$、线偏振光 $P=1$。在 $e^{-i\omega t}$ 约定下，$\delta=\pm\pi/2$ 区分两组旋向，比较旋向须注明观察方向；圆偏振光经理想偏振片后光强恒为入射的 $1/2$。
 
 !!! abstract "定理 4.1（马吕斯定律）"
-    线偏振光 $I_0$ 通过透振方向与其振动面成 $\alpha$ 的检偏器后，
+    光强为 $I_0$ 的线偏振光通过透振方向与其振动面成 $\alpha$ 角的理想检偏器后，
 
     $$I=I_0\cos^2\alpha.$$
 
-    $\alpha=0$ 时最强，$\alpha=\pi/2$ 消光；自然光通过理想起偏器后强度减半，$I=I_0/2$。转动检偏器一周，线偏振光出现两次最强、两次消光，部分偏振光只有强弱变化而无消光，圆偏振光强度不变；因此起偏器加检偏器可鉴别线偏振、部分偏振与自然光，自然光与圆偏振光还需用四分之一波片区分。
+    $\alpha=0$ 时最强，$\alpha=\pi/2$ 时消光。
 
 ??? note "证明"
     **要证**：线偏振光经检偏器后 $I=I_0\cos^2\alpha$。
-    **已知**：
-    (1) 入射线偏振光的电矢量与检偏器透振方向成 $\alpha$ 角；
-    (2) 检偏器只透过平行于透振方向的分量；
-    (3) 光强与振幅平方成正比。
-    **第一步**：透射振幅 $E=E_0\cos\alpha$。
-    **第二步**：故 $I/I_0=E^2/E_0^2=\cos^2\alpha$，$\alpha=\pi/2$ 时消光。
-    **结论**：马吕斯定律成立；自然光因各方向无规，通过理想起偏器后强度减半。$\square$
 
-自然光在两种介质界面反射、折射时一般为部分偏振光：反射光中垂直入射面的分量占优，折射光中平行入射面的分量占优。当入射角满足
+    **已知**：入射光为线偏振光，电矢量振幅为 $E_0$，其方向与检偏器透振方向成 $\alpha$ 角；检偏器只透过平行于透振方向的分量；光强与振幅平方成正比。
 
-$$\tan\theta_B=\frac{n_2}{n_1}$$
+    **第一步（投影）**：透射振幅 $E=E_0\cos\alpha$。
 
-时 $\theta_B+\theta_2=\pi/2$（$\theta_2$ 为折射角），平行入射面的分量反射率为零，反射光成为唯含垂直分量的线偏振光；此时折射光仍为部分偏振光但偏振度最大。空气—玻璃界面的 $\theta_B\approx56.3^\circ$（光由玻璃射向空气时为 $33.7^\circ$）。布儒斯特角用于偏振分束器、玻片堆与激光布儒斯特窗；更多晶体偏振器件见[偏振与双折射](polarization.md)。
+    **第二步（求强度）**：$I/I_0=E^2/E_0^2=\cos^2\alpha$，$\alpha=\pi/2$ 时消光。
 
-偏振态的检验、斯托克斯参量、晶体双折射、波片与偏振光干涉见[偏振与双折射](polarization.md)；本节只保留波动光学所需的偏振描述、马吕斯定律与布儒斯特定律。
+    **结论**：马吕斯定律成立。$\square$
+
+自然光通过理想起偏器后透射光强为入射的 $1/2$；转动检偏器一周，线偏振光出现两次最强、两次消光，部分偏振光只有强弱变化而无消光，圆偏振光强度不变。自然光与圆偏振光可在检偏器前插入四分之一波片区分。偏振态的检验、斯托克斯参量、晶体双折射、波片与偏振光干涉见[偏振与双折射](polarization.md)。
 
 ## 5. 界面的反射与折射：菲涅耳公式
 
-光在介质界面上的传播方向由反射、折射定律给出，但能量如何分配、相位如何跃变、偏振态如何改变，需要电磁场的边界条件和由它导出的菲涅耳公式。把电矢量分解为垂直入射面的 s 分量与平行入射面的 p 分量，二者在界面上独立反射、折射。
+反射、折射定律只给出传播方向；能量如何分配、相位是否跃变、偏振态如何改变，需要界面切向电场与磁场的连续性。把电矢量分解为垂直入射面的 s 分量与平行入射面的 p 分量，二者在界面上独立反射、折射，这正是菲涅耳公式可以分别写出的原因。
 
 !!! abstract "定义 5.1（s、p 分量与振幅、能流反射率）"
-    以入射面为参考，电矢量垂直入射面的分量为 s 分量、平行入射面的分量为 p 分量；每束光的 p、s、k 构成右手正交系。定义振幅反射率 $r=E'/E$ 与振幅透射率 $t=E''/E$（$E',E''$ 为反射、透射振幅，对 s、p 分别定义），光强反射率 $R=|r|^2$；能流透射率 $T=\frac{n_2\cos\theta_2}{n_1\cos\theta_1}|t|^2$（$\theta_1,\theta_2$ 为入射角、折射角），非铁磁介质中能量守恒给 $R+T=1$。p、s 分量在界面独立反射与折射，这是菲涅耳公式可分别写出的原因。
+    以入射面为参考，电矢量垂直入射面的分量为 s 分量、平行入射面的分量为 p 分量；每束光的 p、s、k 构成右手正交系。设入射、折射介质折射率为 $n_1,n_2$，入射角、折射角为 $\theta_1,\theta_2$。以复振幅 $\tilde E$ 表示电矢量的 s 或 p 分量，定义振幅反射率 $r=\tilde E'/\tilde E$、振幅透射率 $t=\tilde E''/\tilde E$（$\tilde E,\tilde E',\tilde E''$ 为入射、反射、透射复振幅，对 s、p 分别定义），光强反射率 $R=|r|^2$，能流透射率
+
+    $$T=\frac{n_2\cos\theta_2}{n_1\cos\theta_1}|t|^2,$$
+
+    非铁磁介质中能量守恒给 $R+T=1$。p、s 分量在界面独立反射与折射；$r$ 的符号以该右手系为准，比较反射前后的相位时须让 p 基矢随各自的波分别取向。
 
 !!! abstract "定理 5.1（菲涅耳公式）"
-    设入射角、折射角为 $\theta_1,\theta_2$，$n_1\sin\theta_1=n_2\sin\theta_2$。由界面切向电场、磁场连续得
+    设单色平面波由折射率 $n_1$ 的介质入射到折射率 $n_2$ 的介质，两侧均为均匀非铁磁介质，界面为光滑平面，入射角、折射角为 $\theta_1,\theta_2$，$n_1\sin\theta_1=n_2\sin\theta_2$。由界面切向电场、磁场连续得
 
-    $$\begin{aligned}r_s&=\frac{n_1\cos\theta_1-n_2\cos\theta_2}{n_1\cos\theta_1+n_2\cos\theta_2}=\frac{\sin(\theta_2-\theta_1)}{\sin(\theta_2+\theta_1)},\\ r_p&=\frac{n_2\cos\theta_1-n_1\cos\theta_2}{n_2\cos\theta_1+n_1\cos\theta_2}=\frac{\tan(\theta_1-\theta_2)}{\tan(\theta_1+\theta_2)},\\ t_s&=\frac{2n_1\cos\theta_1}{n_1\cos\theta_1+n_2\cos\theta_2},\qquad t_p=\frac{2n_1\cos\theta_1}{n_2\cos\theta_1+n_1\cos\theta_2}.\end{aligned}$$
+    $$r_s=\frac{n_1\cos\theta_1-n_2\cos\theta_2}{n_1\cos\theta_1+n_2\cos\theta_2}=\frac{\sin(\theta_2-\theta_1)}{\sin(\theta_2+\theta_1)},\quad r_p=\frac{n_2\cos\theta_1-n_1\cos\theta_2}{n_2\cos\theta_1+n_1\cos\theta_2}=\frac{\tan(\theta_1-\theta_2)}{\tan(\theta_1+\theta_2)},$$
 
-    正入射 $\theta_1=\theta_2=0$ 时 $R=((n_2-n_1)/(n_2+n_1))^2$、$T=4n_1n_2/(n_1+n_2)^2$；空气到 $n=1.5$ 玻璃正入射 $R\approx4\%$。由光路可逆还可得斯托克斯倒逆关系 $r'=-r$、$tt'=1-r^2$（$r',t'$ 为反向入射的振幅系数，p、s 分别成立），它用于多层膜与多光束干涉。
+    $$t_s=\frac{2n_1\cos\theta_1}{n_1\cos\theta_1+n_2\cos\theta_2},\qquad t_p=\frac{2n_1\cos\theta_1}{n_2\cos\theta_1+n_1\cos\theta_2}.$$
 
 ??? note "推导"
     **目标**：由界面切向场连续导出 s、p 偏振的菲涅耳公式。
-    **已知**：
-    (1) 界面为 $z=0$，入射、反射、折射波满足反射与折射定律；
-    (2) 切向电场与切向磁场连续；
-    (3) 各波局域坐标按 p、s、k 右手系，非铁磁介质中 $H=nE/Z_0$，$Z_0=\sqrt{\mu_0/\epsilon_0}$，入射、反射、透射振幅分别为 $E_1,E_1',E_2$。
-    **第一步**：对 s 偏振，E 沿 y，$E_1+E_1'=E_2$；H 切向连续给 $n_1(E_1-E_1')\cos\theta_1=n_2E_2\cos\theta_2$。消去 $E_2$ 得 $r_s$，代回得 $t_s$。
-    **第二步**：对 p 偏振，H 沿 y，$n_1(E_1+E_1')=n_2E_2$；E 切向连续给 $(E_1-E_1')\cos\theta_1=E_2\cos\theta_2$。消去 $E_2$ 得 $r_p$，代回得 $t_p$。
-    **结论**：四式即菲涅耳公式；正入射时令 $\theta_1=\theta_2=0$ 即得 $R,T$，与能量守恒一致。$\square$
 
-反射系数为负表示电矢量相位跃变 $\pi$，等效于在几何光程差上附加 $\pm\lambda/2$，称半波损失：外反射（$n_1<n_2$）在正入射与掠入射均有半波损失，内反射（$n_1>n_2$）正入射无半波损失，透射光在任何情形都无半波损失。全反射 $\theta_1>\theta_c=\arcsin(n_2/n_1)$ 时 $r_s,r_p$ 为复数，相移为 $\delta_s=-2\arctan[\sqrt{\sin^2\theta_1-n_{21}^2}/\cos\theta_1]$、$\delta_p=-2\arctan[\sqrt{\sin^2\theta_1-n_{21}^2}/(n_{21}^2\cos\theta_1)]$，其中 $n_{21}=n_2/n_1$；二者不等，故线偏振光全反射后一般变为椭圆偏振光，适当选择入射角可使 $\delta_s-\delta_p=\pm\pi/2$ 而得到圆偏振光。
+    **已知**：取入射面为 $x$-$z$ 平面，界面为 $z=0$；入射、反射、折射波满足反射与折射定律；切向电场与切向磁场连续；各波局域坐标按 p、s、k 右手系，非铁磁介质中 $\tilde H=n\tilde E/Z_0$（$\tilde H$ 为磁场复振幅，$Z_0=\sqrt{\mu_0/\epsilon_0}$ 为真空波阻抗，$\epsilon_0$ 为真空介电常量），入射、反射、透射复振幅分别为 $\tilde E_1,\tilde E_1',\tilde E_2$。
 
-随入射角增大，$R_s$ 单调上升；$R_p$ 先降至零（布儒斯特角）再上升；光从光疏到光密掠入射时 $R_s,R_p$ 都趋近 1；光从光密到光疏时，在临界角处二者都达到 1。
+    **第一步（s 偏振）**：$\tilde E$ 沿 y，切向电场连续给 $\tilde E_1+\tilde E_1'=\tilde E_2$；切向磁场连续给 $n_1(\tilde E_1-\tilde E_1')\cos\theta_1=n_2\tilde E_2\cos\theta_2$。消去 $\tilde E_2$ 得 $r_s$，代回得 $t_s$。
 
-全反射时第二介质中仍有电磁场：波矢法向分量变为纯虚数。写 $k_{2z}=i\kappa$，则
+    **第二步（p 偏振）**：$\tilde H$ 沿 y，$n_1(\tilde E_1+\tilde E_1')=n_2\tilde E_2$；切向电场连续给 $(\tilde E_1-\tilde E_1')\cos\theta_1=\tilde E_2\cos\theta_2$。消去 $\tilde E_2$ 得 $r_p$，代回得 $t_p$。
 
-$$\kappa=\frac{2\pi}{\lambda_1}\sqrt{\sin^2\theta_1-n_{21}^2},\qquad d_z=\frac1\kappa=\frac{\lambda_1}{2\pi\sqrt{\sin^2\theta_1-n_{21}^2}},$$
+    **结论**：四式即菲涅耳公式；正入射时与能量守恒 $R+T=1$ 一致。$\square$
 
-其中 $\lambda_1=\lambda_0/n_1$ 为第一种介质中的波长。第二介质中的场为 $\boldsymbol E_2=\boldsymbol E_{20}e^{-\kappa z}e^{i(k_{2x}x-\omega t)}$：沿界面传播、法向指数衰减，称隐失波，穿透深度 $d_z$ 仅波长量级；沿法向的平均能流为零。当另一折射率较高的介质靠近到间距小于 $d_z$ 时，隐失波可耦合过去使全反射被抑制，称受抑全反射（光子隧道效应），用于波导耦合、近场扫描显微镜与表面等离激元激发。
+令 $r_p=0$ 得布儒斯特角 $\tan\theta_B=n_2/n_1$；此时 $\theta_B+\theta_2=\pi/2$，反射光只含 s 分量，折射光仍为部分偏振但偏振度最大。空气—玻璃界面 $\theta_B\approx56.3^\circ$（光由玻璃射向空气时为 $33.7^\circ$），用于偏振分束器、玻片堆与激光布儒斯特窗。正入射时 $R=((n_2-n_1)/(n_2+n_1))^2$，空气到 $n=1.5$ 玻璃约 $4\%$。
 
-## 6. 电磁理论基础与相位梯度超表面
+外反射（$n_1<n_2$）在正入射和掠入射都有半波损失：$r_s<0$ 表示 s 分量相位跃变 $\pi$，等效于光程差附加 $\lambda_0/2$；内反射正入射无半波损失，透射光在所有情形都无半波损失。正入射下，p 分量按右手系比较时 $r_p$ 与 $r_s$ 符号相反，物理相位跃变相同。
 
-麦克斯韦方程组不仅预言电磁波的存在，还决定其速度、横波性与界面行为；把光波视为电磁波，才能在单一框架内解释反射定律、折射定律与菲涅耳公式。若界面本身具有亚波长结构，边界上的突变相位将修正经典的折射与反射定律。
+当 $n_1>n_2$ 且 $\theta_1>\theta_c=\arcsin(n_2/n_1)$ 时发生全反射：$r_s,r_p$ 变为复数，s、p 相移不同，线偏振光一般变为椭圆偏振光；全反射相移与波片器件见[偏振与双折射](polarization.md)。全反射时第二介质（取 $z>0$）中仍有电磁场：法向波矢变为纯虚数。写 $k_{2z}=i\kappa$、$k_{2x}=k_1\sin\theta_1$，其中 $k_1=2\pi/\lambda_1$、$\lambda_1=\lambda_0/n_1$，则
 
-!!! abstract "定义 6.1（从麦克斯韦方程组到光波方程）"
-    无源、各向同性、线性介质中，麦克斯韦方程组为 $\nabla\cdot\boldsymbol D=0$、$\nabla\cdot\boldsymbol B=0$、$\nabla\times\boldsymbol E=-\partial\boldsymbol B/\partial t$、$\nabla\times\boldsymbol H=\partial\boldsymbol D/\partial t$。取 $\boldsymbol D=\epsilon\boldsymbol E$、$\boldsymbol B=\mu\boldsymbol H$，得波动方程
+$$\kappa=\frac{2\pi}{\lambda_1}\sqrt{\sin^2\theta_1-n_{21}^2},\qquad d_z=\frac1\kappa,\qquad n_{21}=\frac{n_2}{n_1}.$$
 
-    $$\nabla^2\boldsymbol E=\epsilon\mu\frac{\partial^2\boldsymbol E}{\partial t^2},\qquad v=\frac1{\sqrt{\epsilon\mu}}=\frac cn,\quad n=\sqrt{\epsilon_r\mu_r}\approx\sqrt{\epsilon_r}.$$
+第二介质中的复振幅为 $\tilde{\boldsymbol E}_2=\tilde{\boldsymbol E}_{20}e^{-\kappa z}e^{ik_{2x}x}$（$\tilde{\boldsymbol E}_{20}$ 为 $z=0$ 处的复振幅），对应场随 $e^{-i\omega t}$ 振荡：沿界面传播、法向指数衰减，称隐失波，穿透深度 $d_z$ 仅波长量级，沿法向的平均能流为零。当另一折射率较高的介质靠近到间距小于 $d_z$ 时，隐失波可耦合过去使全反射受抑，称受抑全反射（光子隧道效应），用于波导耦合、近场扫描显微镜与表面等离激元激发。界面切向场连续与介质宏观场的关系见[多极展开、电介质与宏观电磁场](../electromagnetism/multipoles-dielectrics.md)。
 
-    平面波解 $\boldsymbol E=\boldsymbol E_0e^{i(\boldsymbol k\cdot\boldsymbol r-\omega t)}$ 中 $\boldsymbol E_0\perp\boldsymbol k$，$\boldsymbol B_0=\boldsymbol k\times\boldsymbol E_0/\omega$，故光波是横波；$|\boldsymbol k|=\omega/v=2\pi/\lambda$。电场使介质中电荷受迫振动，与物质相互作用以电矢量为主，因此常取 $\boldsymbol E$ 为光矢量。界面切向 $\boldsymbol E$、$\boldsymbol H$ 连续给出反射与折射定律，也是菲涅耳公式的出发点；非铁磁介质中 $H_0=nE_0/Z_0$，$Z_0=\sqrt{\mu_0/\epsilon_0}\approx377\,\Omega$。
+## 6. 相位梯度超表面：广义反射与折射
 
-!!! abstract "定理 6.1（广义折射定律与广义反射定律）"
-    在界面引入沿 $x$ 方向的突变相位 $\varphi(x)$ 后，记入射、透射、反射角分别为 $\theta_i,\theta_t,\theta_r$，对应介质折射率为 $n_i,n_t$；界面切向相位匹配变为 $k_0n_t\sin\theta_t=k_0n_i\sin\theta_i+\mathrm d\varphi/\mathrm dx$。于是
+若界面并非均匀平面，而是由亚波长单元排布，反射与折射波前会获得额外的突变相位；此时边界条件不再只给出经典定律。把每个单元看作可独立调节相位、振幅与偏振的次波源，就能在亚波长厚度内实现光束偏折、聚焦与全息。
+
+!!! abstract "定义 6.1（界面相位突变与相位梯度）"
+    在界面 $z=0$ 上引入沿 $x$ 方向的相位突变 $\varphi(x)$：透射或反射波相对入射波在该点额外获得相位 $\varphi(x)$。单位长度的相位变化 $\mathrm d\varphi/\mathrm dx$ 称相位梯度；适用条件为单元尺度远小于波长、局域相位近似成立，且入射波为单色平面波。
+
+!!! abstract "定理 6.1（广义折射与反射定律）"
+    设在 $z=0$ 界面上沿 $x$ 方向存在相位突变 $\varphi(x)$，入射角、透射角与反射角 $\theta_i,\theta_t,\theta_r$ 均在 $x$-$z$ 平面内自法线量起；两侧折射率为 $n_i,n_t$。切向相位匹配给出
 
     $$n_t\sin\theta_t-n_i\sin\theta_i=\frac{\lambda_0}{2\pi}\frac{\mathrm d\varphi}{\mathrm dx},\qquad \sin\theta_r-\sin\theta_i=\frac{\lambda_0}{2\pi n_i}\frac{\mathrm d\varphi}{\mathrm dx}.$$
 
-    $\mathrm d\varphi/\mathrm dx=0$ 时退化为通常的折射、反射定律；相位梯度提供额外切向波矢，可把光束偏折到设计方向。相位梯度超表面由亚波长金属或介质单元排布而成，每个单元近似一个可独立调节相位、振幅与偏振的次波源；V 形天线、柱状颗粒可在 $0$–$2\pi$ 内调相，用于光束偏折、超透镜聚焦、全息与结构光。
+    $\mathrm d\varphi/\mathrm dx=0$ 时退化为通常的折射、反射定律；相位梯度提供额外切向波矢，可把光束偏折到设计方向。
 
 ??? note "推导"
     **目标**：由界面切向相位匹配导出广义折射、反射定律。
-    **已知**：
-    (1) 入射、透射、反射波沿界面的切向相位依次为 $k_0n_i\sin\theta_i\,x+\varphi(x)$、$k_0n_t\sin\theta_t\,x$、$k_0n_i\sin\theta_r\,x$；
-    (2) 界面两侧切向相位连续；
-    (3) $k_0=2\pi/\lambda_0$。
-    **第一步**：对透射，令切向相位相等并对 $x$ 求导得 $k_0n_t\sin\theta_t=k_0n_i\sin\theta_i+\mathrm d\varphi/\mathrm dx$。
-    **第二步**：对反射，反射波与入射波在同一介质，切向匹配给 $k_0n_i\sin\theta_r=k_0n_i\sin\theta_i+\mathrm d\varphi/\mathrm dx$。
-    **结论**：除以 $k_0$（反射再除以 $n_i$）即得广义折射、反射定律；$\mathrm d\varphi/\mathrm dx=0$ 回到经典情形。$\square$
+
+    **已知**：$k_0=2\pi/\lambda_0$；界面附加相位为 $\varphi(x)$；界面两侧切向相位连续。
+
+    **第一步（透射）**：令 $k_0n_t\sin\theta_t\,x=k_0n_i\sin\theta_i\,x+\varphi(x)$，对 $x$ 求导得 $k_0n_t\sin\theta_t=k_0n_i\sin\theta_i+\mathrm d\varphi/\mathrm dx$。
+
+    **第二步（反射）**：反射波与入射波在同一介质，$k_0n_i\sin\theta_r\,x=k_0n_i\sin\theta_i\,x+\varphi(x)$，求导得 $k_0n_i(\sin\theta_r-\sin\theta_i)=\mathrm d\varphi/\mathrm dx$。
+
+    **结论**：除以 $k_0$（反射再除以 $n_i$）即得广义定律；$\mathrm d\varphi/\mathrm dx=0$ 回到经典情形。$\square$
+
+相位梯度超表面由亚波长金属或介质单元排布而成；V 形天线、柱状颗粒可在 $0$ 到 $2\pi$ 内调相，用于光束偏折、超透镜聚焦、全息与结构光。单元间耦合与转换效率是实际限制。本页限于线性、弱场模型；激光与光量子内容见[激光与光的量子性](lasers-quantum-light.md)。
 
 ## 例题
 
-!!! example "例 2.1（高斯光束的发散角与瑞利长度）"
-    氦氖激光的真空波长 $\lambda_0=632.8\,\mathrm{nm}$（空气中取 $\lambda\approx\lambda_0$），束腰半径 $w_0=0.50\,\mathrm{mm}$。求瑞利长度 $z_R$、远场发散半角及 $z=z_R$ 处的光斑半径。
+!!! example "例 2.1（高斯光束的束宽与发散角）"
+    氦氖激光的真空波长 $\lambda_0=632.8\,\mathrm{nm}$（空气中取 $\lambda\approx\lambda_0$），束腰半径 $w_0=0.50\,\mathrm{mm}$。求瑞利长度 $z_R$、远场发散半角 $\theta$ 以及 $z=z_R$ 处的束宽 $w$。
 
 ??? note "解答"
-    $z_R=\pi w_0^2/\lambda=\pi\times(0.50\times10^{-3})^2/(632.8\times10^{-9})=1.24\,\mathrm{m}$。远场发散半角 $\theta=\lambda/(\pi w_0)=632.8\times10^{-9}/(\pi\times0.50\times10^{-3})=4.03\times10^{-4}\,\mathrm{rad}$，约 $1.4$ 角分。在 $z=z_R$ 处 $w=w_0\sqrt{1+1}=\sqrt2\,w_0=0.707\,\mathrm{mm}$。
+    **第一步（列式）**：$z_R=\pi w_0^2/\lambda$，远场发散半角 $\theta=\lambda/(\pi w_0)$，束宽 $w(z)=w_0\sqrt{1+(z/z_R)^2}$。
 
-!!! example "例 5.1（布儒斯特角与界面反射率）"
-    自然光从空气以布儒斯特角射向 $n=1.5$ 的玻璃。求 $\theta_B$、s 分量的光强反射率与自然光总反射率，并说明反射光的偏振态。
+    **第二步（代入）**：$z_R=\pi(0.50\times10^{-3})^2/(632.8\times10^{-9})=1.24\,\mathrm{m}$；$\theta=632.8\times10^{-9}/(\pi\times0.50\times10^{-3})=4.03\times10^{-4}\,\mathrm{rad}$，约 $0.0231^\circ$；在 $z=z_R$ 处 $w=\sqrt2\,w_0=0.707\,\mathrm{mm}$。
 
-??? note "解答"
-    $\theta_B=\arctan1.5=56.3^\circ$，$\theta_2=90^\circ-\theta_B=33.7^\circ$。$r_s=\sin(\theta_2-\theta_1)/\sin(\theta_2+\theta_1)=-\sin22.6^\circ=-0.385$，$R_s=0.148$；$R_p=0$。自然光总反射率 $R=(R_s+R_p)/2=7.40\%$，反射光为振动垂直于入射面的线偏振光。
+    **结论**：瑞利长度约 $1.24\,\mathrm{m}$；远场光斑随距离线性展宽，束腰越细发散越快。
 
-!!! example "例 5.2（全反射隐失波的穿透深度）"
+!!! example "例 5.1（全反射与隐失波的穿透深度）"
     氦氖激光（$\lambda_0=632.8\,\mathrm{nm}$）从 $n_1=1.52$ 的玻璃以 $45^\circ$ 射向空气。求临界角、隐失波的衰减系数与穿透深度。
 
 ??? note "解答"
-    $\theta_c=\arcsin(1/1.52)=41.1^\circ<45^\circ$，发生全反射。$n_{21}=1/1.52$，$\sin^2\theta_1-n_{21}^2=0.5-0.4328=0.0672$；玻璃中的波长 $\lambda_1=\lambda_0/n_1=416.3\,\mathrm{nm}$，故 $\kappa=(2\pi/\lambda_1)\sqrt{0.0672}=3.91\times10^6\,\mathrm{m^{-1}}$，$d_z=1/\kappa=0.256\,\mu\mathrm{m}$。隐失波沿界面传播，法向振幅在约 $0.26\,\mu\mathrm{m}$ 内衰减到 $1/e$。
+    **第一步（判据）**：$\theta_c=\arcsin(1/1.52)=41.1^\circ<45^\circ$，发生全反射；$n_{21}=1/1.52$。
+
+    **第二步（列式与代入）**：$\sin^2\theta_1-n_{21}^2=0.5-0.4328=0.0672$；玻璃中 $\lambda_1=\lambda_0/n_1=416.3\,\mathrm{nm}$；$\kappa=(2\pi/\lambda_1)\sqrt{0.0672}=3.91\times10^6\,\mathrm{m^{-1}}$；$d_z=1/\kappa=0.256\,\mu\mathrm{m}$。
+
+    **结论**：隐失波沿界面传播，法向振幅在约 $0.26\,\mu\mathrm{m}$ 内衰减到 $1/e$；沿法向无净能流。
 
 ## 习题
 
-1. 真空中沿 $x$-$z$ 面内与 $z$ 轴成 $30^\circ$、向 $+z$ 方向传播的单色平面波，振幅为 $A$、初相位为 0、真空波长为 $\lambda_0$。求波矢分量与 $z=0$ 平面上的复振幅。
-2. 两束同频同振向的相干光振幅比为 $3:1$，求干涉条纹的衬比度与极大、极小光强之比。
-3. 光从空气以 $45^\circ$ 入射到 $n=1.5$ 的玻璃，求 $r_s,r_p$、$R_s,R_p$ 与自然光总反射率；能否发生全反射？
+1. 真空中在 $x$-$z$ 平面内与 $z$ 轴成 $30^\circ$、向 $+z$ 方向传播的单色平面波，振幅为 $A$、初相位为 0、真空波长为 $\lambda_0$。求波矢分量及 $z=0$ 平面上的复振幅。
+2. 光从空气以 $45^\circ$ 入射到 $n=1.5$ 的玻璃，求 $r_s,r_p$、$R_s,R_p$ 与自然光总反射率；能否发生全反射？
 
 ??? note "习题答案"
-    **1.** $k=2\pi/\lambda_0$，$k_x=k\sin30^\circ=\pi/\lambda_0$，$k_y=0$，$k_z=\sqrt3\,k/2=\sqrt3\pi/\lambda_0$；在 $z=0$ 平面上 $\tilde U(x,y)=Ae^{i\pi x/\lambda_0}$。
-    **2.** $\gamma=2A_1A_2/(A_1^2+A_2^2)=2\times3/(9+1)=0.6$；$I_M/I_m=(A_1+A_2)^2/(A_1-A_2)^2=16/4=4$。
-    **3.** $\theta_2=\arcsin(\sin45^\circ/1.5)=28.1^\circ$；$r_s=-0.303$，$R_s=9.20\%$；$r_p=+0.092$，$R_p=0.846\%$；自然光 $R=(0.0920+0.00846)/2=5.02\%$。光从光疏介质射向光密介质，不会发生全反射。
+    **1.** $k=2\pi/\lambda_0$，$k_x=k\sin30^\circ=\pi/\lambda_0$，$k_y=0$，$k_z=k\cos30^\circ=\sqrt{3}\pi/\lambda_0$；$z=0$ 平面上 $\tilde U(x,y)=Ae^{i\pi x/\lambda_0}$。
+
+    **2.** $\theta_2=\arcsin(\sin45^\circ/1.5)=28.1^\circ$；$r_s=-0.3033$，$R_s=9.20\%$；$r_p=0.0920$，$R_p=0.847\%$；自然光 $R=(9.20\%+0.847\%)/2=5.02\%$。光从光疏介质射向光密介质，不会发生全反射。
 
 ## 相关页面
 
-[光学](index.md) · [几何光学与光度学](geometric-optics.md) · [光的干涉](interference.md) · [光的衍射](diffraction.md) · [偏振与双折射](polarization.md) · [傅里叶变换光学与传递函数](fourier-optics.md) · [光的吸收、色散与散射](absorption-dispersion-scattering.md) · [激光与光的量子性](lasers-quantum-light.md) · [光的特性：几何光学、干涉、衍射与偏振](../quantum/light.md) · [麦克斯韦方程组与电磁波](../electromagnetism/maxwell-waves.md) · [多极展开、电介质与宏观电磁场](../electromagnetism/multipoles-dielectrics.md) · [数学物理方法](../../math/math-physics/index.md) · [复变函数](../../math/complex-analysis/index.md)
+- 本区目录：[光学](index.md)：本区知识点的定位与阅读顺序。
+- 后续：[光的衍射](diffraction.md)：本页的复振幅叠加与界面相位进入远场衍射、分辨本领与光栅。
+- 数学工具：[复变函数](../../math/complex-analysis/index.md)：复振幅、相位与叠加的复数运算。

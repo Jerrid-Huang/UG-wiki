@@ -3,7 +3,7 @@
 词法分析（lexical analysis）把源程序的字符流切分成词法记号，是语法分析（syntax analysis）的输入。本页先规定词法分析器的任务与接口，再用正规式（regular expression）与右线性文法（right-linear grammar）描述记号模式，并给出从正规式到最小有穷自动机（finite automaton）的构造算法与最小性结论。全页沿「正规式 → Thompson 构造（Thompson construction）→ 子集构造 → 有穷自动机化简 → lex」推进。
 
 !!! tip "前置与后续"
-    前置：[文法和语言](grammar.md) 中的 Chomsky 分类、正规文法（regular grammar）与定理 3.1（右线性文法与有穷自动机等价）；[编译程序与编译过程](intro.md) 中的阶段划分。后续：[自顶向下语法分析](ll.md)、[自底向上语法分析](lr.md)；[语法制导翻译与中间代码](sdt.md) 也使用本页的记号流。
+    前置：[文法和语言](grammar.md) 中的 Chomsky 分类、正规文法（regular grammar）与定理 3.1（右线性文法与有穷自动机等价）；[编译程序与编译过程](intro.md) 中的阶段划分。后续：[自顶向下语法分析](ll.md)、[自底向上语法分析](lr.md)。
 
 ## 1. 词法分析的任务与接口
 

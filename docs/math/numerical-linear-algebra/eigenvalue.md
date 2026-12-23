@@ -1,6 +1,6 @@
 # 特征值问题的数值方法
 
-求矩阵特征值等价于求特征多项式的根，而五次以上多项式一般没有根式解，因而大型矩阵的特征值与特征向量只能迭代计算。幂法、反幂法分别用矩阵—向量乘法与 LU 分解后的方程组求解提取模最大、模最小的特征值；QR 算法先用正交相似把矩阵化为上 Hessenberg 形，再迭代化为实 Schur 形，是计算全部特征值并累积正交特征向量的标准途径；对称矩阵还可利用三对角化、对称 QR 迭代与 Jacobi 旋转。本页最后讨论特征值、特征向量对扰动的灵敏度。
+求矩阵特征值等价于求特征多项式的根，而五次以上多项式一般没有根式解，因而大型矩阵的特征值与特征向量只能迭代计算。幂法、反幂法分别用矩阵—向量乘法与 LU 分解后的方程组求解提取模最大、模最小（或距位移最近）的特征值；QR 算法先用正交相似把矩阵化为上 Hessenberg 形，再迭代化为实 Schur 形，是计算全部特征值并累积正交特征向量的标准途径；对称矩阵还可利用三对角化、对称 QR 迭代与 Jacobi 旋转。本页最后讨论特征值、特征向量对扰动的灵敏度。
 
 !!! tip "前置与后续"
     前置：[正交变换与 QR 分解](orthogonal-qr.md)、[高斯消去、LU 分解与灵敏度分析](gauss-lu.md)。
@@ -19,7 +19,7 @@
 
 幂法只做矩阵—向量乘法，适合大型稀疏矩阵的模最大特征值；反幂法把幂法用于 $(A-\mu I)^{-1}$，在已有特征值近似 $\mu$ 时求对应特征向量，每步只需解一个已经 LU 分解好的方程组。
 
-**算法 2.1（幂法）** 输入 $A$ 与非零初始向量 $\boldsymbol{u}_0$（常取 $\|\boldsymbol{u}_0\|_\infty=1$）。对 $k=1,2,\dots$ 计算 $\boldsymbol{y}_k=A\boldsymbol{u}_{k-1}$，取 $\boldsymbol{y}_k$ 的模最大分量 $\zeta_j^{(k)}$，令 $\mu_k=\zeta_j^{(k)}$、$\boldsymbol{u}_k=\boldsymbol{y}_k/\mu_k$；当 $|\mu_k-\mu_{k-1}|$ 小于给定容差时停止。
+**算法 2.1（幂法）** 输入 $A$ 与非零初始向量 $\boldsymbol{u}_0$（常取 $\|\boldsymbol{u}_0\|_\infty=1$）。对 $k=1,2,\dots$ 计算 $\boldsymbol{y}_k=A\boldsymbol{u}_{k-1}$，取 $\boldsymbol{y}_k$ 的模最大分量 $\zeta_j^{(k)}$，令 $\mu_k=\zeta_j^{(k)}$、$\boldsymbol{u}_k=\boldsymbol{y}_k/\mu_k$；当 $|\mu_k-\mu_{k-1}|$ 小于给定容差时停止。每步的矩阵—向量乘法约需 $2n^2$ 次运算。
 
 !!! abstract "定理 2.1（幂法的收敛性）"
     设 $A$ 的互异特征值满足 $|\lambda_1|>|\lambda_2|\ge\cdots\ge|\lambda_p|$（$\lambda_1$ 为唯一模最大特征值），且 $\lambda_1$ 半单；若 $\boldsymbol{u}_0$ 在 $\lambda_1$ 的特征子空间上的投影非零，则算法 2.1 产生的 $\boldsymbol{u}_k$ 趋于 $\lambda_1$ 的特征向量，且 $\mu_k\to\lambda_1$。
@@ -30,7 +30,9 @@
     **已知**：Jordan 分解 $A=X\operatorname{diag}(J_1,\dots,J_p)X^{-1}$ 中，因 $\lambda_1$ 半单有 $J_1=\lambda_1 I_{n_1}$；记 $X=[X_1,\dots,X_p]$，$X^{-1}\boldsymbol{u}_0=(y_1^T,\dots,y_p^T)^T$，投影条件给出 $X_1y_1\ne0$。
 
     **第一步**：展开
+
     $$A^k\boldsymbol{u}_0=\lambda_1^k\left(X_1y_1+\sum_{i=2}^p X_i(J_i/\lambda_1)^k y_i\right).$$
+
     因 $\rho(J_i/\lambda_1)=|\lambda_i|/|\lambda_1|<1$（$i\ge2$），故 $A^k\boldsymbol{u}_0/\lambda_1^k\to X_1y_1\ne0$。
 
     **第二步**：由 $\boldsymbol{u}_k=A^k\boldsymbol{u}_0/(\mu_k\cdots\mu_1)$ 与 $\|\boldsymbol{u}_k\|_\infty=1$，乘积 $\zeta_k=\mu_k\cdots\mu_1$ 是 $A^k\boldsymbol{u}_0$ 的一个模最大分量，于是 $\zeta_k/\lambda_1^k$ 趋于 $X_1y_1$ 的某个模最大分量 $\zeta$，从而 $\boldsymbol{u}_k\to X_1y_1/\zeta$，其模最大分量为 $1$ 且为 $A$ 的特征向量。再由 $A\boldsymbol{u}_{k-1}=\mu_k\boldsymbol{u}_k$ 取极限得 $\mu_k\to\lambda_1$。
@@ -46,7 +48,7 @@ $$PAP^*=\begin{pmatrix}\lambda_1&*\\0&B_1\end{pmatrix},$$
 **算法 2.2（带位移的反幂法）** 给定位移 $\mu$ 与初始单位向量 $\boldsymbol{z}_0$；先作 $A-\mu I$ 的 LU 分解，之后对 $k=1,2,\dots$ 解 $(A-\mu I)\boldsymbol{v}_k=\boldsymbol{z}_{k-1}$，并令 $\boldsymbol{z}_k=\boldsymbol{v}_k/\|\boldsymbol{v}_k\|_2$。
 
 !!! abstract "定理 2.2（带位移反幂法的收敛性）"
-    设 $\lambda_1$ 是 $A$ 中距 $\mu$ 最近的唯一特征值，即 $0<|\lambda_1-\mu|<|\lambda_2-\mu|\le\cdots\le|\lambda_n-\mu|$。则算法 2.2 产生的 $\boldsymbol{z}_k$ 趋于 $\lambda_1$ 的特征向量，收敛速度由 $|\lambda_1-\mu|/|\lambda_2-\mu|$ 控制。
+    设 $A$ 的特征值按重数计为 $\lambda_1,\dots,\lambda_n$，按 $|\lambda_i-\mu|$ 递增排列，且 $0<|\lambda_1-\mu|<|\lambda_2-\mu|\le\cdots\le|\lambda_n-\mu|$。则算法 2.2 产生的 $\boldsymbol{z}_k$ 趋于 $\lambda_1$ 的特征向量，收敛速度由 $|\lambda_1-\mu|/|\lambda_2-\mu|$ 控制。
 
 ??? note "证明"
     **要证**：$\boldsymbol{z}_k$ 趋于 $\lambda_1$ 的特征向量，且速度比为 $|\lambda_1-\mu|/|\lambda_2-\mu|$。
@@ -90,7 +92,7 @@ QR 迭代用正交相似变换 $A_{m-1}=Q_mR_m$、$A_m=R_mQ_m$ 逐步把矩阵�
 
     **第三步**：$R\Lambda R^{-1}$ 为上三角阵，故 $\widehat Q_m^*(R\Lambda R^{-1})\widehat Q_m$ 的下三角元趋于零，乘上模为 $1$ 的对角元因子后仍有 $A_m$ 的对角线以下元素趋于零。$A_m$ 的第 $i$ 个对角元趋于 $(|u_{ii}|/u_{ii})(|\lambda_i|/\lambda_i)^m\lambda_i(\lambda_i/|\lambda_i|)^m(u_{ii}/|u_{ii}|)=\lambda_i$。
 
-    **结论**：下对角元素趋于零，对角元收敛到 $\lambda_i$。$\square$
+    **结论**：对角线以下元素趋于零，对角元收敛到 $\lambda_i$。$\square$
 
 注意 $A_m$ 的上三角部分不一定收敛，因为 $D_1^m$ 的相位会振荡；实际只利用对角元与次对角元的收敛性。
 
@@ -100,7 +102,7 @@ QR 迭代用正交相似变换 $A_{m-1}=Q_mR_m$、$A_m=R_mQ_m$ 逐步把矩阵�
 ??? note "证明"
     **要证**：$U=VD$、$H=DGD$，其中 $D$ 为对角元 $\pm1$ 的对角矩阵。
 
-    **已知**：$U,V$ 正交，$\boldsymbol u_1=\boldsymbol v_1$；$H=U^TAU$、$G=V^TAV$ 为上 Hessenberg 形且 $H$ 不可约。
+    **已知**：$U,V$ 正交，记 $\boldsymbol u_j=U\boldsymbol e_j$、$\boldsymbol v_j=V\boldsymbol e_j$；$\boldsymbol u_1=\boldsymbol v_1$；$H=U^TAU$、$G=V^TAV$ 为上 Hessenberg 形且 $H$ 不可约。
 
     **第一步**：由 $H=U^TAU$ 得 $A\boldsymbol u_j=U H\boldsymbol e_j=\sum_{i=1}^{j+1}h_{ij}\boldsymbol u_i$，且 $h_{j+1,j}\ne0$。故 $\boldsymbol u_{j+1}$ 是 $A\boldsymbol u_j$ 在 $\operatorname{span}\{\boldsymbol u_1,\dots,\boldsymbol u_j\}$ 的正交补上投影的单位向量，只差一个符号。
 
@@ -119,17 +121,22 @@ $$H_m-\mu_mI=Q_mR_m,\qquad H_{m+1}=R_mQ_m+\mu_mI.$$
 $$h_{n,n-1}^{(m+1)}=-s^2\beta=-\frac{\beta\varepsilon^2}{\sigma^2}=O(\varepsilon^2),$$
 
 故渐近收敛速度从线性升为二次。实矩阵有复特征值时实位移不能加速；此时取尾部 $2\times2$ 块
+
 $$G=\begin{pmatrix}h_{n-1,n-1}&h_{n-1,n}\\h_{n,n-1}&h_{nn}\end{pmatrix}$$
-的两个共轭特征值 $\mu_1,\mu_2$ 连续作两次位移，合并得 $M=(H-\mu_1I)(H-\mu_2I)=H^2-sH+tI$，其中 $s=\mu_1+\mu_2=h_{n-1,n-1}+h_{nn}$、$t=\mu_1\mu_2=\det G$（此处 $H$ 略去上标 $m$）。当 $\mu_1,\mu_2$ 均非 $H$ 的特征值时，两次 QR 分解的对角元取正后 $Q$ 与 $H_2$ 均为实矩阵；由定理 3.2，$H_2$ 由 $Q\boldsymbol e_1$ 决定，故只需用 $3\times3$ Householder 变换把
+
+的两个共轭特征值 $\mu_1,\mu_2$ 连续作两次位移，合并得 $M=(H-\mu_1I)(H-\mu_2I)=H^2-sH+tI$，其中 $s=\mu_1+\mu_2=h_{n-1,n-1}+h_{nn}$、$t=\mu_1\mu_2=\det G$（此处 $H$ 略去上标 $m$）。当 $\mu_1,\mu_2$ 均非 $H$ 的特征值时，两次 QR 分解的对角元取正后所得正交因子记为 $Q$，结果记为 $H_2=Q^THQ$，则 $Q$ 与 $H_2$ 均为实矩阵；由定理 3.2，$H_2$ 由 $Q\boldsymbol e_1$ 决定，故只需用 $3\times3$ Householder 变换把
+
 $$M\boldsymbol e_1=(\xi_1,\xi_2,\xi_3,0,\dots,0)^T$$
-化为 $\alpha\boldsymbol e_1$，再按上 Hessenberg 形逐列追逐，总代价 $O(n^2)$。其中
+
+化为 $\eta\boldsymbol e_1$，再按上 Hessenberg 形逐列追逐，总代价 $O(n^2)$，其中
+
 $$\xi_1=h_{11}^2+h_{12}h_{21}-sh_{11}+t,\quad\xi_2=h_{21}(h_{11}+h_{22}-s),\quad\xi_3=h_{21}h_{32}.$$
 
 **算法 4.1（隐式双重步位移 QR）** 先用算法 3.1 得 $H=Q_0^TAQ_0$ 并令 $Q=Q_0$；反复执行：把满足
 
 $$|h_{i,i-1}|\le(|h_{ii}|+|h_{i-1,i-1}|)u$$
 
-的次对角元置零（$u$ 为机器精度），把 $H$ 分出对角块与不可约 Hessenberg 块；对尾部不可约块取 $s,t$ 并按上述追逐得到 $H_2=\widehat Q^TH\widehat Q$，同时累积 $Q\leftarrow Q\widehat Q$，直至所有块为 $1\times1$ 或 $2\times2$。平均每分离一个 $1\times1$ 或 $2\times2$ 块约需两次迭代；只求特征值约需 $10n^3$ 次运算，同时累积 $Q$ 约需 $25n^3$ 次。算出的 $\widehat T$ 满足 $Q^T(A+E)Q=\widehat T$、$\|E\|_2\approx\|A\|_2u$。
+的次对角元置零（$u$ 为机器精度），把 $H$ 分成对角块与不可约 Hessenberg 块；对尾部不可约块取 $s,t$ 并按上述追逐得到 $H_2=Q_2^THQ_2$（$Q_2$ 为追逐产生的正交矩阵），同时累积 $Q\leftarrow QQ_2$，直至所有块为 $1\times1$ 或 $2\times2$。平均每分离一个 $1\times1$ 或 $2\times2$ 块约需两次迭代；只求特征值约需 $10n^3$ 次运算，同时累积 $Q$ 约需 $25n^3$ 次。最终得到的块上三角阵 $\widehat T$ 满足 $Q^T(A+E)Q=\widehat T$、$\|E\|_2\approx\|A\|_2u$。
 
 ## 5. 对称矩阵的 QR 方法与 Jacobi 方法
 
@@ -141,7 +148,7 @@ $$\lambda_i=\max_{\dim\mathcal X=i}\min_{\boldsymbol x\in\mathcal X\setminus\{0\
 
 其中 $\mathcal X$ 取遍 $\mathbb{R}^n$ 的 $i$ 维（或 $n-i+1$ 维）子空间。Hermite 矩阵也有同样的谱分解与极小极大刻画（把 $^T$ 换为 $^*$）。
 
-由算法 3.1 对对称矩阵作上 Hessenberg 化，所得 $Q^TAQ$ 既对称又是上 Hessenberg 形，因而是对称三对角矩阵；主对角元记为 $\alpha_i$、次对角元记为 $\beta_i$。三对角化的运算量主项为 $\frac{4}{3}n^3$，累积 $Q$ 另加 $\frac{4}{3}n^3$。对三对角阵作单步隐式 QR 迭代常用 **Wilkinson 位移**
+由算法 3.1 对对称矩阵作上 Hessenberg 化，所得 $Q^TAQ$ 既对称又是上 Hessenberg 形，因而是对称三对角矩阵；主对角元记为 $\alpha_i$、次对角元记为 $\beta_i$。三对角化的运算量主项为 $\frac{4}{3}n^3$，累积 $Q$ 另加 $\frac{4}{3}n^3$。对三对角矩阵 $T=[t_{ij}]$ 作单步隐式 QR 迭代常用 **Wilkinson 位移**
 
 $$\mu=\alpha_n+\delta-\operatorname{sgn}(\delta)\sqrt{\delta^2+\beta_{n-1}^2},\qquad\delta=\frac{\alpha_{n-1}-\alpha_n}{2}.$$
 
@@ -149,7 +156,7 @@ $$\mu=\alpha_n+\delta-\operatorname{sgn}(\delta)\sqrt{\delta^2+\beta_{n-1}^2},\q
 
 $$|t_{i+1,i}|\le(|t_{ii}|+|t_{i+1,i+1}|)u$$
 
-收缩后作隐式对称 QR 迭代；只求特征值平均约 $\frac{4}{3}n^3$ 次运算，同时求特征向量约 $9n^3$ 次。误差分析给出 $|\lambda_i-\widetilde\lambda_i|\approx\|A\|_2u$，但特征向量的精度取决于特征值间隙。
+收缩后作隐式对称 QR 迭代；只求特征值平均约 $\frac{4}{3}n^3$ 次运算，同时求特征向量约 $9n^3$ 次。记计算得到的特征值为 $\widetilde\lambda_i$，误差分析给出 $|\lambda_i-\widetilde\lambda_i|\approx\|A\|_2u$，但特征向量的精度取决于特征值间隙。
 
 **Jacobi 旋转** 取 $p<q$，令
 
@@ -159,7 +166,7 @@ $$J(p,q,\theta)=I+(\cos\theta-1)(\boldsymbol e_p\boldsymbol e_p^T+\boldsymbol e_
 
 $$t=\frac{\operatorname{sgn}(\tau)}{|\tau|+\sqrt{1+\tau^2}},\qquad c=\frac{1}{\sqrt{1+t^2}},\qquad s=tc.$$
 
-则 $B=J^TAJ$ 的 $(p,q)$ 元为零，且 $|t|\le1$、$|\theta|\le\pi/4$。每步只改动第 $p,q$ 行与列，代价 $O(n)$。
+则 $B=J^TAJ$ 的 $(p,q)$ 元为零，且 $|t|\le1$、$|\theta|\le\pi/4$。每步只改动第 $p,q$ 行与列，约 $4n$ 次乘加。
 
 !!! abstract "定理 5.1（经典 Jacobi 方法的收敛性）"
     设 $A$ 对称，$A_0=A$，$A_k$ 由每步选取 $|\alpha_{pq}|=\max_{i<j}|\alpha_{ij}|$ 的 Jacobi 旋转产生。则存在 $A$ 的特征值的一个排列 $\lambda_1,\dots,\lambda_n$，使 $\lim_{k\to\infty}A_k=\operatorname{diag}(\lambda_1,\dots,\lambda_n)$。
@@ -177,14 +184,15 @@ $$t=\frac{\operatorname{sgn}(\tau)}{|\tau|+\sqrt{1+\tau^2}},\qquad c=\frac{1}{\s
 
 经典 Jacobi 每步要比较 $O(n^2)$ 个元素找最大元；实用多采用**循环 Jacobi**，按固定顺序 $(1,2),(1,3),\dots,(1,n),(2,3),\dots,(n-1,n)$ 扫描，每轮 $n(n-1)/2$ 次旋转，渐近二次收敛。**过关 Jacobi** 只对模超过阈值 $\delta_k$ 的非对角元旋转，取 $\delta_0=E(A)$、$\delta_k=\delta_{k-1}/\sigma$（$\sigma\ge n$）。Jacobi 方法便于累积 $Q_k=J_1\cdots J_k$ 得到正交特征向量，也便于并行：一轮中互不重叠的 $(p,q)$ 可同时旋转。
 
-对指定特征值，还可把三对角阵的顺序主子式写成 $p_0\equiv1$、$p_1=\alpha_1-\lambda$、$p_i=(\alpha_i-\lambda)p_{i-1}-\beta_i^2p_{i-2}$，在 $\mu$ 处该序列的变号数恰是小于 $\mu$ 的特征值个数，据此二分锁定任一特征值，再用反幂法求特征向量；分而治之法则把三对角阵分割为两块加秩一修正并联立求解，便于并行。
+对指定特征值，还可对实数 $\mu$ 把三对角阵的顺序主子式写成 $p_0\equiv1$、$p_1=\alpha_1-\mu$、$p_i=(\alpha_i-\mu)p_{i-1}-\beta_i^2p_{i-2}$，在 $\mu$ 处该序列的变号数恰是小于 $\mu$ 的特征值个数，据此二分锁定任一特征值，再用反幂法求特征向量；分而治之法把三对角阵分割为两块加秩一修正并联立求解，便于并行。
 
 ## 6. 特征值扰动与灵敏度
 
 计算与舍入误差相当于对矩阵施加小扰动 $E$。判断算出的特征值是否可信，需要估计 $A+E$ 的特征值、特征向量相对 $A$ 的变化。
 
 !!! abstract "定理 6.1（非对称特征值的条件数）"
-    设 $\lambda$ 是 $A$ 的单特征值，$\boldsymbol x$ 是对应的单位右特征向量，$\boldsymbol y$ 是左特征向量并归一化 $\boldsymbol y^*\boldsymbol x=1$。若 $\|E\|_2=\varepsilon$，则 $A+E$ 中存在靠近 $\lambda$ 的特征值 $\widetilde\lambda$，满足
+    设 $\lambda$ 是 $A$ 的单特征值，$\boldsymbol x$ 是对应的单位右特征向量，$\boldsymbol y$ 是左特征向量并归一化 $\boldsymbol y^*\boldsymbol x=1$。若 $\|E\|_2=\varepsilon$ 充分小，则 $A+E$ 中存在靠近 $\lambda$ 的特征值 $\widetilde\lambda$，满足
+
     $$|\widetilde\lambda-\lambda|\le\kappa(\lambda)\varepsilon+O(\varepsilon^2),\qquad\kappa(\lambda)=\|\boldsymbol y\|_2.$$
 
 ??? note "证明"
@@ -198,7 +206,7 @@ $$t=\frac{\operatorname{sgn}(\tau)}{|\tau|+\sqrt{1+\tau^2}},\qquad c=\frac{1}{\s
 
     **结论**：$|\widetilde\lambda-\lambda|\le\kappa(\lambda)\varepsilon+O(\varepsilon^2)$。$\square$
 
-非正规矩阵可能非常敏感：$A=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ 的特征值 $0$ 的代数重数为 $2$、几何重数为 $1$；扰动 $E=\begin{pmatrix}0&0\\\varepsilon&0\end{pmatrix}$ 使 $A+E$ 的特征值变为 $\pm\sqrt{\varepsilon}$。例如取 $\varepsilon=u=10^{-16}$ 时偏移约 $10^{-8}$，比数据误差大八个数量级；此时 $\lambda$ 不是单特征值，定理 6.1 的线性界不适用。亏损或接近亏损的矩阵左右特征向量近乎正交，条件数可以非常大，因此计算时应检查残量 $\|A\boldsymbol x-\lambda\boldsymbol x\|_2$ 与条件数。
+非正规矩阵可能非常敏感：亏损或接近亏损时左右特征向量近乎正交，条件数可以非常大，扰动可使重特征值分裂为 $O(\sqrt{\varepsilon})$；此时定理 6.1 的单特征值条件不成立，因此计算时应检查残量 $\|A\boldsymbol x-\lambda\boldsymbol x\|_2$ 与条件数。
 
 !!! abstract "定理 6.2（Weyl 扰动定理）"
     设 $A,B$ 为 $n$ 阶 Hermite 矩阵（即 $A^*=A$、$B^*=B$），特征值分别为 $\lambda_1\ge\cdots\ge\lambda_n$ 与 $\mu_1\ge\cdots\ge\mu_n$，则 $|\lambda_i-\mu_i|\le\|A-B\|_2$（$i=1,\dots,n$）。
@@ -209,7 +217,9 @@ $$t=\frac{\operatorname{sgn}(\tau)}{|\tau|+\sqrt{1+\tau^2}},\qquad c=\frac{1}{\s
     **已知**：$A,B$ 为 Hermite 矩阵，特征值按降序排列；Hermite 矩阵满足第 5 节的极小极大刻画（$^T$ 换为 $^*$）。
 
     **第一步**：对任意非零 $\boldsymbol x$，有 $|\boldsymbol x^*(A-B)\boldsymbol x|\le\|A-B\|_2\boldsymbol x^*\boldsymbol x$，故
+
     $$\frac{\boldsymbol x^*B\boldsymbol x}{\boldsymbol x^*\boldsymbol x}\le\frac{\boldsymbol x^*A\boldsymbol x}{\boldsymbol x^*\boldsymbol x}+\|A-B\|_2.$$
+
     **第二步**：对每个 $i$ 维子空间先取极小、再在 $i$ 维子空间上取极大，得 $\mu_i\le\lambda_i+\|A-B\|_2$；交换 $A$ 与 $B$ 得反向不等式。
 
     **结论**：$|\lambda_i-\mu_i|\le\|A-B\|_2$。$\square$
@@ -225,7 +235,7 @@ $$t=\frac{\operatorname{sgn}(\tau)}{|\tau|+\sqrt{1+\tau^2}},\qquad c=\frac{1}{\s
     **解**：$\boldsymbol y_1=A\boldsymbol u_0=(2,1)^T$，模最大分量为 $2$，故 $\mu_1=2$、$\boldsymbol u_1=(1,1/2)^T$。再算 $\boldsymbol y_2=A\boldsymbol u_1=(5/2,2)^T$，模最大分量为 $5/2$，故 $\mu_2=5/2$、$\boldsymbol u_2=(1,4/5)^T$。$A$ 的特征值为 $3,1$，收敛比 $|\lambda_2/\lambda_1|=1/3$，继续迭代有 $\mu_k\to3$。
 
 !!! example "例 7.2（Jordan 块的扰动敏感性）"
-    设 $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$，取扰动 $E=\begin{pmatrix}0&0\\\varepsilon&0\end{pmatrix}$，其中 $\varepsilon=10^{-16}$ 相当于双精度机器精度 $u$。求 $A+E$ 的特征值与偏移量。
+    设 $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$，取扰动 $E=\begin{pmatrix}0&0\\\varepsilon&0\end{pmatrix}$，其中 $\varepsilon=u=10^{-16}$ 为双精度机器精度。求 $A+E$ 的特征值与偏移量。
 
 ??? note "解答"
     **解**：$A+E=\begin{pmatrix}1&1\\\varepsilon&1\end{pmatrix}$，特征多项式为 $(1-\lambda)^2-\varepsilon=0$，故特征值为 $1\pm\sqrt{\varepsilon}=1\pm10^{-8}$。数据扰动的量级为 $10^{-16}$，特征值偏移却为 $10^{-8}$，放大了约 $10^8$ 倍。$A$ 的特征值 $1$ 代数重数为 $2$、几何重数为 $1$，是亏损矩阵；定理 6.1 只适用于单特征值，此处扰动使重特征值分裂为 $\pm\sqrt{\varepsilon}$，说明亏损矩阵的特征值问题可以病态到没有线性扰动界。
@@ -237,7 +247,9 @@ $$t=\frac{\operatorname{sgn}(\tau)}{|\tau|+\sqrt{1+\tau^2}},\qquad c=\frac{1}{\s
 
 ??? note "习题答案"
     **1.** 对 $\lambda=\alpha$，单位右特征向量为 $\boldsymbol x=(1,0)^T$，由 $\boldsymbol y^TA=\alpha\boldsymbol y^T$ 得 $\boldsymbol y=(1,\gamma/(\alpha-\beta))^T$ 且 $\boldsymbol y^T\boldsymbol x=1$，故 $\kappa(\alpha)=\sqrt{1+|\gamma/(\alpha-\beta)|^2}$。对 $\lambda=\beta$，单位右特征向量为
+
     $$\boldsymbol x=\frac{1}{\sqrt{1+|\gamma/(\alpha-\beta)|^2}}\begin{pmatrix}-\gamma/(\alpha-\beta)\\1\end{pmatrix},$$
+
     左特征向量 $(0,1)^T$ 需放大 $\sqrt{1+|\gamma/(\alpha-\beta)|^2}$ 倍才满足 $\boldsymbol y^T\boldsymbol x=1$，故 $\kappa(\beta)=\sqrt{1+|\gamma/(\alpha-\beta)|^2}$，两者相同。
 
     **2.** 由 $H=QR$ 得 $Q=HR^{-1}$；因 $R^{-1}$ 为上三角阵，$Q$ 的第 $j$ 列是 $H$ 前 $j$ 列的线性组合，故 $Q$ 的第 $j$ 列在第 $j+1$ 行以下为零，即 $Q$ 也是上 Hessenberg 阵。于是 $(RQ)_{ij}=\sum_l R_{il}Q_{lj}$，非零项要求 $l\ge i$ 且 $l\le j+1$，因此 $i>j+1$ 时 $(RQ)_{ij}=0$，$\widetilde H=RQ$ 仍为上 Hessenberg 阵。

@@ -3,7 +3,7 @@
 数值计算只能使用有限精度算术，故须回答误差如何度量、传播与控制。本页先建立绝对误差、相对误差与有效数字，再描述浮点数系统与 IEEE 算术的边界行为，最后区分问题病态性与算法稳定性。
 
 !!! tip "前置与后续"
-    前置：微积分（Taylor 展开、中值定理）、[预备知识：集合、Peano 公理与可数集](../logic/preliminaries.md)；浮点表示见[信息表示：补码、浮点与编码](../../cs/systems/ics/representation.md)，范数与条件数见[向量范数与矩阵范数](../numerical-linear-algebra/norms.md)。后续：本页的误差与条件数语言用于[非线性方程求根](nonlinear-equations.md)、[线性方程组直接解法](linear-systems-direct.md)、[插值法](interpolation.md)。
+    前置：微积分（Taylor 展开、中值定理）、[预备知识：集合、Peano 公理与可数集](../logic/preliminaries.md)；浮点表示见[信息表示：补码、浮点与编码](../../cs/systems/ics/representation.md)。后续：[非线性方程求根](nonlinear-equations.md)、[线性方程组直接解法](linear-systems-direct.md)。
 
 ## 1. 误差的度量与有效数字
 
@@ -28,7 +28,7 @@
 
     $$|e_r|\le\frac{10^{1-t}}{2d_1-10^{1-t}}\le\frac{10^{1-t}}{2d_1-1}.$$
 
-    特别地，$d_1$ 不太小时 $|e_r|\lesssim\frac{1}{2d_1}10^{1-t}$；反之不成立，由相对误差界不能反推有效数字的位数。
+    特别地，$d_1$ 不太小时 $|e_r|\lesssim\frac{1}{2d_1}10^{1-t}$；反向不成立，由相对误差界不能反推有效数字的位数。
 
 ??? note "证明"
     **要证**：$|e_r|\le\dfrac{10^{1-t}}{2d_1-10^{1-t}}\le\dfrac{10^{1-t}}{2d_1-1}$。
@@ -40,7 +40,7 @@
     由 $t\ge1$ 得 $10^{1-t}\le1$，故分母 $\ge2d_1-1$，第二个不等式成立。$\square$
 
 !!! abstract "定义 1.4（截断误差与舍入误差，truncation error and rounding error）"
-    用有限过程代替无限过程产生的误差称为**截断误差**（truncation error），有限精度算术产生的误差称为**舍入误差**（rounding error）。
+    用有限过程代替无限过程（例如截断无穷级数）产生的误差称为**截断误差**（truncation error），有限精度算术产生的误差称为**舍入误差**（rounding error）。
 
 ## 2. 浮点数与计算机算术
 
@@ -49,12 +49,10 @@
 
     $$\mathbb{F}(\beta,t,L,U)=\{0\}\cup\big\{\pm(0.d_1d_2\cdots d_t)_\beta\times\beta^{q}:\ L\le q\le U,\ 1\le d_1\le\beta-1\big\}.$$
 
-    满足 $d_1\neq0$ 的数称为**规格化数**（normalized number）；$\varepsilon_{\mathrm{mach}}=\beta^{1-t}$ 称为**机器精度**（machine epsilon），即 $1$ 与下一个机器数之差。
-
-正规格化数共 $(\beta-1)\beta^{t-1}(U-L+1)$ 个。
+    满足 $d_1\neq0$ 的数称为**规格化数**（normalized number）；$\varepsilon_{\mathrm{mach}}=\beta^{1-t}$ 称为**机器精度**（machine epsilon），即 $1$ 与下一个机器数之差。正规格化数共 $(\beta-1)\beta^{t-1}(U-L+1)$ 个。
 
 !!! abstract "定理 2.2（浮点舍入的相对误差界）"
-    设 $x\neq0$ 在规格化范围内，$\mathrm{fl}(x)$ 为按最近舍入所得的机器数。则存在 $\delta$ 使
+    设 $x\neq0$ 且落在浮点系统的规格化范围内，$\mathrm{fl}(x)$ 为按最近舍入所得的机器数。则存在 $\delta$ 使
 
     $$\mathrm{fl}(x)=x(1+\delta),\qquad|\delta|\le u:=\tfrac12\beta^{1-t},$$
 
@@ -63,7 +61,7 @@
 ??? note "证明"
     **要证**：存在满足 $|\delta|\le u=\tfrac12\beta^{1-t}$ 的 $\delta$，使 $\mathrm{fl}(x)=x(1+\delta)$。
 
-    设 $x$ 落在相邻机器数 $x_1<x<x_2$ 之间，$x\in[\beta^{q-1},\beta^{q})$。区间内机器数间距为 $\beta^{q-t}$，故最近舍入误差不超过半个间距：
+    若 $x$ 本身是机器数，取 $\delta=0$ 即可。否则设 $x$ 落在相邻机器数 $x_1<x<x_2$ 之间，$x\in[\beta^{q-1},\beta^{q})$。区间内机器数间距为 $\beta^{q-t}$，故最近舍入误差不超过半个间距：
 
     $$|\mathrm{fl}(x)-x|\le\tfrac12\beta^{q-t}.$$
 
@@ -73,7 +71,7 @@
 
 一次舍入即乘以 $1+\delta$（$|\delta|\le u$），相对误差在一阶意义下相加。
 
-**常见系统。** Marc-32 取 $\beta=2,t=24,L=-126,U=127$，得 $\varepsilon_{\mathrm{mach}}=2^{-23}\approx1.19\times10^{-7}$、$u=2^{-24}\approx5.96\times10^{-8}$；IEEE 754 双精度取 $t=53$、$L=-1022$、$U=1023$，得 $\varepsilon_{\mathrm{mach}}=2^{-52}\approx2.22\times10^{-16}$、$u=2^{-53}\approx1.11\times10^{-16}$。$\varepsilon_{\mathrm{mach}}$ 与 $u$ 是两个量，不能互换。
+**常见系统。** 例如 32 位二进制浮点系统取 $\beta=2,t=24,L=-126,U=127$，得 $\varepsilon_{\mathrm{mach}}=2^{-23}\approx1.19\times10^{-7}$、$u=2^{-24}\approx5.96\times10^{-8}$；IEEE 754 双精度取 $t=53$、$L=-1022$、$U=1023$，得 $\varepsilon_{\mathrm{mach}}=2^{-52}\approx2.22\times10^{-16}$、$u=2^{-53}\approx1.11\times10^{-16}$。$\varepsilon_{\mathrm{mach}}$ 与 $u$ 是两个量，不能互换。
 
 有效数字、机器精度与单位舍入误差的对照：
 
@@ -84,10 +82,10 @@
 | 单位舍入误差 $u$ | $\frac12\beta^{1-t}$，一次舍入的相对误差界 |
 
 !!! abstract "定义 2.3（上溢、下溢与 NaN）"
-    在 $\mathbb{F}(\beta,t,L,U)$ 中：
+    在 $\mathbb{F}(\beta,t,L,U)$ 的算术中：
 
     - 绝对值超过 $(1-\beta^{-t})\beta^{U}$ 时称**上溢**（overflow），返回 $\pm\infty$ 或终止；
-    - 支持非规格化数时，$|x|<\beta^{L-1}$ 进入**次正规数**（subnormal）区间，最小正次正规数为 $\beta^{L-t}$，再小则**下溢**（underflow）为 $0$；
+    - 支持次正规数时，$|x|<\beta^{L-1}$ 进入**次正规数**（subnormal）区间，最小正次正规数为 $\beta^{L-t}$，再小则**下溢**（underflow）为 $0$；
     - $0/0$、$\infty-\infty$ 等无定义运算返回 **NaN**（not a number），且 NaN 与包括自身在内的任何数都不相等。
 
 !!! example "例 2.1（结合律失效）"
@@ -135,22 +133,22 @@ $\kappa$ 只依赖问题，与算法无关；$\kappa\gg1$ 为**病态问题**（
 
     即舍入误差没有被放大到远超问题条件数所允许的量级，则称该算法**数值稳定**（numerically stable）；若相对误差远大于 $(1+\kappa)u$，称其**不稳定**。
 
-稳定性是算法的性质，病态性是问题的性质，不可混淆；若数据本身带相对误差 $\varepsilon$，结果相对误差中的 $\mathcal{O}(\kappa\varepsilon)$ 部分来自问题条件数，不属于算法不稳定。
+稳定性是算法的性质，病态性是问题的性质，不可混淆；若数据本身带相对误差 $\eta$，结果相对误差中的 $\mathcal{O}(\kappa\eta)$ 部分来自问题条件数，不属于算法不稳定。
 
 !!! abstract "定义 4.2（向后误差与向后稳定，backward error and backward stability）"
-    **向后误差分析**（backward error analysis）问的是结果是否恰为某个微小扰动数据的精确解；所需扰动量级为 $\mathcal{O}(u)$ 时称算法**向后稳定**（backward stable）。结果与精确解之差称为**向前误差**（forward error）。
+    设算法输出 $\hat y$。若存在扰动数据 $\tilde x$ 使 $\hat y=f(\tilde x)$ 精确成立，则 $\tilde x$ 与 $x$ 的相对差异称为**向后误差**（backward error）；其量级为 $\mathcal{O}(u)$ 时称算法**向后稳定**（backward stable）。输出与精确解之差 $\hat y-f(x)$ 称为**向前误差**（forward error）。
 
-带主元的 Gauss 消去法向后稳定，但向前误差仍会被条件数放大——稳定算法也救不了病态问题。
+带主元的 [Gauss 消去法](../numerical-linear-algebra/gauss-lu.md) 向后稳定，但向前误差仍会被条件数放大——稳定算法也救不了病态问题。
 
 !!! abstract "定理 4.3（不稳定递推的误差放大）"
-    设递推 $I_n=1-nI_{n-1}$ 由精确初值 $I_0$ 产生 $I_n$，$\tilde I_n$ 由初值 $I_0+\epsilon_0$ 产生。则第 $n$ 步误差为
+    设 $I_n$ 由递推 $I_n=1-nI_{n-1}$ 与初值 $I_0$ 生成，$\tilde I_n$ 由同一递推与初值 $I_0+\epsilon_0$ 生成。则第 $n$ 步误差为
 
     $$\tilde I_n-I_n=(-1)^{n}n!\,\epsilon_0,$$
 
     即误差按阶乘增长，该递推不稳定。
 
 ??? note "证明"
-    **要证**：第 $n$ 步的绝对误差满足 $\epsilon_n=(-1)^{n}n!\,\epsilon_0$，从而 $|\epsilon_n|=n!\,|\epsilon_0|$ 按阶乘增长。
+    **要证**：第 $n$ 步的误差满足 $\epsilon_n=(-1)^{n}n!\,\epsilon_0$，从而 $|\epsilon_n|=n!\,|\epsilon_0|$ 按阶乘增长。
 
     记 $\epsilon_n=\tilde I_n-I_n$。把 $\tilde I_n=1-n\tilde I_{n-1}$ 与 $I_n=1-nI_{n-1}$ 相减，得 $\epsilon_n=-n\epsilon_{n-1}$。
 
@@ -162,7 +160,7 @@ $\kappa$ 只依赖问题，与算法无关；$\kappa\gg1$ 为**病态问题**（
     设 $I_n=\int_0^1x^{n}e^{x-1}\,dx$（$n\ge0$）。证明 $n\ge1$ 时 $I_n=1-nI_{n-1}$ 且 $I_n\to0$，并说明正向递推不稳定而反向递推稳定。
 
 ??? note "解答"
-    **解**：分部积分（取 $u=x^n$、$\mathrm{d}v=e^{x-1}\mathrm{d}x$）：
+    **解**：分部积分得
 
     $$I_n=\Big[x^{n}e^{x-1}\Big]_0^1-n\int_0^1x^{n-1}e^{x-1}\mathrm{d}x=1-nI_{n-1}.$$
 
@@ -170,7 +168,7 @@ $\kappa$ 只依赖问题，与算法无关；$\kappa\gg1$ 为**病态问题**（
 
     正向：由定理 4.3，误差放大 $n!$ 倍。双精度下 $\epsilon_0\sim10^{-16}$，$n=20$ 时 $20!\approx2.43\times10^{18}$，放大量已超过 $I_{20}$ 本身，结果完全失真。
 
-    反向：由 $I_{n-1}=(1-I_n)/n$，误差满足 $|\epsilon_{n-1}|=|\epsilon_n|/n$。从 $I_{30}=0$ 起算（$I_{30}<1/31$，起始误差 $<0.032$），经 30 步该误差缩小 $30!\approx2.65\times10^{32}$ 倍、传播到 $I_0$ 的部分约 $1.2\times10^{-34}$；各步新引入的舍入误差不会被放大，故总误差保持 $O(u)\approx10^{-16}$ 量级。$\square$
+    反向：由 $I_{n-1}=(1-I_n)/n$，误差满足 $|\epsilon_{n-1}|=|\epsilon_n|/n$。从 $I_{30}=0$ 起算（$I_{30}<1/31$，故起始误差 $<1/31$），经 30 步该误差缩小 $30!\approx2.65\times10^{32}$ 倍、传播到 $I_0$ 的部分约 $1.2\times10^{-34}$；各步新引入的舍入误差不会被放大，故总误差保持 $O(u)\approx10^{-16}$ 量级。$\square$
 
 ## 例题
 
@@ -186,7 +184,7 @@ $\kappa$ 只依赖问题，与算法无关；$\kappa\gg1$ 为**病态问题**（
 
     与真值的相对误差约 $2.5\times10^{-7}$，精度基本恢复。
 
-    这里问题本身良态：$f(x)=\sqrt{x+1}-\sqrt{x}$ 满足 $\frac{xf'(x)}{f(x)}=-\frac12\sqrt{\frac{x}{x+1}}\approx-0.5$，条件数 $\kappa\approx0.5$。失精完全来自中间量 $\sqrt{10^6+1}$ 与 $\sqrt{10^6}$ 的相减，是算法不稳定；改写公式即消除抵消。$\square$
+    这里问题本身良态：$f(x)=\sqrt{x+1}-\sqrt{x}$ 满足 $\frac{xf'(x)}{f(x)}=-\frac12\sqrt{\frac{x}{x+1}}\approx-0.5$，条件数 $\kappa\approx0.5$。失精来自中间量 $\sqrt{10^6+1}$ 与 $\sqrt{10^6}$ 的相减，是算法抵消；改写公式即消除抵消。$\square$
 
 !!! example "例 5.2（二次方程求根的稳定化）"
     在 4 位有效数字算术下解 $x^{2}-1000x+1=0$，并给出稳定的求根方法。
@@ -204,16 +202,13 @@ $\kappa$ 只依赖问题，与算法无关；$\kappa\gg1$ 为**病态问题**（
 
 ## 习题
 
-1. 设 $\bar x=2.718$ 是 $\mathrm{e}$ 的近似值。求绝对误差限与相对误差限，并判断 $\bar x$ 有几位有效数字。
+1. 设 $\bar x=2.718$ 是 $\mathrm{e}$ 的近似值。求绝对误差与相对误差，并判断 $\bar x$ 有几位有效数字。
 2. 写出 $\mathbb{F}(10,3,-2,2)$ 中正规格化数的个数，并给出最大数、最小正规格化数与机器精度。
-3. 设 $y=\frac{x_1x_2}{x_3}$（$x_i\neq0$）。求相对误差传播的一阶公式与该问题的条件数。
 
 ??? note "习题答案"
-    **1.** $|e|\le\frac12\times10^{-3}=5\times10^{-4}$；又 $\bar x=0.2718\times10^1$，$p=1$，由 $0.5\times10^{1-t}=5\times10^{-4}$ 得 $t=4$，即 4 位有效数字。相对误差限为 $\frac{5\times10^{-4}}{2.718}\approx1.8\times10^{-4}$。
+    **1.** $|e|=|\bar x-\mathrm{e}|\approx2.82\times10^{-4}$，$|e_r|\approx1.04\times10^{-4}$。又 $\bar x=0.2718\times10^1$，$p=1$，且 $2.82\times10^{-4}\le5\times10^{-4}=\frac12\times10^{1-4}$ 但大于 $\frac12\times10^{1-5}=5\times10^{-5}$，故有 $4$ 位有效数字。
 
     **2.** 尾数有 $9\times10\times10=900$ 种，指数 $q\in\{-2,-1,0,1,2\}$ 有 5 种，故正规格化数 $4500$ 个。最大数 $0.999\times10^{2}=99.9$，最小正规格化数 $0.100\times10^{-2}=10^{-3}$，机器精度 $\varepsilon_{\mathrm{mach}}=10^{1-3}=10^{-2}$（单位舍入误差 $u=5\times10^{-3}$）。
-
-    **3.** 取对数 $\ln y=\ln x_1+\ln x_2-\ln x_3$，微分得 $\delta_y\approx\delta_1+\delta_2-\delta_3$，放大因子为 $(1,1,-1)$，条件数 $\kappa=1+1+1=3$。
 
 ## 相关页面
 

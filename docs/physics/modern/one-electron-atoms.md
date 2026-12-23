@@ -3,7 +3,7 @@
 氢原子可见光区的巴耳末线系满足里德伯公式，谱线位置只由两个正整数决定，这是能级量子化最直接的经验证据。本页由此推导玻尔模型的轨道、速度与能级，再推广到类氢离子、同位素、里德伯态与奇特原子，并用原子实与量子亏损处理碱金属光谱。本页只讨论单电子与准单电子体系的能级位置与光谱规律，精细结构与外场效应的定量处理留到后续页面。
 
 !!! tip "前置与后续"
-    前置：[原子模型的发展](atomic-models.md)（玻尔假设与卢瑟福散射）、[量子论的起源：黑体辐射、光电效应与原子模型](../quantum/origins.md)（旧量子论）、[氢原子与角动量](../quantum/hydrogen.md)（角动量量子化；入门概要，本页只引用其结论）。
+    前置：[原子模型的发展](atomic-models.md)（玻尔假设与卢瑟福散射）、[量子论的起源：黑体辐射、光电效应与原子模型](../quantum/origins.md)（旧量子论）、[氢原子与角动量](../quantum/hydrogen.md)（角动量量子化；本页只引用其结论）。
     后续：[电子自旋与原子能级的精细结构](fine-structure.md)（双线与精细结构）、[自旋与泡利矩阵](../quantum/spin.md)（自旋与选择定则）、[交换对称性与多电子原子](../quantum/many-electron.md)（原子实与屏蔽）。
 
 ## 1. 氢原子光谱与线系规律
@@ -11,7 +11,7 @@
 氢原子在放电管中发出分立的线状光谱，可见光区最亮的是巴耳末系。把谱线位置换算成波数后，整条光谱可用两个正整数与一个常数完全刻画，这是本页模型的出发点。
 
 !!! abstract "定义 1.1（波数、光谱项与线系限）"
-    波数定义为 $\tilde\nu=1/\lambda=\nu/c$（$\nu$ 为频率，$\lambda$ 为真空波长）。氢原子光谱的经验规律可写成里德伯公式
+    波数定义为 $\tilde\nu=1/\lambda=\nu/c$（$\nu$ 为频率，$\lambda$ 为真空波长，$c$ 为真空光速）。氢原子光谱的经验规律可写成里德伯公式
 
     $$\tilde\nu=T(m)-T(n),\qquad T(n)=\frac{R}{n^2},$$
 
@@ -32,22 +32,22 @@
 经典电动力学预言加速的电子会不断辐射而落入原子核，原子不可能稳定。玻尔模型用定态与频率条件替换这一困难，并加入角动量量子化，把光谱项与定态能量对应起来。
 
 !!! abstract "定义 2.1（定态与跃迁假设）"
-    取电子质量 $m_{\mathrm e}$、核质量 $M$；两体相对运动用约化质量
+    取电子电荷 $-e$、质量 $m_{\mathrm e}$，核电荷 $+Ze$、质量 $M$，$Z$ 为核电荷数；两体相对运动用约化质量
 
     $$\mu=\frac{m_{\mathrm e}M}{m_{\mathrm e}+M}.$$
 
-    核固定近似（$M\gg m_{\mathrm e}$）下 $\mu\simeq m_{\mathrm e}$；核质量有限时必须用 $\mu$ 取代 $m_{\mathrm e}$。玻尔模型包含三条假设：
+    核固定近似（$M\gg m_{\mathrm e}$）下 $\mu\simeq m_{\mathrm e}$；核质量有限时必须用 $\mu$ 取代 $m_{\mathrm e}$。以下 $e$ 为元电荷，$h$ 为普朗克常数，$\hbar=h/(2\pi)$，$v$ 与 $r$ 为电子相对核的速度与圆轨道半径。玻尔模型包含三条假设：
 
     1. 定态假设：电子只能在一组分立的稳定轨道上运动，每个定态具有确定能量 $E_n$，处于定态时不辐射；
     2. 频率条件：从定态 $n$ 跃迁到 $m$ 时吸收或发射光子，$h\nu=E_n-E_m$；
     3. 角动量量子化：$L=\mu vr=n\hbar$，$n=1,2,3,\dots$，其中 $L$ 为电子相对核的轨道角动量。
 
 !!! abstract "定理 2.2（玻尔轨道、速度与能级）"
-    在点核、非相对论（$Z\alpha\ll1$）、圆轨道、忽略辐射的近似下，电子在电荷为 $+Ze$（$Z$ 为核电荷数）、质量为 $M$ 的核库仑场中相对运动（约化质量 $\mu$ 见定义 2.1），并满足 $L=n\hbar$，则
+    在点核、非相对论（$Z\alpha\ll1$）、圆轨道、忽略辐射的近似下，电子在电荷为 $+Ze$ 的核库仑场中相对运动，并满足 $L=n\hbar$，则
 
     $$r_n=\frac{m_{\mathrm e}}{\mu}\frac{n^2}{Z}a_0,\qquad v_n=\frac{Z\alpha c}{n},\qquad E_n=-\frac{\mu}{m_{\mathrm e}}\frac{Z^2}{n^2}Ry,$$
 
-    其中 $a_0=4\pi\varepsilon_0\hbar^2/(m_{\mathrm e}e^2)=0.0529\ \mathrm{nm}$，$\alpha=e^2/(4\pi\varepsilon_0\hbar c)\approx1/137$，$Ry=\tfrac12m_{\mathrm e}c^2\alpha^2=13.6\ \mathrm{eV}$，$v_n$ 为轨道速度。核固定时 $m_{\mathrm e}/\mu\to1$，$r_n=n^2a_0/Z$、$E_n=-Z^2Ry/n^2$。
+    其中 $a_0=4\pi\varepsilon_0\hbar^2/(m_{\mathrm e}e^2)=0.0529\ \mathrm{nm}$，$\alpha=e^2/(4\pi\varepsilon_0\hbar c)\approx1/137$，$Ry=\tfrac12m_{\mathrm e}c^2\alpha^2=13.6\ \mathrm{eV}$，$c$ 为真空光速，$\varepsilon_0$ 为真空介电常数；$v_n$ 为轨道速度。核固定时 $m_{\mathrm e}/\mu\to1$，$r_n=n^2a_0/Z$、$E_n=-Z^2Ry/n^2$。
 
 ??? note "推导"
     **要证**：在库仑圆轨道与 $L=n\hbar$ 条件下，$r_n,v_n,E_n$ 具有上述形式。
@@ -67,7 +67,7 @@
 
     $$\tilde\nu=\frac{E_n-E_m}{hc}=R_AZ^2\left(\frac{1}{m^2}-\frac{1}{n^2}\right),\qquad R_A=\frac{R_\infty}{1+m_{\mathrm e}/M},$$
 
-    其中 $R_\infty=\dfrac{m_{\mathrm e}e^4}{(4\pi\varepsilon_0)^2 4\pi\hbar^3c}=\dfrac{m_{\mathrm e}c\alpha^2}{2h}$，$M$ 为原子核质量，$R_A$ 为该核素体系的里德伯常数。
+    其中 $R_\infty=\dfrac{m_{\mathrm e}e^4}{(4\pi\varepsilon_0)^2 4\pi\hbar^3c}=\dfrac{m_{\mathrm e}c\alpha^2}{2h}$，$M$ 为原子核质量，$R_A$ 为该核素体系的里德伯常数，$R_\infty$ 为无限重核的极限值。
 
 ??? note "推导"
     **要证**：谱线波数满足里德伯公式，且常数为 $R_A=R_\infty/(1+m_{\mathrm e}/M)$。
@@ -87,23 +87,23 @@
 改变核电荷或核质量时，光谱按简单标度律移动；$\mathrm{He}^+$ 的皮克林线系与氢巴耳末系近似重合即源于此。两体问题需分离核与电子的运动，只保留相对坐标。
 
 !!! abstract "定义 3.1（类氢体系）"
-    一个电荷为 $+Ze$、质量为 $M$ 的核与一个电荷为 $-e$、质量为 $m$ 的粒子在库仑力下束缚，称为类氢体系；对电子取 $m=m_{\mathrm e}$。两体相对运动由定义 2.1 的约化质量 $\mu$ 描述，$Z$ 与 $M$ 是两个独立的控制参数。
+    一个电荷为 $+Ze$、质量为 $M$ 的核与一个电荷为 $-e$、质量为 $m_{\mathrm x}$ 的粒子在库仑力下束缚，称为类氢体系；对电子取 $m_{\mathrm x}=m_{\mathrm e}$，如 H（$Z=1$）、$\mathrm{He}^+$（$Z=2$）、$\mathrm{Li}^{2+}$（$Z=3$）。两体相对运动由定义 2.1 的约化质量 $\mu$ 描述，$Z$ 与 $M$ 是两个独立的控制参数。
 
 !!! abstract "命题 3.2（类氢标度律与同位素位移）"
-    在定理 2.2、2.3 的近似下，将 $m_{\mathrm e}$ 换成约化质量 $\mu$，类氢体系的轨道、能级与波数为
+    在定理 2.2、2.3 的近似下，类氢体系的能级与波数按约化质量标度为
 
-    $$r_n=\frac{m_{\mathrm e}}{\mu}\frac{n^2}{Z}a_0,\qquad E_n=-\frac{\mu}{m_{\mathrm e}}\frac{Z^2}{n^2}Ry,\qquad \tilde\nu=\frac{\mu}{m_{\mathrm e}}Z^2R_\infty\left(\frac{1}{m^2}-\frac{1}{n^2}\right).$$
+    $$E_n=-\frac{\mu}{m_{\mathrm e}}\frac{Z^2}{n^2}Ry,\qquad \tilde\nu=\frac{\mu}{m_{\mathrm e}}Z^2R_\infty\left(\frac{1}{m^2}-\frac{1}{n^2}\right).$$
 
-    同一元素两种同位素（核质量 $M_1<M_2$，相应里德伯常数 $R_1<R_2$）的同一谱线，其真空波长 $\lambda_1>\lambda_2$ 的相对差满足
+    同一元素两种同位素（核质量 $M_1<M_2$，相应里德伯常数 $R_1<R_2$）同一谱线的真空波长 $\lambda_1>\lambda_2$；在 $m_{\mathrm e}/M\ll1$ 下，相对差为
 
-    $$\frac{\lambda_1-\lambda_2}{\lambda_1}\simeq\frac{R_2-R_1}{R_1}\simeq m_{\mathrm e}\left(\frac{1}{M_1}-\frac{1}{M_2}\right).$$
+    $$\frac{\lambda_1-\lambda_2}{\lambda_1}\simeq m_{\mathrm e}\left(\frac{1}{M_1}-\frac{1}{M_2}\right).$$
 
 ??? note "推导"
     **要证**：类氢体系的能级与波数按 $\mu$ 标度，且同一谱线的同位素波长相对差满足上式。
 
-    **已知**：（1）定理 2.2、2.3 的公式已含 $\mu$，且 $\mu/m_{\mathrm e}=M/(m_{\mathrm e}+M)=1/(1+m_{\mathrm e}/M)$；（2）同一跃迁的波数正比于 $R_A$，$\lambda=1/\tilde\nu$；（3）$m_{\mathrm e}/M\ll1$。
+    **已知**：（1）定理 2.2、2.3 的公式已含 $\mu$，且 $\mu/m_{\mathrm e}=M/(m_{\mathrm e}+M)=1/(1+m_{\mathrm e}/M)\simeq1-m_{\mathrm e}/M$；（2）同一跃迁的波数正比于 $R_A$，$\lambda=1/\tilde\nu$；（3）$m_{\mathrm e}/M\ll1$。
 
-    **第一步（标度）**：定理 2.2 中 $r_n\propto n^2/(Z\mu)$、$E_n\propto \mu Z^2/n^2$；定理 2.3 中 $\tilde\nu\propto\mu Z^2(1/m^2-1/n^2)$。比较不同 $Z$、不同 $M$ 的体系只需替换 $\mu$ 与 $Z$。
+    **第一步（标度）**：定理 2.2 中 $E_n\propto\mu Z^2/n^2$，定理 2.3 中 $\tilde\nu\propto\mu Z^2(1/m^2-1/n^2)$；比较不同 $Z$、不同 $M$ 的体系只需替换 $\mu$ 与 $Z$。
 
     **第二步（波长比）**：同一跃迁 $1/\lambda\propto R_A$，故 $\lambda_1/\lambda_2=R_2/R_1$，从而 $(\lambda_1-\lambda_2)/\lambda_1=1-R_1/R_2=(R_2-R_1)/R_2\simeq(R_2-R_1)/R_1$。
 
@@ -113,7 +113,7 @@
 
 ## 4. 能级图、跃迁与连续谱
 
-能级图把定态画成水平线，是分析光谱的主要工具；轨道图（半径 $r_n$ 的同心圆）直观但轨道概念并不严格。取无限远静止电子为能量零点，束缚态能量均为负；能级值 $E_n$、激发能 $E_n-E_1$ 与电离能 $|E_1|$ 必须区分。以下取核固定近似（$\mu\simeq m_{\mathrm e}$）写成整数形式。
+能级图把定态画成水平线，是分析光谱的主要工具；轨道图（半径 $r_n$ 的同心圆）直观，但轨道概念并不严格。取无限远静止电子为能量零点，束缚态能量均为负；能级值 $E_n$、激发能 $E_n-E_1$ 与电离能 $|E_1|$ 必须区分。以下取核固定近似（$\mu\simeq m_{\mathrm e}$）写成整数形式。
 
 !!! abstract "命题 4.1（轨道间隔、能级间隔与连续谱）"
     在核固定近似下，类氢原子的相邻轨道半径之差与相邻能级间隔为
@@ -141,23 +141,23 @@
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
 | $E_n/\mathrm{eV}$ | $-13.6$ | $-3.40$ | $-1.51$ | $-0.850$ | $-0.544$ | 0 |
 
-第一激发能 $E_2-E_1=10.2\ \mathrm{eV}$，基态电离能 $|E_1|=13.6\ \mathrm{eV}$。发射光谱来自激发态向低能级的跃迁并因级联出现多个线系；吸收光谱通常从基态出发，冷氢原子只见赖曼系。连续区（$E>0$）的电子复合到束缚态 $n$ 时发出能量 $E+|E_n|$ 的连续谱；反之，$h\nu>|E_n|$ 时发生光电离。
+第一激发能 $E_2-E_1=10.2\ \mathrm{eV}$，基态电离能 $|E_1|=13.6\ \mathrm{eV}$。发射光谱来自激发态向低能级的跃迁，并因级联出现多个线系；吸收光谱通常从基态出发，冷氢原子只见赖曼系。连续区（$E>0$）的电子复合到束缚态 $n$ 时发出能量 $E+|E_n|$ 的连续谱；反之，$h\nu>|E_n|$ 时发生光电离。
 
-电偶极跃迁的选择定则为 $\Delta l=\pm1$、$\Delta m_l=0,\pm1$，其中 $l$ 为轨道角动量量子数、$m_l$ 为轨道磁量子数；更高阶多极与自旋规则见[原子物理](../quantum/atomic-physics.md)。玻尔模型只给出能级位置，不能解释 $l$ 简并的解除与碱金属双线，也不能给出谱线强度与选择定则；这些需要原子实、电子自旋与量子力学的跃迁理论（见[电子自旋与原子能级的精细结构](fine-structure.md)与[原子物理](../quantum/atomic-physics.md)）。
+玻尔模型只给出能级位置，不能解释能级的分裂（如碱金属双线）、谱线强度与选择定则；这些需要原子实、电子自旋与量子力学的跃迁理论，见[原子物理](../quantum/atomic-physics.md)与[定态微扰与散射](../qm/perturbation-scattering.md)。
 
 ## 5. 碱金属原子：穿透、屏蔽与量子亏损
 
-碱金属原子有一个 $ns$ 价电子，其余壳层全满。价电子可近似看成在原子实的球对称势中运动的单电子，但能级同时依赖 $n$ 与 $l$；以下忽略核质量修正（$m_{\mathrm e}/M\sim10^{-5}$），记 $R=R_\infty$。
+碱金属原子有一个 $ns$ 价电子，其余壳层全满。价电子可近似看成在原子实的球对称势中运动的单电子，但能级同时依赖 $n$ 与轨道角动量量子数 $l$；以下忽略核质量修正（$m_{\mathrm e}/M\sim10^{-5}$），记 $R=R_\infty$。
 
-!!! abstract "定义 5.1（原子实与量子亏损）"
-    碱金属的内层满壳层与原子核合称原子实，其总轨道角动量、总自旋均为零，对价电子只提供球对称的有效势；价电子出现在核附近、部分穿过内层电子壳层的现象称为穿透。把价电子能级写作
+!!! abstract "定义 5.1（原子实、穿透与量子亏损）"
+    碱金属的内层满壳层与原子核合称原子实；取基态原子实，其总轨道角动量与总自旋均为零，对价电子只提供球对称的有效势。价电子的态用主量子数 $n$ 与轨道角动量量子数 $l=0,1,\dots,n-1$ 标记，$l=0,1,2,3$ 分别记作 $s,p,d,f$。价电子出现在核附近、部分穿过内层电子壳层的现象称为穿透。把价电子能级写作
 
     $$E_{nl}=-\frac{hcR}{(n-\Delta_{nl})^2},$$
 
     其中 $\Delta_{nl}$ 称为量子亏损，$n^*=n-\Delta_{nl}$ 称为有效主量子数。
 
-!!! abstract "定理 5.2（穿透效应与量子亏损）"
-    若价电子感受到平均有效核电荷 $Z^*_{nl}>1$（忽略核质量修正），则
+!!! abstract "命题 5.2（有效核电荷与量子亏损）"
+    忽略核质量修正，若价电子感受到平均有效核电荷 $Z^*_{nl}>1$，则
 
     $$E_{nl}=-\frac{m_{\mathrm e}c^2\alpha^2}{2}\frac{Z_{nl}^{*2}}{n^2}=-\frac{hcR}{(n-\Delta_{nl})^2},\qquad \Delta_{nl}=n\left(1-\frac{1}{Z_{nl}^*}\right)>0.$$
 
@@ -185,7 +185,7 @@
 | $\Delta_{nd}$ | 0.0110 | 0.0134 | 0.0145 | 0.0156 | 0.0161 | 0.0155 |
 | $\Delta_{nf}$ | — | 0.0019 | 0.0026 | 0.0029 | 0.0036 | 0.0043 |
 
-以 $3s$、$3p$、$3d$ 为低能级（上态主量子数为 $n$），主线系为 $np\to3s$（$n\ge3$）、锐线系为 $ns\to3p$（$n\ge4$）、漫线系为 $nd\to3p$（$n\ge3$）、基线系为 $nf\to3d$（$n\ge4$），波数由 $E_{nl}$ 公式作差得到。除 $s$ 能级外，$l\ge1$ 的能级在电子自旋与轨道运动耦合下分裂为总角动量量子数 $j=l\pm1/2$ 的两层；因此主线系、锐线系呈双线，漫线系、基线系呈三线，Na 黄色双线 $589.0/589.6\ \mathrm{nm}$ 即主线系第一条。定量公式见[电子自旋与原子能级的精细结构](fine-structure.md)与[原子物理](../quantum/atomic-physics.md)。
+以 $3s$、$3p$、$3d$ 为低能级（上态主量子数为 $n$），主线系为 $np\to3s$（$n\ge3$）、锐线系为 $ns\to3p$（$n\ge4$）、漫线系为 $nd\to3p$（$n\ge3$）、基线系为 $nf\to3d$（$n\ge4$），波数由 $E_{nl}$ 公式作差得到。除 $s$ 能级外，$l\ge1$ 的能级在电子自旋与轨道运动耦合下分裂为总角动量量子数 $j=l\pm1/2$ 的两层；因此主线系、锐线系呈双线，漫线系、基线系呈三线，Na 黄色双线 $589.0/589.6\ \mathrm{nm}$ 即主线系第一条。定量公式见[电子自旋与原子能级的精细结构](fine-structure.md)。
 
 ## 6. 特殊单电子体系
 
@@ -207,9 +207,9 @@
 
     **结论**：高 $n$ 态的轨道与相邻能级间距按 $n$ 的幂次发散或收缩，能级越来越密。 $\square$
 
-取 $Z=1,n=100$：$r\approx0.53\ \mu\mathrm m$，$I\approx1.36\ \mathrm{meV}$，$\Delta E\approx27\ \mu\mathrm{eV}$；室温 $k_BT\approx25\ \mathrm{meV}$（$k_B$ 为玻尔兹曼常量）远大于 $I$，热碰撞即可使其电离，故里德伯原子需在高真空中研究。
+取 $Z=1,n=100$：$r\approx0.53\ \mu\mathrm m$，$I\approx1.36\ \mathrm{meV}$，$\Delta E\approx27\ \mu\mathrm{eV}$；室温 $k_BT\approx25\ \mathrm{meV}$（$k_B$ 为玻尔兹曼常量，$T$ 为温度）远大于 $I$，热碰撞即可使其电离，故里德伯原子需在高真空中研究。
 
-把电子换成质量 $m$、带负电的 $\mu^-$、$\pi^-$、$K^-$ 或反质子 $\bar p$，就得到奇特原子：仍用类氢公式，但以约化质量 $\mu=mM/(m+M)$（$M$ 为核质量）取代 $m_{\mathrm e}$，即 $E_n=-(\mu/m_{\mathrm e})Z^2Ry/n^2$、$r_n=(m_{\mathrm e}/\mu)(n^2/Z)a_0$。氢 $\mu$ 原子（约化质量 $\mu\approx186m_{\mathrm e}$）的基态电离能为 $2.53\ \mathrm{keV}$、半径为 $2.84\times10^{-13}\ \mathrm m$；对 $Z=50$ 的重核半径缩至 $5\times10^{-15}\ \mathrm m$ 量级，接近核半径，可用作探测核电荷分布与核磁矩的探针。
+把电子换成质量 $m_{\mathrm x}$、带负电的 $\mu^-$、$\pi^-$、$K^-$ 或反质子 $\bar p$，就得到奇特原子：仍用类氢公式，但以约化质量 $\mu=m_{\mathrm x}M/(m_{\mathrm x}+M)$（$M$ 为核质量）取代 $m_{\mathrm e}$，即 $E_n=-(\mu/m_{\mathrm e})Z^2Ry/n^2$、$r_n=(m_{\mathrm e}/\mu)(n^2/Z)a_0$。氢的 μ 子原子（约化质量 $\mu\approx186m_{\mathrm e}$）的基态电离能为 $2.53\ \mathrm{keV}$、半径为 $2.84\times10^{-13}\ \mathrm m$；对 $Z=50$ 的重核半径缩至 $5\times10^{-15}\ \mathrm m$ 量级，接近核半径，可用作探测核电荷分布与核磁矩的探针。
 
 若把原子核换成带正电的 $\mu^+$、$\pi^+$ 或正电子，则得到粒子素：$\mu^+e^-$ 为 $\mu$ 子素（约化质量约 $0.995m_{\mathrm e}$，寿命约 $2.2\ \mu\mathrm s$），$\pi^+e^-$ 为 $\pi$ 介子素；$e^+e^-$ 为电子偶素，约化质量 $\mu=m_{\mathrm e}/2$，故基态结合能 $6.8\ \mathrm{eV}$、玻尔半径 $2a_0=0.106\ \mathrm{nm}$。
 
@@ -225,17 +225,7 @@
 
     布喇开系系限：$\lambda_\infty=16/R_{\mathrm H}=1459\ \mathrm{nm}$，属红外区。
 
-!!! example "例 7.2（氦离子的里德伯常数与皮克林线）"
-    取 $R_\infty=1.0973732\times10^7\ \mathrm{m^{-1}}$ 与 $m_{\mathrm e}/m_{\mathrm p}=1/1836$，求 $\mathrm{He}^+$ 的里德伯常数及其 $6\to4$ 跃迁的真空波长，并解释该线与氢 $3\to2$ 线为何如此接近。
-
-??? note "解答"
-    $\mathrm{He}^+$ 的核质量为 $M\approx4m_{\mathrm p}$，故 $R_{\mathrm{He}^+}=R_\infty/[1+m_{\mathrm e}/(4m_{\mathrm p})]\approx1.0972238\times10^7\ \mathrm{m^{-1}}$。
-
-    对 $Z=2$ 的 $6\to4$ 跃迁，$1/\lambda=4R_{\mathrm{He}^+}(1/16-1/36)=(5/36)R_{\mathrm{He}^+}$，得 $\lambda\approx656.2\ \mathrm{nm}$，与 $\mathrm{H}_\alpha$ 的 $656.5\ \mathrm{nm}$ 仅差约 $0.3\ \mathrm{nm}$。
-
-    两跃迁的系数均为 $5/36$，差别只剩 $R_{\mathrm{He}^+}$ 与 $R_{\mathrm H}$ 的微小不同，故两线几乎重合。
-
-!!! example "例 7.3（用量子亏损估算钠黄线）"
+!!! example "例 7.2（用量子亏损估算钠黄线）"
     钠原子 $3s$ 与 $3p$ 的量子亏损分别为 $\Delta_s=1.373$、$\Delta_p=0.883$。取 $R_\infty=1.0973732\times10^7\ \mathrm{m^{-1}}$，估算 $3p\to3s$ 的真空波长，并与观测的 $589.0\ \mathrm{nm}$、$589.6\ \mathrm{nm}$ 双线比较。
 
 ??? note "解答"
@@ -245,19 +235,14 @@
 
 1. 氢原子 $n=6\to5$ 的谱线属于哪个线系？求其真空波长与该线系的系限波长。
 2. 某类氢离子的赖曼系第一条线真空波长为 $30.4\ \mathrm{nm}$。求核电荷数 $Z$、该离子种类及其基态电离能。
-3. 钠原子锐线系第一条为 $4s\to3p$。取 $\Delta_s(n=4)=1.358$、$\Delta_p(n=3)=0.883$，求其真空波长。
 
 ??? note "习题答案"
     **1.** 属普丰德系；$1/\lambda=R_{\mathrm H}(1/25-1/36)=11R_{\mathrm H}/900$，得 $\lambda\approx7459.9\ \mathrm{nm}$；系限 $\lambda_\infty=25/R_{\mathrm H}\approx2279.4\ \mathrm{nm}$。
 
     **2.** $1/\lambda=Z^2R_\infty(1-1/4)$，故 $Z^2=(30.4\ \mathrm{nm})^{-1}/(0.75R_\infty)\approx4.00$，得 $Z=2$，即 $\mathrm{He}^+$；基态电离能 $=13.6\times4\ \mathrm{eV}=54.4\ \mathrm{eV}$。
 
-    **3.** $1/\lambda=R_\infty[(3-0.883)^{-2}-(4-1.358)^{-2}]=R_\infty(0.2231-0.1433)=0.0799R_\infty$，得 $\lambda\approx1141\ \mathrm{nm}$，属红外区。
-
 ## 相关页面
 
-- 先修：[原子模型的发展](atomic-models.md)（玻尔假设与卢瑟福散射）。
-- 后续：[电子自旋与原子能级的精细结构](fine-structure.md)（双线与精细结构）。
-- 相关：[原子物理](../quantum/atomic-physics.md)（选择定则与原子光谱）。
-- 相关：[定态微扰与散射](../qm/perturbation-scattering.md)（微扰方法）。
-- 本区：[Zeeman 效应与 Stark 效应](zeeman-stark.md)（外场中的能级分裂）。
+- 先修：[原子模型的发展](atomic-models.md)：玻尔假设与卢瑟福散射。
+- 后续：[电子自旋与原子能级的精细结构](fine-structure.md)：碱金属双线与精细结构。
+- 本区：[Zeeman 效应与 Stark 效应](zeeman-stark.md)：外场中的能级分裂。

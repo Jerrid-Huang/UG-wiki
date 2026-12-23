@@ -1,238 +1,222 @@
 # 不完备性定理
 
-前面几页把“证明”完全形式化了：$\mathrm{KN}$ 的定理可以被机械枚举，证明可以被机械检查。本页问一个反向的问题——这套形式系统能否证明一切算术真理？答案是否定的。Gödel 用一条自指的句子造出“我不可证”，从而证明任何足够强的形式算术都不完备；Church 与 Turing 则把这一结论翻译成“不存在判定算法”。本页给出这两条主线的准确陈述与证明骨架。
+在[形式算术与递归函数](formal-arithmetic.md) 把语法算术化、[递归论：递归函数与可计算性](recursion-theory.md) 给出可计算性刻画之后，本页把“$A$ 在 $\mathrm{KN}$ 中可证”写成算术公式，用对角线引理构造自指句，再证明 Gödel 第一、第二不完备性定理与 Gödel–Rosser 定理，并讨论不可判定性与 Tarski 不可定义性。它处在“形式化—算术化—界限”链条的末端：$\mathrm{KN}$ 不完备，且不能在自身内部证明自身的一致性。
 
 !!! tip "前置与后续"
-    前置：[形式算术与递归函数](formal-arithmetic.md)（可表示性、Gödel 编码、唯一读法引理）、[递归论：递归函数与可计算性](recursion-theory.md)（递归可枚举集、算术层级、Turing 机与 Church 论题）、[谓词演算](predicate.md)（可靠性与完全性）、[命题演算](propositional.md)（反证律）。后续：可计算性与复杂性的边界 [NP 完全性](../../cs/algo/topics/np.md)、[递归式与主定理](../../cs/algo/recurrences.md)；哲学讨论见 [术语表](../../appendix/glossary.md) 中的“可计算性”。
+    前置：[形式算术与递归函数](formal-arithmetic.md)（可表示性、Gödel 编码与唯一读法引理）、[递归论：递归函数与可计算性](recursion-theory.md)（递归可枚举集、算术层级、停机问题与 Church 论题）、[谓词演算](predicate.md)（$\mathrm{K}$ 的可靠性）、[命题演算](propositional.md)（反证律）。后续：本页是阅读顺序的终点，无后续知识点页面。
+
+本页与[形式算术与递归函数](formal-arithmetic.md)、[递归论：递归函数与可计算性](recursion-theory.md) 分工：可表示性的完整证明、Gödel 编码与语法集的递归性在前者，递归可枚举集、算术层级与 Turing 机的完整讨论在后者；本页只复述所需结论并交叉引用，完整展开自指构造与各个界限定理。
 
 ## 1. 可证性谓词与对角线引理
 
-### 1.1 把“可证”变成公式
+要把元语言的“$A$ 可证”变成 $\mathrm{KN}$ 的公式，需要证明关系可表示；要让公式谈论自身，需要替换函数可表示。本页沿用[谓词演算](predicate.md) 定义 1.2 的缩写与[形式算术与递归函数](formal-arithmetic.md) 定义 2.1 的数字记号 $\overline n$。
 
-!!! abstract "定义 1.1（证明谓词与可证性谓词）"
-    由唯一读法引理，“$m$ 是公式 $A$ 的一个证明的 Gödel 数”是原始递归关系。取它在 $\mathrm{KN}$ 中的表示公式 $\mathrm{Prf}(x,y)$。定义**可证性谓词**
+!!! abstract "定义 1.1（证明谓词与基本概念）"
+    由唯一读法引理与 $\mathrm{KN}$ 的递归性（[形式算术与递归函数](formal-arithmetic.md) 定理 6.1、6.3），关系“$x$ 是末项为 $y$ 的证明的 Gödel 数”是递归的。取它在 $\mathrm{KN}$ 中的表示公式 $\mathrm{Prf}(x,y)$，并定义**可证性谓词**
 
     $$\mathrm{Prov}(y):=\exists x\,\mathrm{Prf}(x,y).$$
 
-    于是 $\mathrm{Prov}(\ulcorner A\urcorner)$ 就是“$A$ 在 $\mathrm{KN}$ 中可证”这句话在 $\mathrm{KN}$ 内部的翻译。称 $\mathrm{KN}$ **$\omega$-一致**（$\omega$-consistent），若不存在公式 $A(x)$ 使 $\mathrm{KN}\vdash\exists xA(x)$ 且对每个 $n$ 都有 $\mathrm{KN}\vdash\neg A(\overline{n})$。
+    于是 $\mathrm{Prov}(\ulcorner A\urcorner)$ 是“$A$ 在 $\mathrm{KN}$ 中可证”在 $\mathrm{KN}$ 内部的翻译。记元语言函数 $\mathrm{sub}(m,n)$ 为：当 $m=\ulcorner C\urcorner$ 且 $C$ 的自由变元只有 $x$ 时，$\mathrm{sub}(m,n)=\ulcorner C(\overline n)\urcorner$；它是[形式算术与递归函数](formal-arithmetic.md) 定理 6.3 的替换函数的特例，在 $\mathrm{KN}$ 中的表示公式记作 $\mathrm{Sub}(x,y,z)$。
 
-$\mathrm{Prov}$ 有三条关键性质，它们都可以由 $\mathrm{Prf}$ 的可表示性与归纳模式推出：
+    对形式系统 $T$（下文取 $T=\mathrm{KN}$ 或 $\mathrm{KN}$ 的扩张），称 $T$ **一致**，若不存在公式 $C$ 使 $T\vdash C$ 且 $T\vdash\neg C$；称 $T$ **$\omega$-一致**（$\omega$-consistent），若不存在只含自由变元 $x$ 的公式 $A(x)$ 使 $T\vdash\exists xA(x)$ 且对每个 $n$ 都有 $T\vdash\neg A(\overline n)$。称 $T$ **不完备**（incomplete），若存在闭式 $A$ 使 $T\nvdash A$ 且 $T\nvdash\neg A$。
 
-1. **（D1）** 若 $\mathrm{KN}\vdash A$，则 $\mathrm{KN}\vdash\mathrm{Prov}(\ulcorner A\urcorner)$——把这个具体证明的 Gödel 数算出来即可；
-2. **（D2）** $\mathrm{KN}\vdash\mathrm{Prov}(\ulcorner A\to B\urcorner)\to\bigl(\mathrm{Prov}(\ulcorner A\urcorner)\to\mathrm{Prov}(\ulcorner B\urcorner)\bigr)$——把两个证明拼接起来，这一步要在 $\mathrm{KN}$ 内部做归纳；
-3. **（D3）** $\mathrm{KN}\vdash\mathrm{Prov}(\ulcorner A\urcorner)\to\mathrm{Prov}(\ulcorner\mathrm{Prov}(\ulcorner A\urcorner)\urcorner)$——因为“$x$ 是 $A$ 的证明”本身是可判定的，其证明可以统一地造出来。
+下面的三条**可导出性条件**（derivability conditions）是证明第二不完备性定理的输入。
 
-$\omega$-一致性比一致性更强：它排除“系统一致地否认每个具体的反例，却又断言存在反例”这种情形。第一不完备性定理的原始版本需要它，第 3 节的 Rosser 改进则不再需要。
-
-这三条性质在文献中通常称为**可导出性条件**（derivability conditions，通常记作 D1、D2、D3）：D1 是“可证者其可证性可证”，D2 是“可证性对 MP 封闭”，D3 是“可证性本身可证”。第二不完备性定理的证明只需要它们，因此也适用于任何满足 D1–D3 的系统。
-
-### 1.2 对角线引理
-
-!!! abstract "定理 1.1（对角线引理）"
-    对任意只含一个自由变元 $x$ 的公式 $A(x)$，存在闭式 $B$ 使 $\mathrm{KN}\vdash B\leftrightarrow A(\ulcorner B\urcorner)$。
+!!! abstract "命题 1.2（可导出性条件）"
+    定义 1.1 的 $\mathrm{Prov}$ 满足：
+    1. (D1) 若 $\mathrm{KN}\vdash A$，则 $\mathrm{KN}\vdash\mathrm{Prov}(\ulcorner A\urcorner)$；
+    2. (D2) $\mathrm{KN}\vdash\mathrm{Prov}(\ulcorner A\to B\urcorner)\to\bigl(\mathrm{Prov}(\ulcorner A\urcorner)\to\mathrm{Prov}(\ulcorner B\urcorner)\bigr)$；
+    3. (D3) $\mathrm{KN}\vdash\mathrm{Prov}(\ulcorner A\urcorner)\to\mathrm{Prov}(\ulcorner\mathrm{Prov}(\ulcorner A\urcorner)\urcorner)$。
 
 ??? note "证明"
-    **要证**：对给定的单变元公式 $A(x)$，构造闭式 $B$ 使 $\mathrm{KN}\vdash B\leftrightarrow A(\ulcorner B\urcorner)$。
+    **要证**：D1 是元语言的蕴含，D2、D3 是 $\mathrm{KN}$ 内的定理。
 
-    把公式 $A(x)$ 的 Gödel 数记为 $a=\ulcorner A(x)\urcorner$，并考虑代入函数 $\mathrm{sub}(m,n)$：它的值是“把数字 $\overline n$ 代入 Gödel 数为 $m$ 的公式的自由变元所得公式的 Gödel 数”。$\mathrm{sub}$ 是原始递归的：只需分解 $m$ 找出自由变元的位置，再按符号逐个重写，最后重新编码。
+    **已知**：定义 1.1；[形式算术与递归函数](formal-arithmetic.md) 定理 5.1（递归关系可表示）、定理 6.3；[递归论：递归函数与可计算性](recursion-theory.md) 定义 4.3（算术层级）；公理模式 (N7)。
 
-    由 [形式算术与递归函数](formal-arithmetic.md) 的定理 5.1（递归函数的可表示性），$\mathrm{sub}$ 在 $\mathrm{KN}$ 中有表示公式，特别地存在公式 $\mathrm{Sub}(x,y,z)$ 使 $\mathrm{KN}\vdash\mathrm{Sub}(\overline m,\overline n,z)\leftrightarrow z=\overline{\mathrm{sub}(m,n)}$。
+    **第一步（D1）**：设 $\mathrm{KN}\vdash A$，取其一个证明的 Gödel 数 $n$。关系 $\mathrm{Prf}(n,\ulcorner A\urcorner)$ 为真，由 $\mathrm{Prf}$ 可表示得 $\mathrm{KN}\vdash\mathrm{Prf}(\overline n,\ulcorner A\urcorner)$，再用存在概括得 $\mathrm{KN}\vdash\mathrm{Prov}(\ulcorner A\urcorner)$。
 
-    现在取 $B:=A\bigl(\mathrm{sub}(a,a)\bigr)$，即把数字 $\overline a$ 代入 $A(x)$ 后得到的闭式。注意 $\mathrm{sub}(a,a)$ 恰好就是 $\ulcorner B\urcorner$ 的值：因为 $A$ 的 Gödel 数是 $a$，代入的正是 $\overline a$。于是由 $\mathrm{sub}$ 的可表示性，$\mathrm{KN}\vdash\overline{\mathrm{sub}(a,a)}=\ulcorner B\urcorner$，再用等词替换定理即得 $\mathrm{KN}\vdash B\leftrightarrow A(\ulcorner B\urcorner)$。$\square$
+    **第二步（D2）**：给 $A\to B$ 与 $A$ 的证明，把它们首尾相接，并在末尾用 MP 写出 $B$，得到 $B$ 的证明。这一拼接函数递归，故可表示：$\mathrm{KN}\vdash\mathrm{Prf}(x,\ulcorner A\to B\urcorner)\land\mathrm{Prf}(y,\ulcorner A\urcorner)\to\mathrm{Prov}(\ulcorner B\urcorner)$。利用经典逻辑把两个存在假定合并后使用这个蕴含，即得 D2。
 
-这条引理是本页的技术核心。它的作用是把“关于 $B$ 的话”变成“$B$ 本身”：只要你能写出一条对 Gödel 数作判断的公式 $A(x)$，就一定存在闭式 $B$，使 $B$ 断言“我的 Gödel 数满足 $A$”。自指之所以可能，完全依靠[形式算术与递归函数](formal-arithmetic.md) §6 的编码与 §5 的可表示性。
+    **第三步（D3）**：$\mathrm{Prov}$ 有形状 $\exists x\,\mathrm{Prf}(x,y)$，因而是 $\Sigma_1$ 公式。对 $\Sigma_1$ 闭式的构造归纳证明形式化的 $\Sigma_1$ 完全性 $\sigma\to\mathrm{Prov}(\ulcorner\sigma\urcorner)$：原子情形用 $\mathrm{Prf}$ 的表示性取出具体证明码，存在量词步用存在概括，有界量词步用 (N7) 对有界搜索归纳；取 $\sigma:=\mathrm{Prov}(\ulcorner A\urcorner)$ 即得 D3。
 
-要强调：这是一条**可证等价**，而不是“$B$ 恰好就是 $A(\ulcorner B\urcorner)$”。$B$ 与 $A(\ulcorner B\urcorner)$ 是两个不同的公式（前者短，后者含巨大的数字），只是 $\mathrm{KN}$ 能证明它们同真同假。正是这一点使自指不产生语法矛盾。
+    **结论**：D1–D3 成立。$\square$
+
+!!! abstract "定理 1.3（对角线引理）"
+    对任意只含自由变元 $x$ 的公式 $A(x)$，存在闭式 $B$ 使 $\mathrm{KN}\vdash B\leftrightarrow A(\ulcorner B\urcorner)$。
+
+??? note "证明"
+    **要证**：构造闭式 $B$ 使 $\mathrm{KN}\vdash B\leftrightarrow A(\ulcorner B\urcorner)$。
+
+    **已知**：定义 1.1 的 $\mathrm{Sub}$；[形式算术与递归函数](formal-arithmetic.md) 定理 5.1、定理 6.3。
+
+    **第一步（构造自指公式）**：令 $\Theta(x):=\exists z\bigl(\mathrm{Sub}(x,x,z)\land A(z)\bigr)$，记 $a=\ulcorner\Theta(x)\urcorner$，取 $B:=\Theta(\overline a)$。则 $B$ 是闭式，且由 $\mathrm{sub}$ 的定义有 $\ulcorner B\urcorner=\mathrm{sub}(a,a)$。
+
+    **第二步（消去 $\mathrm{Sub}$）**：由 $\mathrm{Sub}$ 可表示，$\mathrm{KN}\vdash\forall z\bigl(\mathrm{Sub}(\overline a,\overline a,z)\leftrightarrow z=\overline{\ulcorner B\urcorner}\bigr)$；于是 $\Theta(\overline a)$ 与 $A(\overline{\ulcorner B\urcorner})$ 可证等价，即 $\mathrm{KN}\vdash B\leftrightarrow A(\ulcorner B\urcorner)$。
+
+    **结论**：这样的闭式 $B$ 存在。$\square$
+
+注意定理给出的是**可证等价** $\mathrm{KN}\vdash B\leftrightarrow A(\ulcorner B\urcorner)$，不是 $B$ 与 $A(\ulcorner B\urcorner)$ 字面相同。
 
 ## 2. Gödel 第一不完备性定理
 
+取 $A(x):=\neg\mathrm{Prov}(x)$，由定理 1.3 得到断言“我不可证”的闭式。
+
 !!! abstract "定理 2.1（Gödel 第一不完备性定理）"
-    设 $\mathrm{N}$ 是 $\mathrm{KN}$ 的算术公理集。则 (i) 若 $\mathrm{N}$ 无矛盾，则 $\mathrm{N}\nvdash G$；(ii) 若 $\mathrm{N}$ $\omega$-无矛盾，则 $\mathrm{N}\nvdash\neg G$。特别地，若 $\mathrm{N}$ 是 $\omega$-无矛盾的，则 $G$ 是 $\mathrm{N}$ 的不可判定闭式：$\mathrm{N}\nvdash G$ 且 $\mathrm{N}\nvdash\neg G$。
+    设 $\mathrm{KN}$ 一致。对定理 1.3 给出的闭式 $G$（满足 $\mathrm{KN}\vdash G\leftrightarrow\neg\mathrm{Prov}(\ulcorner G\urcorner)$）：
+    1. $\mathrm{KN}\nvdash G$；
+    2. 若 $\mathrm{KN}$ 还 $\omega$-一致，则 $\mathrm{KN}\nvdash\neg G$。
 
 ??? note "证明"
-    **要证**：$G$ 与 $\neg G$ 在 $\mathrm{KN}$ 中均不可证，其中 $A(x):=\neg\mathrm{Prov}(x)$、$G$ 是定理 1.1 给出的闭式。
+    **要证**：在一致假设下 $\mathrm{KN}\nvdash G$；在 $\omega$-一致假设下 $\mathrm{KN}\nvdash\neg G$。
 
-    取 $A(x):=\neg\mathrm{Prov}(x)$，由对角线引理得闭式 $G$ 使
+    **已知**：定理 1.3 的 $G$；命题 1.2 的 D1；$\mathrm{Prf}$ 的可表示性；定义 1.1 的 $\omega$-一致。
 
-    $$\mathrm{KN}\vdash G\leftrightarrow\neg\mathrm{Prov}(\ulcorner G\urcorner),$$
+    **第一步（排除 $G$）**：若 $\mathrm{KN}\vdash G$，由等价式得 $\mathrm{KN}\vdash\neg\mathrm{Prov}(\ulcorner G\urcorner)$，而 D1 给出 $\mathrm{KN}\vdash\mathrm{Prov}(\ulcorner G\urcorner)$；两者使 $\mathrm{KN}$ 不一致，与假设矛盾，故 (1)。
 
-    即 $G$ 断言“我不可证”。
+    **第二步（排除 $\neg G$）**：设 $\mathrm{KN}$ $\omega$-一致且 $\mathrm{KN}\vdash\neg G$。由等价式与经典逻辑得 $\mathrm{KN}\vdash\mathrm{Prov}(\ulcorner G\urcorner)$，即 $\mathrm{KN}\vdash\exists x\,\mathrm{Prf}(x,\ulcorner G\urcorner)$。另一方面 (1) 给出 $\mathrm{KN}\nvdash G$，故每个 $n$ 都不是 $G$ 的证明的编号；由 $\mathrm{Prf}$ 的可表示性，对每个 $n$ 有 $\mathrm{KN}\vdash\neg\mathrm{Prf}(\overline n,\ulcorner G\urcorner)$。取 $A(x):=\mathrm{Prf}(x,\ulcorner G\urcorner)$，这与 $\omega$-一致的定义冲突，故 (2)。
 
-    **第一步：$\mathrm{KN}\nvdash G$。** 若 $\mathrm{KN}\vdash G$，由性质 1 得 $\mathrm{KN}\vdash\mathrm{Prov}(\ulcorner G\urcorner)$；又由 $G$ 与 MP 得 $\mathrm{KN}\vdash\neg\mathrm{Prov}(\ulcorner G\urcorner)$。两者合起来使 $\mathrm{KN}$ 不一致，与 $\omega$-一致性（特别地，一致性）矛盾。
+    **结论**：两结论成立。$\square$
 
-    **第二步：$\mathrm{KN}\nvdash\neg G$。** 设 $\mathrm{KN}\vdash\neg G$。由性质 1，$\mathrm{KN}\vdash\mathrm{Prov}(\ulcorner\neg G\urcorner)$。另一方面 $\neg G$ 等价于 $\mathrm{Prov}(\ulcorner G\urcorner)$，即 $\mathrm{KN}\vdash\exists x\,\mathrm{Prf}(x,\ulcorner G\urcorner)$。而由第一步，$G$ 不可证，故对每个具体的 $n$ 都有 $\mathrm{KN}\vdash\neg\mathrm{Prf}(\overline n,\ulcorner G\urcorner)$（$\mathrm{Prf}$ 是可表示的递归关系）。这正是“存在一个 $x$ 满足 $\mathrm{Prf}$，但每个具体的 $n$ 都被否认”，与 $\omega$-一致性直接冲突。
-
-    故 $G$ 与 $\neg G$ 都不可证。$\square$
-
-!!! example "例 2.1（Gödel 句读起来是什么样）"
-    把 $G$ 的内容用自然语言写出来，并说明为什么它不是悖论。
-
-??? note "解答"
-    $G$ 断言的是“不存在 $x$ 使 $\mathrm{Prf}(x,\ulcorner G\urcorner)$”，也就是“没有 $G$ 的证明”。在标准模型中，由于 $G$ 确实不可证（定理 2.1 第一步），这句话为**真**。
-
-    它看似说谎者悖论“本句为假”，其实不同：说谎者悖论写的是 $G\leftrightarrow\neg G$，直接矛盾；而这里写的是 $G\leftrightarrow\neg\mathrm{Prov}(\ulcorner G\urcorner)$，“可证”是系统内部的一个 $\Sigma_1$ 谓词，与“为真”并不是同一个概念。$G$ 为真却不可证，正是系统不完备的体现。$\square$
-
-这一结论可以推广：任何一致的、能解释 $\mathrm{KN}$ 的 r.e. 理论都不完备。只要一个理论能表达加法与乘法、能表示递归函数，Gödel 的构造就能在其中重演，因为对角线引理与定理 2.1 只用到“编码 + 可表示性 + 可证性的三条性质”。
-
-反过来说，完备的 r.e. 理论必然是弱的：命题演算的重言式集是完备且可判定的，因为其中没有量词；一旦加上量词与算术，编码就变得可能，自指也就随之出现。**不完备性的代价是表达力**，而不是逻辑本身有缺陷。
+因此当 $\mathrm{KN}$ $\omega$-一致时，$G$ 与 $\neg G$ 均不可证，$\mathrm{KN}$ 不完备；把 $\omega$-一致减弱为一致正是下一节的 Rosser 技巧。
 
 ## 3. Gödel–Rosser 定理与第二不完备性定理
 
+Gödel–Rosser 句把“更小的证明编号”写进公式，使排除 $R$ 与 $\neg R$ 都只用到一致性；第二定理则把命题 1.2 用于定理 2.1 的 Gödel 句。
+
+称 $T$ 是 $\mathrm{KN}$ 的**递归扩张**，若 $T$ 与 $\mathrm{KN}$ 同语言、包含 $\mathrm{KN}$ 的公理，且其公理集的 Gödel 数集是递归集（[递归论：递归函数与可计算性](recursion-theory.md) 定义 2.1）。与[形式算术与递归函数](formal-arithmetic.md) 定理 6.3 的论证相同，$T$ 的证明关系也是递归的；记它的表示公式为 $\mathrm{Prf}_T(x,y)$，并记 $y\le x$ 为 $\exists z\,(y+z=x)$ 的缩写。
+
 !!! abstract "定理 3.1（Gödel–Rosser 定理）"
-    设 $\mathrm{N}$ 是 $\mathrm{KN}$ 的算术公理集。$\mathrm{N}$ 的任何递归无矛盾扩张 $\mathrm{N}^*$ 都不完备：若 $\mathrm{N}^*\supseteq\mathrm{N}$ 无矛盾，且 $\mathrm{PA}^*$ 是 $\mathrm{N}^*$ 中全部公理的 Gödel 数集且为递归集，则存在 $\mathrm{KN}$ 的闭式 $R$ 使 $\mathrm{N}^*\nvdash R$ 且 $\mathrm{N}^*\nvdash\neg R$。取 $\mathrm{N}^*=\mathrm{N}$ 即得：若 $\mathrm{KN}$ 一致，则存在闭式 $R$ 使 $\mathrm{KN}\nvdash R$ 且 $\mathrm{KN}\nvdash\neg R$。
+    设 $T$ 是 $\mathrm{KN}$ 的一致递归扩张。则存在闭式 $R$ 满足
+
+    $$T\vdash R\leftrightarrow\forall x\Bigl(\mathrm{Prf}_T(x,\ulcorner R\urcorner)\to\exists y\bigl(y\le x\land\mathrm{Prf}_T(y,\ulcorner\neg R\urcorner)\bigr)\Bigr),$$
+
+    且 $T\nvdash R$、$T\nvdash\neg R$。特别地，若 $\mathrm{KN}$ 一致，取 $T=\mathrm{KN}$，得 $\mathrm{KN}$ 不完备。
 
 ??? note "证明"
-    **要证**：只用 $\mathrm{KN}$ 的一致性，Rosser 句 $R$ 与 $\neg R$ 均不可证。
+    **要证**：上述 $R$ 与 $\neg R$ 在 $T$ 中均不可证。
 
-    取**Rosser 句** $R$ 使
+    **已知**：$T$ 的证明关系递归，故由[形式算术与递归函数](formal-arithmetic.md) 定理 5.1 可表示；定理 1.3（对角线引理）；$T$ 一致。
 
-    $$\mathrm{KN}\vdash R\leftrightarrow\forall x\Bigl(\mathrm{Prf}(x,\ulcorner R\urcorner)\to\exists y\bigl(y\le x\land\mathrm{Prf}(y,\ulcorner\neg R\urcorner)\bigr)\Bigr),$$
+    **第一步（构造 $R$）**：由 $T$ 的公理集递归，$\mathrm{Prf}_T$ 可表示。把“$x$ 是 $R$ 的证明”“$y$ 是 $\neg R$ 的证明”借助 $\mathrm{Sub}$ 与否定编码函数写成关于 $R$ 的 Gödel 数的公式（否定编码函数可由唯一读法引理能行计算，故可表示），再用定理 1.3 的对角构造取闭式 $R$ 满足上面的等价式。
 
-    即“对 $R$ 的每个证明，都存在一个编号不大于它的 $\neg R$ 的证明”。
+    **第二步（排除 $T\vdash R$）**：若 $T\vdash R$，取 $R$ 的一个 $T$-证明编号 $m$。由等价式与 $\mathrm{Prf}_T$ 的可表示性得 $T\vdash\exists y\le\overline m\,\mathrm{Prf}_T(y,\ulcorner\neg R\urcorner)$。由一致性 $T\nvdash\neg R$，故对每个 $n\le m$ 有 $T\vdash\neg\mathrm{Prf}_T(\overline n,\ulcorner\neg R\urcorner)$；有限多个合起来反驳上述存在式，矛盾。
 
-    设 $\mathrm{KN}\vdash R$，取它最小的证明编号 $m$。由 $R$ 可推出 $\exists y\bigl(y\le\overline m\land\mathrm{Prf}(y,\ulcorner\neg R\urcorner)\bigr)$；由于 $m$ 最小、且 $\neg R$ 不可证（否则与一致性冲突），可逐项验证 $y<\overline m$ 的每个数都不满足 $\mathrm{Prf}(y,\ulcorner\neg R\urcorner)$，于是 $\mathrm{KN}\vdash\neg\exists y\bigl(y\le\overline m\land\mathrm{Prf}(y,\ulcorner\neg R\urcorner)\bigr)$，矛盾。
+    **第三步（排除 $T\vdash\neg R$）**：若 $T\vdash\neg R$，取 $\neg R$ 的 $T$-证明编号 $m$。由等价式取否定得 $T\vdash\exists x\bigl(\mathrm{Prf}_T(x,\ulcorner R\urcorner)\land\forall y\le x\,\neg\mathrm{Prf}_T(y,\ulcorner\neg R\urcorner)\bigr)$。若 $x\ge m$，则第二个合取项与 $T\vdash\mathrm{Prf}_T(\overline m,\ulcorner\neg R\urcorner)$ 冲突；若 $x<m$，一致性给出 $T\nvdash R$，故对每个 $n<m$ 有 $T\vdash\neg\mathrm{Prf}_T(\overline n,\ulcorner R\urcorner)$，有限多个合起来排除这种 $x$。两种情形都矛盾，故 $T\nvdash\neg R$。
 
-    对称地，设 $\mathrm{KN}\vdash\neg R$。由一致性，$R$ 不可证，故对每个 $k$ 都有 $\mathrm{KN}\vdash\neg\mathrm{Prf}(\overline k,\ulcorner R\urcorner)$。而 $\neg R$ 等价于
+    **结论**：$R$ 与 $\neg R$ 均不可证。$\square$
 
-    $$\exists x\Bigl(\mathrm{Prf}(x,\ulcorner R\urcorner)\land\forall y\bigl(y\le x\to\neg\mathrm{Prf}(y,\ulcorner\neg R\urcorner)\bigr)\Bigr),$$
-
-    逐项验证又给出对每个 $k$ 有 $\mathrm{KN}\vdash\neg\mathrm{Prf}(\overline k,\ulcorner R\urcorner)$，故整个存在式可被反驳，与 $\mathrm{KN}\vdash\neg R$ 冲突。两个方向都不可能，故 $R$ 与 $\neg R$ 在 $\mathrm{KN}$ 中都不可证。$\square$
-
-Rosser 技巧的要点是**把两个证明都变成可比较的对象**：Gödel 句只说“我不可证”，无法排除“$\neg G$ 反而可证”；Rosser 句则要求“$R$ 的任何证明都比某个 $\neg R$ 的证明来得晚”，于是两个方向都被同一句话堵住。使用“最小证明编号”这一手段之所以合法，是因为编号是自然数、而 $\mathrm{KN}$ 能对任意具体的数字作判定。
+Rosser 技巧的关键是把“$R$ 的每个证明都伴随一个更小的 $\neg R$ 证明”写进句子：验证时只需检查有限多个编号，故不必要求 $\omega$-一致。
 
 !!! abstract "定理 3.2（Gödel 第二不完备性定理）"
-    设 $\mathrm{KN}$ 一致。令 $\mathrm{Con}(\mathrm{KN}):=\neg\mathrm{Prov}(\ulcorner\overline 0=\overline 1\urcorner)$，即“$\mathrm{KN}$ 一致”。则 $\mathrm{KN}\nvdash\mathrm{Con}(\mathrm{KN})$。
+    设 $\mathrm{KN}$ 一致，记 $\bot:=\overline 0=\overline 1$，$\mathrm{Con}(\mathrm{KN}):=\neg\mathrm{Prov}(\ulcorner\bot\urcorner)$。则 $\mathrm{KN}\nvdash\mathrm{Con}(\mathrm{KN})$。
 
 ??? note "证明"
-    **要证**：$\mathrm{KN}\vdash\mathrm{Con}(\mathrm{KN})\to G$，从而 $\mathrm{KN}\nvdash\mathrm{Con}(\mathrm{KN})$。
+    **要证**：$\mathrm{KN}\nvdash\mathrm{Con}(\mathrm{KN})$。
 
-    关键是**把定理 2.1 的证明在 $\mathrm{KN}$ 内部形式化**。取 $G$ 使 $G\leftrightarrow\neg\mathrm{Prov}(\ulcorner G\urcorner)$，并记 $\mathrm{Con}:=\mathrm{Con}(\mathrm{KN})$。要证的是 $\mathrm{KN}\vdash\mathrm{Con}\to G$。
+    **已知**：定理 2.1 的 $G$；命题 1.2 的 D1–D3；定义 1.1。
 
-    第一步：由 §1.1 的性质 3 与 $G$ 的定义，$\mathrm{KN}\vdash\mathrm{Prov}(\ulcorner G\urcorner)\to\mathrm{Prov}(\ulcorner\neg\mathrm{Prov}(\ulcorner G\urcorner)\urcorner)$，再用性质 2 与 $G\leftrightarrow\neg\mathrm{Prov}(\ulcorner G\urcorner)$ 得
+    **第一步（由 $G$ 的不可证性得到一致性蕴含）**：记 $P:=\mathrm{Prov}(\ulcorner G\urcorner)$。由 $G\leftrightarrow\neg P$ 得 $\mathrm{KN}\vdash P\to\neg G$；对它用 D1 得 $\mathrm{KN}\vdash\mathrm{Prov}(\ulcorner P\to\neg G\urcorner)$，再用 D2 得 $\mathrm{KN}\vdash\mathrm{Prov}(\ulcorner P\urcorner)\to\mathrm{Prov}(\ulcorner\neg G\urcorner)$，又由 D3（取 $A:=G$）得 $\mathrm{KN}\vdash P\to\mathrm{Prov}(\ulcorner P\urcorner)$，故 $\mathrm{KN}\vdash P\to\mathrm{Prov}(\ulcorner\neg G\urcorner)$。
 
-    $$\mathrm{KN}\vdash\mathrm{Prov}(\ulcorner G\urcorner)\to\mathrm{Prov}(\ulcorner\neg G\urcorner).$$
+    **第二步（把 $\neg G$ 与矛盾连接）**：$\mathrm{KN}\vdash G\to(\neg G\to\bot)$，故由 D1、D2 得 $\mathrm{KN}\vdash P\to\bigl(\mathrm{Prov}(\ulcorner\neg G\urcorner)\to\mathrm{Prov}(\ulcorner\bot\urcorner)\bigr)$；与第一步合起来，$\mathrm{KN}\vdash P\to\mathrm{Prov}(\ulcorner\bot\urcorner)$。
 
-    第二步：$\mathrm{KN}$ 中可证 $G\to(\neg G\to\overline 0=\overline 1)$（因为 $\mathrm{KN}$ 可证 $\overline 0\neq\overline 1$，矛盾可推出一切）。对这个公式再用性质 1、2，得 $\mathrm{KN}\vdash\mathrm{Prov}(\ulcorner G\urcorner)\to\bigl(\mathrm{Prov}(\ulcorner\neg G\urcorner)\to\mathrm{Prov}(\ulcorner\overline 0=\overline 1\urcorner)\bigr)$。与第一步合起来，$\mathrm{KN}\vdash\mathrm{Prov}(\ulcorner G\urcorner)\to\mathrm{Prov}(\ulcorner\overline 0=\overline 1\urcorner)$，即 $\mathrm{KN}\vdash\neg\mathrm{Con}\to\neg\mathrm{Prov}(\ulcorner G\urcorner)$，取逆否并利用 $G\leftrightarrow\neg\mathrm{Prov}(\ulcorner G\urcorner)$ 即得 $\mathrm{KN}\vdash\mathrm{Con}\to G$。
+    **第三步（取逆否）**：由上一步得 $\mathrm{KN}\vdash\mathrm{Con}(\mathrm{KN})\to\neg P$；与 $G\leftrightarrow\neg P$ 合起来得 $\mathrm{KN}\vdash\mathrm{Con}(\mathrm{KN})\to G$。若又有 $\mathrm{KN}\vdash\mathrm{Con}(\mathrm{KN})$，由 MP 得 $\mathrm{KN}\vdash G$，与定理 2.1(1)（只需一致性）矛盾。
 
-    若又有 $\mathrm{KN}\vdash\mathrm{Con}$，则由 MP 得 $\mathrm{KN}\vdash G$，与定理 2.1 的第一步（只需一致性）矛盾。故 $\mathrm{KN}\nvdash\mathrm{Con}$。$\square$
+    **结论**：故 $\mathrm{KN}\nvdash\mathrm{Con}(\mathrm{KN})$。$\square$
 
-第二定理的通俗读法是：**一个足够强的系统无法证明自己的一致性**。这也解释了 Hilbert 纲领为何失败——想用“有穷方法”证明算术一致性，而任何能在 $\mathrm{KN}$ 内部形式化的有穷论证，都会成为一个可证语句，从而与第二定理冲突。
-
-值得注意的是，$\mathrm{Con}(\mathrm{KN})$ 本身是一个 $\Pi_1$ 语句：它说的是“不存在矛盾证明”。$\Pi_1$ 语句如果为假，就一定可以被反驳（因为可以给出一个具体的反例证明）；所以“$\mathrm{Con}$ 不可证”意味着系统无法排除“存在一个够不到的矛盾证明”这一可能。把一个更强的系统（如 $\mathrm{KN}+\mathrm{Con}(\mathrm{KN})$）拿来，它能证明 $\mathrm{Con}(\mathrm{KN})$，但自己的 $\mathrm{Con}$ 又证不了——这个过程可以无限延续，正是“层级”的由来。
-
-至于“无矛盾性不可证”的另一种易证形式：取 $\mathrm{pr}(x_1)=\exists x_2\,\mathrm{prf}(x_1,x_2)$ 及与之对偶的 $\mathrm{pr}^*(x_1)$，令 $\mathrm{con}_{\mathcal N}:=\forall x_1\neg(\mathrm{pr}(x_1)\land\mathrm{pr}^*(x_1))$，则 $\mathcal N$ 无矛盾时 $\mathcal N\nvdash\mathrm{con}_{\mathcal N}$。它的证明只用第一可推性条件（$\mathcal N\vdash q\Rightarrow\mathcal N\vdash\mathrm{pr}(\ulcorner q\urcorner)$），不必把 D1–D3 全部形式化。
+这一结论的直观含义是：$\mathrm{KN}$ 不能在自身内部证明自身的一致性。
 
 ## 4. Church 论题与不可判定性
 
-!!! abstract "定义 4.1（递归可枚举与可判定）"
-    集合 $A\subseteq\mathbb{N}$ 称为**可判定的**（decidable，或称递归集），若其特征函数 $\chi_A$ 是递归函数，即存在算法对每个 $n$ 在有限步内判定 $n\in A$。
+下面把“$A$ 是否为 $\mathrm{KN}$ 的定理”看成判定问题。回忆（[递归论：递归函数与可计算性](recursion-theory.md) 定义 4.1）：$S\subseteq\mathbb{N}$ 是**递归可枚举集**（recursively enumerable, r.e.），若存在递归关系 $R$ 使 $S=\{n:\exists y\,R(n,y)\}$。
 
-    $A$ 称为**递归可枚举的**（recursively enumerable，r.e.），若存在递归关系 $R$ 使 $A=\{n:\exists y\,R(n,y)\}$；等价地，$A$ 是某个部分递归函数的值域，即可以写出一个程序不断输出 $A$ 的元素（可能永不终止）。
-
-两者的差别是“能列出”与“能判定”：r.e. 集只保证元素能被逐个列出，不保证对不属于它的数能在有限步内给出否定回答。
-
-!!! abstract "定理 4.1（$\mathrm{KN}$ 的不可判定性）"
-    全体 $\mathrm{KN}$ 定理的 Gödel 数集 $\mathrm{Th}(\mathrm{KN})=\{\ulcorner A\urcorner:\mathrm{KN}\vdash A\}$ 是 r.e. 但不可判定。特别地，不存在算法判定一个给定的闭式是否为 $\mathrm{KN}$ 的定理。
+!!! abstract "定理 4.1（$\mathrm{Th}(\mathrm{KN})$ 的不可判定性）"
+    设 $\mathrm{KN}$ 一致。集合 $\mathrm{Th}(\mathrm{KN})=\{\ulcorner A\urcorner:A\text{ 是闭式且 }\mathrm{KN}\vdash A\}$ 是递归可枚举集，但不可判定：不存在算法判定一个给定的闭式是否为 $\mathrm{KN}$ 的定理。
 
 ??? note "证明"
-    **要证**：$\mathrm{Th}(\mathrm{KN})=\{\ulcorner A\urcorner:\mathrm{KN}\vdash A\}$ 是 r.e. 集，且不可判定。
+    **要证**：$\mathrm{Th}(\mathrm{KN})$ 是 r.e. 集，且不存在判定它的算法。
 
-    **r.e.**：$\mathrm{Th}(\mathrm{KN})=\{y:\exists x\,\mathrm{Prf}(x,y)\}$，而 $\mathrm{Prf}$ 是原始递归的，故它是 r.e.。直观上，把所有可能的符号串按长度枚举，逐个机械检查是否构成证明，即可列出全部定理。
+    **已知**：定义 1.1；定理 3.1；[形式算术与递归函数](formal-arithmetic.md) 定理 6.1、6.3；[递归论：递归函数与可计算性](recursion-theory.md) 定义 2.1、4.1。
 
-    **不可判定**：设存在算法判定 $y\in\mathrm{Th}(\mathrm{KN})$，则对任给公式 $B$ 都能判定 $\mathrm{KN}\vdash B$ 是否成立。把全体闭式排成 $A_0,A_1,\dots$，据此逐个决定取舍：令 $S_0=\varnothing$，若 $\mathrm{KN}\vdash(\bigwedge S_n)\to A_n$ 就取 $S_{n+1}=S_n\cup\{A_n\}$（此时加 $A_n$ 不会破坏一致性），否则取 $S_{n+1}=S_n\cup\{\neg A_n\}$（此时 $S_n$ 证不出 $A_n$，由 $S_n$ 的一致知加入 $\neg A_n$ 仍一致）。这里 $\bigwedge S_n$ 表示 $S_n$ 中有限多个闭式的合取，$S_n=\varnothing$ 时约定 $\bigwedge S_n$ 为 $\overline{0}=\overline{0}$。
+    **第一步（r.e.）**：$\mathrm{Th}(\mathrm{KN})=\{y:\exists x\,\mathrm{Prf}(x,y)\text{ 且 }y\text{ 是闭式的编码}\}$；闭式的编码集与 $\mathrm{Prf}$ 都递归，故它是 r.e. 集。
 
-    令 $T=\mathrm{KN}\cup\bigcup_nS_n$。$T$ 一致；每个闭式 $A_n$ 与 $\neg A_n$ 恰有一个属于 $T$，故 $T$ 完备；其公理集可判定，故定理集 r.e.。但定理 3.1 的推广——任何一致的、能解释 $\mathrm{KN}$ 的 r.e. 理论都不完备——与 $T$ 的完备性矛盾。故这样的算法不存在。$\square$
+    **第二步（反设可判定）**：设存在判定 $\mathrm{Th}(\mathrm{KN})$ 的算法。把 $\mathrm{KN}$ 的闭式能行地排成 $A_0,A_1,\dots$，递推定义有限集 $S_0=\varnothing$：若 $\mathrm{KN}\vdash(\bigwedge S_n)\to A_n$，令 $S_{n+1}=S_n\cup\{A_n\}$，否则令 $S_{n+1}=S_n\cup\{\neg A_n\}$（$\bigwedge S_n$ 表示 $S_n$ 中公式的合取，$S_n=\varnothing$ 时约定为 $\overline 0=\overline 0$）。每一步都能用假设的判定算法决定。令 $T$ 为公理集取 $\mathrm{KN}$ 的公理连同 $\bigcup_n S_n$ 的系统。
 
-**Church 论题**把“能行可计算”与递归函数等同起来；它不是可证定理，而是把直观与形式定义等同起来的约定，系统陈述见[递归论：递归函数与可计算性](recursion-theory.md) §6。这里只用它给出的结论：不存在任何算法，也就是下面要证明的不可判定性。
+    **第三步（$T$ 一致且判定每个闭式）**：对 $n$ 归纳，$\mathrm{KN}\cup S_n$ 一致（基例由设 $\mathrm{KN}$ 一致）：加入 $A_n$ 时由 $\mathrm{KN}\cup S_n\vdash A_n$ 保持一致；加入 $\neg A_n$ 时由 $\mathrm{KN}\cup S_n\nvdash A_n$ 知加入后仍一致。$T$ 的每个有限证明只用有限多个 $S_n$ 中的公式，故 $T$ 一致；每个闭式 $A_n$ 与 $\neg A_n$ 恰有一个在 $S_{n+1}$ 中，故 $T$ 证明每个闭式或其否定。额外公理由递推过程决定，故 $T$ 的公理集递归；于是定理 3.1 给出闭式 $R$ 使 $T\nvdash R$ 且 $T\nvdash\neg R$，矛盾。
 
-判定问题之间存在**归约**（reduction）：若能用判定 $B$ 的算法判定 $A$，就说 $A$ 归约到 $B$；于是 $B$ 可判定蕴含 $A$ 可判定，反过来 $A$ 不可判定蕴含 $B$ 不可判定（归约的一般形式见[递归论：递归函数与可计算性](recursion-theory.md) §6）。本页的不可能性结果都是这样串起来的：
+    **结论**：这样的判定算法不存在。$\square$
 
-- 停机问题归约到“程序等价性判定”“程序是否输出 0”等一大类问题，故它们都不可判定；
-- 一阶逻辑的有效性判定归约到 $\mathrm{Th}(\mathrm{KN})$ 的成员判定（定理 4.1），故有效性不可判定；
-- 希尔伯特第十问题（丢番图方程是否有整数解）也是这条链上的一环，最终由 Matiyasevich 在 1970 年证明其不可判定。
-
-有了 Church 论题，“不可判定”才有其实质含义：不存在任何算法。**一阶逻辑的有效性不可判定**（Church 1936）——判定一个公式是否有效，与判定它是否为 $\mathrm{KN}$ 的定理是同一类问题。相比之下，命题演算的重言式判定可在有限步完成（真值表）；不可判定性只在量词进入语言之后才出现。
+**Church 论题**（Church thesis）把能行可计算与递归函数等同起来：一个函数能行可计算当且仅当它是递归函数；它是把直观概念与形式定义对应的约定，完整陈述与归约的定义见[递归论：递归函数与可计算性](recursion-theory.md) 的 Church 论题与定义 6.1。定理 4.1 的“不存在算法”正是在这一论题下理解的；相比之下，命题演算的重言式可借真值表在有限步判定，不可判定性是在量词进入形式语言后才出现的。
 
 ## 5. 算术层级与 Tarski 不可定义性定理
 
-递归可枚举集与算术层级的完整讨论见[递归论：递归函数与可计算性](recursion-theory.md) §4；这里只重述 Tarski 定理所需的内容。
+递归可枚举集与算术层级的完整定义见[递归论：递归函数与可计算性](recursion-theory.md) 定义 4.1、4.3；本页只使用算术集的定义与 $\mathrm{KN}$ 的可靠性。记 $\mathbb{N}=(\mathbb{N},0,S,+,\cdot)$ 为 $\mathrm{KN}$ 的标准模型，闭式 $A$ 在 $\mathbb{N}$ 中的真值记作 $|A|_{\mathbb{N}}\in\{0,1\}$。
 
-!!! abstract "定义 5.1（算术集与算术层级）"
-    集合 $A\subseteq\mathbb{N}$ 称为**算术可定义的**（arithmetically definable），若存在一阶算术公式 $A(x)$ 使 $n\in A\iff(\mathbb{N},0,S,+,\cdot)\models A(\overline n)$。按量词前缀的形状，把算术公式分成 $\Sigma_n$ 与 $\Pi_n$ 两类：$\Sigma_1$ 是 $\exists x_1\cdots\exists x_k R$（$R$ 递归），$\Pi_1$ 是 $\neg\Sigma_1$，$\Sigma_{n+1}$ 是 $\exists\vec x\,\Pi_n$，$\Pi_{n+1}$ 对偶。
+!!! abstract "定义 5.1（算术集）"
+    集合 $S\subseteq\mathbb{N}$ 称为**算术集**（arithmetically definable set），若存在只含自由变元 $x$ 的 $\mathrm{KN}$ 公式 $p(x)$ 使对每个 $n$ 都有 $n\in S\iff|p(\overline n)|_{\mathbb{N}}=1$。
 
-    递归可枚举集恰是 $\Sigma_1$ 可定义的集；递归集则同时是 $\Sigma_1$ 与 $\Pi_1$ 的。
+全体算术集按量词前缀的形状分层，构成算术层级（arithmetical hierarchy）；完整定义见[递归论：递归函数与可计算性](recursion-theory.md) 定义 4.1、4.3。
 
-几个具体的例子可以帮助定位：
-
-- $\{n:n\text{ 是素数}\}$ 是递归集（原始递归），因此同时在 $\Sigma_1$ 与 $\Pi_1$ 中；
-- $\mathrm{Th}(\mathrm{KN})=\{y:\exists x\,\mathrm{Prf}(x,y)\}$ 是 $\Sigma_1$ 而不递归；
-- 全体真算术语句之集不在任何 $\Sigma_n$ 中，比整个算术层级都高（Tarski）。
-
-这一层级刻画出“可计算性”的边界：越往上量词越多，集合越复杂。$\mathrm{Th}(\mathrm{KN})$ 是 $\Sigma_1$ 的（定理 4.1），而**全体真算术语句之集不是一个算术集**（Tarski 不可定义性定理）——真与可证之间的鸿沟，比任何有限层的量词都要深。
-
-!!! abstract "定理 5.1（Tarski 不可定义性定理）"
-    记 $\mathrm{TR}=\{\ulcorner A\urcorner: A \text{ 是 } \mathrm{KN} \text{ 的闭式且 } |A|_{\mathbb{N}}=1\}$。则 $\mathrm{TR}$ 不是算术集。
+!!! abstract "命题 5.2（$\mathrm{KN}$ 在标准模型中可靠）"
+    对每个闭式 $A$，若 $\mathrm{KN}\vdash A$，则 $|A|_{\mathbb{N}}=1$。
 
 ??? note "证明"
-    **要证**：不存在 $\mathrm{KN}$ 的公式 $p(x_1)$ 使 $n\in\mathrm{TR}\Leftrightarrow|p(\overline n)|_{\mathbb{N}}=1$。
+    **要证**：每个 $\mathrm{KN}$ 的闭式定理在 $\mathbb{N}$ 中为真。
 
-    **已知**：算术可定义（定义 5.1）；对角线引理（定理 1.1）；$\mathrm{KN}$ 的定理在标准模型中为真（[形式算术与递归函数](formal-arithmetic.md) 的可靠性）。
+    **已知**：[谓词演算](predicate.md) 定理 5.1（$\mathrm{K}$ 的可靠性）；[形式算术与递归函数](formal-arithmetic.md) 定义 2.1（$\mathrm{KN}$ 与标准模型）；MP、Gen。
 
-    **第一步（反设可定义）**：若 $\mathrm{TR}$ 是算术集，设它由 $p(x_1)$ 定义。把对角线引理用于公式 $\neg p(x_1)$，得闭式 $C$ 使 $\mathrm{KN}\vdash C\leftrightarrow\neg p(\ulcorner C\urcorner)$。
+    **第一步（公理）**：逻辑公理与等词公理在 $\mathbb{N}$ 中有效；算术公理 (N1)–(N6) 是自然数的真性质，(N7) 是归纳模式，在标准模型中任何公式定义的子集都满足归纳。故所有公理为真。
 
-    **第二步（在标准模型中比较真值）**：由 $\mathrm{KN}$ 的可靠性，
+    **第二步（推理规则）**：MP 保持真；Gen 把对所有赋值都真的公式变为仍真的全称式。对证明长度归纳即得每个定理为真。
 
-    $$|C|_{\mathbb{N}}=1\iff |p(\ulcorner C\urcorner)|_{\mathbb{N}}=0.$$
+    **结论**：$\mathrm{KN}$ 在标准模型中可靠。$\square$
 
-    另一方面，$p$ 定义 $\mathrm{TR}$ 而 $C$ 是闭式，故 $C\in\mathrm{TR}\iff|p(\ulcorner C\urcorner)|_{\mathbb{N}}=1$；按 $\mathrm{TR}$ 的定义又有 $C\in\mathrm{TR}\iff|C|_{\mathbb{N}}=1$。两式合起来给出 $|C|_{\mathbb{N}}=1\iff|C|_{\mathbb{N}}=0$，矛盾。
+!!! abstract "定理 5.3（Tarski 不可定义性定理）"
+    记 $\mathrm{TR}=\{\ulcorner A\urcorner:A\text{ 是 }\mathrm{KN}\text{ 的闭式且 }|A|_{\mathbb{N}}=1\}$。则 $\mathrm{TR}$ 不是算术集：不存在只含自由变元 $x$ 的 $\mathrm{KN}$ 公式 $p(x)$ 使对每个 $n$ 都有 $n\in\mathrm{TR}\iff|p(\overline n)|_{\mathbb{N}}=1$。
 
-    **结论**：$\mathrm{TR}$ 不是算术集，即算术真不可在 $\mathrm{KN}$ 中算术定义。$\square$
+??? note "证明"
+    **要证**：不存在这样的 $p(x)$。
 
-Turing 机、停机问题与 Turing 论题的系统讨论见[递归论：递归函数与可计算性](recursion-theory.md) §5；与本页相关的是：**停机问题**（halting problem）不可判定，而“程序 $e$ 在输入 $n$ 上停机”本身是 r.e. 而不可判定的，这与定理 4.1 是同一件事的两种说法。
+    **已知**：定义 5.1；定理 1.3；命题 5.2。
 
-最后一点哲学余波：Gödel 定理常被用来论证“人心超越任何形式系统”。这类论证（如 Lucas、Penrose）通常暗中假设“人知道自己所用系统的一致性”，而第二定理恰恰说明这种一致性无法在系统内部被证明；若把这条知识算作额外公理，那它只是换了一个更强的系统，结论仍可重来。Gödel 本人的态度是谨慎的：定理说明形式化有其界限，但并不直接说明心不是机器。
+    **第一步（反设）**：设 $p(x)$ 定义 $\mathrm{TR}$。把定理 1.3 用于公式 $\neg p(x)$，得闭式 $C$ 使 $\mathrm{KN}\vdash C\leftrightarrow\neg p(\ulcorner C\urcorner)$。
+
+    **第二步（在标准模型中比较真值）**：由命题 5.2，$C$ 与 $\neg p(\ulcorner C\urcorner)$ 在 $\mathbb{N}$ 中同值，故 $|C|_{\mathbb{N}}=1\iff|p(\ulcorner C\urcorner)|_{\mathbb{N}}=0$。另一方面，$p$ 定义 $\mathrm{TR}$ 且 $C$ 是闭式，故 $|C|_{\mathbb{N}}=1\iff\ulcorner C\urcorner\in\mathrm{TR}\iff|p(\ulcorner C\urcorner)|_{\mathbb{N}}=1$。
+
+    **结论**：两式矛盾，故 $\mathrm{TR}$ 不是算术集。$\square$
+
+于是可证语句集 $\mathrm{Th}(\mathrm{KN})$ 是递归可枚举集（定理 4.1），而真语句集 $\mathrm{TR}$ 不是算术集（定理 5.3）：真与可证之间的缺口越过整个算术层级。
 
 ## 例题
 
-!!! example "例 6.1（停机问题不可判定）"
-    用对角线法证明：不存在算法 $H(e,n)$ 判定“第 $e$ 个程序在输入 $n$ 上停机”。（Turing 机形式化与完整证明见[递归论：递归函数与可计算性](recursion-theory.md) 定理 5.1，此处只重述对角线构造。）
+!!! example "例 6.1（停机问题归约到 $\mathrm{Th}(\mathrm{KN})$）"
+    说明停机集 $K=\{e:\text{第 }e\text{ 台 Turing 机在输入 }e\text{ 上停机}\}$ 可归约到 $\mathrm{Th}(\mathrm{KN})$。
 
 ??? note "解答"
-    设存在这样的 $H$。构造程序 $P$：对输入 $e$，若 $H(e,e)$ 回答“停机”，则 $P$ 进入死循环；若 $H(e,e)$ 回答“不停机”，则 $P$ 立即停机。
+    给定 $e$，能行地写出闭式 $H_e:=\exists s\,R(\overline e,s)$，其中 $R(e,s)$ 表示“第 $e$ 台机器在输入 $e$ 上 $s$ 步内停机”这一递归关系；以下把它在 $\mathrm{KN}$ 中的表示公式也记作 $R$。若 $e\in K$，取停机步数 $s$，由递归关系的可表示性（[形式算术与递归函数](formal-arithmetic.md) 定理 5.1）得 $\mathrm{KN}\vdash R(\overline e,\overline s)$，故 $\mathrm{KN}\vdash H_e$。若 $\mathrm{KN}\vdash H_e$，由命题 5.2 知 $H_e$ 在标准模型中为真，故 $e\in K$。因此 $e\in K\iff\mathrm{KN}\vdash H_e$；若存在判定 $\mathrm{Th}(\mathrm{KN})$ 的算法，复合上可计算的 $e\mapsto\ulcorner H_e\urcorner$ 就得到停机问题的判定算法，与[递归论：递归函数与可计算性](recursion-theory.md) 定理 5.2 矛盾。$\square$
 
-    取 $P$ 的编号 $p$，考察 $P$ 在输入 $p$ 上的行为：若 $H(p,p)$ 说停机，则按定义 $P(p)$ 死循环，与“停机”矛盾；若说不停机，则 $P(p)$ 停机，同样矛盾。故 $H$ 不存在。$\square$
-
-!!! example "例 6.2（为何 $\mathrm{KN}$ 的不完备不等于“算术不可靠”）"
-    有人说：“既然 $\mathrm{KN}$ 不完备，说明算术真理不可靠。”指出这句话的问题。
+!!! example "例 6.2（Gödel 句为真却不可证）"
+    设 $\mathrm{KN}$ 一致，取定理 2.1 的 Gödel 句 $G$。说明它在标准模型中为真，并指出它不是说谎者悖论。
 
 ??? note "解答"
-    不完备说的是**形式系统**的证明能力有缺口，不是算术本身有问题。标准模型 $(\mathbb{N},0,S,+,\cdot)$ 中的真值是确定的：$G$ 为真、$\neg G$ 为假，只是 $\mathrm{KN}$ 证不出来。
-
-    更准确的说法是：$\mathrm{KN}$ 的定理集是真语句集的真子集，且这个真子集不能被任何 r.e. 集补全（否则就能判定真语句集，与 Tarski 定理冲突）。可靠性与完备性并没有同时失效——失效的是“完备性”，而且只在形式系统层面。$\square$
+    由定理 2.1(1)，$\mathrm{KN}\nvdash G$，故不存在 $G$ 的证明，标准模型中 $\neg\mathrm{Prov}(\ulcorner G\urcorner)$ 为真；再由定理 1.3 的等价式与命题 5.2，$G$ 在标准模型中为真而不可证。它与说谎者句 $L\leftrightarrow\neg L$ 不同：$G$ 写的是 $G\leftrightarrow\neg\mathrm{Prov}(\ulcorner G\urcorner)$，其中“可证”是对象语言内的谓词，与“真”不是同一个概念。$G$ 真而不可证，正是不完备的体现。$\square$
 
 ## 习题
 
-1. 用对角线引理写出“$\mathrm{KN}$ 不一致”这一断言的自指形式，并说明为什么它不是 Gödel 句。
-2. 证明：若 $A$ 是递归集，则 $A$ 是递归可枚举的；举例说明反之不然。
-3. 说明为什么第一不完备性定理的原始证明需要 $\omega$-一致性，而 Rosser 的证明只需要一致性。
-4. 设 $f$ 是递归函数、$g$ 是部分递归函数。证明 $\{n:g(n)\text{ 有定义}\}$ 是 r.e. 集。
+1. 写出定理 1.3 对 $A(x):=\neg\mathrm{Prov}(x)$ 的对角构造，并说明 $G$ 与 $\neg\mathrm{Prov}(\ulcorner G\urcorner)$ 的关系。
+2. 设 $\mathrm{KN}$ 一致，验证系统 $T$（在 $\mathrm{KN}$ 上加公理 $\neg\mathrm{Con}(\mathrm{KN})$）一致但 $\omega$-不一致。
+3. 说明 Gödel 第一不完备性定理的原始证明为何需要 $\omega$-一致，而 Gödel–Rosser 定理为何只需一致。
 
 ??? note "习题答案"
-    **1.** 由对角线引理，存在闭式 $B$ 使
+    **1.** 令 $\Theta(x):=\exists z\bigl(\mathrm{Sub}(x,x,z)\land\neg\mathrm{Prov}(z)\bigr)$，$a=\ulcorner\Theta(x)\urcorner$，则 $G=\Theta(\overline a)$；由定理 1.3 的构造，$\ulcorner G\urcorner=\mathrm{sub}(a,a)$，故 $\mathrm{KN}\vdash G\leftrightarrow\neg\mathrm{Prov}(\ulcorner G\urcorner)$。$G$ 中的数字是 $\overline a$，而 $\neg\mathrm{Prov}(\ulcorner G\urcorner)$ 中的数字是 $\overline{\ulcorner G\urcorner}$；两者不同，只是可证等价。$\square$
 
-    $$\mathrm{KN}\vdash B\leftrightarrow\exists y\exists z\bigl(\mathrm{Prf}(y,\ulcorner B\urcorner)\land\mathrm{Prf}(z,\ulcorner\neg B\urcorner)\bigr),$$
+    **2.** 由定理 3.2，$\mathrm{KN}\nvdash\mathrm{Con}(\mathrm{KN})$，故 $T$ 一致：否则 $T\vdash\bot$，由演绎定理 $\mathrm{KN}\vdash\neg\neg\mathrm{Con}(\mathrm{KN})$，从而 $\mathrm{KN}\vdash\mathrm{Con}(\mathrm{KN})$，矛盾。但 $T\vdash\neg\mathrm{Con}(\mathrm{KN})$，即 $T\vdash\exists x\,\mathrm{Prf}(x,\ulcorner\bot\urcorner)$；对每个标准 $n$，由 $\mathrm{KN}$ 一致知 $n$ 不是矛盾的证明，由 $\mathrm{Prf}$ 的可表示性，$\mathrm{KN}\vdash\neg\mathrm{Prf}(\overline n,\ulcorner\bot\urcorner)$，从而 $T$ 亦然。取 $A(x):=\mathrm{Prf}(x,\ulcorner\bot\urcorner)$，这正是 $\omega$-不一致。$\square$
 
-    即“$B$ 与 $\neg B$ 都有证明”（两者用的证明编号不必相同），这正是“$\mathrm{KN}$ 不一致”的翻译。它不是 Gödel 句：Gödel 句断言“我不可证”，在一致的 $\mathrm{KN}$ 中为**真**；而这个句子断言存在矛盾证明，在一致的系统中为**假**。两者一真一假，作用完全不同。
-
-    **2.** 若 $A$ 递归，则 $A=\{n:\chi_A(n)=1\}$，即 $\exists y\,(y=1\land y=\chi_A(n))$，量词部分递归，故 $A$ 是 r.e.。反之不然的例子：$\mathrm{Th}(\mathrm{KN})$ 是 r.e. 而由定理 4.1 不可判定。
-
-    **3.** 原始证明的第二步要从“$\mathrm{KN}\vdash\neg G$”推出“$\mathrm{KN}\vdash\exists x\,\mathrm{Prf}(x,\ulcorner G\urcorner)$”，同时又知道对每个具体的 $n$ 都有 $\mathrm{KN}\vdash\neg\mathrm{Prf}(\overline n,\ulcorner G\urcorner)$。“系统断言存在，却否认每个具体实例”正是 $\omega$-不一致的形态。Rosser 句改用“更小的证明”作比较，把存在性断言与具体数字的大小关系绑在一起，从而在 $\mathrm{KN}$ 内部就能导出矛盾，不再需要 $\omega$-一致性。
-
-    **4.** 由 Church 论题，$g$ 由某台 Turing 机计算。$\{n:g(n)\text{ 有定义}\}=\{n:\exists s\,(\text{程序在 } s \text{ 步内停机})\}$，括号内是递归关系，故该集合是 $\Sigma_1$ 的，即 r.e.。
+    **3.** 第一定理证明 $\mathrm{KN}\nvdash G$ 只用一致性；排除 $\neg G$ 时，要从 $\mathrm{KN}\vdash\neg G$ 得 $\mathrm{KN}\vdash\exists x\,\mathrm{Prf}(x,\ulcorner G\urcorner)$，同时由 $\mathrm{KN}\nvdash G$ 得对每个具体 $n$ 有 $\mathrm{KN}\vdash\neg\mathrm{Prf}(\overline n,\ulcorner G\urcorner)$，这正是 $\omega$-不一致的形态（取 $A(x):=\mathrm{Prf}(x,\ulcorner G\urcorner)$），故需 $\omega$-一致。Rosser 句把“更小的证明编号”写进句子，使两个方向都归结为有限个具体编号的核对，因而只需一致性。$\square$
 
 ## 相关页面
 
 - 前置：[形式算术与递归函数](formal-arithmetic.md)、[递归论：递归函数与可计算性](recursion-theory.md)、[谓词演算](predicate.md)、[命题演算](propositional.md)、[预备知识：集合、Peano 公理与可数集](preliminaries.md)
+- 后续：无（本页是阅读顺序的终点）
 - 本区目录：[数理逻辑](index.md)
 - 计算视角：[NP 完全性](../../cs/algo/topics/np.md)（可判定性、归约与判定问题）、[递归式与主定理](../../cs/algo/recurrences.md)（递归定义的复杂度）、[字符串匹配](../../cs/algo/topics/string.md)（可判定问题的算法实例）
 - 附录：[术语表（中英对照）](../../appendix/glossary.md)、[学习路线图](../../appendix/roadmap.md)

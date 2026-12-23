@@ -1,19 +1,19 @@
 # 实数理论
 
-$\mathbb{Q}$ 中四则运算与大小比较齐备，但“越来越接近”的有理数列未必有有理极限。本页先构造实数，再证完备性与确界原理，最后用邻域的语言整理出开集、闭集与紧集。
+$\mathbb{Q}$ 中四则运算与大小比较齐备，但“越来越接近”的有理数列未必有有理极限。本页先用 Cauchy 列的等价类补上这个缺口，再证明完备性、稠密性与确界原理，最后用邻域语言整理开集、闭集与紧集。
 
 !!! tip "前置与后续"
-    前置：[预备知识：集合、Peano 公理与可数集](../logic/preliminaries.md) 中的集合运算、等价关系与可数性，以及有理数的序与绝对值。后续：Cauchy 准则与确界原理用于[数列极限理论](sequence-limits.md)，邻域与紧性用于[度量空间上的连续函数](metric-spaces.md)；本区入口见[本区索引](index.md)。
+    前置：[预备知识：集合、Peano 公理与可数集](../logic/preliminaries.md) 中的等价关系、集合运算与可数性，以及有理数的序与绝对值。后续：Cauchy 准则与确界原理用于[数列极限理论](sequence-limits.md)，邻域、完备性与紧性用于[度量空间上的连续函数](metric-spaces.md)；本区入口见[本区索引](index.md)。
 
 ## 1. 有理数的不完备与 Cauchy 列
 
-数轴应当连成一片，但 $\mathbb{Q}$ 中“越来越挤”的数列未必有极限。Newton 迭代 $x_1=2$、$x_{n+1}=(x_n+2/x_n)/2$ 的各项都是有理数，且任意两项之差随下标增大而任意小；若它有有理极限 $q$，由 $x_n^2-2=2x_n(x_n-x_{n+1})\to0$ 取极限得 $q^2=2$，而 $q=m/n$ 最简时 $m^2=2n^2$ 推出 $2\mid m$ 且 $2\mid n$，矛盾。所以 $\mathbb{Q}$ 是**不完备**的。补缺口只用到“任意小”这一信息。
+数轴应当连成一片，但 $\mathbb{Q}$ 中“越来越挤”的数列未必有极限。Newton 迭代 $x_1=2$、$x_{n+1}=(x_n+2/x_n)/2$ 的各项都是有理数，且尾部任意两项之差随下标增大而任意小；若它有有理极限 $q$，由 $x_n^2-2=2x_n(x_n-x_{n+1})\to0$ 得 $q^2=2$，而 $\sqrt2\notin\mathbb{Q}$，矛盾。所以 $\mathbb{Q}$ 不完备，补缺口只用到“任意小”这一信息。
 
 !!! abstract "定义 1.1（有理数 Cauchy 列）"
     有理数列 $\{x_n\}$ 称为**有理数 Cauchy 列**，若对每个 $m\in\mathbb{N}$ 存在 $N\in\mathbb{N}$，使当 $k,l>N$ 时
     
     $$|x_k-x_l|<\frac{1}{m}.$$
-
+    
 用 $1/m$ 而非 $\varepsilon$，是因为此刻只承认有理数；在有理数范围内两者等价。
 
 !!! abstract "命题 1.1（Cauchy 列有界）"
@@ -32,26 +32,26 @@ $\mathbb{Q}$ 中四则运算与大小比较齐备，但“越来越接近”的�
 
 ## 2. 实数：Cauchy 列的等价类
 
-同一个数可以由许多数列逼近：$1,1.4,1.41,\dots$ 与 Newton 迭代都指向它。先规定两个列何时指向同一点，再把等价的列黏成一类，类就是数。
+同一个数可以由许多有理数列逼近：$1,1.4,1.41,\dots$ 与 Newton 迭代都指向它。先规定两个列何时指向同一点，再把等价的列黏成一类，类就是数。
 
 !!! abstract "定义 2.1（等价）"
     两个有理数 Cauchy 列 $\{x_n\},\{y_n\}$ 称为**等价**，记作 $\{x_n\}\sim\{y_n\}$，若对每个 $m\in\mathbb{N}$ 存在 $N\in\mathbb{N}$，使当 $k>N$ 时
     
     $$|x_k-y_k|<\frac{1}{m}.$$
-
-这样，彼此相差任意小的列被认定为同一个数；取商集之前先验证 $\sim$ 确是等价关系。
+    
+取商集之前先验证 $\sim$ 确是等价关系。
 
 !!! abstract "引理 2.1（$\sim$ 是等价关系）"
     $\sim$ 满足自反性、对称性与传递性。
 
 ??? note "证明"
-    **要证**：三条性质，其中传递性需要把一份误差对半劈开。
+    **要证**：三条性质，其中传递性要把一份误差对半劈开。
     
     **已知**：定义 2.1；有理数的三角不等式；$\frac{1}{2m}+\frac{1}{2m}=\frac{1}{m}$。
     
-    **第一步（自反与对称）**：取 $y_n=x_n$ 得 $|x_k-y_k|=0<\frac{1}{m}$；交换两支时 $|x_k-y_k|$ 不变，故对称。
+    **第一步（自反与对称）**：取 $y_n=x_n$ 得 $|x_k-y_k|=0<\frac{1}{m}$；交换两支时 $|x_k-y_k|$ 不变。
     
-    **第二步（传递性，各取一半误差）**：设 $\{x_n\}\sim\{y_n\}$、$\{y_n\}\sim\{z_n\}$ 并给定 $m$。取 $N_1$ 使 $k>N_1$ 时 $|x_k-y_k|<\frac{1}{2m}$，取 $N_2$ 使 $k>N_2$ 时 $|y_k-z_k|<\frac{1}{2m}$。
+    **第二步（传递性，各取一半误差）**：设 $\{x_n\}\sim\{y_n\}$、$\{y_n\}\sim\{z_n\}$ 并给定 $m$。取 $N_1,N_2$ 使 $k>N_1$ 时 $|x_k-y_k|<\frac{1}{2m}$，$k>N_2$ 时 $|y_k-z_k|<\frac{1}{2m}$。
     
     **第三步（合并）**：令 $N=\max\{N_1,N_2\}$，则 $k>N$ 时 $|x_k-z_k|\le|x_k-y_k|+|y_k-z_k|<\frac{1}{m}$，即 $\{x_n\}\sim\{z_n\}$。
     
@@ -60,12 +60,12 @@ $\mathbb{Q}$ 中四则运算与大小比较齐备，但“越来越接近”的�
 !!! abstract "定义 2.2（实数）"
     记 $\mathcal{C}$ 为全体有理数 Cauchy 列的集合。商集 $\mathbb{R}=\mathcal{C}/{\sim}$ 的元素称为**实数**；代表实数 $x$ 的列 $\{x_n\}$ 称为 $x$ 的**代表元**，记作 $x\sim\{x_n\}$。有理数 $r$ 等同于常数列 $r,r,r,\dots$ 所在的类。
 
-同一个实数的不同代表元只相差等价关系；常数列把 $\mathbb{Q}$ 嵌入 $\mathbb{R}$。
+常数列把 $\mathbb{Q}$ 嵌入 $\mathbb{R}$；同一实数的不同代表元只相差等价关系。
 
-!!! abstract "定义 2.3（正实数与序）"
-    设 $x\in\mathbb{R}$ 由 $\{x_n\}$ 代表。称 $x$ 是**正的**，记 $x>0$，若存在 $m_0\in\mathbb{N}$ 与 $N\in\mathbb{N}$，使 $n>N$ 时 $x_n>\frac{1}{m_0}$；这个判定与代表元的选取无关。规定 $x>y$ 当且仅当 $x-y>0$，$x\ge y$ 当且仅当 $x>y$ 或 $x=y$，并记 $x<y$ 当且仅当 $y>x$。
+!!! abstract "定义 2.3（运算与序）"
+    设 $x,y\in\mathbb{R}$ 分别由 $\{x_n\},\{y_n\}$ 代表。把 $\{x_n\pm y_n\}$ 与 $\{x_ny_n\}$ 所在的等价类规定为 $x\pm y$ 与 $xy$；由 Cauchy 性与命题 1.1，这个规定与代表元的选取无关。称 $x$ 是**正的**，记 $x>0$，若存在 $m_0\in\mathbb{N}$ 与 $N\in\mathbb{N}$，使 $n>N$ 时 $x_n>\frac{1}{m_0}$；该判定同样与代表元无关。规定 $x>y$ 当且仅当 $x-y>0$，$x\ge y$ 当且仅当 $x>y$ 或 $x=y$，并记 $x<y$ 当且仅当 $y>x$；再规定 $|x|=x$（$x\ge0$）、$|x|=-x$（$x<0$）。
 
-按代表元逐项定义加法与乘法，Cauchy 性（配合命题 1.1 的有界性）保证运算与代表元选取无关，于是 $\mathbb{R}$ 是域；由定义 2.3，每个实数恰为正数、零或负数三者之一，两个正数之和与积仍正，且 $x<y$ 时 $x+z<y+z$，故 $\mathbb{R}$ 是有序域。规定 $|x|=x$（$x\ge0$）、$|x|=-x$（$x<0$）；由有理数的 Archimedes 性质，$\mathbb{N}$ 在 $\mathbb{R}$ 中无上界。
+由定义 2.3，每个实数恰为正数、零或负数之一，两个正数之和与积仍为正，且 $x<y$ 时 $x+z<y+z$，故 $\mathbb{R}$ 是有序域；由有理数的 Archimedes 性质（任意有理数都被某个自然数超过），$\mathbb{N}$ 在 $\mathbb{R}$ 中无上界。
 
 !!! abstract "定理 2.1（有理数的稠密性）"
     设 $x,y\in\mathbb{R}$ 且 $x<y$，则存在 $r\in\mathbb{Q}$ 使 $x<r<y$。
@@ -73,22 +73,24 @@ $\mathbb{Q}$ 中四则运算与大小比较齐备，但“越来越接近”的�
 ??? note "证明"
     **要证**：任意两个实数之间夹着一个有理数。
     
-    **已知**：定义 2.1–2.3 与按代表元定义的运算；$y-x>0$ 的正性判定；有理数的三角不等式。
+    **已知**：定义 2.1–2.3 与逐项定义的运算；$y-x>0$ 的正性判定；有理数的三角不等式。
     
-    **第一步（把间隔放大到一个 $1/m_0$）**：设 $y\sim\{y_n\}$、$x\sim\{x_n\}$。由 $y-x>0$ 存在 $m_0$ 与 $N_0$，使 $n>N_0$ 时 $y_n-x_n>\frac{1}{m_0}$。
+    **第一步（放大间隔）**：设 $x\sim\{x_n\}$、$y\sim\{y_n\}$。由 $y-x>0$，存在 $m_0,N_0$ 使 $n>N_0$ 时 $y_n-x_n>\frac{1}{m_0}$。
     
-    **第二步（构造候选有理数）**：取定 $n_0>N_0$，令 $r=x_{n_0}+\frac{1}{2m_0}\in\mathbb{Q}$。
+    **第二步（取中间的有理数并比较）**：取定 $n_0>N_0$，令 $r=x_{n_0}+\frac{1}{2m_0}\in\mathbb{Q}$。$n$ 充分大时 $|x_n-x_{n_0}|<\frac{1}{4m_0}$，于是
     
-    **第三步（验证 $r$ 落在中间）**：$n$ 足够大时 $|x_n-x_{n_0}|<\frac{1}{4m_0}$，故 $r-x_n>\frac{1}{4m_0}>0$，即 $x<r$；又 $r-y_n<x_{n_0}+\frac{1}{2m_0}-x_n-\frac{1}{m_0}<-\frac{1}{4m_0}<0$，即 $r<y$。
+    $$r-x_n>\frac{1}{4m_0}>0,\qquad y_n-r>\frac{1}{m_0}-\frac{1}{4m_0}-\frac{1}{2m_0}=\frac{1}{4m_0}>0,$$
+    
+    即 $x<r<y$。
     
     **结论**：$\mathbb{Q}$ 在 $\mathbb{R}$ 中稠密。$\square$
 
 ## 3. 完备性与 Cauchy 收敛准则
 
-前两节只造出了数，还没有说明它真的补齐了缺口。完备性断言：$\mathbb{R}$ 中凡是“越来越挤”的列都收敛，极限仍是 $\mathbb{R}$ 里的数，不需要再添新对象。
+前两节只造出了数，还没有说明它真的补齐了缺口。完备性断言：$\mathbb{R}$ 中凡是“越来越挤”的数列都收敛，极限仍是 $\mathbb{R}$ 中的数。
 
 !!! abstract "定义 3.1（极限与 Cauchy 列）"
-    设 $\{x_n\}$ 是实数列，$x\in\mathbb{R}$。若对任意 $\varepsilon>0$ 存在 $N\in\mathbb{N}$，使 $n>N$ 时 $|x_n-x|<\varepsilon$，称 $x$ 为 $\{x_n\}$ 的**极限**，记 $\lim_{n\to\infty}x_n=x$。若对任意 $\varepsilon>0$ 存在 $N\in\mathbb{N}$，使 $k,l>N$ 时 $|x_k-x_l|<\varepsilon$，称 $\{x_n\}$ 为**Cauchy 列**。
+    设 $\{x_n\}$ 是实数列，$x\in\mathbb{R}$。若对任意 $\varepsilon>0$ 存在 $N\in\mathbb{N}$，使 $n>N$ 时 $|x_n-x|<\varepsilon$，称 $x$ 为 $\{x_n\}$ 的**极限**，记作 $\lim_{n\to\infty}x_n=x$。若对任意 $\varepsilon>0$ 存在 $N\in\mathbb{N}$，使 $k,l>N$ 时 $|x_k-x_l|<\varepsilon$，称 $\{x_n\}$ 为 **Cauchy 列**。
 
 极限定义中的 $N$ 依赖于 $\varepsilon$；Cauchy 条件只涉及数列自身的尾部，不需要预先知道极限值。
 
@@ -102,11 +104,11 @@ $\mathbb{Q}$ 中四则运算与大小比较齐备，但“越来越接近”的�
     
     **第一步（必要性）**：若 $x_n\to x$，给 $\varepsilon>0$ 取 $N$ 使 $n>N$ 时 $|x_n-x|<\frac{\varepsilon}{2}$，则 $k,l>N$ 时 $|x_k-x_l|\le|x_k-x|+|x-x_l|<\varepsilon$。
     
-    **第二步（用稠密性换成有理列）**：设 $\{x_n\}$ 是 Cauchy 列。对每个 $n$ 由定理 2.1 取 $\xi_n\in\mathbb{Q}$ 使 $|x_n-\xi_n|<\frac{1}{n}$。给定 $m$，取 $N\ge3m$ 使 $k,l>N$ 时 $|x_k-x_l|<\frac{1}{3m}$，则 $|\xi_k-\xi_l|<\frac{1}{k}+\frac{1}{l}+\frac{1}{3m}\le\frac{1}{m}$，故 $\{\xi_n\}$ 是有理数 Cauchy 列，它代表一个实数 $x$。
+    **第二步（用稠密性换成有理列）**：设 $\{x_n\}$ 是 Cauchy 列。对每个 $n$ 由定理 2.1 取 $\xi_n\in\mathbb{Q}$ 使 $|x_n-\xi_n|<\frac{1}{n}$。给定 $m$，取 $N\ge3m$ 使 $k,l>N$ 时 $|x_k-x_l|<\frac{1}{3m}$，则 $k,l>N$ 时 $|\xi_k-\xi_l|<\frac{1}{k}+\frac{1}{l}+\frac{1}{3m}<\frac{1}{m}$，故 $\{\xi_n\}$ 是有理数 Cauchy 列，它代表一个实数 $x$。
     
-    **第三步（把 $x$ 控制住）**：对给定 $m$，取 $N$ 使 $j,k>N$ 时 $|\xi_j-\xi_k|<\frac{1}{m}$。固定 $j>N$。若 $x-\xi_j>\frac{1}{m}$，则按定义 2.3，充分大的 $k$ 有 $\xi_k-\xi_j>\frac{1}{m}$，与 $|\xi_k-\xi_j|<\frac{1}{m}$ 矛盾；同理 $x-\xi_j<-\frac{1}{m}$ 不可能，故 $|x-\xi_j|\le\frac{1}{m}$。
+    **第三步（把极限控制住）**：固定 $m$，取 $N$ 使 $j,k>N$ 时 $|\xi_j-\xi_k|<\frac{1}{m}$，并固定 $j>N$。若 $x-\xi_j>\frac{1}{m}$，则 $x-\xi_j-\frac{1}{m}>0$，由定义 2.3 对充分大的 $k$ 有 $\xi_k-\xi_j>\frac{1}{m}$，与上述估计矛盾；同法排除 $x-\xi_j<-\frac{1}{m}$，故 $|x-\xi_j|\le\frac{1}{m}$。
     
-    **第四步（回到原列）**：任给 $\varepsilon>0$，取 $m\in\mathbb{N}$ 使 $\frac{1}{m}<\frac{\varepsilon}{2}$，并取第三步中的 $N$。当 $j>\max\{N,\frac{2}{\varepsilon}\}$ 时，$\frac{1}{j}<\frac{\varepsilon}{2}$ 且 $|x-\xi_j|\le\frac{1}{m}$，故
+    **第四步（回到原列）**：任给 $\varepsilon>0$，取 $m\in\mathbb{N}$ 使 $\frac{1}{m}<\frac{\varepsilon}{2}$，并取第三步的 $N$。当 $j>\max\{N,\frac{2}{\varepsilon}\}$ 时，$\frac{1}{j}<\frac{\varepsilon}{2}$ 且 $|x-\xi_j|\le\frac{1}{m}$，故
     
     $$|x_j-x|\le|x_j-\xi_j|+|x-\xi_j|<\frac{1}{j}+\frac{1}{m}<\varepsilon.$$
     
@@ -129,15 +131,15 @@ $\mathbb{Q}$ 中四则运算与大小比较齐备，但“越来越接近”的�
 ??? note "证明"
     **要证**：$\sup S$ 存在且唯一。
     
-    **已知**：定义 4.1；定理 3.1（Cauchy 准则）。
+    **已知**：定义 4.1；定理 3.1（Cauchy 准则）；Archimedes 性质。
     
-    **第一步（二分法的框架）**：取 $x_1\in S$ 与 $S$ 的一个上界 $y_1$。设 $x_n\in S$ 是 $S$ 的点、$y_n$ 是上界。若中点 $z=\frac{x_n+y_n}{2}$ 是上界，令 $(x_{n+1},y_{n+1})=(x_n,z)$；否则取 $s\in S$ 使 $s>z$，令 $(x_{n+1},y_{n+1})=(s,y_n)$。
+    **第一步（二分法）**：取 $x_1\in S$ 与 $S$ 的一个上界 $y_1$。设 $x_n\in S$ 是 $S$ 的点、$y_n$ 是上界。若中点 $z=\frac{x_n+y_n}{2}$ 是上界，令 $(x_{n+1},y_{n+1})=(x_n,z)$；否则取 $s\in S$ 使 $s>z$，令 $(x_{n+1},y_{n+1})=(s,y_n)$。
     
-    **第二步（长度折半，得到 Cauchy 列）**：按此规则 $x_n$ 非减、$y_n$ 非增，且 $0\le y_n-x_n\le\frac{y_1-x_1}{2^{n-1}}$。于是 $k>l$ 时 $x_l\le x_k\le y_k\le y_l$ 给出 $|x_k-x_l|\le y_l-x_l\to0$，故 $\{x_n\}$ 是 Cauchy 列；同理 $\{y_n\}$ 也是，且 $y_n-x_n\to0$，由定理 3.1 二者收敛到同一极限 $b$。
+    **第二步（长度折半）**：按此规则 $x_n$ 非减、$y_n$ 非增，且 $0\le y_n-x_n\le\frac{y_1-x_1}{2^{n-1}}$。于是 $k>l$ 时 $x_l\le x_k\le y_k\le y_l$ 给出 $|x_k-x_l|\le y_l-x_l\to0$，故 $\{x_n\}$ 是 Cauchy 列；同理 $\{y_n\}$ 也是，且 $y_n-x_n\to0$，由定理 3.1 二者收敛到同一极限 $b$。
     
-    **第三步（$b$ 是上界）**：若 $s\in S$ 满足 $s>b$，取 $n$ 使 $y_n<\frac{b+s}{2}<s$；但 $y_n$ 是上界，与 $s>y_n$ 矛盾。
+    **第三步（$b$ 是上界）**：若 $s\in S$ 满足 $s>b$，取 $n$ 使 $y_n<\frac{b+s}{2}<s$；但 $y_n$ 是上界，应有 $s\le y_n$，矛盾。
     
-    **第四步（$b$ 最小）**：构造中每个 $x_n$ 都是 $S$ 中的元素，故对任何上界 $b'$ 有 $x_n\le b'$；令 $n\to\infty$ 得 $b\le b'$。
+    **第四步（$b$ 最小）**：每个 $x_n\in S$，故对任何上界 $b'$ 有 $x_n\le b'$；令 $n\to\infty$ 得 $b\le b'$。
     
     **结论**：$b=\sup S$ 存在；两个上确界互相 $\le$，故唯一。下确界对 $-S$ 用同一结论。$\square$
 
@@ -151,9 +153,9 @@ $\mathbb{Q}$ 中四则运算与大小比较齐备，但“越来越接近”的�
     
     **第一步（取上确界）**：$\{a_n\}$ 非减且有上界 $b_1$，故 $L=\sup\{a_n\}$ 存在，且 $a_n\le L$ 对一切 $n$ 成立。
     
-    **第二步（落在每个区间里）**：固定 $n$，$k\ge n$ 时 $a_k\le b_k\le b_n$，故 $b_n$ 是 $\{a_k\}$ 的上界，于是 $L\le b_n$；合起来 $L\in[a_n,b_n]$。
+    **第二步（落在每个区间里）**：固定 $n$。$k<n$ 时 $a_k\le a_n\le b_n$；$k\ge n$ 时 $a_k\le b_k\le b_n$。故 $b_n$ 是 $\{a_k\}$ 的上界，于是 $L\le b_n$；合起来 $L\in[a_n,b_n]$。
     
-    **第三步（唯一性）**：若 $L,M$ 都属于一切 $[a_n,b_n]$，则 $0\le|L-M|\le b_n-a_n$；任给 $\varepsilon>0$ 取 $n$ 使 $b_n-a_n<\varepsilon$，得 $|L-M|<\varepsilon$，故 $L=M$。
+    **第三步（唯一性）**：若 $L,M$ 都属于一切 $[a_n,b_n]$，则 $0\le|L-M|\le b_n-a_n$；任给 $\varepsilon>0$，取 $n$ 使 $b_n-a_n<\varepsilon$，得 $|L-M|<\varepsilon$，故 $L=M$。
     
     **结论**：$\bigcap_n[a_n,b_n]=\{L\}$。$\square$
 
@@ -179,9 +181,9 @@ $\mathbb{Q}$ 中四则运算与大小比较齐备，但“越来越接近”的�
     
     **已知**：定义 5.1（开集与邻域）；定义 5.2（聚点、闭集）。
     
-    **第一步（闭蕴含余开）**：设 $B$ 闭、$x\notin B$，则 $x$ 不是 $B$ 的聚点，故存在邻域 $U$ 使 $U\cap B$ 只有有限个点。若 $U\cap B=\varnothing$ 则 $U\subset\mathbb{R}\setminus B$；否则这些点都异于 $x$，取 $\delta=\min\{|x-b|:b\in U\cap B\}>0$，则 $(x-\delta,x+\delta)\cap U$ 是含 $x$ 的开区间且与 $B$ 不交。
+    **第一步（闭蕴含余集开）**：设 $B$ 闭、$x\notin B$。因 $x$ 不是 $B$ 的聚点，存在 $x$ 的邻域 $U$ 使 $U\cap B$ 至多含有限个点。取 $r>0$ 使 $(x-r,x+r)\subset U$。若 $U\cap B=\varnothing$，取 $\delta=r$；否则令 $\delta=\min\{r,|x-b|:b\in U\cap B\}>0$。则 $(x-\delta,x+\delta)\subset U\setminus B\subset\mathbb{R}\setminus B$，故 $\mathbb{R}\setminus B$ 开。
     
-    **第二步（余开蕴含闭）**：设 $\mathbb{R}\setminus B$ 开，$x$ 为 $B$ 的聚点。若 $x\notin B$，则 $x$ 有邻域 $U\subset\mathbb{R}\setminus B$，与“每个邻域含 $B$ 中无限多个点”矛盾，故 $x\in B$。
+    **第二步（余集开蕴含闭）**：设 $\mathbb{R}\setminus B$ 开，$x$ 为 $B$ 的聚点。若 $x\notin B$，则存在 $x$ 的邻域 $U\subset\mathbb{R}\setminus B$，与“每个邻域含 $B$ 中无限多个点”矛盾，故 $x\in B$。
     
     **结论**：$B$ 闭当且仅当它的余集开。$\square$
 
@@ -195,20 +197,20 @@ $\mathbb{Q}$ 中四则运算与大小比较齐备，但“越来越接近”的�
 紧性只用到开集与覆盖，因而可以原样搬到一般的拓扑空间。
 
 !!! abstract "定理 6.1（紧性的等价刻画）"
-    对 $K\subset\mathbb{R}$，以下三条等价：(i) $K$ 紧；(ii) $K$ 有界且闭；(iii) $K$ 中任意点列都有收敛到 $K$ 中点的子列。
+    对 $K\subset\mathbb{R}$，以下三条等价：(i) $K$ 紧；(ii) $K$ 有界且闭；(iii) $K$ 中任意数列都有收敛到 $K$ 中点的子列。
 
 ??? note "证明"
     **要证**：按 (i) $\Rightarrow$ (ii) $\Rightarrow$ (iii) $\Rightarrow$ (i) 绕一圈。
     
-    **已知**：定义 6.1；定理 3.1（Cauchy 准则）；定理 4.2（区间套）；定理 5.1（闭与余开）。
+    **已知**：定义 6.1；定理 2.1（有理数稠密性）；定理 4.2（区间套）；定理 5.1（闭与余开）。
     
-    **第一步（(i) $\Rightarrow$ (ii)）**：$\{(-n,n):n\ge1\}$ 覆盖 $\mathbb{R}$ 因而覆盖 $K$，有限子覆盖给出 $K\subset(-N,N)$，即 $K$ 有界。若 $y\notin K$，则开集族 $\{(-\infty,y-\frac{1}{n})\cup(y+\frac{1}{n},\infty):n\ge1\}$ 覆盖 $K$；它若有有限子覆盖，就会有一个 $N$ 使 $K$ 与 $(y-\frac{1}{N},y+\frac{1}{N})$ 不交，$y$ 便不是聚点。故 $\mathbb{R}\setminus K$ 开，$K$ 闭。
+    **第一步（(i) $\Rightarrow$ (ii)）**：开集族 $\{(-n,n):n\ge1\}$ 覆盖 $\mathbb{R}$，故也覆盖 $K$；有限子覆盖给出 $K\subset(-N,N)$，即 $K$ 有界。若 $y\notin K$，则开集族 $\{(-\infty,y-\frac{1}{n})\cup(y+\frac{1}{n},\infty):n\ge1\}$ 覆盖 $K$；若它有有限子覆盖，令 $N$ 为所用下标的最大者，则 $K$ 与 $(y-\frac{1}{N},y+\frac{1}{N})$ 不交，故 $y$ 不是 $K$ 的聚点。于是 $\mathbb{R}\setminus K$ 开，由定理 5.1，$K$ 闭。
     
-    **第二步（(ii) $\Rightarrow$ (iii)）**：$K$ 有界，取闭区间 $[a,b]\supset K$ 与 $K$ 中的点列 $\{x_n\}$。二分 $[a,b]$，每次取含无穷多项的一半，得区间套 $I_n$ 与子列 $x_{n_j}\in I_j$，且 $|I_j|\to0$，故由定理 4.2 得 $x_{n_j}\to L\in[a,b]$。若 $L\notin K$，则 $L$ 是 $K$ 的聚点，与 $K$ 闭矛盾，故 $L\in K$。
+    **第二步（(ii) $\Rightarrow$ (iii)）**：若 $K=\varnothing$ 则 (iii) 显然成立；下设 $K\ne\varnothing$。$K$ 有界，取闭区间 $[a,b]\supset K$ 与 $K$ 中的数列 $\{x_n\}$。二分 $[a,b]$，每次取含 $\{x_n\}$ 中无穷多项的一半，得闭区间套 $I_n$ 与子列 $x_{n_j}\in I_j$，且 $|I_j|\to0$。由定理 4.2，$L\in\bigcap_n I_n$，于是 $|x_{n_j}-L|\le|I_j|\to0$，即 $x_{n_j}\to L$。若 $L\notin K$，由定理 5.1，$L$ 有邻域与 $K$ 不交，与 $x_{n_j}\in K$、$x_{n_j}\to L$ 矛盾；故 $L\in K$。
     
-    **第三步（(iii) $\Rightarrow$ (i)）**：设 $\mathcal{A}$ 是 $K$ 的开覆盖。由 $\mathbb{Q}$ 稠密，可先从 $\mathcal{A}$ 中取出可数子覆盖 $\{A_1,A_2,\dots\}$。若任何有限并 $\bigcup_{n\le N}A_n$ 都不覆盖 $K$，取 $x_N\in K\setminus\bigcup_{n\le N}A_n$；由 (iii) 有子列 $x_{N_j}\to x\in K$，设 $x\in A_{n_0}$，则 $x_{N_j}\in A_{n_0}$ 对充分大的 $j$ 成立，而当 $j$ 充分大时 $N_j\ge n_0$，故 $x_{N_j}\notin A_{n_0}$，矛盾。
+    **第三步（(iii) $\Rightarrow$ (i)）**：设 $\mathcal{A}$ 是 $K$ 的开覆盖。对每个 $x\in K$，取 $A\in\mathcal{A}$ 与有理数 $p<q$ 使 $x\in(p,q)\subset A$（由定理 2.1）。有理端点的开区间只有可数多个；对其中每个包含于某个 $A\in\mathcal{A}$ 的区间选一个这样的 $A$，便得到覆盖 $K$ 的可数子族 $\{A_1,A_2,\dots\}$。若 $\mathcal{A}$ 没有有限子覆盖，则每个初始并 $\bigcup_{n\le N}A_n$ 都不覆盖 $K$，取 $x_N\in K\setminus\bigcup_{n\le N}A_n$；由 (iii) 有子列 $x_{N_j}\to x\in K$。设 $x\in A_{n_0}$，则充分大的 $j$ 有 $x_{N_j}\in A_{n_0}$，而当 $N_j\ge n_0$ 时 $x_{N_j}\notin A_{n_0}$，矛盾。故 $\mathcal{A}$ 有有限子覆盖，$K$ 紧。
     
-    **结论**：紧、有界闭、列紧三种描述等价。$\square$
+    **结论**：三条描述等价。$\square$
 
 ## 例题
 
@@ -244,7 +246,7 @@ $\mathbb{Q}$ 中四则运算与大小比较齐备，但“越来越接近”的�
 ??? note "习题答案"
     **1.** 给 $\varepsilon>0$，取 $N_1$ 使 $k,l>N_1$ 时 $|x_k-x_l|<\frac{\varepsilon}{2}$，取 $J$ 使 $j>J$ 时 $n_j>N_1$ 且 $|x_{n_j}-x|<\frac{\varepsilon}{2}$。则 $k>N_1$ 时取一个 $j>J$，有 $|x_k-x|\le|x_k-x_{n_j}|+|x_{n_j}-x|<\varepsilon$。
     
-    **2.** 记例 1.1 中 $a=2$ 的正根为 $\sqrt2$。由定理 2.1 取 $x_n\in\mathbb{Q}$ 使 $|x_n-\sqrt2|<\frac{1}{n}$。任给 $\varepsilon>0$，取 $N\in\mathbb{N}$ 使 $\frac{1}{N}<\frac{\varepsilon}{2}$；当 $k,l>N$ 时 $|x_k-x_l|<\frac{1}{k}+\frac{1}{l}<\varepsilon$，故 $\{x_n\}$ 是 $\mathbb{Q}$ 中的 Cauchy 列。若它在 $\mathbb{Q}$ 中收敛到 $q$，则 $|q-\sqrt2|\le|q-x_n|+|x_n-\sqrt2|\to0$，故 $q=\sqrt2$；但 $\sqrt2$ 不是有理数（若 $\sqrt2=m/n$ 最简，则 $m^2=2n^2$ 推出 $2\mid m$ 且 $2\mid n$，矛盾）。失效的是完备性：$\mathbb{Q}$ 对 Cauchy 列不封闭。
+    **2.** 记例 1.1 中 $a=2$ 的正根为 $\sqrt2$。由定理 2.1 取 $x_n\in\mathbb{Q}$ 使 $|x_n-\sqrt2|<\frac{1}{n}$。任给 $\varepsilon>0$，取 $N\in\mathbb{N}$ 使 $\frac{1}{N}<\frac{\varepsilon}{2}$；当 $k,l>N$ 时 $|x_k-x_l|<\frac{1}{k}+\frac{1}{l}<\varepsilon$，故 $\{x_n\}$ 是 $\mathbb{Q}$ 中的 Cauchy 列。若它在 $\mathbb{Q}$ 中收敛到 $q$，则 $|q-\sqrt2|\le|q-x_n|+|x_n-\sqrt2|\to0$，故 $q=\sqrt2$；但 $\sqrt2$ 不是有理数（若 $\sqrt2=m/n$ 最简，则 $m^2=2n^2$ 推出 $2\mid m$ 且 $2\mid n$，矛盾）。失效的是完备性：$\mathbb{Q}$ 中的 Cauchy 列不必有有理极限。
 
 ## 相关页面
 

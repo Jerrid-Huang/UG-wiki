@@ -1,143 +1,224 @@
 # 基追踪与对偶视角
 
-前两页给出 ALM 的格式与收敛性，本页看两个具体出口。一是基追踪问题：ALM 在这里有少见的有限步终止结论，罚因子固定就够，而乘子被解的次微分刻画。二是复合凸问题的对偶视角：ALM 的一步恰好是对偶问题的一步近似点迭代，这既解释了为什么子问题可以解得粗糙，也解释了为什么能对偶加速。
+本组前两页给出增广拉格朗日函数法（augmented Lagrangian method，ALM）的格式与收敛性，本页看它的两个结构化出口。基追踪问题上，固定罚因子就够，子问题精确极小化时甚至有限步终止；复合凸问题上，ALM 的一步恰好是对偶目标上的一步近似点迭代，这既解释了子问题为何可以粗略求解，也给出了对偶加速的入口。
 
 !!! tip "前置与后续"
-    前置：[二次罚函数与乘子更新](alm-penalty-multiplier.md) 中的等式约束格式、[一般约束与收敛性](alm-general-constraints.md) 中的紧凑形式与收敛性、[对偶理论](duality.md) 中的共轭函数与对偶函数。本页属于[增广拉格朗日函数法](alm.md) 这一组；后续可看[对偶算法](dual-algorithms.md) 中的近似点方法、[交替方向乘子法](admm.md) 的变量分裂，$\ell_1$ 范数与软阈值的背景见[最小二乘问题](../numerical-linear-algebra/least-squares.md)。
+    前置：[二次罚函数与乘子更新](alm-penalty-multiplier.md) 中的等式约束格式、[一般约束与收敛性](alm-general-constraints.md) 中的收敛性、[对偶理论](duality.md) 中的对偶函数、[共轭函数与凸性推广](convex-functions-conjugate-quasiconvex.md) 中的共轭函数、[梯度类方法与加速](gradient-accelerated.md) 中的邻近算子（proximal operator）。本页属于[增广拉格朗日函数法](alm.md) 这一组；后续：[对偶算法](dual-algorithms.md) 中的近似点方法、[交替方向乘子法](admm.md) 的变量分裂，$\ell_1$ 范数与软阈值（soft thresholding）的背景见[最小二乘问题](../numerical-linear-algebra/least-squares.md)。
 
 ## 1. 基追踪问题及其对偶
 
+带线性等式约束的 $\ell_1$ 极小化是稀疏恢复的基本模型；它同时是 ALM 与对偶视角的交汇点：原始目标只在零点不可微，对偶的可行域则是一个盒。
+
 !!! abstract "定义 1.1（基追踪问题及其对偶）"
-    设 $A\in\mathbb{R}^{m\times n}$（$m\le n$）、$b\in\mathbb{R}^m$。**基追踪问题**（basis pursuit）为 $\min\|x\|_1$ s.t. $Ax=b$；它的对偶问题是 $\min b^\top y$ s.t. $\|A^\top y\|_\infty\le1$，引入 $s\in\mathbb{R}^n$ 后可写成 $\min b^\top y$ s.t. $A^\top y-s=0$，$\|s\|_\infty\le1$。
+    设 $A\in\mathbb{R}^{m\times n}$（$m\le n$）、$b\in\mathbb{R}^m$。**基追踪问题**（basis pursuit）为
+    
+    $$\min_{x\in\mathbb{R}^n}\ \|x\|_1\quad\text{s.t.}\quad Ax=b.$$
+    
+    它的对偶问题（写成最小化形式）是
+    
+    $$\min_{y\in\mathbb{R}^m}\ b^\top y\quad\text{s.t.}\quad \|A^\top y\|_\infty\le1.$$
+    
+    引入 $s\in\mathbb{R}^n$ 后也可写成 $\min\ b^\top y$ s.t. $A^\top y-s=0$、$\|s\|_\infty\le1$。
+
+对偶约束把 $A^\top y$ 的每个分量限制在 $[-1,1]$，对偶目标则是线性的 $b^\top y$；下面先在原问题上写 ALM，再把这一结构放到一般复合问题中。
 
 ## 2. 增广拉格朗日函数与迭代格式
 
+把等式约束放进增广拉格朗日函数后，子问题变为 $\ell_1$ 正则的二次极小化；保留 $\ell_1$ 项的不可微性，是用次微分读出乘子的关键。
+
 !!! abstract "定义 2.1（基追踪问题的增广拉格朗日函数与迭代格式）"
+    设罚因子 $\sigma>0$，称
+    
+    $$L_\sigma(x,\lambda)=\|x\|_1+\lambda^\top(Ax-b)+\frac{\sigma}{2}\|Ax-b\|_2^2,\qquad \lambda\in\mathbb{R}^m,$$
+    
+    为基追踪问题的**增广拉格朗日函数**（augmented Lagrangian function）。固定 $\sigma$，第 $k$ 步的更新为
+    
+    $$x^{k+1}=\arg\min_x\left\{\|x\|_1+\frac{\sigma}{2}\left\|Ax-b+\frac{\lambda^k}{\sigma}\right\|_2^2\right\},\qquad \lambda^{k+1}=\lambda^k+\sigma(Ax^{k+1}-b).$$
+    
+    这里 $x^{k+1}$ 取子问题的全局极小点，$\lambda^{k+1}$ 用约束违反度 $Ax^{k+1}-b$ 更新。
 
-    $$L_\sigma(x,\lambda)=\|x\|_1+\lambda^\top(Ax-b)+\frac{\sigma}{2}\|Ax-b\|_2^2,$$
-
-    固定 $\sigma$ 时第 $k$ 步的更新为 $x^{k+1}=\arg\min_x\big\{\|x\|_1+\frac{\sigma}{2}\|Ax-b+\lambda^k/\sigma\|_2^2\big\}$，$\lambda^{k+1}=\lambda^k+\sigma(Ax^{k+1}-b)$。
+子问题仍含不可微的 $\|x\|_1$，不能只写梯度；一般情形下它是 $\ell_1$ 正则的最小二乘问题，可用[邻近算子与近似点梯度法](gradient-accelerated-proximal.md) 求解。第 2 节的格式取固定 $\sigma$，这是基追踪问题的特殊之处；一般约束下的收敛性见[一般约束与收敛性](alm-general-constraints.md)。
 
 ## 3. 乘子的次梯度刻画
 
-!!! abstract "命题 3.1（乘子的次梯度刻画）"
-    设 $x^{k+1}$ 是 $L_\sigma(\cdot,\lambda^k)$ 的全局极小点，则
+第 2 节的子问题不可微，其一阶条件不再是等式，而是**次微分**（subdifferential）的包含关系；把乘子更新式代入这个包含，就得到乘子与解的次微分之间的关系。
 
+!!! abstract "命题 3.1（乘子的次梯度刻画）"
+    设 $\sigma>0$，$x^{k+1}$ 是 $L_\sigma(\cdot,\lambda^k)$ 的全局极小点，$\lambda^{k+1}=\lambda^k+\sigma(Ax^{k+1}-b)$。记 $\partial$ 为次微分，则
+    
     $$-A^\top\lambda^{k+1}\in\partial\|x^{k+1}\|_1.$$
 
 ??? note "推导"
-    **目标**：由子问题的全局极小性条件，推出 $-A^\top\lambda^{k+1}\in\partial\|x^{k+1}\|_1$（即 $\lambda^{k+1}$ 落在 $\|x^{k+1}\|_1$ 的次微分的负像上）。
+    **目标**：由子问题的全局极小性条件推出 $-A^\top\lambda^{k+1}\in\partial\|x^{k+1}\|_1$，即 $\lambda^{k+1}$ 落在 $\|x^{k+1}\|_1$ 的次微分的负像上。
+    
+    **已知**：定义 2.1 的增广拉格朗日函数与更新式；$x^{k+1}$ 是 $L_\sigma(\cdot,\lambda^k)$ 的全局极小点；$\sigma>0$；$\|x\|_1$ 与二次项都是恰当闭凸函数。
+    
+    **第一步（把极小性写成次微分条件）**：$\|x\|_1$ 不可微，而 $\frac{\sigma}{2}\|Ax-b+\lambda^k/\sigma\|_2^2$ 可微，故极小点满足
+    
+    $$0\in\partial\|x^{k+1}\|_1+\sigma A^\top\left(Ax^{k+1}-b+\frac{\lambda^k}{\sigma}\right).$$
+    
+    **第二步（代入乘子更新式）**：由 $\lambda^{k+1}=\lambda^k+\sigma(Ax^{k+1}-b)$ 得 $Ax^{k+1}-b+\lambda^k/\sigma=\lambda^{k+1}/\sigma$，代入第一步并乘 $\sigma>0$，得 $0\in\partial\|x^{k+1}\|_1+A^\top\lambda^{k+1}$。
+    
+    **第三步（移项）**：上式即 $-A^\top\lambda^{k+1}\in\partial\|x^{k+1}\|_1$。在 $x_i^{k+1}\ne0$ 的坐标上 $\partial|x_i|=\{\operatorname{sign}(x_i)\}$，故包含退化为等式 $(-A^\top\lambda^{k+1})_i=\operatorname{sign}(x_i^{k+1})$。
+    
+    **结论**：$-A^\top\lambda^{k+1}\in\partial\|x^{k+1}\|_1$；乘子在非零分量上恰好记录解的符号。$\square$
 
-    **已知**：定义 2.1 的增广拉格朗日函数与更新式 $x^{k+1}=\arg\min_x\big\{\|x\|_1+\frac{\sigma}{2}\|Ax-b+\lambda^k/\sigma\|_2^2\big\}$、$\lambda^{k+1}=\lambda^k+\sigma(Ax^{k+1}-b)$；$x^{k+1}$ 是该子问题的**全局**极小点；$\sigma>0$。
+在 $x_i^{k+1}=0$ 的坐标上只能得到 $|(A^\top\lambda^{k+1})_i|\le1$，这就是第 1 节对偶约束在乘子上的体现。
 
-    **第一步（写出子问题的一阶条件）。** 这一步把“极小”换成次微分条件：$\|x\|_1$ 与二次项都是闭凸真函数，故全局极小点满足 $0\in\partial\|x\|_1\big|_{x^{k+1}}+\sigma A^\top\big(Ax^{k+1}-b+\lambda^k/\sigma\big)$（二次项的梯度是 $\sigma A^\top(Ax-b+\lambda^k/\sigma)$）。
+## 4. 固定罚因子与有限步终止
 
-    **第二步（认出括号就是新乘子除以 $\sigma$）。** 这一步是纯代入：把定义 2.1 的更新式移项得 $Ax^{k+1}-b=(\lambda^{k+1}-\lambda^k)/\sigma$，于是 $Ax^{k+1}-b+\lambda^k/\sigma=\lambda^{k+1}/\sigma$；乘上 $\sigma>0$ 后，第一步的 $\sigma A^\top(\cdot)$ 变成 $A^\top\lambda^{k+1}$。
+一般 ALM 的收敛理论允许罚因子变化；基追踪问题的结构更强：固定罚因子时，若某步原始可行，该步就自动最优，而且精确极小化时迭代有限步终止。
 
-    **第三步（移项成所需的包含式）。** 第一步的条件于是写成 $0\in\partial\|x^{k+1}\|_1+A^\top\lambda^{k+1}$，移项就得到 $-A^\top\lambda^{k+1}\in\partial\|x^{k+1}\|_1$。这一步没有用到 $A$ 的任何性质，$A^\top\lambda^{k+1}$ 只是一个给定的向量。
+!!! abstract "引理 4.1（可行迭代点即最优）"
+    对 $k\ge1$，设 $\sigma>0$，$x^k$ 与 $\lambda^k$ 由定义 2.1 的格式生成。若 $Ax^k=b$，则 $x^k$ 是基追踪问题的最优解。
 
-    **结论**：$-A^\top\lambda^{k+1}\in\partial\|x^{k+1}\|_1$；又 $\partial|x_i|$ 在 $x_i\ne0$ 时只含 $\operatorname{sign}(x_i)$，故在 $x^{k+1}$ 的非零分量上这个包含退化为等式 $-A^\top\lambda^{k+1}=\operatorname{sign}(x^{k+1})$——乘子恰是“非零分量的符号”，这是定理 4.1 有限步终止论证的出发点。$\square$
+??? note "证明"
+    **要证**：对每个满足 $Ax=b$ 的 $x$，有 $\|x\|_1\ge\|x^k\|_1$。
+    
+    **已知**：命题 3.1 给出 $-A^\top\lambda^k\in\partial\|x^k\|_1$；$Ax=b$ 且 $Ax^k=b$。
+    
+    **第一步（用次梯度写凸性不等式）**：取 $s=-A^\top\lambda^k\in\partial\|x^k\|_1$，由凸性对任意 $x$ 有
+    
+    $$\|x\|_1\ge\|x^k\|_1+\langle s,x-x^k\rangle=\|x^k\|_1-\langle\lambda^k,A(x-x^k)\rangle.$$
+    
+    **第二步（用可行性消去线性项）**：$A(x-x^k)=Ax-Ax^k=b-b=0$，故 $\|x\|_1\ge\|x^k\|_1$。
+    
+    **结论**：$x^k$ 的目标值不超过任一可行点，因而最优。$\square$
 
-## 4. 简单基追踪问题的有限步终止
+固定 $\sigma>0$，设基追踪问题的可行域非空。按定义 2.1 的格式，若每个子问题都精确求解且从 $x^0=\lambda^0=0$ 出发，则还有一个更强的**有限步终止**事实：存在正整数 $K$，使一切 $k\ge K$ 的 $x^k$ 都是基追踪问题的最优解。这一结论的证明较长，本页不展开。
 
-!!! abstract "定理 4.1（简单基追踪问题的有限步终止）"
-    设基追踪问题的可行域非空，$\{x^k\}$、$\{\lambda^k\}$ 由定义 2.1 的格式从 $x^0=\lambda^0=0$ 生成，则存在正整数 $K$，使一切 $k\ge K$ 的 $x^k$ 都是该问题的最优解。
-
-这是 ALM 少见的强结论：罚因子固定、迭代有限步后即可停机。数值实验（$512\times1024$ 的随机 $A$、稀疏度 $r=0.1$ 与 $0.2$、$\eta_k=10^{-k}$、BB 步长）也显示，固定 $\sigma$ 时约束违反度与到最优解的距离都能降到 $10^{-8}$ 以下。
+数值实验也支持固定罚因子：在 $m=512$、$n=1024$ 的随机矩阵上，对非零元比例为 $0.1$ 与 $0.2$ 的稀疏 $x_0$（令 $b=Ax_0$），固定 $\sigma=1$ 时约束违反度与到最优解的距离都能降到 $10^{-8}$ 以下。
 
 ## 5. 复合凸问题与对偶近似点算法
 
-!!! abstract "定义 5.1（复合凸问题及其对偶函数）"
-    设 $f,h$ 是适当闭凸函数，$A\in\mathbb{R}^{m\times n}$，考虑 $\min_x f(x)+h(Ax)$。引入 $y$ 后拉格朗日函数为 $L(x,y,z)=f(x)+h(y)+z^\top(Ax-y)$，对偶函数为
+基追踪只是复合问题 $f(x)+h(Ax)$ 的特例。把复合项拆开，可以看到 ALM 与对偶目标上的近似点算法（proximal point algorithm，PPA）是同一件事。
 
-    $$\psi(z)=\inf_{x,y}L(x,y,z)=-f^\ast(-A^\top z)-h^\ast(z),$$
+!!! abstract "定义 5.1（复合凸问题及其对偶目标）"
+    设 $f,h$ 是**恰当闭凸函数**（proper closed convex function），$A\in\mathbb{R}^{m\times n}$，考虑
+    
+    $$\min_x\ f(x)+h(Ax).$$
+    
+    引入 $w$ 写成 $\min_{x,w}\{f(x)+h(w):\ Ax-w=0\}$，对约束 $Ax-w=0$ 引入乘子 $y\in\mathbb{R}^m$，Lagrange 函数为
+    
+    $$L(x,w,y)=f(x)+h(w)+y^\top(Ax-w).$$
+    
+    对偶函数与对偶目标（写成最小化形式）为
+    
+    $$\psi(y)=\inf_{x,w}L(x,w,y)=-f^*(-A^\top y)-h^*(y),\qquad \varphi(y):=-\psi(y)=f^*(-A^\top y)+h^*(y),$$
+    
+    其中 $f^*,h^*$ 为**共轭函数**（conjugate function），$q^*(v)=\sup_{u}\{v^\top u-q(u)\}$；$\delta_C$ 是集合 $C$ 的**示性函数**（indicator function），在 $C$ 上取 $0$、在 $C$ 外取 $+\infty$。取 $h=\delta_{\{b\}}$ 时问题化为 $\min_x f(x)$ s.t. $Ax=b$；再取 $f=\|x\|_1$ 就回到定义 1.1，此时 $\varphi(y)=b^\top y+\delta_{[-1,1]^n}(A^\top y)$。
 
-    其中 $f^\ast,h^\ast$ 为共轭函数。取 $h$ 为单点集 $\{b\}$ 的示性函数就得线性约束问题 $\min f(x)$ s.t. $Ax=b$。
-
-!!! abstract "定理 5.1（增广拉格朗日函数法与对偶近似点算法的等价性）"
-    对任意 $t>0$ 与 $z$，设 $(\hat x,\hat y)$ 是增广拉格朗日函数 $f(x)+h(y)+z^\top(Ax-y)+\frac{t}{2}\|Ax-y\|_2^2$ 的极小点，则
-
-    $$z+t(A\hat x-\hat y)=\arg\min_u\Big\{f^\ast(-A^\top u)+h^\ast(u)+\frac{1}{2t}\|u-z\|_2^2\Big\}.$$
-
-    右端是 $-\psi$ 的近似点步（因为 $f^\ast(-A^\top u)+h^\ast(u)=-\psi(u)$），即对偶问题的一步**近似点算法**（proximal point algorithm，PPA）。也就是说，ALM 的“极小化增广拉格朗日函数 + 更新乘子”一步，恰是对偶问题的一步近似点迭代。
+!!! abstract "定理 5.1（ALM 的一步是对偶目标的近似点步）"
+    设 $f,h$ 是定义 5.1 中的恰当闭凸函数，$t>0$、$y\in\mathbb{R}^m$；若 $(\hat x,\hat w)$ 是
+    
+    $$f(x)+h(w)+y^\top(Ax-w)+\frac{t}{2}\|Ax-w\|_2^2$$
+    
+    的全局极小点，则
+    
+    $$y+t(A\hat x-\hat w)=\arg\min_u\left\{f^*(-A^\top u)+h^*(u)+\frac{1}{2t}\|u-y\|_2^2\right\}.$$
+    
+    右端的目标函数是恰当闭凸函数加一个强凸二次项，故极小点唯一。把 $y$ 取为 $\lambda^k$、$t$ 取为 $\sigma$，取 $f=\|\cdot\|_1$ 与 $h=\delta_{\{b\}}$（此时 $\hat w=b$），左端就是 $\lambda^{k+1}=\lambda^k+\sigma(Ax^{k+1}-b)$：原问题的 ALM 一步正是对偶目标 $\varphi$ 上的一步近似点迭代。
 
 ??? note "证明"
-    **要证**：$u=z+t(A\hat x-\hat y)$ 当且仅当 $u$ 使右端关于 $u$ 的凸函数取极小；也就是“增广拉格朗日函数的一步极小”与“对偶函数的一步近似点迭代”是同一件事。
+    **要证**：$u=y+t(A\hat x-\hat w)$ 使 $\varphi(u)+\frac{1}{2t}\|u-y\|_2^2$ 取到极小。
+    
+    **已知**：$f,h$ 是恰当闭凸函数；$(\hat x,\hat w)$ 是题设增广拉格朗日函数的全局极小点；$t>0$；对恰当闭凸函数 $q$ 有次微分逆关系 $v\in\partial q(x)\iff x\in\partial q^*(v)$。
+    
+    **第一步（把无约束极小改写成带线性约束的极小）**：由配方
+    
+    $$f(x)+h(w)+y^\top(Ax-w)+\frac{t}{2}\|Ax-w\|_2^2=f(x)+h(w)+\frac{t}{2}\left\|Ax-w+\frac{y}{t}\right\|_2^2-\frac{\|y\|_2^2}{2t},$$
+    
+    引入残差 $r$，两个问题相差常数，极小点相同：
+    
+    $$\min_{x,w,r}\ f(x)+h(w)+\frac{t}{2}\|r\|_2^2\quad\text{s.t.}\quad Ax-w+\frac{y}{t}=r.$$
+    
+    **第二步（写出一阶条件）**：对约束乘上 $u$ 得 $f(x)+h(w)+\frac{t}{2}\|r\|_2^2+u^\top(Ax-w+y/t-r)$，最优性条件为
+    
+    $$A\hat x-\hat w+\frac{y}{t}=\hat r,\qquad -A^\top u\in\partial f(\hat x),\qquad u\in\partial h(\hat w),\qquad t\hat r=u.$$
+    
+    **第三步（用共轭的次微分逆关系改写）**：由第二、三式，$-A^\top u\in\partial f(\hat x)\iff \hat x\in\partial f^*(-A^\top u)$，$u\in\partial h(\hat w)\iff \hat w\in\partial h^*(u)$；再由第一、四式得 $A\hat x-\hat w=(u-y)/t$。
+    
+    **第四步（拼成右端问题的次微分条件）**：记 $\Phi(u)=f^*(-A^\top u)+h^*(u)+\frac{1}{2t}\|u-y\|_2^2$。链式法则给出 $\partial\Phi(u)=-A\partial f^*(-A^\top u)+\partial h^*(u)+(u-y)/t$。由 $\hat x\in\partial f^*(-A^\top u)$、$\hat w\in\partial h^*(u)$ 与 $(u-y)/t=A\hat x-\hat w$，有
+    
+    $$-A\hat x+\hat w+\frac{u-y}{t}=-A\hat x+\hat w+(A\hat x-\hat w)=0,$$
+    
+    故 $0\in\partial\Phi(u)$。$\Phi$ 是恰当闭凸函数，次微分条件既必要又充分，故 $u$ 是它的全局极小点。
+    
+    **结论**：$y+t(A\hat x-\hat w)$ 正是右端的极小点，即 ALM 的“极小化增广拉格朗日函数 + 更新乘子”一步等于对偶目标 $\varphi$ 上的一步近似点迭代。$\square$
 
-    **已知**：定义 5.1 的对偶函数 $\psi(z)=-f^\ast(-A^\top z)-h^\ast(z)$；$f,h$ 为适当闭凸函数，故可用共轭函数的次微分逆关系 $v\in\partial f(x)\iff x\in\partial f^\ast(v)$；$(\hat x,\hat y)$ 是 $f(x)+h(y)+z^\top(Ax-y)+\frac{t}{2}\|Ax-y\|_2^2$ 的极小点，$t>0$。
+因此，子问题只求到近似极小点时，其误差对应对偶变量的一个扰动；这也为“用近似点算法加速对偶”“允许子问题解得粗糙”提供了统一解释。
 
-    **第一步（引入 $w$ 与乘子，把无约束问题写成带线性约束的问题）。** 直接对 $x,y$ 求导会让 $A\hat x-\hat y$ 同时出现在两处，无法单独解出；把残差提成独立变量 $w$ 后，一阶条件变成四条线性可消的方程。两种写法有同一个极小点（$w$ 被约束唯一确定，两者只差常数 $\frac{1}{2t}\|z\|_2^2$），故改写不改变问题：
+## 6. 对偶问题上的 ALM：盒投影与软阈值
 
-    $$\min_{x,y,w}\ f(x)+h(y)+\frac{t}{2}\|w\|_2^2\quad\text{s.t.}\quad Ax-y+z/t=w .$$
+第 5 节把 ALM 解释为对偶上的 PPA；反过来，也可以直接把 ALM 用在第 1 节的对偶问题上。此时约束 $A^\top y-s=0$ 的乘子记为 $\nu\in\mathbb{R}^n$，与第 2 节原问题的乘子 $\lambda\in\mathbb{R}^m$ 区分。
 
-    **第二步（写出四条一阶条件并消去 $w$）。** 这一步把“极小点”翻译成方程组，$u$ 就是约束的乘子。拉格朗日函数为 $f(x)+h(y)+\frac{t}{2}\|w\|_2^2+u^\top(Ax-y+z/t-w)$，最优性条件是
+记第 $k$ 步的罚因子为 $\sigma_k>0$、乘子为 $\nu^k$，对偶问题的增广拉格朗日函数为
 
-    $$A\hat x-\hat y+z/t=\hat w,\qquad -A^\top u\in\partial f(\hat x),\qquad u\in\partial h(\hat y),\qquad t\hat w=u,$$
+$$L_{\sigma_k}(y,s,\nu^k)=b^\top y+\nu^{k\top}(A^\top y-s)+\frac{\sigma_k}{2}\|A^\top y-s\|_2^2,\qquad \|s\|_\infty\le1.$$
 
-    最后一条来自对 $w$ 的偏导 $t\hat w-u=0$。把它代入第一条得 $u=t(A\hat x-\hat y+z/t)=z+t(A\hat x-\hat y)$——乘子的表达式到此已经确定。
+其中 $s\in\mathbb{R}^n$ 是第 1 节的盒变量。固定 $y$，关于 $s$ 的极小点是盒投影：记 $z=A^\top y+\nu^k/\sigma_k$，则
 
-    **第三步（用共轭的次微分逆关系改写前两条）。** 这一步把“关于 $f,h$”的条件换成“关于 $f^\ast,h^\ast$”的条件，因为后者才是右端函数的组成部分：$-A^\top u\in\partial f(\hat x)$ 等价于 $\hat x\in\partial f^\ast(-A^\top u)$，$u\in\partial h(\hat y)$ 等价于 $\hat y\in\partial h^\ast(u)$；再代入 $A\hat x-\hat y=(u-z)/t$。
+$$s(y)=\Pi_{[-1,1]^n}(z),\qquad \Pi_{[-1,1]^n}(z)_i=\max\{\min\{z_i,1\},-1\}.$$
 
-    **第四步（拼成右端问题的次微分条件）。** 链式法则给出 $\partial_u\big[f^\ast(-A^\top u)\big]=-A\,\partial f^\ast(-A^\top u)$（$u\mapsto-A^\top u$ 是线性映射），于是把第三步的两条与 $(u-z)/t$ 相加得
+记 $\mathcal{T}(z)=\operatorname{sign}(z)\max\{|z|-1,0\}$ 为 $\ell_1$ 范数的邻近算子；把 $s(y)$ 代回，$y$ 子问题（略去与 $y$ 无关的常数）为
 
-    $$0\in\partial\Big[f^\ast(-A^\top u)+h^\ast(u)+\frac{1}{t}(u-z)\Big],$$
+$$\min_y\left\{b^\top y+\frac{\sigma_k}{2}\left\|\mathcal{T}\left(A^\top y+\frac{\nu^k}{\sigma_k}\right)\right\|_2^2\right\}.$$
 
-    其中 $(u-z)/t=A\hat x-\hat y$，两项正好相消。这就是 $u$ 为 $f^\ast(-A^\top\cdot)+h^\ast(\cdot)+\frac{1}{2t}\|\cdot-z\|_2^2$ 极小点的条件；该函数是闭凸真函数之和，次微分条件既必要又充分。
+它的极小点记为 $y^{k+1}$（一般用内层迭代求得），随后
 
-    **结论**：$u=z+t(A\hat x-\hat y)$ 恰使右端取到最小，所以 ALM 的“极小化增广拉格朗日函数 + 更新乘子”一步，就是 $f^\ast(-A^\top\cdot)+h^\ast(\cdot)$ 上的（亦即 $-\psi$ 上的）一步近似点迭代。$\square$
+$$\nu^{k+1}=\nu^k+\sigma_k(A^\top y^{k+1}-s(y^{k+1}))=\sigma_k\mathcal{T}\left(A^\top y^{k+1}+\frac{\nu^k}{\sigma_k}\right).$$
 
-这条等价关系很有用：对偶问题可以直接套加速近似点算法来加速；而 ALM 允许子问题只求到不精确的极小点，也正好对应 PPA 的容错性——子问题的误差在这一步里等价于对偶变量的一个摄动。
+投影把超出盒的分量压回 $[-1,1]$，软阈值只留下被压回的分量：对 $z=A^\top y^{k+1}+\nu^k/\sigma_k$，$\mathcal{T}(z)$ 的非零位置正好是 $|z_i|>1$ 的位置。两个闭式算子使 $s$ 与 $\nu$ 的更新很便宜，剩下的 $y$ 子问题一般没有闭式解，这正是下面例题只固定 $A^\top y^{k+1}$ 的原因。
 
-## 6. 盒投影与软阈值
-
-在对偶视角下，子问题为什么容易解也说清楚了：对偶的可行域是一个盒，原始目标的不可微只来自 $\ell_1$ 范数，两者各对应一个闭式算子。
-
-对基追踪的对偶问题，关于 $s$ 的子问题就是到 $\|\cdot\|_\infty$ 单位球的投影：记 $z=A^\top y+\lambda/\sigma$，则 $s$ 逐分量取 $\max\{\min\{z_i,1\},-1\}$。消元后乘子更新写成 $\lambda^{k+1}=\sigma_k\mathcal{T}(A^\top y^{k+1}+\lambda^k/\sigma_k)$，其中 $\mathcal{T}(z)=\operatorname{sign}(z)\max\{\lvert z\rvert-1,0\}$ 是 $\ell_1$ 范数的邻近算子。投影把违反盒约束的分量压回 $[-1,1]$，阈值把 $\lvert z_i\rvert\le1$ 的分量清零：乘子只记录被推开的那一部分，正是命题 3.1 说的事。
+内层子问题中的线性方程与非线性方程求解可参考[Krylov 子空间方法与共轭梯度法](../numerical-linear-algebra/krylov-cg.md) 与[非线性方程求根](../numerical-analysis/nonlinear-equations.md)。
 
 ## 例题
 
 !!! example "例 1.1（投影与软阈值的一步）"
-    设 $\sigma_k=2$、$\lambda^k=0$、$A^\top y^{k+1}=(0.4,-1.5,2.2,-0.3)^\top$，按基追踪对偶问题的 ALM 求 $s^{k+1}$ 与 $\lambda^{k+1}$。
+    设 $\sigma_k=2$、$\nu^k=0$、$A^\top y^{k+1}=(0.4,-1.5,2.2,-0.3)^\top$，按对偶问题的 ALM 求 $s^{k+1}$ 与 $\nu^{k+1}$。
 
 ??? note "解答"
-    记 $z=A^\top y+\lambda/\sigma=(0.4,-1.5,2.2,-0.3)^\top$。投影 $s=P_{\|\cdot\|_\infty\le1}(z)$ 逐分量裁剪得 $s^{k+1}=(0.4,-1,1,-0.3)^\top$，故
-
-    $$\lambda^{k+1}=\lambda^k+\sigma_k(A^\top y^{k+1}-s^{k+1})=2(0,-0.5,1.2,0)^\top=(0,-1,2.4,0)^\top.$$
-
-    只有被压回盒子的两个分量产生了非零乘子，它们正好是 $|z_i|>1$ 的分量，也即 $\mathcal{T}(z)$ 的非零分量。乘子记录的是“把违反度推出可行集”的那部分。
-
-    **结论**：$\lambda^{k+1}=(0,-1,2.4,0)^\top=\sigma_k\mathcal{T}(z)$，$\|s^{k+1}\|_\infty=1$。$\square$
+    记 $z=A^\top y^{k+1}+\nu^k/\sigma_k=(0.4,-1.5,2.2,-0.3)^\top$。逐分量投影得
+    
+    $$s^{k+1}=\Pi_{[-1,1]^4}(z)=(0.4,-1,1,-0.3)^\top.$$
+    
+    代入乘子更新式：
+    
+    $$\nu^{k+1}=\nu^k+\sigma_k(A^\top y^{k+1}-s^{k+1})=2(0,-0.5,1.2,0)^\top=(0,-1,2.4,0)^\top.$$
+    
+    只有被压回盒内的两个分量产生了非零乘子，它们正好是 $|z_i|>1$ 的分量，也即 $\mathcal{T}(z)$ 的非零分量。
+    
+    **结论**：$\nu^{k+1}=(0,-1,2.4,0)^\top=\sigma_k\mathcal{T}(z)$，$\|s^{k+1}\|_\infty=1$。$\square$
 
 !!! example "例 1.2（定理 5.1 的两端各算一遍）"
-    取 $A=I$、$b=(1,2)^\top$、$f(x)=\frac12\|x\|_2^2$、$h=\delta_{\{b\}}$、$t=2$、$z=(1,-1)^\top$，验证定理 5.1 的两端给出同一个 $u$。
+    取 $A=I$、$b=(1,2)^\top$、$f(x)=\frac12\|x\|_2^2$、$h=\delta_{\{b\}}$、$t=2$、$y=(1,-1)^\top$，验证定理 5.1 的两端给出同一个 $u$。
 
 ??? note "解答"
-    $h=\delta_{\{b\}}$ 强制 $\hat y=b=(1,2)^\top$。增广拉格朗日函数关于 $x$ 的梯度条件为 $x+z+t(x-\hat y)=0$，即 $\hat x=\frac{tb-z}{t+1}=\frac{(2,4)-(1,-1)}{3}=(1/3,5/3)^\top$。
-
-    左端：$z+t(A\hat x-\hat y)=(1,-1)+2\big((1/3,5/3)-(1,2)\big)=(1,-1)+(-4/3,-2/3)=(-1/3,-5/3)^\top$。
-
-    右端：$f^\ast(v)=\frac12\|v\|_2^2$ 给出 $f^\ast(-u)=\frac12\|u\|_2^2$，$h^\ast(u)=u^\top b$，故右端的目标是 $\frac12\|u\|_2^2+u^\top b+\frac{1}{4}\|u-z\|_2^2$，梯度条件 $u+b+\frac12(u-z)=0$ 给出 $u=\frac{z-2b}{3}=(-1/3,-5/3)^\top$，与左端相同。
-
-    **结论**：两端都是 $(-1/3,-5/3)^\top$，且它满足 $-\psi$ 的近似点条件 $u+b+\frac{1}{2}(u-z)=0$。$\square$
+    $h=\delta_{\{b\}}$ 强制 $\hat w=b=(1,2)^\top$。增广拉格朗日函数关于 $x$ 的一阶条件为 $x+y+t(x-b)=0$，故
+    
+    $$\hat x=\frac{tb-y}{t+1}=\frac{(2,4)-(1,-1)}{3}=\left(\frac13,\frac53\right)^\top.$$
+    
+    左端：$y+t(A\hat x-\hat w)=(1,-1)+2\left(\left(\frac13,\frac53\right)-(1,2)\right)=\left(-\frac13,-\frac53\right)^\top$。
+    
+    右端：$f^*(v)=\frac12\|v\|_2^2$，故 $f^*(-u)=\frac12\|u\|_2^2$，$h^*(u)=u^\top b$；目标为 $\frac12\|u\|_2^2+u^\top b+\frac14\|u-y\|_2^2$，梯度条件 $u+b+\frac12(u-y)=0$ 给出 $u=(y-2b)/3=\left(-\frac13,-\frac53\right)^\top$，与左端相同。
+    
+    **结论**：两端都是 $\left(-\frac13,-\frac53\right)^\top$，它满足 $\varphi$ 的近似点条件 $u+b+\frac12(u-y)=0$。$\square$
 
 ## 习题
 
-1. 用命题 3.1 证明 $\|A^\top\lambda^{k+1}\|_\infty\le1$，并说明 $x_i^{k+1}\ne0$ 时必有 $\lvert(A^\top\lambda^{k+1})_i\rvert=1$；再举例说明反过来不成立。
-2. 设 $A=I$、$h=\delta_{\{b\}}$、$f(x)=\frac12\|x\|_2^2$。由定理 5.1 推出 $u=(z-tb)/(t+1)$，并从 $z^0=0$ 出发说明迭代 $z^{n+1}=(z^n-tb)/(t+1)$ 按比 $\frac{1}{t+1}$ 收敛到对偶最优解 $-b$。
-3. 证明 $\mathcal{T}(z)=\operatorname{sign}(z)\max\{|z|-1,0\}$ 是 $\|\cdot\|_1$ 的邻近算子，即 $\mathcal{T}(z)=\arg\min_u\big\{\frac12(u-z)^2+|u|\big\}$。
+1. 用命题 3.1 证明 $\|A^\top\lambda^{k+1}\|_\infty\le1$，并说明 $x_i^{k+1}\ne0$ 时必有 $|(A^\top\lambda^{k+1})_i|=1$；再举例说明反过来不成立。
+2. 设 $A=I$、$h=\delta_{\{b\}}$、$f(x)=\frac12\|x\|_2^2$。由定理 5.1 推出 $u=(y-tb)/(t+1)$，并从 $y^0=0$ 出发说明迭代 $y^{k+1}=(y^k-tb)/(t+1)$ 按比 $\frac{1}{t+1}$ 收敛到对偶最优解 $-b$。
+3. 证明 $\mathcal{T}(z)=\operatorname{sign}(z)\max\{|z|-1,0\}$ 是 $\|\cdot\|_1$ 的邻近算子，即 $\mathcal{T}(z)=\arg\min_u\{\frac12(u-z)^2+|u|\}$。
 
 ??? note "习题答案"
-    **1.** 由命题 3.1 有 $-A^\top\lambda^{k+1}\in\partial\|x^{k+1}\|_1$，而 $\partial\|x\|_1$ 是各分量次微分的乘积、每个 $\partial\lvert x_i\rvert\subseteq[-1,1]$，其中 $x_i\ne0$ 时 $\partial\lvert x_i\rvert=\{\operatorname{sign}(x_i)\}$、$x_i=0$ 时 $\partial\lvert 0\rvert=[-1,1]$。故 $\|A^\top\lambda^{k+1}\|_\infty\le1$，且 $x_i^{k+1}\ne0$ 给出 $\lvert(A^\top\lambda^{k+1})_i\rvert=1$。反过来不成立：取 $A^\top\lambda^{k+1}=(1,-1)^\top$、$x^{k+1}=(0,1)^\top$，则 $-A^\top\lambda^{k+1}=(-1,1)^\top\in\partial\|x^{k+1}\|_1$（第一个分量落在 $\partial\lvert 0\rvert=[-1,1]$ 里），此时 $\lvert(A^\top\lambda^{k+1})_1\rvert=1$ 而 $x_1^{k+1}=0$。
+    **1.** 由命题 3.1 有 $-A^\top\lambda^{k+1}\in\partial\|x^{k+1}\|_1$，而 $\partial\|x\|_1$ 是各分量次微分的直积、每个 $\partial|x_i|\subseteq[-1,1]$，其中 $x_i\ne0$ 时 $\partial|x_i|=\{\operatorname{sign}(x_i)\}$、$x_i=0$ 时 $\partial|0|=[-1,1]$。故 $\|A^\top\lambda^{k+1}\|_\infty\le1$，且 $x_i^{k+1}\ne0$ 给出 $|(A^\top\lambda^{k+1})_i|=1$。反过来不成立：取 $A^\top\lambda^{k+1}=(1,-1)^\top$、$x^{k+1}=(0,1)^\top$，则 $-A^\top\lambda^{k+1}=(-1,1)^\top\in\partial\|x^{k+1}\|_1$（第一个分量落在 $\partial|0|=[-1,1]$ 里），此时 $|(A^\top\lambda^{k+1})_1|=1$ 而 $x_1^{k+1}=0$。
 
-    **2.** $h=\delta_{\{b\}}$ 给出 $\hat y=b$，梯度条件 $x+z+t(x-b)=0$ 解出 $\hat x=(tb-z)/(t+1)$，故 $u=z+t(\hat x-b)=(z-tb)/(t+1)$。于是迭代为 $z^{n+1}=(z^n-tb)/(t+1)$，与不动点 $-b$ 相减得 $z^{n+1}+b=(z^n+b)/(t+1)$，即按比 $\frac{1}{t+1}$ 收敛到 $-b$；而对偶问题 $\max\psi$、$\psi(z)=-\frac12\|z\|_2^2-z^\top b$ 的梯度条件 $-z-b=0$ 也给出最优解 $-b$。
+    **2.** $h=\delta_{\{b\}}$ 给出 $\hat w=b$，一阶条件 $x+y+t(x-b)=0$ 解出 $\hat x=(tb-y)/(t+1)$，故 $u=y+t(\hat x-b)=(y-tb)/(t+1)$。于是迭代为 $y^{k+1}=(y^k-tb)/(t+1)$，与不动点 $-b$ 相减得 $y^{k+1}+b=(y^k+b)/(t+1)$，即按比 $\frac{1}{t+1}$ 收敛到 $-b$；而对偶目标 $\varphi(y)=\frac12\|y\|_2^2+y^\top b$ 的梯度条件 $y+b=0$ 也给出最优解 $-b$。
 
-    **3.** 目标关于 $u$ 可分且凸。$u>0$ 时导数为 $u-z+1=0$ 给出 $u=z-1$（要求 $z>1$）；$u<0$ 时给出 $u=z+1$（要求 $z<-1$）；$|z|\le1$ 时 $u=0$。合起来正是 $\mathcal{T}(z)$。
+    **3.** 记 $F(u)=\frac12(u-z)^2+|u|$。$u>0$ 时 $F'(u)=u-z+1=0$ 给出 $u=z-1$（要求 $z>1$）；$u<0$ 时给出 $u=z+1$（要求 $z<-1$）；$u=0$ 处 $0\in\partial F(0)=\{-z\}+[-1,1]$ 等价于 $|z|\le1$。合起来正是 $\mathcal{T}(z)$。
 
 ## 相关页面
 
 - 概览：[增广拉格朗日函数法](alm.md)
-- 兄弟页：[二次罚函数与乘子更新](alm-penalty-multiplier.md)、[一般约束与收敛性](alm-general-constraints.md)
-- 先修：[对偶理论](duality.md)、[梯度类方法与加速](gradient-accelerated.md)
+- 同组：[二次罚函数与乘子更新](alm-penalty-multiplier.md)、[一般约束与收敛性](alm-general-constraints.md)
 - 后续：[对偶算法](dual-algorithms.md)、[交替方向乘子法](admm.md)
-- 具体问题：[最小二乘问题](../numerical-linear-algebra/least-squares.md)
-- 求解子问题：[Krylov 子空间方法与共轭梯度法](../numerical-linear-algebra/krylov-cg.md)、[非线性方程求根](../numerical-analysis/nonlinear-equations.md)

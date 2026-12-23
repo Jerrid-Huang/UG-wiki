@@ -21,7 +21,7 @@
     $$A=\sqrt{x_0^2+\left(\frac{v_0}{\omega_0}\right)^2},\qquad \cos\varphi=\frac{x_0}{A},\quad \sin\varphi=-\frac{v_0}{\omega_0A}.$$
 
 ??? note "证明"
-    **要证**：解的形状、$A>0$ 时相位由初值确定、周期与振幅无关。
+    **要证**：解的形状、$A>0$ 时振幅与相位由初值确定、周期与振幅无关。
 
     **已知**：（i）$m,k>0$，故 $\omega_0=\sqrt{k/m}\ne0$；（ii）$\cos\omega_0t$ 与 $\sin\omega_0t$ 代入方程成立，其 Wronskian 为 $\omega_0\ne0$，二者线性无关；（iii）二阶线性齐次方程的解空间是二维的。
 
@@ -52,7 +52,7 @@
 
     **第三步（$\gamma\ge\omega_0$ 与衰减）**：由（iii）两根为负实数；重根时补一个线性无关解 $t\mathrm e^{-\omega_0t}$。对（2）（3）求导，导数的零点至多一个；若两次过零，由 Rolle 定理需两个极值，矛盾，故至多经过平衡位置一次。三种解中每一项都含 $\mathrm e^{-\omega t}$（$\omega>0$）因子，故 $x\to0$。
 
-    **结论**：阻力的大小只决定“怎么回去”，$\gamma=\omega_0$ 是无振荡返回最快的分界。$\square$
+    **结论**：阻力的大小只决定返回方式，$\gamma=\omega_0$ 是振荡与不振荡的分界。$\square$
 
 !!! abstract "定理 1.3（受迫振动的稳态响应与共振峰）"
     在定义 1.2 的受迫方程中设 $m,k,\gamma>0$。当 $t\to\infty$ 时一切解趋于 $x=A(\omega)\cos(\omega t-\delta)$，其中 $A(\omega)>0$、$\delta\in(0,\pi)$；当 $\gamma<\omega_0/\sqrt2$ 时，$A$ 在 $\omega_r=\sqrt{\omega_0^2-2\gamma^2}<\omega_0$ 处取极大 $A_{\max}=(F_0/m)\big/\big(2\gamma\sqrt{\omega_0^2-\gamma^2}\big)$（$\omega_r$ 称**峰值频率**），而 $\gamma\ll\omega_0$ 时 $A_{\max}\approx QF_0/k$；当 $\gamma\ge\omega_0/\sqrt2$ 时 $A$ 随 $\omega$ 单调减，无峰。$A$ 与 $\delta$ 由下式给出：
@@ -70,7 +70,7 @@
 
     **第三步（峰位与峰高）**：令 $u=\omega^2$，极小化 $D(u)=(\omega_0^2-u)^2+4\gamma^2u$；$D'(u)=0$ 给出 $u=\omega_0^2-2\gamma^2$，$D''=2>0$，故 $\gamma<\omega_0/\sqrt2$ 时 $\omega_r=\sqrt{\omega_0^2-2\gamma^2}$ 为峰值频率，否则 $D'$ 在 $u>0$ 上无零点、$A$ 单调减；代回得 $A_{\max}$。由（iii），$A_{\max}=\frac{QF_0}{k}\frac{\omega_0}{\sqrt{\omega_0^2-\gamma^2}}$，$\gamma\ll\omega_0$ 时约 $QF_0/k$。
 
-    **结论**：稳态振幅与相位只由 $\omega_0,\gamma,\omega$ 决定，峰高 $\propto1/\gamma$，峰位低于 $\omega_0$。$\square$
+    **结论**：稳态响应的频率依赖只由 $\omega_0,\gamma,\omega$ 决定；在 $F_0/m$ 固定时峰高 $\propto1/\gamma$，峰位低于 $\omega_0$。$\square$
 
 小振动的适用条件是 $|x|$ 小到 $O(x^3)$ 可忽略：例如单摆 $V(\theta)=-mgl\cos\theta$（摆长 $l$，$g$ 为重力加速度），在 $\theta_*=0$ 附近 $V\approx\frac12mgl\theta^2$，其中用到 $\sin\theta\approx\theta$，只在 $\theta\ll1$ 时成立。欠阻尼时阻力使振荡频率变为 $\omega_d$、峰高降低；有峰时受迫峰位 $\omega_r$ 低于自然频率 $\omega_0$，只有在 $\gamma\ll\omega_0$ 时二者才近似相等。
 
@@ -104,17 +104,17 @@
 自由度多了以后逐个受力分析走不通，但小振动的动能永远是速度的二次型，势能在稳定平衡附近展开到二阶也是二次型。于是整个动力学被压缩成两个对称矩阵，问题化为线性代数。
 
 !!! abstract "定义 3.1（质量矩阵与刚度矩阵）"
-    设系统有 $n$ 个自由度，广义坐标为 $\boldsymbol q$，在稳定平衡 $\boldsymbol q_*$ 附近取 $\boldsymbol x=\boldsymbol q-\boldsymbol q_*$，记 $V_0=V(\boldsymbol q_*)$。动能与势能展开为下式，其中 $M=M^{\mathsf T}>0$ 称**质量矩阵**（正定：动能只在 $\dot{\boldsymbol x}=0$ 时为零），$K=K^{\mathsf T}=\partial^2V/\partial\boldsymbol x^2\big|_{\boldsymbol q_*}$ 称**刚度矩阵**；由拉格朗日方程得小振动方程 $M\ddot{\boldsymbol x}+K\boldsymbol x=0$：
+    设系统有 $n$ 个自由度，广义坐标为 $\boldsymbol q$（上标 $\mathsf T$ 表示转置），在稳定平衡 $\boldsymbol q_*$ 附近取 $\boldsymbol x=\boldsymbol q-\boldsymbol q_*$，记 $V_0=V(\boldsymbol q_*)$。动能与势能展开为下式，其中 $M=M^{\mathsf T}>0$ 称**质量矩阵**（正定：动能只在 $\dot{\boldsymbol x}=0$ 时为零），$K=K^{\mathsf T}=\partial^2V/\partial\boldsymbol x^2\big|_{\boldsymbol q_*}$ 称**刚度矩阵**；由拉格朗日方程得小振动方程 $M\ddot{\boldsymbol x}+K\boldsymbol x=0$：
 
     $$T=\frac12\dot{\boldsymbol x}^{\mathsf T}M\dot{\boldsymbol x},\qquad V=V_0+\frac12\boldsymbol x^{\mathsf T}K\boldsymbol x+O(\|\boldsymbol x\|^3).$$
 
-!!! abstract "定理 3.1（同时对角化与 $M$-正交振型）"
-    设 $M=M^{\mathsf T}>0$、$K=K^{\mathsf T}$，$\delta_{ij}$ 为 Kronecker 符号；则广义特征值问题 $(K-\lambda M)\boldsymbol a=0$ 有 $n$ 个实特征值 $\lambda_1\le\cdots\le\lambda_n$，并可取实矢量 $\boldsymbol a_1,\dots,\boldsymbol a_n$ 使
+!!! abstract "定理 3.1（同时对角化与 $M$-正交特征矢量）"
+    设 $M=M^{\mathsf T}>0$、$K=K^{\mathsf T}$，$\delta_{ij}$ 为 Kronecker 符号；则广义特征值问题 $(K-\lambda M)\boldsymbol a=0$ 有 $n$ 个实特征值 $\lambda_1\le\cdots\le\lambda_n$，并可取实特征矢量 $\boldsymbol a_1,\dots,\boldsymbol a_n$ 使
 
     $$\boldsymbol a_i^{\mathsf T}M\boldsymbol a_j=\delta_{ij},\qquad \boldsymbol a_i^{\mathsf T}K\boldsymbol a_j=\lambda_i\delta_{ij}.$$
 
 ??? note "证明"
-    **要证**：特征值全实，且可取实振型按 $M$ 正交、按 $K$ 对角。
+    **要证**：特征值全实，且可取实特征矢量按 $M$ 正交、按 $K$ 对角。
 
     **已知**：（i）对称正定矩阵有唯一对称正定平方根 $M^{1/2}$，它可逆；（ii）实对称矩阵的特征值全实，特征矢量可取标准正交基；（iii）$(M^{1/2})^{\mathsf T}M^{1/2}=M$。
 
@@ -146,14 +146,14 @@
 
 ## 4. 简正模与简正频率
 
-定理 3.1 的一句话翻译是：总能找到一组坐标，使 $n$ 个自由度完全独立。这组坐标就是简正坐标，其基矢量即简正模；物理上表现为各质点同频、同相地摆动，位移比例不随时间改变。
+多自由度系统最整齐的运动是所有质点以同一频率、同一相位摆动，位移比例保持不变；这种同步模式称为简正模。定理 3.1 保证总能找到一组基，把 $n$ 个自由度的运动完全解耦，于是复杂运动只是若干简正模的叠加。
 
 !!! abstract "定义 4.1（简正模与简正频率）"
     设 $K>0$。若存在 $\boldsymbol a\ne0$、$\omega>0$ 使 $\boldsymbol x(t)=\boldsymbol a\cos(\omega t+\varphi)$ 满足 $M\ddot{\boldsymbol x}+K\boldsymbol x=0$，则称该运动为**简正模**，$\boldsymbol a$ 为**振型**，$\omega$ 为**简正频率**。代入方程得
 
     $$K\boldsymbol a=\omega^2M\boldsymbol a,$$
 
-    即 $\omega^2$ 是 $M^{-1}K$ 的特征值、$\boldsymbol a$ 是相应的特征矢量（不同振型可按 $M$ 正交归一）；同一简正模中各质点的位移比恒定。
+    即 $\omega^2$ 是 $M^{-1}K$ 的特征值、$\boldsymbol a$ 是相应的特征矢量（不同振型可按 $M$ 正交归一）；以振型为基的坐标称**简正坐标**；同一简正模中各质点的位移比恒定。
 
 !!! abstract "定理 4.1（简正模的完备性与通解）"
     设 $K>0$（全部 $\lambda_i>0$）。$n$ 自由度系统恰有 $n$ 个简正模（频率重根按重数计），简正频率 $\omega_i=\sqrt{\lambda_i}$；一切解可写成
@@ -179,7 +179,7 @@
 
 ## 5. 耦合振子与拍
 
-两个相同的振子用弱弹簧连起来，直觉是它们会互相带节奏；严谨的说法是耦合把原来的一条频率劈成两条，频率差给出一个慢尺度现象：拍。下面取最简单的对称双振子，先写模型，再解出两个简正模与初值 $(A,0)$ 下的拍。
+两个相同的振子用弱弹簧连起来，直觉是它们会互相带节奏；严谨的说法是耦合把原来的一条频率劈成两条，频率差给出一个慢尺度现象：拍。下面取最简单的对称双振子，先写模型，再解出两个简正模，并讨论初始位移集中在一个振子时出现的拍。
 
 !!! abstract "定义 5.1（耦合振子模型）"
     取惯性系 $Oxyz$，两滑块质量均为 $m>0$，沿 $Ox$ 轴在光滑水平面上运动，$x_1,x_2$ 为各自相对平衡位置的位移，向右为正。两滑块分别用刚度 $k$ 的弹簧连到固定墙，彼此之间用刚度 $k'>0$ 的弹簧相连。假设：（i）滑块与地面无摩擦；（ii）弹簧质量不计且满足胡克定律；（iii）$|x_i|$ 足够小，弹簧力始终近似沿 $Ox$ 轴。则
@@ -189,7 +189,7 @@
     即 $M=mI$（$I$ 为单位矩阵），$K=\begin{pmatrix}k+k'&-k'\\-k'&k+k'\end{pmatrix}$；$k'$ 称**耦合刚度**。
 
 !!! abstract "定理 5.1（两个简正模与拍）"
-    在定义 5.1 的模型中，两个简正模的振型为 $(1,1)$ 与 $(1,-1)$；同相模 $(1,1)$ 中 $x_1=x_2$、中间弹簧形变为零，反相模 $(1,-1)$ 中 $x_1=-x_2$、中间弹簧形变为 $x_2-x_1=-2x_1$。若 $x_1(0)=A$、$x_2(0)=0$、$\dot x_1(0)=\dot x_2(0)=0$，则运动为拍，包络角频率 $\omega_{\rm beat}=(\omega_--\omega_+)/2$，半拍时刻 $t=\pi/(\omega_--\omega_+)$ 时两振子的包络振幅互换。两个简正频率为
+    在定义 5.1 的模型中，两个简正模的振型为 $(1,1)$ 与 $(1,-1)$；同相模 $(1,1)$ 中 $x_1=x_2$、中间弹簧形变为零，反相模 $(1,-1)$ 中 $x_1=-x_2$、中间弹簧形变为 $x_2-x_1=-2x_1$。若 $A>0$ 且 $x_1(0)=A$、$x_2(0)=0$、$\dot x_1(0)=\dot x_2(0)=0$，则运动为拍，包络角频率 $\omega_{\rm beat}=(\omega_--\omega_+)/2$，半拍时刻 $t=\pi/(\omega_--\omega_+)$ 时两振子的包络振幅互换。两个简正频率为
 
     $$\omega_+=\sqrt{k/m},\qquad \omega_-=\sqrt{(k+2k')/m}.$$
 
@@ -226,40 +226,40 @@
     $$\frac{\mathrm d^2x}{\mathrm d\xi^2}+(a-2q\cos2\xi)x=0,\qquad a=\frac{4\omega_0^2}{\Omega^2},\quad q=-\frac{a\varepsilon}{2}.$$
 
 !!! abstract "定理 6.1（Floquet 判据）"
-    设 $\ddot x+P(t)x=0$ 中 $P$ 以 $T$ 为周期，取 $\boldsymbol z=(x,\dot x)^{\mathsf T}$、$A(t)=\begin{pmatrix}0&1\\-P(t)&0\end{pmatrix}$，写成 $\dot{\boldsymbol z}=A(t)\boldsymbol z$。存在常矩阵 $\mathcal M$（$\det\mathcal M=1$），使 $\boldsymbol z(T)=\mathcal M\boldsymbol z(0)$；两个特征值 $\rho_\pm$ 满足 $\rho_+\rho_-=1$。若 $|\operatorname{tr}\mathcal M|<2$，则 $|\rho_\pm|=1$，一切解有界；若 $|\operatorname{tr}\mathcal M|>2$，则存在按 $\mathrm e^{\Gamma t}$ 增长的解，$\Gamma=\ln|\rho_{\max}|/T$；若 $|\operatorname{tr}\mathcal M|=2$，则存在 $T$ 或 $2T$ 的周期解，或解按线性增长。
+    设 $\ddot x+P(t)x=0$ 中 $P$ 以 $T$ 为周期，取 $\boldsymbol z=(x,\dot x)^{\mathsf T}$、$A(t)=\begin{pmatrix}0&1\\-P(t)&0\end{pmatrix}$，写成 $\dot{\boldsymbol z}=A(t)\boldsymbol z$。存在常矩阵 $\mathcal M$（**单值矩阵**，$\det\mathcal M=1$），使 $\boldsymbol z(T)=\mathcal M\boldsymbol z(0)$；两个特征值 $\rho_\pm$ 满足 $\rho_+\rho_-=1$。若 $|\operatorname{tr}\mathcal M|<2$，则 $|\rho_\pm|=1$，一切解有界；若 $|\operatorname{tr}\mathcal M|>2$，则存在按 $\mathrm e^{\Gamma t}$ 增长的解，$\Gamma=\ln|\rho_{\max}|/T$；若 $|\operatorname{tr}\mathcal M|=2$，则存在 $T$ 或 $2T$ 的周期解，或解按线性增长。
 
 ??? note "证明"
     **要证**：$\det\mathcal M=1$、$\rho_+\rho_-=1$ 及三种情形下解的有界性。
 
-    **已知**：（i）$A(t)$ 由定理 6.1 定义，它周期为 $T$ 且 $\operatorname{tr}A=0$；（ii）基本解矩阵 $\Phi$ 满足 $\Phi'=A\Phi$、$\Phi(0)=I$，Liouville 公式给出 $(\det\Phi)'=\operatorname{tr}A\,\det\Phi$；（iii）任一解 $\boldsymbol z(t)=\Phi(t)\boldsymbol z(0)$。
+    **已知**：（i）$A(t)$ 周期为 $T$ 且 $\operatorname{tr}A=0$；（ii）基本解矩阵 $\Phi$ 满足 $\dot\Phi=A\Phi$、$\Phi(0)=I$，Liouville 公式给出 $\frac{\mathrm d}{\mathrm dt}(\det\Phi)=\operatorname{tr}A\,\det\Phi$；（iii）任一解 $\boldsymbol z(t)=\Phi(t)\boldsymbol z(0)$。
 
     **第一步（单值矩阵）**：取 $\mathcal M=\Phi(T)$；由（ii）与 $\operatorname{tr}A=0$ 得 $\det\Phi$ 为常数，故 $\det\mathcal M=\det\Phi(0)=1$，$\mathcal M$ 可逆，且 $\rho_+\rho_-=\det\mathcal M=1$。
 
-    **第二步（Floquet 结构）**：比较初值问题 $\boldsymbol z'=A\boldsymbol z$ 在 $t$ 与 $t+T$ 的解，得 $\Phi(t+T)=\Phi(t)\mathcal M$；取 $\mathcal M$ 的特征矢量 $\boldsymbol v$（特征值 $\rho$），则 $\boldsymbol z(t)=\Phi(t)\boldsymbol v$ 每经过 $T$ 乘 $\rho$。
+    **第二步（Floquet 结构）**：比较初值问题 $\dot{\boldsymbol z}=A\boldsymbol z$ 在 $t$ 与 $t+T$ 的解，得 $\Phi(t+T)=\Phi(t)\mathcal M$；取 $\mathcal M$ 的特征矢量 $\boldsymbol v$（特征值 $\rho$），则 $\boldsymbol z(t)=\Phi(t)\boldsymbol v$ 每经过 $T$ 乘 $\rho$。
 
     **第三步（按迹分类）**：特征多项式 $\rho^2-\operatorname{tr}\mathcal M\,\rho+1=0$，判别式为 $(\operatorname{tr}\mathcal M)^2-4$。$|\operatorname{tr}\mathcal M|<2$ 时两根共轭且模为 $1$，一切解有界；$|\operatorname{tr}\mathcal M|>2$ 时两根实且互为倒数，最大模大于 $1$，解按 $\mathrm e^{\Gamma t}$ 增长；$|\operatorname{tr}\mathcal M|=2$ 时重根 $\pm1$，若 $\mathcal M$ 不可对角化则出现 $t$ 乘 $T$（或 $2T$）周期因子，即线性增长。
 
     **结论**：解的长期行为由单值矩阵 $\mathcal M$ 的谱决定；$|\operatorname{tr}\mathcal M|>2$ 是参数失稳的入口。$\square$
 
 !!! abstract "定理 6.2（主参数共振带与增长率）"
-    对定义 6.1 的方程，记 $\delta=\Omega-2\omega_0$，并设 $0<\varepsilon\ll1$、$\delta=O(\varepsilon\omega_0)$。在 $O(\varepsilon)$ 精度内，当 $|\delta|<\frac{\varepsilon\omega_0}{2}$ 时存在按 $\mathrm e^{\Gamma t}$ 增长的解，增长率为
+    对定义 6.1 的方程，记 $\sigma=\Omega-2\omega_0$，并设 $0<\varepsilon\ll1$、$\sigma=O(\varepsilon\omega_0)$。在 $O(\varepsilon)$ 精度内，当 $|\sigma|<\frac{\varepsilon\omega_0}{2}$ 时存在按 $\mathrm e^{\Gamma t}$ 增长的解，增长率为
 
-    $$\Gamma=\frac12\sqrt{\frac{\varepsilon^2\omega_0^2}{4}-\delta^2}\le\frac{\varepsilon\omega_0}{4};$$
+    $$\Gamma=\frac12\sqrt{\frac{\varepsilon^2\omega_0^2}{4}-\sigma^2}\le\frac{\varepsilon\omega_0}{4};$$
 
     若再加入阻尼 $2\gamma\dot x$（$\gamma=O(\varepsilon\omega_0)$），增长率减为 $\Gamma-\gamma$，最大增长率为 $\varepsilon\omega_0/4-\gamma$，故起振阈值为 $\gamma<\varepsilon\omega_0/4$。
 
 ??? note "证明"
     **要证**：失稳带、增长率与加阻尼后的阈值。
 
-    **已知**：（i）$0<\varepsilon\ll1$，设 $x=x_0+\varepsilon x_1+\cdots$；（ii）取 $t_0=t$ 与慢时间 $t_1=\varepsilon t$，$\partial_t=\partial_{t_0}+\varepsilon\partial_{t_1}$，以下撇号表示对 $t_1$ 求导；（iii）$\Omega=2\omega_0+\delta$，记 $\Delta=\delta/\varepsilon=O(\omega_0)$，$\cos\Omega t=\operatorname{Re}\mathrm e^{\mathrm i(2\omega_0t_0+\Delta t_1)}$。
+    **已知**：（i）$0<\varepsilon\ll1$，设 $x=x_0+\varepsilon x_1+\cdots$；（ii）取 $t_0=t$ 与慢时间 $t_1=\varepsilon t$，$\partial_t=\partial_{t_0}+\varepsilon\partial_{t_1}$，以下撇号表示对 $t_1$ 求导；（iii）$\Omega=2\omega_0+\sigma$，记 $\Sigma=\sigma/\varepsilon=O(\omega_0)$，$\cos\Omega t=\operatorname{Re}\mathrm e^{\mathrm i(2\omega_0t_0+\Sigma t_1)}$。
 
-    **第一步（消共振）**：零阶方程给出 $x_0=B(t_1)\mathrm e^{\mathrm i\omega_0t_0}+\text{c.c.}$，$B(t_1)$ 为待定的慢变复振幅；一阶方程中 $\mathrm e^{\mathrm i\omega_0t_0}$ 的系数须为零以消除长期项，得 $2\mathrm i\omega_0B'+\frac12\omega_0^2\bar B\mathrm e^{\mathrm i\Delta t_1}=0$，即 $B'=\frac{\mathrm i\omega_0}{4}\bar B\mathrm e^{\mathrm i\Delta t_1}$。
+    **第一步（消共振）**：零阶方程给出 $x_0=B(t_1)\mathrm e^{\mathrm i\omega_0t_0}+\text{c.c.}$，$B(t_1)$ 为待定的慢变复振幅；一阶方程中 $\mathrm e^{\mathrm i\omega_0t_0}$ 的系数须为零以消除长期项，得 $2\mathrm i\omega_0B'+\frac12\omega_0^2\bar B\mathrm e^{\mathrm i\Sigma t_1}=0$，即 $B'=\frac{\mathrm i\omega_0}{4}\bar B\mathrm e^{\mathrm i\Sigma t_1}$。
 
-    **第二步（求增长率）**：令 $B=C\mathrm e^{\mathrm i\Delta t_1/2}$ 消去相位因子，得 $C'+\mathrm i\frac{\Delta}{2}C=\mathrm i\frac{\omega_0}{4}\bar C$；写 $C=c_r+\mathrm ic_i$ 分离实虚部，得 $c_r'=(\frac{\Delta}{2}+\frac{\omega_0}{4})c_i$、$c_i'=(\frac{\omega_0}{4}-\frac{\Delta}{2})c_r$，特征值 $\mu$ 满足 $\mu^2=\frac{\omega_0^2}{16}-\frac{\Delta^2}{4}$。
+    **第二步（求增长率）**：令 $B=C\mathrm e^{\mathrm i\Sigma t_1/2}$ 消去相位因子，得 $C'+\mathrm i\frac{\Sigma}{2}C=\mathrm i\frac{\omega_0}{4}\bar C$；写 $C=c_r+\mathrm ic_i$ 分离实虚部，得 $c_r'=(\frac{\Sigma}{2}+\frac{\omega_0}{4})c_i$、$c_i'=(\frac{\omega_0}{4}-\frac{\Sigma}{2})c_r$，特征值 $\mu$ 满足 $\mu^2=\frac{\omega_0^2}{16}-\frac{\Sigma^2}{4}$。
 
-    **结论**：$\mu>0\iff|\Delta|<\omega_0/2\iff|\delta|<\frac12\varepsilon\omega_0$，此时 $|B|\propto\mathrm e^{\mu t_1}=\mathrm e^{\Gamma t}$，$\Gamma=\varepsilon\mu=\frac12\sqrt{\varepsilon^2\omega_0^2/4-\delta^2}$，在 $\delta=0$ 取最大 $\varepsilon\omega_0/4$；加阻尼时第二步的系数矩阵减去 $\gamma I$，增长率变为 $\Gamma-\gamma$，阈值即 $\gamma<\varepsilon\omega_0/4$。$\square$
+    **结论**：$\mu>0\iff|\Sigma|<\omega_0/2\iff|\sigma|<\frac12\varepsilon\omega_0$，此时 $|B|\propto\mathrm e^{\mu t_1}=\mathrm e^{\Gamma t}$，$\Gamma=\varepsilon\mu=\frac12\sqrt{\varepsilon^2\omega_0^2/4-\sigma^2}$，在 $\sigma=0$ 取最大 $\varepsilon\omega_0/4$；加阻尼时第二步的系数矩阵减去 $\gamma I$，增长率变为 $\Gamma-\gamma$，阈值即 $\gamma<\varepsilon\omega_0/4$。$\square$
 
-主参数共振的调制频率满足 $\Omega\approx2\omega_0$，而不是受迫共振的 $\omega\approx\omega_0$；失稳带总宽度为 $\varepsilon\omega_0$，最大增长率为 $\varepsilon\omega_0/4$。更高阶共振出现在 $\Omega\approx2\omega_0/n$（$n=1,2,\ldots$），带宽分别为 $O(\varepsilon^n)$，阻尼会优先抑制高阶带。$\varepsilon\to0$ 时失稳带缩为零、$\Gamma\to0$，回到无调制的简谐振动。
+主参数共振的调制频率满足 $\Omega\approx2\omega_0$，而不是受迫共振的 $\omega\approx\omega_0$；失稳带总宽度为 $\varepsilon\omega_0$，最大增长率为 $\varepsilon\omega_0/4$。各阶共振出现在 $\Omega\approx2\omega_0/n$（$n=1,2,\ldots$），$n=1$ 即主共振，$n\ge2$ 的带宽为 $O(\varepsilon^n)$，阻尼会优先抑制高阶带。$\varepsilon\to0$ 时失稳带缩为零、$\Gamma\to0$，回到无调制的简谐振动。
 
 ## 例题
 
@@ -267,7 +267,7 @@
     质量 $m=0.5\,\mathrm{kg}$ 的滑块连在 $k=8\,\mathrm{N/m}$ 的弹簧上，阻力系数 $c=2m\gamma=1\,\mathrm{N\cdot s/m}$，受迫力 $F_0=2\,\mathrm N$、角频率 $\omega=3\,\mathrm{rad/s}$。求自然频率、品质因数、稳态振幅与相位差，以及 $A(\omega)$ 的峰位和峰值。
 
 ??? note "解答"
-    取惯性系 $Ox$ 轴、位移向右为正，$\omega>0$ 取外力角频率；由定义 1.2，$\omega_0=\sqrt{k/m}=\sqrt{8/0.5}=4\,\mathrm{rad/s}$，$\gamma=c/(2m)=1\,\mathrm{s^{-1}}$，$Q=\omega_0/(2\gamma)=2$，静位移 $F_0/k=0.25\,\mathrm m$。
+    取惯性系 $Ox$ 轴、位移向右为正，外力角频率 $\omega>0$；由定义 1.1 与 1.2，$\omega_0=\sqrt{k/m}=\sqrt{8/0.5}=4\,\mathrm{rad/s}$，$\gamma=c/(2m)=1\,\mathrm{s^{-1}}$，$Q=\omega_0/(2\gamma)=2$，静位移 $F_0/k=0.25\,\mathrm m$。
 
     由定理 1.3，$A(3)=\frac{F_0/m}{\sqrt{(16-9)^2+4\cdot1^2\cdot9}}=\frac{4}{\sqrt{85}}\approx0.434\,\mathrm m$，是静位移的 $1.74$ 倍；$\tan\delta=\frac{2\gamma\omega}{\omega_0^2-\omega^2}=\frac67$，$\delta\approx40.6^\circ$（位移落后外力）。
 
@@ -279,7 +279,7 @@
     墙—$k_1=1\,\mathrm{N/m}$—$m_1=2\,\mathrm{kg}$—$k_2=1\,\mathrm{N/m}$—$m_2=1\,\mathrm{kg}$—$k_3=1\,\mathrm{N/m}$—墙依次连接，滑块沿光滑水平直线运动。求简正频率与振型，并核对 $M$-正交与迹。
 
 ??? note "解答"
-    取两滑块静止时所在直线为 $Ox$ 轴，$x_1,x_2$ 向右为正。由定义 3.1，
+    取两滑块静止时所在直线为 $Ox$ 轴，$x_1,x_2$ 向右为正。由定义 3.1 与定理 4.1，
 
     $$M=\begin{pmatrix}2&0\\0&1\end{pmatrix},\qquad K=\begin{pmatrix}2&-1\\-1&2\end{pmatrix}.$$
 
@@ -292,7 +292,7 @@
 ## 习题
 
 1. 阻尼振子 $m=1\,\mathrm{kg}$、$k=4\,\mathrm{N/m}$、$c=4\,\mathrm{N\cdot s/m}$：（1）判断阻尼形态并写出通解，说明临界或过阻尼时至多经过平衡位置几次；（2）若 $c$ 减半，求阻尼频率与每周期振幅比。
-2. 三个质量均为 $m$ 的质点套在光滑圆环上，相邻两点用刚度 $k$、原长等于弧长的弹簧相连，取各质点沿环的切向位移为坐标。求三个简正频率，并说明零频率模的物理意义。
+2. 三个质量均为 $m$ 的质点套在光滑圆环上，相邻两点用沿环切向、刚度 $k$、原长等于弧长的弹簧相连，取各质点沿环的切向位移为坐标。求三个简正频率，并说明零频率模的物理意义。
 3. 取 $\omega_0=2\,\mathrm{rad/s}$、$\varepsilon=0.1$，Mathieu 方程的主参数共振：带宽、最大增长率与 $e$ 倍时间各是多少？若再加阻尼 $2\gamma\dot x$ 且 $\gamma=0.01\,\mathrm{s^{-1}}$，是否仍发生共振？
 
 ??? note "习题答案"
@@ -300,7 +300,7 @@
 
     **2.** $M=mI$，$K=k(3I-U)$（$U$ 为全 1 矩阵）；$U$ 的特征值为 $3,0,0$（后两个二重），故 $K$ 的特征值为 $0,3k,3k$，即 $\omega=0,\sqrt{3k/m}$（二重）。零模是 $(1,1,1)$：三质点同向沿环滑动，各弹簧形变不变，故不产生恢复力，是整体转动而非振动。
 
-    **3.** 由定理 6.2，带宽为 $|\delta|=|\Omega-2\omega_0|<\varepsilon\omega_0/2=0.1\,\mathrm{rad/s}$，即 $\Omega\in(3.9,4.1)\,\mathrm{rad/s}$；$\Gamma_{\max}=\varepsilon\omega_0/4=0.05\,\mathrm{s^{-1}}$，$e$ 倍时间 $1/\Gamma_{\max}=20\,\mathrm s$。阻尼 $\gamma=0.01\,\mathrm{s^{-1}}$ 满足 $\gamma<\varepsilon\omega_0/4=0.05\,\mathrm{s^{-1}}$，共振仍发生，最大增长率降为 $0.04\,\mathrm{s^{-1}}$，$e$ 倍时间变为 $25\,\mathrm s$。
+    **3.** 由定理 6.2，失稳带为 $|\sigma|=|\Omega-2\omega_0|<\varepsilon\omega_0/2=0.1\,\mathrm{rad/s}$，故带宽 $\varepsilon\omega_0=0.2\,\mathrm{rad/s}$、$\Omega\in(3.9,4.1)\,\mathrm{rad/s}$；$\Gamma_{\max}=\varepsilon\omega_0/4=0.05\,\mathrm{s^{-1}}$，$e$ 倍时间 $1/\Gamma_{\max}=20\,\mathrm s$。阻尼 $\gamma=0.01\,\mathrm{s^{-1}}$ 满足 $\gamma<\varepsilon\omega_0/4=0.05\,\mathrm{s^{-1}}$，共振仍发生，最大增长率降为 $0.04\,\mathrm{s^{-1}}$，$e$ 倍时间变为 $25\,\mathrm s$。
 
 ## 相关页面
 

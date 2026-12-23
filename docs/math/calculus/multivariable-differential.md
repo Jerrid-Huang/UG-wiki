@@ -45,7 +45,7 @@
 
     **已知**：$f$ 在 $\boldsymbol x_0$ 的邻域内偏导存在且连续；Lagrange 中值定理（[导数与中值定理](single-variable-differential-derivative.md) 的定理 3.3）。
 
-    **第一步（拆成坐标折线）**：记 $\boldsymbol h=(h_1,\dots,h_n)$，令 $\boldsymbol x^{(k)}=\boldsymbol x_0+(h_1,\dots,h_k,0,\dots,0)$，则
+    **第一步（拆成坐标折线）**：对 $\|\boldsymbol h\|$ 充分小，记 $\boldsymbol h=(h_1,\dots,h_n)$，令 $\boldsymbol x^{(k)}=\boldsymbol x_0+(h_1,\dots,h_k,0,\dots,0)$，则
 
     $$f(\boldsymbol x_0+\boldsymbol h)-f(\boldsymbol x_0)=\sum_{k=1}^{n}\bigl[f(\boldsymbol x^{(k)})-f(\boldsymbol x^{(k-1)})\bigr].$$
 
@@ -59,7 +59,7 @@
 
     **结论**：取 $\boldsymbol A=\nabla f(\boldsymbol x_0)$ 即满足定义 1.2；条件「偏导连续」只是充分条件。$\square$
 
-偏导存在推不出连续：$f(x,y)=\dfrac{xy}{x^2+y^2}$（$(x,y)\ne(0,0)$）、$f(0,0)=0$ 在原点的两个偏导都为 $0$，但沿 $y=x$ 有 $f(t,t)=\frac12\ne f(0,0)$，故不连续。结合定理 1.1 的逆否命题，偏导存在也推不出可微；即使连续也未必可微，见例 7.1。
+偏导存在推不出连续：$f(x,y)=\dfrac{xy}{x^2+y^2}$（$(x,y)\ne(0,0)$）、$f(0,0)=0$ 在原点的两个偏导都为 $0$，但沿 $y=x$ 有 $f(t,t)=\frac12\ne f(0,0)$，故不连续。结合定理 1.1 的逆否命题，偏导存在也推不出可微；即使连续也未必可微。
 
 ## 2. 方向导数与梯度
 
@@ -114,7 +114,7 @@
 
     $$J_{f\circ\boldsymbol g}(\boldsymbol t_0)=J_f(\boldsymbol u_0)J_g(\boldsymbol t_0),\qquad\text{即}\qquad\frac{\partial z}{\partial t_j}=\sum_{i=1}^{m}\frac{\partial z}{\partial u_i}\frac{\partial u_i}{\partial t_j},$$
 
-    其中 $J_g=(\partial u_i/\partial t_j)$、$J_f=(\partial z/\partial u_i)$ 分别为内层与外层的 Jacobi 矩阵，$z=f(u_1,\dots,u_m)$。
+    其中 $u_i=g_i(\boldsymbol t)$，$J_g=(\partial u_i/\partial t_j)$、$J_f=(\partial z/\partial u_i)$ 分别为内层与外层的 Jacobi 矩阵，$z=f(u_1,\dots,u_m)$。
 
 ??? note "推导"
     **要证**：$f\circ\boldsymbol g$ 可微，其微分是 $J_fJ_g$。
@@ -151,7 +151,7 @@
 
     **结论**：不必先写出 $y$ 即可求导；$F_y=0$ 处可能无法解出 $y$ 或出现竖直切线。$\square$
 
-## 4. 二元 Taylor 展开与 Hessian
+## 4. 多元 Taylor 展开与 Hessian
 
 一阶近似只说「局部像平面」，判断极值却要看二次项。多元函数的二次项由 Hessian 矩阵给出，二阶条件于是化为二次型的正定性；一元 Taylor 公式见[Taylor 展开与极值](single-variable-differential-taylor.md)。
 
@@ -160,7 +160,7 @@
 
     $$H_f(\boldsymbol x_0)=\left(\frac{\partial^2 f}{\partial x_i\partial x_j}(\boldsymbol x_0)\right)_{n\times n}$$
 
-    为 $f$ 在 $\boldsymbol x_0$ 的 **Hessian 矩阵**。当 $f\in C^2$ 时混合偏导可换序，$H_f$ 对称，因而有实特征值与正交特征向量组；若对一切 $\boldsymbol h\ne\boldsymbol 0$ 有 $\boldsymbol h^T H_f\boldsymbol h>0$，称 $H_f$ 正定；对一切 $\boldsymbol h\ne\boldsymbol 0$ 有 $\boldsymbol h^T H_f\boldsymbol h<0$，称负定；若二次型既有正值又有负值，称不定。
+    为 $f$ 在 $\boldsymbol x_0$ 的 **Hessian 矩阵**。当 $f\in C^2$（二阶偏导连续）时混合偏导可换序，$H_f$ 对称，因而有实特征值与正交特征向量组；若对一切 $\boldsymbol h\ne\boldsymbol 0$ 有 $\boldsymbol h^T H_f\boldsymbol h>0$，称 $H_f$ 正定；对一切 $\boldsymbol h\ne\boldsymbol 0$ 有 $\boldsymbol h^T H_f\boldsymbol h<0$，称负定；若二次型既有正值又有负值，称不定。
 
 !!! abstract "定理 4.1（带 Peano 余项的二阶展开）"
     设 $f$ 在 $\boldsymbol x_0$ 的某邻域内 $C^2$，则
@@ -174,7 +174,7 @@
 
     **已知**：$f\in C^2$；一元 Taylor 公式（[Taylor 展开与极值](single-variable-differential-taylor.md) 的定理 1.1 取 $n=1$）；链式法则（定理 3.1）。
 
-    **第一步（降为一元）**：固定 $\boldsymbol h$，令 $\varphi(t)=f(\boldsymbol x_0+t\boldsymbol h)$，则 $\varphi$ 在 $[0,1]$ 上二阶可导。由一元 Taylor 公式，存在 $\xi\in(0,1)$ 使
+    **第一步（降为一元）**：固定充分小的 $\boldsymbol h$，令 $\varphi(t)=f(\boldsymbol x_0+t\boldsymbol h)$，则 $\varphi$ 在 $[0,1]$ 上二阶可导。由一元 Taylor 公式，存在 $\xi\in(0,1)$ 使
 
     $$\varphi(1)=\varphi(0)+\varphi'(0)+\frac12\varphi''(\xi).$$
 
@@ -199,7 +199,7 @@
 ??? note "证明"
     **要证**：$H$ 正定时 $\boldsymbol x_0$ 是严格局部极小点，负定时是严格局部极大点，不定的不是极值点。
 
-    **已知**：$\nabla f(\boldsymbol x_0)=\boldsymbol 0$；二阶展开（定理 4.1）；$H$ 正定，即存在 $\lambda_{\min}>0$ 使 $\boldsymbol h^T H\boldsymbol h\ge\lambda_{\min}\|\boldsymbol h\|^2$；$f\in C^2$。
+    **已知**：$\nabla f(\boldsymbol x_0)=\boldsymbol 0$；二阶展开（定理 4.1）；记 $H=H_f(\boldsymbol x_0)$，$H$ 正定，即存在 $\lambda_{\min}>0$ 使 $\boldsymbol h^T H\boldsymbol h\ge\lambda_{\min}\|\boldsymbol h\|^2$；$f\in C^2$。
 
     **第一步（代入展开）**：一阶项为零，故
 

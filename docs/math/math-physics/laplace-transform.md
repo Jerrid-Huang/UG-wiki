@@ -3,7 +3,7 @@
 Laplace 变换（Laplace transform）把定义在 $t\ge0$ 上的函数 $f(t)$ 映为复变量 $s$ 的函数 $F(s)=\int_0^{+\infty}\mathrm{e}^{-st}f(t)\,\mathrm{d}t$；它把求导化为乘以 $s$、把积分化为除以 $s$，从而把常微分方程的初值问题化为代数方程。本页从定义与收敛域出发，先给运算性质，再讲反演与卷积，最后以初值问题为例。反演公式接续留数计算，微分定理与卷积定理则为后续积分变换方法提供工具。
 
 !!! tip "前置与后续"
-    前置：[复积分与 Cauchy 定理](integration.md)中的围道积分与[留数及其应用](residue.md)中的留数计算。后续：[积分变换方法与 Green 函数](integral-transform.md)把 Laplace 变换用于半无界区域的偏微分方程，[数学物理方程与定解问题](pde-modeling.md)给出相应的定解条件。本区目录是[数学物理方法](index.md)。
+    前置：[复积分与 Cauchy 定理](integration.md)中的围道积分与[留数及其应用](residue.md)中的留数计算。后续：[数学物理方程与定解问题](pde-modeling.md)给出相应的定解条件，[积分变换方法与 Green 函数](integral-transform.md)把 Laplace 变换用于半无界区域的偏微分方程。本区目录是[数学物理方法](index.md)。
 
 ## 1. 定义与存在条件
 
@@ -53,7 +53,7 @@ Laplace 变换（Laplace transform）把定义在 $t\ge0$ 上的函数 $f(t)$ �
     - **乘 $t$ 定理**：$\mathcal{L}[tf(t)]=-F'(s)$，更一般地 $\mathcal{L}[t^nf(t)]=(-1)^nF^{(n)}(s)$。
 
 ??? note "证明"
-    **要证**：线性性 $\mathcal{L}[af+bg]=aF(s)+bG(s)$、第一位移定理 $\mathcal{L}[\mathrm{e}^{at}f(t)]=F(s-a)$、微分定理 $\mathcal{L}[f^{(n)}]=s^nF(s)-s^{n-1}f(0)-\cdots-f^{(n-1)}(0)$、积分定理与乘 $t$ 定理。
+    **要证**：线性性 $\mathcal{L}[af+bg]=aF(s)+bG(s)$、第一位移定理 $\mathcal{L}[\mathrm{e}^{at}f(t)]=F(s-a)$、微分定理 $\mathcal{L}[f^{(n)}]=s^nF(s)-s^{n-1}f(0)-\cdots-f^{(n-1)}(0)$、积分定理 $\mathcal{L}\left[\int_0^t f(\tau)\,\mathrm{d}\tau\right]=F(s)/s$ 与乘 $t$ 定理 $\mathcal{L}[tf(t)]=-F'(s)$。
 
     **已知**：$f,g$ 分段连续且指数级增长，增长指数为 $\sigma_f,\sigma_g$；$F=\mathcal{L}[f]$ 与 $G=\mathcal{L}[g]$ 由定理 1.1 给出。
 
@@ -95,7 +95,7 @@ $$\mathcal{L}[1]=\frac1s,\quad \mathcal{L}[t]=\frac1{s^2},\quad \mathcal{L}[\mat
     右端积分沿直线 $\operatorname{Re}s=c$ 取主值（principal value）。本课程直接采用一般情形；下面证明有理像函数的留数形式。
 
 !!! abstract "定理 3.1（有理像函数的反演）"
-    设 $f$ 在 $t\ge0$ 上连续、分段光滑且指数级增长，增长指数为 $\sigma_0$；$F(s)=\mathcal{L}[f](s)=P(s)/Q(s)$ 为有理函数，$P,Q$ 为多项式，$\deg Q>\deg P$，$Q$ 的不同零点为 $a_1,\dots,a_m$。则对 $t>0$ 与任意 $c>\max\{\sigma_0,\operatorname{Re}a_1,\dots,\operatorname{Re}a_m\}$，
+    设 $f$ 如上面的反演公式所示，$F(s)=\mathcal{L}[f](s)=P(s)/Q(s)$ 为有理函数，$P,Q$ 为多项式，$\deg Q>\deg P$，$Q$ 的不同零点为 $a_1,\dots,a_m$。则对 $t>0$ 与任意 $c>\max\{\sigma_0,\operatorname{Re}a_1,\dots,\operatorname{Re}a_m\}$，
 
     $$f(t)=\mathcal{L}^{-1}[F](t)=\sum_{k=1}^{m}\operatorname{Res}\bigl[\mathrm{e}^{st}F(s),a_k\bigr],$$
 

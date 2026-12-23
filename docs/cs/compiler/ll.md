@@ -34,8 +34,10 @@
     **要证**：记原文法为 $G$、新文法为 $G'$，则 $L(G')=L(G)$，并且 $G'$ 中所有以 $A$ 为左部的产生式都不以 $A$ 开头。
 
     若原文法中 $A$ 的推导依次使用了 $A\to A\alpha_{i_1},\dots,A\to A\alpha_{i_k}$，最后使用 $A\to\beta_j$。每次替换的是当前句型最左的 $A$，故
+
     $$A\Rightarrow A\alpha_{i_1}\Rightarrow A\alpha_{i_2}\alpha_{i_1}\Rightarrow\cdots\Rightarrow A\alpha_{i_k}\cdots\alpha_{i_1}\Rightarrow\beta_j\alpha_{i_k}\cdots\alpha_{i_1}.$$
-    新文法先用 $A\to\beta_jA'$，再依次用 $A'\to\alpha_{i_k}A',\dots,A'\to\alpha_{i_1}A'$，最后用 $A'\to\varepsilon$，得到同一串。其余产生式未变，故 $L(G)\subseteq L(G')$。
+
+    新文法先用 $A\to\beta_jA'$，再依次用 $A'\to\alpha_{i_k}A',\dots,A'\to\alpha_{i_1}A'$，最后用 $A'\to\varepsilon$，得到同一串；$k=0$ 时对应 $A\Rightarrow\beta_jA'\Rightarrow\beta_j$。其余产生式未变，故 $L(G)\subseteq L(G')$。
 
     反过来，$A'$ 的任意推导依次生成某个 $\alpha_{l_1},\dots,\alpha_{l_t}$ 后以 $\varepsilon$ 结束；把它接在 $\beta_j$ 后的串，在原文法中依次用 $A\to A\alpha_{l_t},\dots,A\to A\alpha_{l_1}$ 再用 $A\to\beta_j$ 即可得到。对 $A'$ 的展开次数归纳，得 $L(G')\subseteq L(G)$，故 $L(G')=L(G)$。改写后 $A$ 的候选都以 $\beta_j$ 开头，而 $\beta_j$ 不以 $A$ 开头，故不含关于 $A$ 的直接左递归。$\square$
 
@@ -239,6 +241,7 @@ LL(1) 的能力边界也很清楚：它要求文法无左递归、各候选的�
 
 ??? note "习题答案"
     **1.** 按 $S,A$ 排序。$S\to Aa\mid b$ 没有左递归；$A\to Sc\mid d$ 先用 $S$ 的候选展开为 $A\to Aac\mid bc\mid d$，再按定理 2.1 得
+
     $$S\to Aa\mid b,\qquad A\to bcA'\mid dA',\qquad A'\to acA'\mid\varepsilon.$$
 
     **2.** $\text{FIRST}(A)=\{a,\varepsilon\}$，$\text{FIRST}(B)=\{b,c\}$，$\text{FOLLOW}(A)=\text{FOLLOW}(B)=\{\#\}$（$A$ 为开始符号；$B$ 在 $A\to aB$ 的末尾，$A$ 在 $B\to bA$ 的末尾，两者互相传播，且只有开始符号带来 $\#$）。对 $A\to aB\mid\varepsilon$：两个候选的 FIRST 集为 $\{a\}$ 与 $\{\varepsilon\}$，交为空；$\varepsilon$ 候选还要求 $\text{FIRST}(aB)\cap\text{FOLLOW}(A)=\{a\}\cap\{\#\}=\varnothing$，成立。对 $B\to bA\mid c$：$\{b\}\cap\{c\}=\varnothing$，且都不可空。故该文法是 LL(1) 的。

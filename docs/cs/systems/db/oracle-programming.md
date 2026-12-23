@@ -1,72 +1,46 @@
 # Oracle 数据库及编程
 
-Oracle 既是关系数据库产品，也是一套把过程逻辑放进服务器的编程环境：表、视图、索引等模式对象规定了数据放在哪里，PL/SQL 则用块、游标和触发器把集合操作拆成逐行过程。本页回答三个问题：Oracle 的逻辑与物理存储如何对应；PL/SQL 的块、变量、控制流与游标如何工作；存储过程、存储函数与触发器如何被创建、调用和授权。
+Oracle 把“数据放在哪里”与“分几步处理”分开：表空间、段、区和数据块决定存储，PL/SQL（Oracle 的过程化 SQL 扩展）把集合 SQL 拆成在服务器端执行的逐行过程。本页聚焦三件事：逻辑存储与数据文件的对应、PL/SQL 的块—变量—游标—子程序模型、子程序的权限模式与触发器的时机和粒度。路线是先从模式对象落到块与文件，再看过程控制与游标，最后用权限模式与触发器把过程逻辑接入数据完整性。
 
 !!! tip "前置与后续"
-    前置：[关系模型与查询](relational-model.md) 的 SQL 与约束、[SQL 与关系代数](sql-relational-algebra.md) 的视图定义、[存储引擎与索引](storage-index.md) 的数据块与索引、[数据库完整性与安全性](integrity-security.md) 的触发器与授权。后续：[事务、并发与新型架构](transactions-architectures.md) 看行锁与并发控制，[数据库恢复技术](recovery.md) 看触发器失败后如何随事务回滚；数据文件与日志文件的系统层视角见[操作系统](../os/index.md)。
+    前置：[SQL 与关系代数](sql-relational-algebra.md) 的 SQL 与视图、[存储引擎与索引](storage-index.md) 的页与数据块。后续：[事务、并发与新型架构](transactions-architectures.md) 的行锁与隔离、[Oracle 数据库应用](oracle-applications.md) 的完整案例。分工：本页只讲 Oracle 存储层级与 PL/SQL 编程，一般模型下的触发器与授权见[数据库完整性与安全性](integrity-security.md)。
 
 ## 1. Oracle 数据库的结构与模式对象
 
-Oracle 把逻辑组织与物理存储分开：用户看到的是模式对象，服务器负责把它们的数据放到数据文件里。理解了这层对应关系，才能明白为什么给表空间加一个数据文件就能扩容，而不用改表定义。
+用户看到的是表、视图等模式对象，服务器负责把它们的数据放入数据文件；理解逻辑层级与物理文件的对应，才能解释扩容为何不必改表定义。
 
 !!! abstract "定义 1.1（模式与模式对象）"
-    **模式**（schema，也称方案）是与某个数据库用户关联的一组对象的集合；一个用户对应一个同名模式，它同时是该用户的默认模式，对象的完整名称写作“模式名.对象名”。模式对象包括表、视图、索引、聚簇、序列、同义词、数据库链接、存储过程与函数、包和触发器，分别承担存数据、逻辑表、加速查询、生成序列号、对象别名、远程访问通道与事件处理等职责。
+    **模式**（schema）是与数据库用户同名的对象集合，也是该用户的默认模式；对象的完整名称写作“模式名.对象名”。模式对象包括表、视图、索引、聚簇、序列（sequence）、同义词、数据库链路（database link）、存储过程（stored procedure）与函数、包（package）和触发器（trigger），分别承担存数据、逻辑表、加速查询、生成编号、对象别名、跨库访问、服务端程序与事件处理。
 
-!!! abstract "定义 1.2（逻辑存储层级）"
-    Oracle 的逻辑存储自大到小为表空间、段、区、数据块。**表空间**是最大的逻辑单位，每个数据库至少有一个 SYSTEM 系统表空间；**段**是表空间中为某个对象分配的空间，由一个或多个**区**组成，段内空间用尽时系统自动分配新区；**区**由若干连续数据块组成；**数据块**是服务器分配、读取或写入的最小单位。段按用途分为数据段、索引段、回退段和临时段。
+!!! abstract "定义 1.2（逻辑存储层级与物理文件）"
+    逻辑存储层级如下，**表空间**（tablespace）是数据库之下最大的一级逻辑划分：
 
-$$\text{数据库} \supset \text{表空间} \supset \text{段} \supset \text{区} \supset \text{数据块}$$
+    $$\text{数据库} \supset \text{表空间} \supset \text{段} \supset \text{区} \supset \text{数据块}$$
 
-逻辑层级只描述空间如何分配，物理层级只描述信息由哪些文件承载，两者通过“表空间由数据文件组成”这一对应联系起来。
+    每个数据库至少有一个 SYSTEM 表空间；**段**（segment）是表空间中为对象分配的空间，由区组成，用尽时系统自动分配新区；**区**（extent）由同一数据文件内的若干连续数据块组成；**数据块**（block）是服务器分配、读取或写入的最小单位。段按用途分为数据段、索引段、回退段与临时段。物理层由数据文件、重做日志文件和控制文件组成，表空间由数据文件承载；管理员新建表空间、增删数据文件或设置默认存储位置，把不同数据分放不同表空间便于管理与备份。数据库服务器由数据库与实例构成，`SYS` 是数据字典所有者，`SYSTEM` 是常用管理用户；客户端经 Oracle Net 连接，跨库访问用数据库链路。
 
-!!! abstract "定理 1.1（区不跨文件、段可跨文件）"
-    一个区只能落在同一个数据文件中；同一个表空间内的一个段可以分布在多个数据文件中。
-
-??? note "证明"
-    **要证**：区不跨数据文件，而段可以跨数据文件。
-
-    **已知**：(1) 数据块是服务器分配、读取或写入的最小单位；(2) 区由若干连续数据块组成，且只能存在于一个数据文件中；(3) 段由区组成，段内空间用完时系统自动为它分配新区；(4) 一个表空间可以由多个数据文件承载。
-
-    **第一步（区与块不跨文件）**：由 (2) 直接得到区只属于一个数据文件；数据块是区的组成部分，故块也不能跨文件。
-
-    **第二步（段可以跨文件）**：由 (3)，段满后新分配的区由系统在表空间内选取；由 (4)，同一表空间可能含多个数据文件，新选中的区可以落在与旧区不同的文件中。
-
-    **结论**：逻辑规则只要求“区在文件内连续”，并不要求“段在单文件内连续”；因此扩充表空间只需增加数据文件，表与索引的逻辑定义保持不变。$\square$
-
-物理结构由三类文件组成：**数据文件**存放数据库的实际数据，**日志文件**记录更改，**控制文件**记录数据库的结构与状态；表空间由数据文件承载。数据库管理员可以新建表空间、为表空间增加或删除数据文件、设置默认的段存储位置；把不同类型的数据分放在不同表空间中，便于分别管理与备份。数据库服务器由 Oracle 数据库与实例构成，启动后至少有 sys（权限最大）、system、internal 等 DBA 用户；客户端由应用、工具和 SQL*NET 组成，访问远程数据库须建立数据库链路。
+逻辑规则只要求区在单个数据文件内连续：一个区不能跨数据文件，而段由多个区组成，可以跨数据文件。因此给表空间增加数据文件只扩展物理容量，表与索引的定义不变。
 
 ## 2. PL/SQL 块、变量与控制流
 
-PL/SQL = 标准 SQL + 过程控制与功能扩充语句。SQL 回答“要什么”，PL/SQL 回答“分几步做”：它支持条件、循环、异常处理和子程序，并能在服务器端直接执行，把多次客户端—服务器往返压缩为一次调用。
+SQL 回答要什么，PL/SQL 回答分几步做：块在服务器端执行，可用条件、循环、异常和子程序把多次客户端—服务器往返合并为一次调用。
 
-!!! abstract "定义 2.1（PL/SQL 块）"
-    PL/SQL 程序由块组成，块可以嵌套。每个块分三部分：可选的声明部分 `DECLARE`（变量、常量、游标等）、必需的执行部分 `BEGIN … END`（至少一条可执行语句，`NULL` 也算一条）、可选的异常处理部分 `EXCEPTION`。语句以分号结束，SQL 语句可跨多行。块分两类：匿名块每次执行都重新编译，不能存入数据库、不能被其他块调用；命名块可独立编译并保存在数据库中，可被反复调用，包括存储过程、函数、触发器和包。
+!!! abstract "定义 2.1（PL/SQL 块与作用域）"
+    PL/SQL 程序由块组成，块可以嵌套。每个块包含可选的声明部分 `DECLARE`、必需的执行部分 `BEGIN … END`（至少一条可执行语句，`NULL` 也算）和可选的异常处理部分 `EXCEPTION`，语句以分号结束。匿名块每次执行都重新编译，不能存入数据库、不能被其他块调用；命名块可独立编译并保存，包括存储过程、存储函数、触发器和包。声明部分定义的名字在本块及其嵌套块内可见。
 
-!!! abstract "定义 2.2（类型、变量与属性）"
-    数据类型分标量、复合、引用、大对象四类。标量中，`CHAR(n)` 定长、不足补空格，`VARCHAR2(n)` 按实际长度存储；`NUMBER(m,n)` 指定总位数与小数位；`DATE` 固定 7 字节，含年、月、日、时、分、秒；`TIMESTAMP` 可带小数秒与时区；`CLOB`、`BLOB`、`NCLOB` 存于库内，`BFILE` 指向库外操作系统文件；`BOOLEAN` 只能作 PL/SQL 变量，不能作表的列。常量用 `CONSTANT` 声明并立即初始化，`NOT NULL` 变量必须带初值；`%TYPE` 让变量与某表列同型，`%ROWTYPE` 让变量与整行同构，表结构改变时声明不必跟着改。
+执行部分引发的异常若在本块的 `EXCEPTION` 中没有匹配处理器，就传播到直接外层块；被穿越的块中异常点之后的语句不再执行，直到某层处理或到达调用者使语句失败。
 
-块也是名字作用域的单位：声明部分定义的名字在本块及其嵌套块内可见，块外用 `块名.变量名` 访问。变量用 `:=` 或 `DEFAULT` 赋值；`SELECT … INTO` 把查询结果写入变量，要求恰好返回一行：零行引发 `NO_DATA_FOUND`，多行引发 `TOO_MANY_ROWS`。`DBMS_OUTPUT.PUT_LINE` 负责输出，在 SQL*Plus 中要先执行 `SET SERVEROUTPUT ON`。条件控制有 `IF-THEN`、`IF-THEN-ELSE` 和 `CASE` 多分支；循环有 `LOOP … END LOOP`、`WHILE … LOOP` 和 `FOR 变量 IN 下界..上界 LOOP` 三种，前者与 WHILE 循环须自行更新计数器，均可配合 `EXIT WHEN` 提前退出。块内还可定义局部过程或函数，参数模式分 IN（默认，调用时必须给值）、OUT（执行时回填）与 IN OUT（既读又写）。
+!!! abstract "定义 2.2（数据类型、变量与属性）"
+    常用标量类型有：`CHAR(n)` 定长、不足补空格，`VARCHAR2(n)` 按实际长度存储，`NUMBER(m,n)` 指定总位数与小数位，`DATE` 固定 7 字节并含年、月、日、时、分、秒，`TIMESTAMP` 可带小数秒；大对象类型中，`CLOB`、`BLOB`、`NCLOB` 存于库内，`BFILE` 指向库外操作系统文件；`BOOLEAN` 只能作 PL/SQL 变量，不能作表的列。常量用 `CONSTANT` 声明并立即初始化，`NOT NULL` 变量必须带初值；`%TYPE` 让变量与某表列同型，`%ROWTYPE` 让变量与整行同构，表结构改变时声明不必跟着改。
 
-!!! abstract "定理 2.1（未捕获异常沿块向外传播）"
-    执行部分引发的异常若在本块的 `EXCEPTION` 部分没有匹配处理器，就向外传播到直接外层块；外层仍无匹配则继续向外，直到被某层处理，或传到调用者使该语句失败。被穿越的块中，异常点之后的语句不再执行。
-
-??? note "证明"
-    **要证**：异常沿块嵌套链逐层向外查找处理器，在第一个匹配层被捕获；被穿越层的后续语句被跳过。
-
-    **已知**：(1) 处理器的作用范围限于其所属块；(2) 异常在执行部分引发后，同块中异常点之后的语句被跳过；(3) 外层块把内层块视作自己的一条语句来执行。
-
-    **第一步（局部不捕获即外传）**：若本块有匹配处理器，由 (1) 在本层处理，内层块作为一条语句正常结束；若无匹配处理器，本块无其他机制消化该异常，按 (3) 该语句异常终止，控制权回到外层。
-
-    **第二步（逐层重复）**：在每一层重复第一步；由 (2)，被穿透层中异常点之后的语句不执行。块嵌套深度有限，故传播必然终止于某个匹配处理器，或到达最外层。
-
-    **结论**：异常处理的匹配边界就是块边界，而不是“异常之后的剩余代码”；每层要么显式捕获自己关心的异常，要么承担它继续上抛的后果。$\square$
+变量用 `:=` 或 `DEFAULT` 赋值；`SELECT … INTO` 把查询结果写入变量，要求恰好返回一行：零行引发 `NO_DATA_FOUND`，多行引发 `TOO_MANY_ROWS`。`DBMS_OUTPUT.PUT_LINE` 负责输出，在 SQL*Plus 中要先执行 `SET SERVEROUTPUT ON`。条件控制有 `IF-THEN`、`IF-THEN-ELSE` 与 `CASE`；循环有 `LOOP … END LOOP`、`WHILE … LOOP`、`FOR 变量 IN 下界..上界 LOOP` 三种，前两者须自行更新计数器，均可配合 `EXIT WHEN` 提前退出。块内还可定义局部过程或函数，只在该块内可见。
 
 ## 3. 游标与复合数据结构
 
-PL/SQL 块不能把 `SELECT` 的结果直接回显，所以查询结果只有两条出路：恰好一行时用 `INTO` 交给变量，可能返回多行时用游标逐行处理。游标是系统为用户开辟的、存放查询结果的数据缓冲区，也可以看作指向内存工作区的指针，它把对集合的操作转换为对单条记录的处理。显式游标由程序员定义；隐式游标由 PL/SQL 为 DML 语句和只返回一行的查询自动管理。
+查询返回多行时，`SELECT … INTO` 只能取一行，因此需要游标逐行处理。游标（cursor）是保存查询结果、供用户逐行取数的数据缓冲区，它把对集合的操作转换为对单条记录的处理。
 
 !!! abstract "定义 3.1（显式游标、属性与带参游标）"
-    游标在 `DECLARE` 中定义：`CURSOR 游标名 IS SELECT …;`，使用分三步：`OPEN` 打开、`FETCH` 取一行到变量、`CLOSE` 关闭。四个属性由系统赋值、用户只读：`%ISOPEN` 判断是否已打开；`%FOUND` 与 `%NOTFOUND` 表示最近一次 `FETCH` 是否取到行；`%ROWCOUNT` 是截至当前成功取出的行数（初值为 0）。带参数游标在声明时定义形参，`OPEN` 时传入实参；游标 FOR 循环自动完成打开、取数与关闭，循环中的记录变量由系统隐式声明且只在循环内可见。
+    显式游标在 `DECLARE` 中定义：`CURSOR 游标名 IS SELECT …;`，使用分三步：`OPEN` 打开、`FETCH` 取一行到变量、`CLOSE` 关闭。四个由系统赋值、用户只读的属性是：`%ISOPEN` 判断是否已打开；`%FOUND` 与 `%NOTFOUND` 表示最近一次 `FETCH` 是否取到行；`%ROWCOUNT` 是截至当前成功取出的行数（初值为 0）。带参数游标在声明时定义形参，`OPEN` 时传入实参；游标 FOR 循环自动完成打开、取数与关闭，循环中的变量由系统隐式声明且只在循环内可见。
 
 !!! abstract "定理 3.1（游标遍历的终止与完备）"
     对返回 $N$ 行的显式游标，采用“先 `FETCH`、再 `EXIT WHEN %NOTFOUND`、最后处理”的循环，恰好执行 $N+1$ 次 `FETCH`，处理语句执行 $N$ 次，且每行恰好被处理一次。
@@ -74,29 +48,28 @@ PL/SQL 块不能把 `SELECT` 的结果直接回显，所以查询结果只有两
 ??? note "证明"
     **要证**：循环在第 $N+1$ 次 `FETCH` 后退出，前 $N$ 行各被处理一次。
 
-    **已知**：(1) 查询结果有 $N$ 行，打开后游标位于第一行之前；(2) 每次 `FETCH` 取下一行并前移，成功时 `%ROWCOUNT` 加 1、`%NOTFOUND` 为假，无行可取时 `%NOTFOUND` 为真、`%ROWCOUNT` 不变；(3) `EXIT WHEN` 紧跟 `FETCH`，处理语句排在退出判断之后。
+    **已知**：(1) 查询结果有 $N$ 行，打开后游标位于第一行之前；(2) 每次 `FETCH` 取下一行并前移，成功时 `%ROWCOUNT` 加 1、`%NOTFOUND` 为假，无行可取时 `%NOTFOUND` 为真、`%ROWCOUNT` 不变且不覆盖目标变量；(3) `EXIT WHEN` 紧跟 `FETCH`，处理语句排在退出判断之后。
 
     **第一步（前 $N$ 次取到行）**：由 (1)(2)，第 $k$ 次 `FETCH`（$1 \le k \le N$）取到第 $k$ 行，`%NOTFOUND` 为假，`%ROWCOUNT` 等于 $k$，循环不退出，处理语句执行。
 
     **第二步（第 $N+1$ 次退出）**：结果集取尽后，由 (2) 第 $N+1$ 次 `FETCH` 失败，`%NOTFOUND` 为真；由 (3) 立即退出，处理语句不执行，`%ROWCOUNT` 保持 $N$。
 
-    **结论**：循环不重不漏地覆盖全部 $N$ 行；退出判断必须先于对取回值的任何使用，否则最后一次取回的“空行”会被当作数据。$\square$
+    **结论**：循环不重不漏地覆盖全部 $N$ 行；`EXIT WHEN` 必须先于对取回值的使用，否则第 $N+1$ 次取数后仍会再处理一次（`FETCH` 失败不覆盖目标变量）。$\square$
 
-隐式游标由 PL/SQL 自动管理，其属性写作 `SQL%ROWCOUNT`、`SQL%FOUND`、`SQL%NOTFOUND`，用来读取最近一条 DML 或单行查询影响了多少行；它无需打开和关闭，也不能被 `FETCH`。显式游标的属性则写在游标名之后，二者语义相同、管辖对象不同。
-
-游标还可带锁：`SELECT … FOR UPDATE [OF 列] [NOWAIT]` 在打开时对结果行加行级排它锁，锁已被其他会话占用时 `NOWAIT` 立即报错而不等待；此后 `UPDATE … WHERE CURRENT OF 游标名` 或 `DELETE … WHERE CURRENT OF 游标名` 才能针对当前行修改，游标定义中缺少 `FOR UPDATE` 会报错。这种“先锁定、后逐行改”的写法适合工资普调一类的逐行计算，但锁持有到事务结束，事务越长并发度越低。
+隐式游标由 PL/SQL 自动管理，属性写作 `SQL%ROWCOUNT`、`SQL%FOUND`、`SQL%NOTFOUND`：`%ROWCOUNT` 记录最近一条 DML 或单行查询处理的行数，`%FOUND` 与 `%NOTFOUND` 表示是否处理到行；它无需打开和关闭，也不能被 `FETCH`。游标可带锁：`SELECT … FOR UPDATE [OF 列] [NOWAIT]` 在打开时对结果行加行级排它锁，锁已被其他会话占用时 `NOWAIT` 立即报错；此后 `UPDATE … WHERE CURRENT OF 游标名` 或 `DELETE … WHERE CURRENT OF 游标名` 才能针对当前行修改，定义中缺少 `FOR UPDATE` 会报错。这种写法适合工资普调一类的逐行计算，但锁持有到事务结束，事务越长并发度越低。
 
 !!! abstract "定义 3.2（记录、集合与动态 SQL）"
-    记录类型（`RECORD`）把若干个类型不同的字段组合成一个值，可用 `%ROWTYPE` 直接把变量声明成表或游标的一行。集合类型有三类：可变数组 `VARRAY` 有长度上限，使用前必须初始化，添加元素用 `EXTEND`；嵌套表同样受下标定界；关联数组用键访问，类似哈希表。集合支持 `COUNT`、`LIMIT`、`FIRST`、`LAST` 等成员方法。动态 SQL 在运行时才拼出完整语句，由 `EXECUTE IMMEDIATE` 执行，`USING` 传入绑定变量；`CREATE TABLE` 这类 DDL 无法静态写在 PL/SQL 中，只能用动态 SQL 执行。
-
-记录常用于把一行数据作为整体在子程序间传递；集合适合缓存一批码值或行，再在循环中按键读取。动态 SQL 把标识符拼进语句时**不能**用绑定变量代替表名、列名，这类位置只能从白名单取值；能绑定的只有值。
+    记录类型（`RECORD`）与集合是 PL/SQL 的复合类型：记录把若干类型不同的字段组合成一个值；集合类型有三类，可变数组（`VARRAY`）有长度上限，嵌套表无预设长度但下标可不连续，两者使用前必须用构造器初始化，关联数组用字符串或整数键访问且无需初始化，但不能作表的列。集合支持 `COUNT`、`FIRST`、`LAST` 等成员方法（`LIMIT` 用于可变数组）。动态 SQL 在运行时才拼出完整语句，由 `EXECUTE IMMEDIATE` 执行，`USING` 传入绑定变量；`CREATE TABLE` 这类 DDL 不能静态写在 PL/SQL 中，只能用动态 SQL 执行。拼进语句的标识符（表名、列名）不能用绑定变量代替，只能从白名单取值；能绑定的只有值。
 
 ## 4. 存储过程、存储函数与权限模式
 
-存储过程和存储函数是经编译后保存在数据库中的命名 PL/SQL 块，有权限的用户可在全局调用，且在服务器端执行；与之相对，块内定义的局部子程序只在该块内可用。过程完成一个操作、没有返回值；函数必须通过 `RETURN` 返回一个值。两者都在首部列出参数，参数模式为 IN、OUT 或 IN OUT；调用时可用位置表示法、名称表示法（`参数名 => 值`）或混合表示法传参。
+把反复调用的 PL/SQL 逻辑保存为命名块，客户端只需一次调用；权限模式决定块内的对象检查按谁的身份进行，是数据库端程序的安全边界。
 
-!!! abstract "定义 4.1（定义者权限与调用者权限）"
-    创建过程或函数时可用 `AUTHID DEFINER`（默认）或 `AUTHID CURRENT_USER` 指定权限模式。`AUTHID DEFINER` 下过程以创建者的权限执行，创建者须拥有过程体所引用对象的权限，而被授予 EXECUTE 的调用者不必拥有这些对象权限；`AUTHID CURRENT_USER` 下过程以调用者的权限执行，调用者必须拥有过程体所引用对象的权限。
+!!! abstract "定义 4.1（存储子程序与参数模式）"
+    存储过程与存储函数在首部列出参数，参数模式为 IN（默认，调用者提供并只读）、OUT（调用时传变量，执行后回填）与 IN OUT（既读又写）；调用时可用位置表示法、名称表示法（`参数名 => 值`）或混合表示法传参。存储函数必须用 `RETURN` 返回一个值，执行到 `RETURN` 立即返回，也可以直接出现在 SQL 表达式中；存储过程没有返回值，用 `BEGIN … END` 块、`CALL` 或 SQL*Plus 的 `EXECUTE` 调用。
+
+!!! abstract "定义 4.2（定义者权限与调用者权限）"
+    创建过程或函数时可用 `AUTHID DEFINER`（默认）或 `AUTHID CURRENT_USER` 指定权限模式。`AUTHID DEFINER` 下过程以创建者的权限执行，创建者须拥有过程体所引用对象的权限，而被授予 EXECUTE 权限的调用者不必拥有这些对象权限；此外 `AUTHID DEFINER` 过程内角色不生效，靠角色获得的对象权限不可用。`AUTHID CURRENT_USER` 下过程以调用者的权限执行，调用者必须拥有过程体所引用对象的权限。
 
 !!! abstract "定理 4.1（DEFINER 过程是受控的权限放大通道）"
     设用户 $U$ 对过程 $P$ 拥有 EXECUTE 权限，$P$ 以 `AUTHID DEFINER` 创建且创建者对表 $T$ 拥有 UPDATE 权限，则即使 $U$ 对 $T$ 没有任何权限，$U$ 也能通过调用 $P$ 修改 $T$。
@@ -110,146 +83,106 @@ PL/SQL 块不能把 `SELECT` 的结果直接回显，所以查询结果只有两
 
     **第二步（调用与效果）**：由 (2)，$U$ 可以调用 $P$；修改在服务器端执行，$U$ 没有直接写 $T$，却经 $P$ 完成了写。若 $P$ 改用 `AUTHID CURRENT_USER`，同一次调用改为检查 $U$ 对 $T$ 的权限，$U$ 无权限则失败。
 
-    **结论**：DEFINER 过程把安全边界落在“谁被授予了 EXECUTE”上，授权时必须逐过程审查其动作体；需要按调用者裁剪对象访问时，应使用 CURRENT_USER。$\square$
+    **结论**：DEFINER 过程把安全边界落在“谁被授予了 EXECUTE”上，授权时必须逐过程审查动作体；需要按调用者裁剪对象访问时，应使用 CURRENT_USER。$\square$
 
-存储函数可以直接出现在 SQL 表达式中（例如 `SELECT sal_rank(empno) FROM emp`），存储过程则要用 `BEGIN … END` 块或 `EXECUTE` 调用；两者的区别在函数有且必有 `RETURN` 子句，且调用时函数值可以参与运算。函数体内至少有一个 `RETURN` 语句，执行到它时立即返回。
+在自身模式下创建过程或函数需 `CREATE PROCEDURE` 权限，在其他用户模式下创建或替换需 `CREATE ANY PROCEDURE`；修改过程体不能用 ALTER，得用 `CREATE OR REPLACE` 重建，删除用 `DROP PROCEDURE` 或 `DROP FUNCTION`。
 
-创建语句为 `CREATE [OR REPLACE] PROCEDURE 名(参数…) AS … END;` 与 `CREATE [OR REPLACE] FUNCTION 名(参数…) RETURN 类型 AS … RETURN 值; END;`。在自模式下创建需 `CREATE PROCEDURE` 权限，替他模式创建需 `CREATE ANY PROCEDURE`，带 `OR REPLACE` 修改他模式对象需 `ALTER ANY PROCEDURE`。修改过程或函数没有独立的 ALTER 语句可用，实际做法是带 `OR REPLACE` 重建；删除用 `DROP PROCEDURE` 或 `DROP FUNCTION`。
+## 5. 触发器、变异表与工程边界
 
-## 5. 触发器
-
-触发器是与表、视图或数据库事件相关的存储过程，一旦定义，任何用户对相关数据做更新都会自动激活它。它常用于审计、补全字段、维护汇总和多表间的消息传递；动作体可以包含过程语句与 SQL 数据操纵语句。
+触发器把事件—条件—动作规则绑定到表、视图或数据库事件上，任何用户的相关更新都会自动激活它；常用于审计、补全字段、维护汇总与多表联动。
 
 !!! abstract "定义 5.1（触发器的类型、时机与粒度）"
-    触发器分三类：表上的 DML 触发器、视图上的 INSTEAD OF 触发器、DATABASE 或 SCHEMA 上的触发器；可响应的事件包括 DML（INSERT、UPDATE、DELETE）、DDL（CREATE、ALTER、DROP）和数据库操作（LOGON、LOGOFF）。`BEFORE`/`AFTER` 决定动作发生在触发语句执行前还是执行后；`FOR EACH ROW` 指定行级触发器，每条受影响的行触发一次，不加则为语句级触发器，整条语句只触发一次；`WHEN` 给出触发条件，条件为真才执行动作体。
+    触发器分三类：表上的 DML 触发器、视图上的 INSTEAD OF 触发器、DATABASE 或 SCHEMA 级触发器；表上的 DML 触发器响应 INSERT、UPDATE、DELETE，INSTEAD OF 触发器替代视图上的 DML，系统触发器响应 DDL（CREATE、ALTER、DROP）与数据库操作（LOGON、LOGOFF）。表上 DML 触发器的 `BEFORE`/`AFTER` 决定动作发生在触发语句或行之前还是之后；`FOR EACH ROW` 指定行级触发器，每条受影响的行触发一次，不加则为语句级触发器，整条语句只触发一次；`WHEN` 用于表上 DML 行级触发器的逐行过滤，为真才执行动作体，语句级触发器与 INSTEAD OF 触发器不能带 `WHEN`。行级触发器用 `:OLD.列` 访问修改前的值、`:NEW.列` 访问修改后的值：INSERT 只能访问 `:NEW`，DELETE 只能访问 `:OLD`，UPDATE 两者都可访问。INSTEAD OF 只适用于视图上的行级触发器，由动作体替代原本被拒绝的 DML。
 
-行级触发器用 `:OLD.列` 访问修改前的值、`:NEW.列` 访问修改后的值：INSERT 只能访问 `:NEW`（旧值为空），DELETE 只能访问 `:OLD`（新值为空），UPDATE 两者都可访问。INSTEAD OF 只适用于视图上的行级触发器，由动作体替代原本被拒绝的 DML，从而绕过视图不可更新的限制；数据库事件触发器则只能定义在 DATABASE 或 SCHEMA 级。
+!!! abstract "定义 5.2（复合触发器与变异表）"
+    复合触发器（`COMPOUND TRIGGER`）把 BEFORE STATEMENT、BEFORE EACH ROW、AFTER EACH ROW、AFTER STATEMENT 四个计时点合并为一个对象，声明部分中的变量在同一次触发语句内的各计时块之间保持其值；它不能用 `WHEN` 过滤事件，`:NEW`、`:OLD` 也只能在行级块中使用。行级触发器查询或修改它正在触发的表会抛出 ORA-04091（变异表，mutating table）；集合约束应在行级块收集受影响的键，在 `AFTER STATEMENT` 统计后判断，用 `RAISE_APPLICATION_ERROR` 中止语句，而 `DBMS_OUTPUT.PUT_LINE` 只写输出缓冲，不能阻止提交。
 
-!!! abstract "定理 5.1（行级触发器的执行次数）"
-    一条影响 $m$ 行的 UPDATE 语句上定义了 `FOR EACH ROW` 触发器，且 `WHEN` 条件 $C$ 恰好在 $k$ 行上为真，则动作体执行 $k$ 次；去掉 `FOR EACH ROW` 后，动作体只执行一次。
-
-??? note "证明"
-    **要证**：行级触发器动作体执行 $k$ 次，语句级触发器动作体执行 1 次。
-
-    **已知**：(1) 行级触发器对触发语句影响的每一行各引发一次；(2) 每次引发时，当且仅当 `WHEN` 条件在该行上求值为真才执行动作体；(3) 语句级触发器对整条语句只引发一次，不按行重复。
-
-    **第一步（行级计数）**：由 (1)，行级触发器被引发 $m$ 次；由 (2)，其中恰有 $k$ 行使条件为真，故动作体执行 $k$ 次，其余 $m-k$ 行只做条件求值。
-
-    **第二步（语句级对比）**：去掉 `FOR EACH ROW` 后，由 (3) 触发器被引发一次，动作体执行一次。
-
-    **结论**：行级触发器的成本与受影响的行数成正比，只在必须逐行使用 `:OLD`/`:NEW` 时才用；大批量更新前可先禁用触发器。$\square$
-
-触发器可用 `ALTER TRIGGER 名 DISABLE` 或 `ALTER TABLE 表 DISABLE ALL TRIGGERS` 暂时禁用，用对应的 `ENABLE` 语句重新启用；替换定义用 `CREATE OR REPLACE TRIGGER`，删除用 `DROP TRIGGER`。复合触发器（`COMPOUND TRIGGER`）把 BEFORE STATEMENT、BEFORE EACH ROW、AFTER EACH ROW、AFTER STATEMENT 四个计时点合并为一个对象，声明块中的变量在各计时块间保持其值；它不能用 `WHEN` 过滤事件，`:NEW`、`:OLD` 也只能在行级块中使用。按事件区分：`AFTER LOGON ON 模式` 适合记录登录审计，基于多表连接的视图则用 `INSTEAD OF` 触发器把视图上的修改翻译成对基表的修改。
-
-同一模式内不允许同名触发器，但可以与其他模式的对象同名；为免混淆，通常不让触发器与表重名。`INSTEAD OF` 触发器只能定义在视图上、只能行级触发，对 DDL 与数据库事件无效；若删除了触发器的基表，应先删除触发器再删表。触发器的 `WHEN` 条件只能引用行级触发器可用的 `:OLD`、`:NEW` 与列，不能直接引用于语句级触发器。
+触发器可用 `ALTER TRIGGER 名 DISABLE` 或 `ALTER TABLE 表 DISABLE ALL TRIGGERS` 禁用，用对应的 `ENABLE` 重新启用；替换定义用 `CREATE OR REPLACE TRIGGER`，删除用 `DROP TRIGGER`。
 
 ## 例题
 
-!!! example "例 1.1（按部门统计工资并处理异常）"
-    编写带一个 IN 参数 `p_deptno` 的存储过程，把该部门的工资总和与人数分别写入两个 OUT 参数；若该部门不存在则抛出 `NO_DATA_FOUND`。说明为什么 `SELECT` 之后要检查空值而不是只依赖异常。
+!!! example "例 4.1（存储过程、游标与 OUT 参数）"
+    设 `emp(empno, ename, job, sal, deptno)`，`empno` 为主键、`sal` 与 `deptno` 均非空。编写 Oracle PL/SQL 存储过程 `dept_salary`：输入部门号 `p_deptno`，用显式游标遍历该部门职员的 `sal`，把工资总和与人数写入两个 OUT 参数；若该部门没有职员则抛出 `NO_DATA_FOUND`。说明为什么不能只依赖 `SELECT SUM(sal), COUNT(*) INTO …` 的异常来判空。
 
     ??? note "解答"
-        先按部门号做单行查询，把两个聚集值读入局部变量，再判断是否有行。聚集函数 `SUM` 与 `COUNT` 在没有匹配行时返回单行空值，`SELECT INTO` 不会因此抛异常，所以要用 `IF p_count = 0` 主动判定部门不存在。
+        用显式游标逐行累加，循环结束后按 `p_count` 判断是否存在该部门；计数为 0 时主动 `RAISE NO_DATA_FOUND`。聚合查询在没有匹配行时仍返回一行，`SUM` 为 NULL，`SELECT … INTO` 不会抛 `NO_DATA_FOUND`，所以必须显式判断。Oracle PL/SQL 过程如下：
 
         ```sql
         CREATE OR REPLACE PROCEDURE dept_salary (
-            p_deptno IN  NUMBER,
+            p_deptno IN  emp.deptno%TYPE,
             p_sum    OUT NUMBER,
             p_count  OUT NUMBER
         ) AS
+            CURSOR c_emp IS
+                SELECT sal FROM emp WHERE deptno = p_deptno;
+            v_sal emp.sal%TYPE;
         BEGIN
-            SELECT SUM(sal), COUNT(*) INTO p_sum, p_count
-            FROM emp WHERE deptno = p_deptno;
+            p_sum := 0;
+            p_count := 0;
+            OPEN c_emp;
+            LOOP
+                FETCH c_emp INTO v_sal;
+                EXIT WHEN c_emp%NOTFOUND;
+                p_sum := p_sum + v_sal;
+                p_count := p_count + 1;
+            END LOOP;
+            CLOSE c_emp;
             IF p_count = 0 THEN
                 RAISE NO_DATA_FOUND;
             END IF;
-        END;
+        END dept_salary;
         ```
 
-        异常处理也可不写在过程内而交给调用者，但过程能显式区分“部门为空”与“真正的数据异常”。调用时 OUT 参数必须传变量，不能传常量或表达式。
+        调用时 OUT 参数必须传变量，不能传常量或表达式。若把循环改成游标 FOR 循环，打开、取数、关闭与退出判断都由系统完成。
 
-!!! example "例 2.1（带参数游标与游标 FOR 循环）"
-    `emp` 表含 `empno`、`ename`、`job`、`sal`、`deptno` 等列。用带参数的显式游标列出指定部门中职位以 `MAN` 或 `MGR` 结尾的职员姓名与工资，并统计行数；再说明改用游标 FOR 循环后哪些步骤被省略。
+!!! example "例 5.1（限制部门人数的复合触发器）"
+    设 `emp(empno, ename, job, sal, deptno)`，`empno` 为主键、`deptno` 非空。要求每个部门的职员数不超过 90，为什么行级触发器里不能直接 `SELECT COUNT(*) FROM emp` 统计本部门？用复合触发器写出方案，并说明四个计时点各自适合做什么。
 
     ??? note "解答"
-        带参数游标在声明时写形参、打开时传实参，使同一 SELECT 可服务不同部门。`%NOTFOUND` 必须在 `FETCH` 之后、使用数据之前检查；`%ROWCOUNT` 在循环结束后给出成功取出的总数。
+        行级触发器只看到当前行，语句尚未处理完其余行；而且 Oracle 不允许它用 SQL 查询正在被修改的表，否则报 ORA-04091。复合触发器在 `BEFORE EACH ROW` 记录受影响的部门键，在 `AFTER STATEMENT` 统一计数并抛错。
 
         ```sql
-        DECLARE
-            v_deptno emp.deptno%TYPE := 20;
-            v_ename  emp.ename%TYPE;
-            v_sal    emp.sal%TYPE;
-            v_rows   NUMBER;
-            CURSOR c_emp (p_deptno emp.deptno%TYPE) IS
-                SELECT ename, sal FROM emp
-                WHERE deptno = p_deptno
-                  AND (job LIKE '%MAN' OR job LIKE '%MGR');
-        BEGIN
-            OPEN c_emp(v_deptno);
-            LOOP
-                FETCH c_emp INTO v_ename, v_sal;
-                EXIT WHEN c_emp%NOTFOUND;
-                DBMS_OUTPUT.PUT_LINE(v_ename || ': ' || TO_CHAR(v_sal));
-            END LOOP;
-            v_rows := c_emp%ROWCOUNT;
-            CLOSE c_emp;
-            DBMS_OUTPUT.PUT_LINE('rows: ' || TO_CHAR(v_rows));
-        END;
+        CREATE OR REPLACE TRIGGER dept_limit
+        FOR INSERT OR UPDATE OF deptno ON emp
+        COMPOUND TRIGGER
+            TYPE t_depts IS TABLE OF PLS_INTEGER INDEX BY VARCHAR2(20);
+            v_depts t_depts;
+            v_dept  VARCHAR2(20);
+            v_num   NUMBER;
+            BEFORE EACH ROW IS
+            BEGIN
+                v_depts(TO_CHAR(:NEW.deptno)) := 1;
+            END BEFORE EACH ROW;
+            AFTER STATEMENT IS
+            BEGIN
+                v_dept := v_depts.FIRST;
+                WHILE v_dept IS NOT NULL LOOP
+                    SELECT COUNT(*) INTO v_num
+                    FROM emp WHERE deptno = TO_NUMBER(v_dept);
+                    IF v_num > 90 THEN
+                        RAISE_APPLICATION_ERROR(-20001,
+                            '部门 ' || v_dept || ' 人数超过 90');
+                    END IF;
+                    v_dept := v_depts.NEXT(v_dept);
+                END LOOP;
+            END AFTER STATEMENT;
+        END dept_limit;
         ```
 
-        游标 FOR 循环写成 `FOR r IN c_emp(v_deptno) LOOP … END LOOP;`，记录变量 `r` 由系统隐式声明，打开、取数、关闭与退出判断全部自动完成，也不必再手工读写 `%ROWCOUNT`。若改成同一查询的显式循环，上述代码是最小骨架。
-
-!!! example "例 3.1（审计工资修改的触发器）"
-    创建审计表 `e_audit(empno, up_date, new_sal, old_sal)`，并在 `emp` 表的 `sal` 列上定义一个行级 `AFTER UPDATE` 触发器，把每次工资修改前的旧值、修改后的新值、修改日期和职员号写入审计表。执行一条更新多行工资的语句后，审计表应有多少条记录？
-
-    ??? note "解答"
-        用 `AFTER UPDATE OF sal ON emp FOR EACH ROW` 限定只在 `sal` 列被更新时逐行触发，动作体用 `:OLD.sal` 与 `:NEW.sal` 取值；`UPDATE` 影响多少行就写入多少条审计记录。
-
-        ```sql
-        CREATE TABLE e_audit (
-            empno    NUMBER(4),
-            up_date  DATE,
-            new_sal  NUMBER(7,2),
-            old_sal  NUMBER(7,2)
-        );
-
-        CREATE OR REPLACE TRIGGER audit_sal
-        AFTER UPDATE OF sal ON emp
-        FOR EACH ROW
-        BEGIN
-            INSERT INTO e_audit VALUES (:OLD.empno, SYSDATE, :NEW.sal, :OLD.sal);
-        END;
-        ```
-
-        若触发语句是 `UPDATE emp SET sal = sal * 1.15 WHERE mgr = 7122;` 且命中 3 行，就写入 3 条记录。注意 `AFTER UPDATE OF sal` 只在 `sal` 出现在 SET 子句中时触发；若在 `WHEN (:OLD.sal < 5000)` 上过滤，则只有旧工资低于 5000 的行才写审计表。把 `AFTER` 换成 `BEFORE` 可在写入前修改 `:NEW.sal`，但 `:NEW` 在语句级触发器中不可用。
+        `AFTER STATEMENT` 才有整条语句生效后的完整计数；若一次 INSERT 涉及多个部门，关联数组按键去重并逐个检查，不会只检查最后一个部门。DELETE 只会减少人数，不需要检查。`RAISE_APPLICATION_ERROR` 中止语句并回滚该语句的修改，`DBMS_OUTPUT.PUT_LINE` 不会。四个计时点：`BEFORE STATEMENT` 做初始化，`BEFORE EACH ROW` 保存 `:NEW` 值或做单行校验，`AFTER EACH ROW` 补记日志，`AFTER STATEMENT` 做整批汇总与集合约束检查。
 
 ## 习题
 
-!!! question "习题 1"
-    说明 Oracle 的逻辑存储层级，并解释：为什么一个区不能跨数据文件，而一个表的数据却可能落在多个数据文件上？给表空间增加数据文件时，需要修改表的定义吗？
-
-!!! question "习题 2"
-    某显式游标查询返回 5 行。循环体写成 `FETCH … INTO …; EXIT WHEN c%NOTFOUND; 处理;`，问循环结束时 `c%ROWCOUNT` 的值、`FETCH` 的执行次数与处理语句的执行次数；若把 `EXIT WHEN` 移到处理语句之后会有什么后果？
-
-!!! question "习题 3"
-    要在 `emp` 表上限制每个部门的职员数不超过 90 人。为什么行级触发器里直接 `SELECT COUNT(*)` 统计同一张表会遇到问题？请用复合触发器写出方案，并说明四个计时点各自适合做什么。
+1. 说明 Oracle 的逻辑存储层级，并解释：为什么一个区不能跨数据文件，而一个表的数据却可能落在多个数据文件上？给表空间增加数据文件时，需要修改表的定义吗？
+2. 某显式游标 `c` 查询返回 5 行。循环体写成 `FETCH … INTO …; EXIT WHEN c%NOTFOUND; 处理;`，问循环结束时 `c%ROWCOUNT` 的值、`FETCH` 的执行次数与处理语句的执行次数；若把 `EXIT WHEN` 移到处理语句之后会有什么后果？
 
 ??? note "习题答案"
-    1. 层级为数据库—表空间—段—区—数据块。区由若干连续数据块组成且只能存在于一个数据文件，这是逻辑分配单位的定义；段由多个区组成，而同一表空间可以承载在多个数据文件上，所以一个新分配的区可以落在另一个文件，表（数据段）自然可以跨文件。增加数据文件只扩展表空间的物理容量，不需要改表定义，这正是逻辑结构与物理结构分离的好处。
+    **1.** 层级为数据库、表空间、段、区、数据块。区由若干连续数据块组成且只能存在于一个数据文件，这是逻辑分配单位的定义；段由多个区组成，而同一表空间可以承载在多个数据文件上，所以一个新分配的区可以落在另一个文件，表（数据段）自然可以跨文件。增加数据文件只扩展表空间的物理容量，不需要改表定义，这正是逻辑结构与物理结构分离的好处。
 
-    2. `c%ROWCOUNT` 为 5；`FETCH` 执行 6 次；处理语句执行 5 次。因为第 6 次 `FETCH` 取不到行，`%NOTFOUND` 为真后退出，`%ROWCOUNT` 只统计成功取到的行。若把退出判断移到处理语句之后，第 6 次取数得到的空值会被当成一行处理，可能输出空行或触发对空值的运算错误，且处理次数变成 6。
-
-    3. Oracle 不允许行级触发器查询它正在修改的表（会报变异表错误），而逐行统计也看不到同一条语句其余行的最终效果。复合触发器把统计推迟到 `AFTER STATEMENT`：在 `BEFORE EACH ROW` 中记下 `:NEW.deptno`，在 `AFTER STATEMENT` 中按该部门 `COUNT(*)`，超过 90 时 `RAISE_APPLICATION_ERROR`。四个计时点分别是：语句前用于初始化、逐行前校验与记录新值、逐行后补记日志、语句后做整批汇总与约束检查。复合触发器中不能用 `WHEN` 过滤事件，`:NEW`/`:OLD` 只能在行级块中使用。
+    **2.** `c%ROWCOUNT` 为 5，`FETCH` 执行 6 次，处理语句执行 5 次。第 6 次 `FETCH` 取不到行，`%NOTFOUND` 为真后退出，`%ROWCOUNT` 只统计成功取到的行。若把退出判断移到处理语句之后，第 6 次失败后仍会再执行一次处理；`FETCH` 失败不覆盖目标变量，所以处理的是上一行的值，处理次数变成 6，可能重复写入或重复统计。
 
 ## 相关页面
 
-- [关系模型与查询](relational-model.md)：关系代数与 SQL，本页所有 SELECT 与约束的语法来源。
-- [SQL 与关系代数](sql-relational-algebra.md)：视图的定义与可更新性，解释 INSTEAD OF 触发器存在的理由。
-- [存储引擎与索引](storage-index.md)：数据块、页与索引结构，对应本页的表空间、区与数据块层级。
-- [数据库完整性与安全性](integrity-security.md)：一般模型下的触发器与授权，和本页的 PL/SQL 触发器、AUTHID 相互对照。
-- [事务、并发与新型架构](transactions-architectures.md)：行锁与事务隔离，解释 FOR UPDATE 游标把锁持有到事务结束的代价。
-- [数据库恢复技术](recovery.md)：日志与回滚，触发器动作随事务一起提交或回退。
-- [操作系统](../os/index.md)：文件系统与 I/O 调度，数据文件、日志文件和控制文件最终都落在操作系统文件上。
-- [查询处理与优化](query-processing.md)：SQL 从解析到执行计划，存储过程与触发器中的 SQL 同样经过这条路径。
-- [分布式数据与一致性](distributed-data.md)：跨库访问与数据库链路背后的分布一致性问题。
-- [数据结构](../../ds/index.md)：B 树与哈希表，分别是索引与关联数组的底层结构。
+- 先修：[SQL 与关系代数](sql-relational-algebra.md)（关系代数、SQL 与视图定义）、[存储引擎与索引](storage-index.md)（页、数据块与索引结构）。
+- 后续：[Oracle 数据库应用](oracle-applications.md)（两个完整应用案例）、[事务、并发与新型架构](transactions-architectures.md)（行锁与隔离）。
+- 相关：[数据库完整性与安全性](integrity-security.md)（一般模型下的触发器与授权，与本页的 PL/SQL 触发器、AUTHID 对照）。

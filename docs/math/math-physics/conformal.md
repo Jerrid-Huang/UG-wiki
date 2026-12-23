@@ -3,7 +3,7 @@
 保形变换（conformal mapping）是解析函数在几何上的体现：在导数不为零的点附近，它把无穷小圆映为无穷小圆、把两条曲线的夹角原样保留。本页从导数的几何意义出发，先研究分式线性变换与交比不变量，再整理幂函数、指数函数与 Joukowski 变换等常用映射，最后以边界对应原理和 Dirichlet 问题收束。
 
 !!! tip "前置与后续"
-    前置：[解析函数](analytic.md)中的导数与初等函数、[复数与平面点集](complex.md)中的区域与曲线。后续：[拉普拉斯变换](laplace-transform.md)；在物理中的应用见[数学物理方程与定解问题](pde-modeling.md)与[分离变量法](separation.md)。本区目录是[数学物理方法](index.md)。
+    前置：[解析函数](analytic.md)中的导数与初等函数、[复数与平面点集](complex.md)中的区域与曲线。后续：[拉普拉斯变换](laplace-transform.md)与[数学物理方程与定解问题](pde-modeling.md)；本区目录是[数学物理方法](index.md)。
 
 ## 1. 保角性与导数的几何意义
 
@@ -54,9 +54,9 @@ Möbius 变换可由四类基本变换复合而成：
 3. 伸缩 $z\mapsto az$（$a>0$）；
 4. 反演 $z\mapsto1/z$。
 
-前三种形如 $w=\alpha z+\beta$（$\alpha\ne0$），反演在 $z\ne0$ 处导数为 $-1/z^2\ne0$；它们都是保形映射，故 Möbius 变换在扩充复平面上保角。用矩阵 $\begin{pmatrix}a&b\\c&d\end{pmatrix}$ 表示变换 $w=(az+b)/(cz+d)$ 时，复合对应矩阵乘法，且相差非零常数倍的矩阵给出同一变换；故 Möbius 群同构于射影一般线性群（projective general linear group）$\mathrm{PGL}(2,\mathbb{C})$。
+前三种形如 $w=\alpha z+\beta$（$\alpha\ne0$），反演在 $z\ne0$ 处导数为 $-1/z^2\ne0$；它们都是保形变换，故 Möbius 变换在扩充复平面上保角。用矩阵 $\begin{pmatrix}a&b\\c&d\end{pmatrix}$ 表示变换 $w=(az+b)/(cz+d)$ 时，复合对应矩阵乘法，且相差非零常数倍的矩阵给出同一变换；故 Möbius 群同构于射影一般线性群（projective general linear group）$\mathrm{PGL}(2,\mathbb{C})$。
 
-除恒等变换外，Möbius 变换至多有两个**不动点**（fixed point），即满足 $z=(az+b)/(cz+d)$ 的点；该方程等价于二次方程 $cz^2+(d-a)z-b=0$。把上半平面映为自身的 Möbius 变换必为实系数变换 $w=(az+b)/(cz+d)$，其中 $a,b,c,d\in\mathbb{R}$ 且 $ad-bc>0$。
+除恒等变换外，Möbius 变换至多有两个**不动点**（fixed point），即满足 $z=(az+b)/(cz+d)$ 的点；该方程等价于 $cz^2+(d-a)z-b=0$（$c=0$ 时退化）。把上半平面映为自身的 Möbius 变换必为实系数变换 $w=(az+b)/(cz+d)$，其中 $a,b,c,d\in\mathbb{R}$ 且 $ad-bc>0$。
 
 !!! abstract "定理 2.1（保圆性）"
     Möbius 变换把扩充复平面上的圆周或直线映为圆周或直线；直线视为经过 $\infty$ 的圆周，因此圆盘映为圆盘、圆外区域或半平面。
@@ -68,7 +68,7 @@ Möbius 变换可由四类基本变换复合而成：
 
     $$A|z|^2+\bar Bz+B\bar z+C=0\qquad(A,C\in\mathbb{R},\ B\in\mathbb{C}),$$
 
-    其中 $A\ne0$ 时为圆周，$A=0$ 时为直线。
+    其中系数不全为零，$A\ne0$ 时为圆周，$A=0$ 且 $B\ne0$ 时为直线。
 
     **第一步（仿射型基本变换）**：平移、旋转、伸缩都是 $w=\alpha z+\beta$（$\alpha\ne0$），它们只把图形平移、旋转、伸缩，仍把圆周映为圆周、直线映为直线。
 
@@ -76,7 +76,7 @@ Möbius 变换可由四类基本变换复合而成：
 
     $$A+C|w|^2+\bar B\bar w+Bw=0.$$
 
-    **第三步（判断像曲线）**：上式仍是同一形式的方程：$C\ne0$ 时为圆周，$C=0$ 时为直线。故反演也保持圆周与直线；一般 Möbius 变换是基本变换的复合，结论成立。区域由边界曲线及其一侧确定，故也随之映为同类区域。
+    **第三步（判断像曲线）**：上式仍是同一形式的方程：$C\ne0$ 时为圆周，$C=0$ 且 $B\ne0$ 时为直线。故反演也保持圆周与直线；一般 Möbius 变换是基本变换的复合，结论成立。区域由边界曲线及其一侧确定，故也随之映为同类区域。
 
     **结论**：Möbius 变换保持圆周、直线及它们围成的区域类型。$\square$
 
@@ -114,7 +114,7 @@ Möbius 变换可由四类基本变换复合而成：
 
     $$|z-\mathrm{i}|^2=x^2+(y-1)^2<x^2+(y+1)^2=|z+\mathrm{i}|^2,$$
 
-    故 $|w|<1$；而 $z=\mathrm{i}$ 映为 $0$，$z=-\mathrm{i}$ 映为 $\infty$，所以上半平面映为单位圆盘。更一般地，把 $z_0$（$\operatorname{Im}z_0>0$）映为 $0$ 的这类变换为
+    故 $|w|<1$；而 $z=\mathrm{i}$ 映为 $0$，$z=-\mathrm{i}$ 映为 $\infty$，所以上半平面映为单位圆盘。更一般地，把上半平面映为单位圆盘且把 $z_0$（$\operatorname{Im}z_0>0$）映为 $0$ 的变换为
 
     $$w=\mathrm{e}^{\mathrm{i}\alpha}\frac{z-z_0}{z-\bar z_0},\qquad \alpha\in\mathbb{R}.$$
 
@@ -126,7 +126,7 @@ Möbius 变换可由四类基本变换复合而成：
 
 幂函数 $w=z^n$（$n\ge2$）在 $z\ne0$ 处保角，并把辐角乘以 $n$；它把张角不超过 $2\pi/n$ 的角形区域一一映为张角放大 $n$ 倍的角形区域。特别地，$w=z^2$ 把第一象限一一映为上半平面；若在更大的区域上使用，不同的 $z$ 可能映到同一点。$w=z^n$ 的单值反函数是 $z=w^{1/n}$ 的适当分支。
 
-指数函数 $w=\mathrm{e}^z$ 以 $2\pi\mathrm{i}$ 为周期，把水平带形 $\{a<\operatorname{Im}z<b\}$（宽度 $b-a\le2\pi$）一一映为角形区域 $\{a<\arg w<b\}$；例如 $0<\operatorname{Im}z<\pi$ 映为上半平面，$0<\operatorname{Im}z<2\pi$ 映为割去正实轴的平面。指数函数的反函数是对数函数：取定值分支 $\ln z=\ln|z|+\mathrm{i}\arg z$，它把角形区域映为水平带形，把同心圆环映为竖直带形。
+指数函数 $w=\mathrm{e}^z$ 以 $2\pi\mathrm{i}$ 为周期，把水平带形 $\{a<\operatorname{Im}z<b\}$（宽度 $b-a\le2\pi$）一一映为角形区域 $\{a<\arg w<b\}$；例如 $0<\operatorname{Im}z<\pi$ 映为上半平面，$0<\operatorname{Im}z<2\pi$ 映为割去正实轴的平面。指数函数的反函数是对数函数：取单值分支 $\ln z=\ln|z|+\mathrm{i}\arg z$，它把角形区域映为水平带形，把同心圆环映为竖直带形。
 
 这类“张角缩放”是构造多边形区域映射的基本手段；以上映射与第 2 节的 Möbius 变换复合，可以构造许多区域的保形变换。
 
@@ -143,7 +143,7 @@ $$w=z+\frac1z$$
 保形变换的局部条件由第 1 节给出；要证明它把整个区域一对一映到目标区域，关键是检查边界。本节给出边界对应原理，再把它用于多边形映射与 Riemann 映射定理。
 
 !!! abstract "定理 4.1（边界对应原理）"
-    设 $D$ 是由简单闭曲线 $C$ 围成的区域，$f$ 在 $D$ 内保形、在 $D\cup C$ 上连续，且把 $C$ 一一映为简单闭曲线 $\Gamma$。则 $f$ 把 $D$ 一一映为 $\Gamma$ 的内部，且 $C$ 与 $\Gamma$ 的绕行方向相同。
+    设 $D$ 是由简单闭曲线 $C$（取正向）围成的区域，$f$ 在 $D$ 内保形、在 $D\cup C$ 上连续，且把 $C$ 一一映为简单闭曲线 $\Gamma$。则 $f$ 把 $D$ 一一映为 $\Gamma$ 的内部，且 $C$ 与 $\Gamma$ 的绕行方向相同。
 
 ??? note "证明"
     **要证**：$f(D)$ 恰好是 $\Gamma$ 的内部，即 $\Gamma$ 内任一点在 $D$ 内恰有一个原像，且像不落在 $\Gamma$ 上或其外。
@@ -168,15 +168,15 @@ $$f'(z)=K\prod_{k=1}^{n}(z-x_k)^{\alpha_k-1},$$
 
 其中 $x_k$ 是实轴上对应顶点的点，$K$ 为常数。三角形区域对应三个因子，矩形区域对应四个因子；积分一般不能用初等函数表示。完整构造见[共形映射与 Riemann 映射定理](../complex-analysis/conformal.md)。
 
-**Riemann 映射定理**（Riemann mapping theorem）断言：边界多于一点的单连通区域都可保形映为单位圆盘；若指定 $z_0\in D$ 并要求 $f(z_0)=0$、$f'(z_0)$ 为正实数，则映射唯一。本课程不展开其证明，完整陈述与证明见[共形映射与 Riemann 映射定理](../complex-analysis/conformal.md)。
+**Riemann 映射定理**（Riemann mapping theorem）断言：扩充复平面中边界多于一点的单连通区域都可保形映为单位圆盘；若指定 $z_0\in D$ 并要求 $f(z_0)=0$、$f'(z_0)$ 为正实数，则映射唯一。本课程不展开其证明，完整陈述与证明见[共形映射与 Riemann 映射定理](../complex-analysis/conformal.md)。
 
-边界对应也给出唯一性：若两个保形变换把同一区域映为同一标准区域且在边界上有相同的对应，则由边界对应与解析延拓的唯一性，二者至多相差目标区域的一个自同构（例如圆盘的旋转）。Riemann 映射定理只断言存在性，不给出具体构造；实际计算仍需针对具体区域寻找映射。
+若两个保形变换把同一单连通区域映为单位圆盘，则它们相差圆盘的一个自同构（即圆盘到自身的保形变换）；该自同构由三对边界点的对应唯一确定，故映射也被这三对对应确定。Riemann 映射定理只断言存在性，不给出具体构造；实际计算仍需针对具体区域寻找映射。
 
 ## 5. Dirichlet 问题
 
 区域上的边值问题也可以借保形变换搬到标准区域。本节以 Laplace 方程的 Dirichlet 问题为例。
 
-保形变换把调和函数保持调和：若 $w=f(z)$ 保形、$U(w)$ 在像区域调和，则 $u(z)=U(f(z))$ 在 $D$ 内调和。**Dirichlet 问题**（Dirichlet problem）是在区域 $D$ 内求调和函数 $u$，使其在边界 $\partial D$ 上取给定连续值 $g$。
+保形变换保持调和性：若 $w=f(z)$ 保形、$U(w)$ 在像区域调和，则 $u(z)=U(f(z))$ 在 $D$ 内调和。**Dirichlet 问题**（Dirichlet problem）是在区域 $D$ 内求调和函数 $u$，使其在边界 $\partial D$ 上取给定连续值 $g$。
 
 单位圆盘上的解由 **Poisson 积分公式**（Poisson integral formula）给出：若 $U$ 在 $|w|<1$ 内调和、在 $|w|\le1$ 上连续，且 $U(\mathrm{e}^{\mathrm{i}\theta})=G(\theta)$，则
 
@@ -185,7 +185,7 @@ $$U(r\mathrm{e}^{\mathrm{i}\theta})=\frac1{2\pi}\int_0^{2\pi}\frac{1-r^2}{1-2r\c
 因此求解 Dirichlet 问题的流程为：
 
 1. 取 $D$ 到单位圆盘 $|w|<1$ 的保形变换 $w=f(z)$；
-2. 把边界值改为 $G(w)=g(f^{-1}(w))$；
+2. 把边界值改为 $G(\theta)=g(f^{-1}(\mathrm{e}^{\mathrm{i}\theta}))$；
 3. 在圆盘上用 Poisson 积分公式求 $U$；
 4. 拉回 $u(z)=U(f(z))$。
 
@@ -211,7 +211,7 @@ $$U(r\mathrm{e}^{\mathrm{i}\theta})=\frac1{2\pi}\int_0^{2\pi}\frac{1-r^2}{1-2r\c
 ??? note "习题答案"
     **1.** 先取 $w_1=\dfrac{1+z}{1-z}$，它把圆盘映为右半平面：$z=0$ 映为 $1$，$|z|=1$ 映为虚轴，故 $|z|<1$ 映为 $\operatorname{Re}w_1>0$。再取 $w=\mathrm{i}w_1=\mathrm{i}\dfrac{1+z}{1-z}$ 旋转到上半平面；于是单位圆周映为实轴，$z=0$ 映为 $\mathrm{i}$。逆变换为 $z=\dfrac{w-\mathrm{i}}{w+\mathrm{i}}$。
 
-    **2.** 对 $0<r<1$，$f(z)/z$ 在 $|z|<1$ 解析（补充定义 $z=0$ 处的值为 $f'(0)$），在 $|z|=r$ 上 $|f(z)/z|\le1/r$。由最大模原理，在 $|z|<r$ 内 $|f(z)/z|\le1/r$；令 $r\to1^-$ 得 $|f'(0)|\le1$。
+    **2.** 对 $0<r<1$，$f(z)/z$ 在 $|z|<1$ 解析（补充定义 $z=0$ 处的值为 $f'(0)$），在 $|z|=r$ 上 $|f(z)/z|\le1/r$。由最大模原理，在 $|z|<r$ 内 $|f(z)/z|\le1/r$；令 $z\to0$ 得 $|f'(0)|\le1/r$，再令 $r\to1^-$ 得 $|f'(0)|\le1$。
 
 ## 相关页面
 

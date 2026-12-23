@@ -1,219 +1,219 @@
 # 平稳过程
 
-平稳过程的概率性质在时间平移下不变，因此特别适合描述没有固定起点的物理信号与噪声。本页讨论严平稳与宽平稳、相关函数的性质、遍历性（各态历经定理），以及功率谱密度与线性滤波的频域描述。
+平稳过程的概率性质在时间平移下不变，适合描述没有固定起点的信号、噪声与长期运行系统。本页先区分严平稳与宽平稳，再研究协方差函数的基本性质、遍历性、功率谱密度以及线性滤波下的谱变换，建立平稳过程的时域—频域工具。
 
 !!! tip "前置与后续"
-    前置：[随机过程引论](basics.md)的均值、协方差函数与 Gauss 过程；[Poisson 过程](poisson.md)提供了独立增量的直观。后续：[Brown 运动](brownian.md)的增量具有平稳性；[鞅过程](martingale.md)给出另一类时间相依结构。算法中的随机分析见[概率分析与随机化算法](../../cs/algo/probabilistic.md)。
+    前置：[随机过程引论](basics.md)（均值、协方差函数与 Gauss 过程）；[Poisson 过程](poisson.md)（独立、平稳增量的直观）。
+    后续：[Brown 运动](brownian.md)（平稳增量）、[鞅过程](martingale.md)（另一类时间相依结构）；对照：[Markov 链](markov-chain.md)（平稳分布与极限分布）。
 
 ## 1. 严平稳与宽平稳
 
 !!! abstract "定义 1.1（严平稳过程）"
-    设 $\{X(t),t\in T\}$ 为随机过程。若对任意 $k$、任意 $t_1<\dots<t_k$ 与任意 $h$（使 $t_i+h\in T$），都有
+    设 $\{X(t),t\in T\}$ 为实值随机过程，其中 $T=\mathbb{R}$ 或 $\mathbb{Z}$。若对任意 $k\ge1$、任意 $t_1<\cdots<t_k$ 与任意 $h$（使 $t_i+h\in T$），都有
 
     $$(X(t_1),\dots,X(t_k))\stackrel{d}{=}(X(t_1+h),\dots,X(t_k+h)),$$
 
-    则称 $\{X(t)\}$ 为**严平稳过程**（strictly stationary process），简称严平稳。这里 $\stackrel{d}{=}$ 表示同分布。
+    则称 $\{X(t)\}$ 为**严平稳过程**（strictly stationary process），其中 $\stackrel{d}{=}$ 表示同分布。
 
-严平稳要求所有有限维分布在时间平移下不变，条件很强。若二阶矩存在，则严平稳过程的均值函数为常数、协方差函数只依赖于时间差。实际中往往只需前两阶矩的信息，于是引入较弱的定义。
+严平稳要求全部有限维分布在时间平移下不变，因此对概率结构的要求很强。
 
-!!! abstract "定义 1.2（宽平稳过程与相关函数）"
-    设 $\{X(t),t\in T\}$ 为实值过程，$\mathbb{E}X^2(t)<\infty$。若 $\mathbb{E}X(t)=m$ 为常数，且协方差函数 $\operatorname{Cov}(X(t),X(s))$ 只依赖于 $t-s$，则称 $\{X(t)\}$ 为**宽平稳过程**（wide-sense stationary process），也称二阶矩平稳过程。
+!!! abstract "定义 1.2（宽平稳过程与协方差函数）"
+    设 $\{X(t),t\in T\}$ 为实值过程且 $\mathbb{E}X^2(t)<\infty$。若
 
-    此时记 $R(\tau)=\operatorname{Cov}(X(t+\tau),X(t))$，称为**协方差函数**（自相关函数）；标准化得 $\rho(\tau)=R(\tau)/R(0)$，称为**标准自相关函数**。$R(0)=\operatorname{Var}X(t)$ 是过程的方差；当均值为零时，它也就是平均功率。
+    (i) $\mathbb{E}X(t)=m$ 与 $t$ 无关；
 
-严平稳与宽平稳互不包含：严平稳过程可能没有二阶矩；宽平稳过程的高阶分布未必平移不变。但只要二阶矩存在，严平稳必宽平稳；对 Gauss 过程，两者等价（因为多元正态分布由均值与协方差完全决定）。
+    (ii) $\operatorname{Cov}(X(t+\tau),X(t))$ 只依赖 $\tau$，与 $t$ 无关，
 
-!!! example "例 1.1（随机振幅简谐振动）"
-    设 $A,B$ 为零均值、方差 $\sigma^2$ 的不相关随机变量，$\omega\ne0$ 为固定频率，定义 $X(t)=A\cos\omega t+B\sin\omega t$。证明 $\{X(t)\}$ 宽平稳并求 $R(\tau)$。
+    则称 $\{X(t)\}$ 为**宽平稳过程**（wide-sense stationary process），记 $R(\tau)=\operatorname{Cov}(X(t+\tau),X(t))$ 为**协方差函数**（自协方差函数）；当 $R(0)>0$ 时，$\rho(\tau)=R(\tau)/R(0)$ 称为**标准自相关函数**。
 
-??? note "解答"
-    $\mathbb{E}X(t)=\cos\omega t\,\mathbb{E}A+\sin\omega t\,\mathbb{E}B=0$。又 $\mathbb{E}A^2=\mathbb{E}B^2=\sigma^2$，$\mathbb{E}AB=0$，故
+宽平稳只约束前两阶矩；$R(0)=\operatorname{Var}X(t)$，均值为零时它也等于平均功率。
 
-    $$R(t+\tau,t)=\sigma^2\cos\omega(t+\tau)\cos\omega t+\sigma^2\sin\omega(t+\tau)\sin\omega t=\sigma^2\cos\omega\tau.$$
+!!! abstract "定理 1.1（严平稳与宽平稳的关系）"
+    设 $\{X(t),t\in T\}$（$T=\mathbb{R}$ 或 $\mathbb{Z}$）严平稳且 $\mathbb{E}X^2(t)<\infty$。则 $\{X(t)\}$ 是宽平稳过程。
 
-    它与 $t$ 无关，只依赖 $\tau$，故过程宽平稳。$R(0)=\sigma^2$。$\square$
+??? note "证明"
+    **要证**：严平稳且二阶矩有限时，均值函数为常数，协方差函数只依赖时间差。
+
+    **第一步**：取任意 $t,t'\in T$，令 $h=t'-t$。由定义 1.1 的一维情形，$X(t')\stackrel{d}{=}X(t)$，故 $\mathbb{E}X(t')=\mathbb{E}X(t)$，均值与 $t$ 无关。
+
+    **第二步**：对 $\tau\ge0$（使 $t,t+\tau\in T$）与任意 $t$，由定义 1.1 的二维情形并平移 $-t$，$(X(t+\tau),X(t))\stackrel{d}{=}(X(\tau),X(0))$，故 $\operatorname{Cov}(X(t+\tau),X(t))$ 只依赖 $\tau$；当 $\tau<0$ 时交换两坐标并由协方差对称性得同样结论。结合第一步即得宽平稳。$\square$
+
+反向不成立：宽平稳只约束前两阶矩，不要求有限维分布平移不变。例如令 $\{X_n,n\in\mathbb{Z}\}$ 相互独立，奇数项以等概率取 $\pm1$，偶数项以概率 $3/4$ 取 $0$、各以概率 $1/8$ 取 $\pm2$；则均值均为 $0$、方差均为 $1$、互协方差均为 $0$，故宽平稳，但一维分布随 $n$ 的奇偶变化。
 
 ## 2. 相关函数的性质
 
-!!! abstract "定理 2.1（协方差函数的三条基本性质）"
-    设 $\{X(t)\}$ 为宽平稳过程，$R(\tau)$ 为其协方差函数，则
+!!! abstract "定义 2.1（非负定函数）"
+    设 $T=\mathbb{R}$ 或 $\mathbb{Z}$，$f:T\to\mathbb{R}$。若对任意 $n\ge1$、任意 $t_1,\dots,t_n\in T$ 与任意实数 $a_1,\dots,a_n$，都有
 
-    (i) **偶函数**：$R(-\tau)=R(\tau)$，且 $R(0)=\operatorname{Var}X(t)\ge0$；
+    $$\sum_{i=1}^{n}\sum_{j=1}^{n}a_i a_j f(t_i-t_j)\ge0,$$
 
-    (ii) **有界性**：$|R(\tau)|\le R(0)$；
+    则称 $f$ 为**非负定函数**（nonnegative definite function）。
 
-    (iii) **非负定性**：对任意 $t_1,\dots,t_n$ 与实数 $a_1,\dots,a_n$，有 $\sum_{i,j}a_ia_jR(t_i-t_j)\ge0$。
+当取 $n$ 个时刻时，二次型 $\sum_{i,j}a_i a_j f(t_i-t_j)$ 非负；这是协方差函数的核心结构。
+
+!!! abstract "定理 2.1（协方差函数的基本性质）"
+    设 $\{X(t),t\in T\}$（$T=\mathbb{R}$ 或 $\mathbb{Z}$）为宽平稳过程，$R$ 为其协方差函数。则
+
+    (i) $R(-\tau)=R(\tau)$，且 $R(0)=\operatorname{Var}X(t)\ge0$；
+
+    (ii) $|R(\tau)|\le R(0)$；
+
+    (iii) $R$ 是非负定函数，即对任意 $t_1,\dots,t_n\in T$ 与实数 $a_1,\dots,a_n$，有 $\sum_{i,j}a_i a_jR(t_i-t_j)\ge0$。
 
 ??? note "证明"
-    **要证**：(i) $R(-\tau)=R(\tau)$ 且 $R(0)=\operatorname{Var}X(t)\ge0$；(ii) $|R(\tau)|\le R(0)$；(iii) 对任意 $t_1,\dots,t_n$ 与实数 $a_1,\dots,a_n$ 有 $\sum_{i,j}a_ia_jR(t_i-t_j)\ge0$。
+    **要证**：$R$ 满足 (i)、(ii)、(iii)。
 
-    (i) 由协方差的对称性，$R(-\tau)=\operatorname{Cov}(X(t-\tau),X(t))=\operatorname{Cov}(X(t),X(t-\tau))=R(\tau)$。
+    **第一步**（偶性）：由协方差的对称性与平稳性，
+    $$R(-\tau)=\operatorname{Cov}(X(t-\tau),X(t))=\operatorname{Cov}(X(t),X(t-\tau))=R(\tau);$$
+    而 $R(0)=\operatorname{Cov}(X(t),X(t))=\operatorname{Var}X(t)\ge0$。
 
-    (ii) 对 $X(t+\tau)-m$ 与 $X(t)-m$ 用 Cauchy–Schwarz 不等式，得 $|R(\tau)|^2\le R(0)R(0)$。
+    **第二步**（有界性）：对 $X(t+\tau)$ 与 $X(t)$ 用 Cauchy–Schwarz 不等式，
+    $$|R(\tau)|\le\sqrt{\operatorname{Var}X(t+\tau)\operatorname{Var}X(t)}=R(0).$$
 
-    (iii) 考虑随机变量 $\sum_ia_i(X(t_i)-m)$，其方差非负：
+    **第三步**（非负定性）：对任意 $t_1,\dots,t_n$ 与实数 $a_1,\dots,a_n$，随机变量 $\sum_{i=1}^{n}a_i(X(t_i)-m)$ 的方差非负，故
+    $$0\le\operatorname{Var}\Big(\sum_{i=1}^{n}a_i(X(t_i)-m)\Big)=\sum_{i=1}^{n}\sum_{j=1}^{n}a_i a_jR(t_i-t_j).$$
+    因此 $R$ 满足 (i)–(iii)。$\square$
 
-    $$0\le\operatorname{Var}\Big(\sum_ia_i\big(X(t_i)-m\big)\Big)=\sum_{i,j}a_ia_jR(t_i-t_j).$$
-
-    这正是非负定性。$\square$
-
-相关函数在 $\tau=0$ 处的连续性会传播到整个定义域：若 $R$ 在 $0$ 连续，则由 Cauchy–Schwarz 不等式，$|R(\tau+h)-R(\tau)|\le\sqrt{2R(0)\big(R(0)-R(h)\big)}\to0$，故 $R$ 一致连续。这一性质保证了谱密度定义中的 Fourier 变换有意义。
+这三条分别说明 $R$ 是偶函数、$R(0)$ 控制其全体取值、且任意有限时刻的二次型非负。
 
 ## 3. 遍历性
 
-!!! abstract "定义 3.1（遍历性）"
-    设 $\{X(t)\}$ 为宽平稳过程。若时间平均
+!!! abstract "定义 3.1（均值遍历性）"
+    设 $\{X(t),t\in\mathbb{R}\}$ 为宽平稳过程，$m=\mathbb{E}X(0)$，对 $T>0$ 令 $\bar X_T=\frac1T\int_0^T X(t)\,\mathrm{d}t$。若
 
-    $$\bar X_T=\frac{1}{2T}\int_{-T}^{T}X(t)\,dt$$
+    $$\lim_{T\to\infty}\mathbb{E}(\bar X_T-m)^2=0,$$
 
-    当 $T\to\infty$ 时在均方意义下收敛于常数 $m=\mathbb{E}X(0)$，即 $\mathbb{E}(\bar X_T-m)^2\to0$，则称过程的**均值有遍历性**（ergodic in the mean）。类似地，若
+    则称 $\{X(t)\}$ **均值有遍历性**（ergodic in the mean）。
 
-    $$\frac{1}{2T}\int_{-T}^{T}(X(t)-m)(X(t+\tau)-m)\,dt\xrightarrow{L^2}R(\tau),$$
+遍历性把一条轨道上的长期时间平均与集合平均 $m$ 联系起来，使观测一条足够长的轨道可以估计总体均值。
 
-    则称**协方差函数有遍历性**。两者都有时，称过程有遍历性（各态历经性）。
+!!! abstract "定理 3.1（均值遍历性判据）"
+    设 $\{X(t),t\in\mathbb{R}\}$ 为宽平稳过程，$R$ 为其协方差函数。则 $\{X(t)\}$ 均值有遍历性当且仅当
 
-遍历性的实际意义在于：通常我们只能观测到过程的一条样本轨道，却希望估计均值与相关函数。遍历性保证“时间平均”可以代替“集合平均”，从而用一条足够长的轨道估计总体参数。
-
-!!! abstract "定理 3.1（均值遍历性定理）"
-    设 $\{X(t)\}$ 为宽平稳过程，$R(\tau)$ 为其协方差函数。则均值有遍历性的充要条件是
-
-    $$\lim_{T\to\infty}\frac1T\int_0^{2T}\Big(1-\frac{\tau}{2T}\Big)R(\tau)\,d\tau=0.$$
-
-    对平稳序列 $\{X_n\}$，相应条件为 $\lim_{N\to\infty}\frac1N\sum_{\tau=0}^{N-1}R(\tau)=0$。
+    $$\lim_{T\to\infty}\frac1T\int_0^T\left(1-\frac{\tau}{T}\right)R(\tau)\,\mathrm{d}\tau=0.$$
 
 ??? note "证明"
-    **要证**：设 $m=\mathbb{E}X(t)$、$\bar X_T=\frac{1}{2T}\int_{-T}^T X(t)dt$，则 $\mathbb{E}(\bar X_T-m)^2\to0$ 当且仅当 $\lim_{T\to\infty}\frac1T\int_0^{2T}\big(1-\frac{\tau}{2T}\big)R(\tau)d\tau=0$。
+    **要证**：$\mathbb{E}(\bar X_T-m)^2\to0$ 当且仅当上述条件成立。
 
-    记 $\bar X_T=\frac{1}{2T}\int_{-T}^T X(t)dt$。由 $\mathbb{E}X(t)=m$ 得 $\mathbb{E}\bar X_T=m$。计算方差：
+    **第一步**：由 $\mathbb{E}X(t)=m$ 得 $\mathbb{E}\bar X_T=m$，故 $\mathbb{E}(\bar X_T-m)^2=\operatorname{Var}\bar X_T$。又由 $\mathbb{E}|(X(t)-m)(X(s)-m)|\le R(0)$，有限区间上可交换期望与积分，于是
+    $$\operatorname{Var}\bar X_T=\frac{1}{T^2}\int_0^T\int_0^T R(t-s)\,\mathrm{d}t\,\mathrm{d}s.$$
 
-    $$\operatorname{Var}\bar X_T=\frac{1}{4T^2}\int_{-T}^T\int_{-T}^T R(t-s)\,dt\,ds.$$
+    **第二步**：令 $\tau=t-s$。对固定的 $\tau\in[-T,T]$，$s$ 的允许区间长度为 $T-|\tau|$，故
+    $$\int_0^T\int_0^T R(t-s)\,\mathrm{d}t\,\mathrm{d}s=\int_{-T}^T(T-|\tau|)R(\tau)\,\mathrm{d}\tau=2\int_0^T(T-\tau)R(\tau)\,\mathrm{d}\tau,$$
+    其中使用了定理 2.1(i) 的 $R(-\tau)=R(\tau)$。因此
+    $$\operatorname{Var}\bar X_T=\frac{2}{T^2}\int_0^T(T-\tau)R(\tau)\,\mathrm{d}\tau=\frac{2}{T}\int_0^T\left(1-\frac{\tau}{T}\right)R(\tau)\,\mathrm{d}\tau.$$
 
-    令 $\tau=t-s$、$v=t+s$，变换的 Jacobi 行列式为 $1/2$，积分区域化为 $\{|\tau|\le2T,\ |v|\le2T-|\tau|\}$，故
+    **第三步**：$\mathbb{E}(\bar X_T-m)^2\to0$ 等价于右端趋于 $0$；去掉常数因子 $2$ 后即得判别条件。$\square$
 
-    $$\operatorname{Var}\bar X_T=\frac{1}{8T^2}\int_{-2T}^{2T}(2T-|\tau|)R(\tau)\,d\tau=\frac{1}{2T}\int_0^{2T}\Big(1-\frac{\tau}{2T}\Big)R(\tau)\,d\tau.$$
-
-    均方收敛 $\mathbb{E}(\bar X_T-m)^2=\operatorname{Var}\bar X_T\to0$ 等价于上式右端趋于 $0$。定理中的条件写成 $1/T$ 或 $1/(2T)$ 只差常数因子，不影响极限是否为零。$\square$
-
-两个常用的充分条件由此立得：若 $\int_0^\infty|R(\tau)|d\tau<\infty$，则均值遍历性成立；对平稳序列，若 $R(\tau)\to0$（$\tau\to\infty$），则由 Stolz 定理得 $\frac1N\sum R(\tau)\to0$，均值遍历性成立。
-
-!!! example "例 3.1（随机相位余弦的遍历性）"
-    设 $X(t)=a\cos(\omega t+\Theta)$，$\Theta\sim U(0,2\pi)$，$a\ne0$，$\omega\ne0$。证明 $X$ 宽平稳且均值有遍历性。
-
-??? note "解答"
-    由 $\Theta$ 的均匀性，$\mathbb{E}X(t)=0$，且
-
-    $$R(\tau)=\mathbb{E}X(t+\tau)X(t)=\frac{a^2}{2}\cos\omega\tau.$$
-
-    故宽平稳。计算 $\frac1T\int_0^{2T}(1-\tau/(2T))R(\tau)d\tau$：因子 $\cos\omega\tau$ 的积分有界（$O(1)$），乘以 $1/T$ 后趋于 $0$，由定理 3.1 知均值遍历。$\square$
+由判据可见，即使 $R(\tau)$ 不趋于 $0$，只要加权平均趋于 $0$，均值遍历性仍可成立。
 
 ## 4. 功率谱密度
 
 !!! abstract "定义 4.1（功率谱密度）"
-    设 $\{X(t)\}$ 为零均值宽平稳过程，$F_T(\omega)=\int_{-T}^{T}X(t)e^{-\mathrm{i}\omega t}dt$。若极限
+    设 $\{X(t),t\in\mathbb{R}\}$ 为零均值宽平稳过程。对 $T>0$ 与 $\omega\in\mathbb{R}$，令
+
+    $$F_T(\omega)=\int_{-T}^{T}X(t)\,\mathrm{e}^{-\mathrm{i}\omega t}\,\mathrm{d}t.$$
+
+    若极限
 
     $$S(\omega)=\lim_{T\to\infty}\frac{1}{2T}\mathbb{E}|F_T(\omega)|^2$$
 
-    存在，则称 $S(\omega)$ 为过程的**功率谱密度**（power spectral density, PSD）。$S(\omega)$ 是实的、非负的偶函数，$S(\omega)\Delta\omega$ 表示频率在 $[\omega,\omega+\Delta\omega]$ 内的成分对平均功率的贡献。
+    存在，则称 $S(\omega)$ 为过程的**功率谱密度**（power spectral density）。
 
-    平均功率满足 $R(0)=\frac{1}{2\pi}\int_{-\infty}^{\infty}S(\omega)\,d\omega$。
-
-谱密度把过程分解到不同频率上：低频对应缓慢变化的分量，高频对应快速振荡的分量。白噪声的谱密度为常数，意味着所有频率等权；实际信号的谱密度通常随频率衰减。
+定义中的 $\mathbb{E}|F_T|^2/(2T)$ 是截断轨道在频率 $\omega$ 处的平均能量；因为 $X$ 实值，$S$ 非负且为偶函数，它描述频率 $\omega$ 附近单位频带对平均功率的贡献。
 
 !!! abstract "定理 4.1（Wiener–Khintchine 公式）"
-    设 $\{X(t)\}$ 为零均值宽平稳过程，且 $\int_{-\infty}^{\infty}|R(\tau)|d\tau<\infty$。则 $R$ 与 $S$ 互为 Fourier 变换：
+    设 $\{X(t),t\in\mathbb{R}\}$ 为零均值宽平稳过程，协方差函数 $R$ 满足 $\int_{-\infty}^{\infty}|R(\tau)|\,\mathrm{d}\tau<\infty$。则定义 4.1 中的极限存在，且
 
-    $$S(\omega)=\int_{-\infty}^{\infty}R(\tau)e^{-\mathrm{i}\omega\tau}d\tau,\qquad R(\tau)=\frac{1}{2\pi}\int_{-\infty}^{\infty}S(\omega)e^{\mathrm{i}\omega\tau}d\omega.$$
+    $$S(\omega)=\int_{-\infty}^{\infty}R(\tau)\,\mathrm{e}^{-\mathrm{i}\omega\tau}\,\mathrm{d}\tau,\qquad R(\tau)=\frac{1}{2\pi}\int_{-\infty}^{\infty}S(\omega)\,\mathrm{e}^{\mathrm{i}\omega\tau}\,\mathrm{d}\omega.$$
+
+    特别地，$R(0)=\frac{1}{2\pi}\int_{-\infty}^{\infty}S(\omega)\,\mathrm{d}\omega$ 是平均功率。
 
 ??? note "证明"
-    **要证**：$S(\omega)=\int_{-\infty}^{\infty}R(\tau)e^{-\mathrm{i}\omega\tau}d\tau$，并由 Fourier 反演公式得 $R(\tau)=\frac{1}{2\pi}\int_{-\infty}^{\infty}S(\omega)e^{\mathrm{i}\omega\tau}d\omega$。
+    **要证**：$S(\omega)=\int_{-\infty}^{\infty}R(\tau)\mathrm{e}^{-\mathrm{i}\omega\tau}\,\mathrm{d}\tau$，并由 Fourier 反演得第二式与平均功率等式。
 
-    由定义 4.1 中 $S(\omega)=\lim_{T\to\infty}\frac{1}{2T}\mathbb{E}|F_T(\omega)|^2$ 与 $F_T(\omega)$ 的定义，
+    **第一步**：因 $\mathbb{E}X(t)=0$，有 $\mathbb{E}X(t)X(s)=R(t-s)$。由 $\mathbb{E}|X(t)X(s)|\le R(0)$，有限区间上可交换期望与积分，故
+    $$\frac{1}{2T}\mathbb{E}|F_T(\omega)|^2=\frac{1}{2T}\int_{-T}^{T}\int_{-T}^{T}R(t-s)\,\mathrm{e}^{-\mathrm{i}\omega(t-s)}\,\mathrm{d}t\,\mathrm{d}s.$$
 
-    $$\frac{1}{2T}\mathbb{E}|F_T(\omega)|^2=\frac{1}{2T}\int_{-T}^{T}\int_{-T}^{T}R(t-s)e^{-\mathrm{i}\omega(t-s)}dt\,ds.$$
+    **第二步**：令 $\tau=t-s$。对固定的 $\tau\in[-2T,2T]$，$s$ 的允许区间长度为 $2T-|\tau|$，于是上式等于
+    $$\int_{-2T}^{2T}\left(1-\frac{|\tau|}{2T}\right)R(\tau)\,\mathrm{e}^{-\mathrm{i}\omega\tau}\,\mathrm{d}\tau.$$
 
-    令 $\tau=t-s$，内层对 $s$ 积分给出因子 $(2T-|\tau|)$，故上式等于
+    **第三步**：因为 $\int|R|\,\mathrm{d}\tau<\infty$，被积函数被 $|R|$ 控制，且 $\left(1-\frac{|\tau|}{2T}\right)\mathbf{1}_{\{|\tau|\le2T\}}\to1$，由控制收敛定理得 $S(\omega)=\int_{-\infty}^{\infty}R(\tau)\mathrm{e}^{-\mathrm{i}\omega\tau}\,\mathrm{d}\tau$。第二式由 Fourier 反演公式得到，令 $\tau=0$ 即得平均功率等式。$\square$
 
-    $$\int_{-2T}^{2T}\Big(1-\frac{|\tau|}{2T}\Big)R(\tau)e^{-\mathrm{i}\omega\tau}d\tau.$$
-
-    当 $\int|R|<\infty$ 时，由控制收敛定理可令 $T\to\infty$，因子趋于 $1$，得 $S(\omega)=\int R(\tau)e^{-\mathrm{i}\omega\tau}d\tau$。逆变换由 Fourier 反演公式得到。$\square$
-
-!!! example "例 4.1（指数型相关函数的谱）"
-    设 $R(\tau)=\sigma^2e^{-\alpha|\tau|}$，$\alpha>0$。求功率谱密度 $S(\omega)$。
-
-??? note "解答"
-    由 Wiener–Khintchine 公式，
-
-    $$S(\omega)=\sigma^2\int_{-\infty}^{\infty}e^{-\alpha|\tau|}e^{-\mathrm{i}\omega\tau}d\tau=\sigma^2\Big(\frac{1}{\alpha+\mathrm{i}\omega}+\frac{1}{\alpha-\mathrm{i}\omega}\Big)=\frac{2\alpha\sigma^2}{\alpha^2+\omega^2}.$$
-
-    这是 Lorentz 型谱：$\alpha$ 越小，相关衰减越慢，谱越集中在低频。$\square$
+由此可见，时域上较宽的相关对应频域上较窄的谱。
 
 ## 5. 线性滤波与谱分解
 
-设 $\{X(t)\}$ 为宽平稳过程，$h$ 为平方可积的冲激响应。定义
+!!! abstract "定义 5.1（线性时不变滤波器）"
+    设 $\{X(t),t\in\mathbb{R}\}$ 为宽平稳过程，$h:\mathbb{R}\to\mathbb{R}$ 满足 $\int_{-\infty}^{\infty}|h(u)|\,\mathrm{d}u<\infty$。定义
 
-$$Y(t)=\int_{-\infty}^{\infty}h(u)X(t-u)\,du,$$
+    $$Y(t)=\int_{-\infty}^{\infty}h(u)X(t-u)\,\mathrm{d}u,\qquad H(\omega)=\int_{-\infty}^{\infty}h(u)\,\mathrm{e}^{-\mathrm{i}\omega u}\,\mathrm{d}u.$$
 
-称 $\{Y(t)\}$ 为 $X$ 经过**线性时不变滤波器**（linear time-invariant filter）的输出。其**传递函数**为 $H(\omega)=\int h(u)e^{-\mathrm{i}\omega u}du$。
+    称 $\{Y(t),t\in\mathbb{R}\}$ 为 $X$ 经过**线性时不变滤波器**（linear time-invariant filter）的输出，$h$ 为冲激响应，$H$ 为传递函数。
 
-!!! abstract "定理 5.1（滤波后的相关函数与谱）"
-    设 $X=\{X(t)\}$ 为零均值宽平稳过程，$h$ 为平方可积的冲激响应，$Y(t)=\int_{-\infty}^{\infty}h(u)X(t-u)\,du$ 为对应滤波器的输出，$H(\omega)=\int h(u)e^{-\mathrm{i}\omega u}du$ 为其传递函数。则 $\{Y(t)\}$ 仍宽平稳，且
+由 $\int|h|<\infty$ 与 $\mathbb{E}X^2(t)<\infty$，上述积分在均方意义下绝对可积；$H$ 是 $h$ 的 Fourier 变换。
 
-    $$R_Y(\tau)=\int\!\!\int h(u)h(v)R_X(\tau+u-v)\,du\,dv,\qquad S_Y(\omega)=|H(\omega)|^2S_X(\omega).$$
+!!! abstract "定理 5.1（滤波后的协方差函数与功率谱密度）"
+    设 $\{X(t),t\in\mathbb{R}\}$ 为零均值宽平稳过程且 $\int|R_X(\tau)|\,\mathrm{d}\tau<\infty$，$h$ 满足 $\int|h(u)|\,\mathrm{d}u<\infty$，$Y$ 与 $H$ 如定义 5.1。则 $\{Y(t)\}$ 为零均值宽平稳过程，且
+
+    $$R_Y(\tau)=\int_{-\infty}^{\infty}\int_{-\infty}^{\infty}h(u)h(v)R_X(\tau+u-v)\,\mathrm{d}u\,\mathrm{d}v,\qquad S_Y(\omega)=|H(\omega)|^2S_X(\omega).$$
 
 ??? note "证明"
-    **要证**：$R_Y(\tau)=\int\!\!\int h(u)h(v)R_X(\tau+u-v)\,du\,dv$ 且 $S_Y(\omega)=|H(\omega)|^2S_X(\omega)$，即滤波只把谱密度乘以增益 $|H(\omega)|^2$。
+    **要证**：$Y$ 零均值宽平稳，且 $R_Y(\tau)=\int\int h(u)h(v)R_X(\tau+u-v)\,\mathrm{d}u\,\mathrm{d}v$、$S_Y=|H|^2S_X$。
 
-    由 $R_Y(\tau)=\mathbb{E}[Y(t+\tau)Y(t)]$ 的定义与 Fubini 定理，
+    **第一步**：由 $\mathbb{E}X(t)=0$ 得 $\mathbb{E}Y(t)=0$；由 $\mathbb{E}X^2(t)=R_X(0)$ 与 Cauchy–Schwarz 不等式，
+    $$\mathbb{E}|Y(t)|^2\le\left(\int_{-\infty}^{\infty}|h(u)|\,\mathrm{d}u\right)\int_{-\infty}^{\infty}|h(u)|\,\mathbb{E}X^2(t-u)\,\mathrm{d}u=R_X(0)\left(\int_{-\infty}^{\infty}|h(u)|\,\mathrm{d}u\right)^2<\infty,$$
+    故 $Y(t)$ 在均方意义下存在。
 
-    $$R_Y(\tau)=\mathbb{E}\Big[\int h(u)X(t+\tau-u)du\int h(v)X(t-v)dv\Big]=\int\!\!\int h(u)h(v)R_X(\tau+u-v)dudv.$$
+    **第二步**：由 $\mathbb{E}|X(t+\tau-u)X(t-v)|\le R_X(0)$ 与 $\int|h|<\infty$，二重积分绝对可积，Fubini 定理给出
+    $$R_Y(\tau)=\int\!\!\int h(u)h(v)R_X(\tau-u+v)\,\mathrm{d}u\,\mathrm{d}v=\int\!\!\int h(u)h(v)R_X(\tau+u-v)\,\mathrm{d}u\,\mathrm{d}v,$$
+    其中最后一步交换了哑变量 $u,v$。因此 $R_Y$ 只依赖 $\tau$，$Y$ 宽平稳。
 
-    对 $\tau$ 作 Fourier 变换，令 $\theta=\tau+u-v$，得
+    **第三步**：由 $\int|R_X|<\infty$ 与 $\int|h|<\infty$，有 $\int|R_Y(\tau)|\,\mathrm{d}\tau\le(\int|h|)^2\int|R_X|<\infty$。对 $\tau$ 作 Fourier 变换并交换积分次序，得
+    $$S_Y(\omega)=S_X(\omega)\int h(u)\mathrm{e}^{\mathrm{i}\omega u}\,\mathrm{d}u\int h(v)\mathrm{e}^{-\mathrm{i}\omega v}\,\mathrm{d}v=|H(\omega)|^2S_X(\omega),$$
+    其中使用了 $h$ 实值时的 $H(-\omega)=\overline{H(\omega)}$，故滤波后的功率谱密度只把 $S_X$ 乘以 $|H|^2$。$\square$
 
-    $$S_Y(\omega)=\int h(u)e^{\mathrm{i}\omega u}du\int h(v)e^{-\mathrm{i}\omega v}dv\cdot S_X(\omega)=|H(\omega)|^2S_X(\omega).$$
+可见滤波器对频率 $\omega$ 的功率按增益 $|H(\omega)|^2$ 加权，$H$ 的零点会完全抑制相应频率。
 
-    即滤波只把谱密度乘以增益 $|H(\omega)|^2$，不改变频率成分的相位关系。$\square$
+更一般地，宽平稳过程的协方差函数有谱分解
 
-更一般地，宽平稳过程的协方差函数有**谱分解** $R(\tau)=\int_{-\infty}^{\infty}e^{\mathrm{i}\omega\tau}dF(\omega)$，其中 $F$ 为单调不减的谱分布函数；当 $F$ 可微且导数为 $S$ 时即回到 Wiener–Khintchine 公式。这一表示说明任何宽平稳过程都可看作不同频率随机振动的叠加。
+$$R(\tau)=\int_{-\infty}^{\infty}\mathrm{e}^{\mathrm{i}\omega\tau}\,\mathrm{d}F(\omega),$$
+
+其中 $F$ 为单调不减、右连续的有界函数（谱分布函数）；当 $F$ 可微且其导数为 $S$ 时，就回到定理 4.1。这一表示把过程刻画为不同频率随机振动的叠加。
 
 ## 例题
 
-!!! example "例 6.1（AR(1) 序列的谱密度）"
-    设 $X_n=\varphi X_{n-1}+\varepsilon_n$，其中 $|\varphi|<1$，$\{\varepsilon_n\}$ 为零均值、方差 $\sigma^2$ 的白噪声。求 $\{X_n\}$ 的协方差函数与谱密度；取 $\varphi=0.5$、$\sigma^2=1$ 给出数值。
+!!! example "例 6.1（指数型相关函数的谱与时间平均）"
+    设 $\{X(t),t\in\mathbb{R}\}$ 为零均值宽平稳过程，$R(\tau)=\sigma^2\mathrm{e}^{-\alpha|\tau|}$，其中 $\sigma>0$、$\alpha>0$。(i) 求 $S(\omega)$；(ii) 验证定理 4.1 的平均功率等式；(iii) 判断均值遍历性。取 $\sigma=1$、$\alpha=1$ 时给出数值。
 
 ??? note "解答"
-    由平稳性 $R(\tau)=\mathbb{E}X_{n+\tau}X_n$，在递推式两边乘以 $X_n$ 取期望，得 Yule–Walker 方程 $R(1)=\varphi R(0)$，且 $R(0)=\varphi R(1)+\sigma^2$，解得 $R(0)=\sigma^2/(1-\varphi^2)$，$R(\tau)=\sigma^2\varphi^{|\tau|}/(1-\varphi^2)$。
+    (i) 由定理 4.1，
+    $$S(\omega)=\sigma^2\int_{-\infty}^{\infty}\mathrm{e}^{-\alpha|\tau|}\mathrm{e}^{-\mathrm{i}\omega\tau}\,\mathrm{d}\tau=\sigma^2\left(\frac{1}{\alpha+\mathrm{i}\omega}+\frac{1}{\alpha-\mathrm{i}\omega}\right)=\frac{2\alpha\sigma^2}{\alpha^2+\omega^2}.$$
 
-    代入 Wiener–Khintchine 公式（离散形式）得
+    (ii) $R(0)=\sigma^2$，而
+    $$\frac{1}{2\pi}\int_{-\infty}^{\infty}\frac{2\alpha\sigma^2}{\alpha^2+\omega^2}\,\mathrm{d}\omega=\frac{\alpha\sigma^2}{\pi}\cdot\frac{\pi}{\alpha}=\sigma^2=R(0),$$
+    故平均功率等式成立。
 
-    $$S(\omega)=\frac{\sigma^2}{1-2\varphi\cos\omega+\varphi^2}.$$
-
-    当 $\varphi=0.5$、$\sigma^2=1$ 时 $R(0)=4/3$，$S(\omega)=1/(1.25-\cos\omega)$；$\varphi$ 越接近 $1$，谱在 $\omega=0$ 附近越尖锐。$\square$
-
-
-谱密度的物理单位是“功率/频率”，其积分给出平均功率，这也是“功率谱”名称的由来。
-
-离散时间平稳序列的谱密度定义为 $S(\omega)=\sum_{\tau\in\mathbb{Z}}R(\tau)e^{-\mathrm{i}\omega\tau}$，$\omega\in[-\pi,\pi]$，Wiener–Khintchine 公式与连续情形完全平行。AR(1) 的谱在 $\varphi>0$ 时于 $\omega=0$ 处取峰值，说明序列以低频成分为主。
+    (iii) $\int_0^\infty|R(\tau)|\,\mathrm{d}\tau=\sigma^2/\alpha<\infty$，故
+    $$\left|\frac{1}{T}\int_0^T\left(1-\frac{\tau}{T}\right)R(\tau)\,\mathrm{d}\tau\right|\le\frac{1}{T}\int_0^\infty|R(\tau)|\,\mathrm{d}\tau\to0,$$
+    由定理 3.1 知均值有遍历性。取 $\sigma=1$、$\alpha=1$ 时，$R(\tau)=\mathrm{e}^{-|\tau|}$，$S(\omega)=2/(1+\omega^2)$，$R(0)=1$，且 $\int_0^\infty R(\tau)\,\mathrm{d}\tau=1<\infty$，结论不变。$\square$
 
 ## 习题
 
-1. 设 $X_n=\sum_{j=1}^{k}a_j\varepsilon_{n-j}$，其中 $\{\varepsilon_n\}$ 为零均值、方差 $\sigma^2$ 的不相关序列。证明 $\{X_n\}$ 宽平稳并求其相关函数。
-2. 设 $R(\tau)=\sigma^2e^{-\alpha|\tau|}$。验证 $R$ 满足非负定性，并求标准自相关函数 $\rho(\tau)$。
-3. 证明：若 $\int_{-\infty}^{\infty}|R(\tau)|d\tau<\infty$，则宽平稳过程的均值有遍历性。
-4. 设 $Y(t)=X(t)-X(t-1)$（一阶差分滤波器）。求传递函数 $H(\omega)$，并说明它抑制哪些频率。
+1. 设 $X(t)=A\cos\omega t+B\sin\omega t$，其中 $A,B$ 为零均值、方差均为 $\sigma^2$ 且 $\operatorname{Cov}(A,B)=0$ 的随机变量，$\omega\ne0$。证明 $\{X(t),t\in\mathbb{R}\}$ 宽平稳，写出 $R(\tau)$，并判断均值是否有遍历性。
+2. 设 $\{X(t),t\in\mathbb{R}\}$ 为零均值宽平稳过程，$h(u)=\mathbf{1}_{[0,1]}(u)$。求传递函数 $H(\omega)$，并在 $R_X(\tau)=\sigma^2\mathrm{e}^{-\alpha|\tau|}$（$\sigma,\alpha>0$）时写出 $S_Y(\omega)$。
 
 ??? note "习题答案"
-    **1.** $\mathbb{E}X_n=0$，$R(\tau)=\sigma^2\sum_{j}a_ja_{j+\tau}$（超出范围取 $0$），只依赖 $\tau$，故宽平稳。
+    **1.** 由 $\mathbb{E}A=\mathbb{E}B=0$ 得 $\mathbb{E}X(t)=0$；由 $\mathbb{E}A^2=\mathbb{E}B^2=\sigma^2$、$\mathbb{E}AB=0$ 得 $R(\tau)=\sigma^2\cos\omega\tau$，只依赖 $\tau$，故宽平稳。又
+    $$\frac1T\int_0^T\left(1-\frac{\tau}{T}\right)\cos\omega\tau\,\mathrm{d}\tau=\frac{1-\cos\omega T}{T^2\omega^2}\to0,$$
+    由定理 3.1 知均值有遍历性；这里 $R(\tau)$ 不趋于 $0$，但时间平均仍收敛。
 
-    **2.** $\rho(\tau)=e^{-\alpha|\tau|}$。非负定性可由 $\rho$ 是概率密度 $\frac{\alpha}{\pi(\alpha^2+\omega^2)}$ 的特征函数（或由例 4.1 的谱密度非负）得到。
-
-    **3.** 由 $\big|\frac1T\int_0^{2T}(1-\tau/(2T))R(\tau)d\tau\big|\le\frac1T\int_0^{\infty}|R(\tau)|d\tau\to0$，再用定理 3.1。
-
-    **4.** $H(\omega)=1-e^{-\mathrm{i}\omega}$，其模为 $2|\sin(\omega/2)|$，在 $\omega=0$ 处为零，故抑制直流与低频，是一类高通滤波器。
-
+    **2.** $H(\omega)=\int_0^1\mathrm{e}^{-\mathrm{i}\omega u}\,\mathrm{d}u=\mathrm{e}^{-\mathrm{i}\omega/2}\frac{2\sin(\omega/2)}{\omega}$（$\omega\ne0$），$H(0)=1$，故 $|H(\omega)|^2=4\sin^2(\omega/2)/\omega^2$（$\omega\ne0$）。于是
+    $$S_Y(\omega)=\frac{8\alpha\sigma^2\sin^2(\omega/2)}{\omega^2(\alpha^2+\omega^2)}\quad(\omega\ne0),\qquad S_Y(0)=\frac{2\sigma^2}{\alpha}.$$
 
 ## 相关页面
 
 - 先修：[随机过程引论](basics.md)、[Poisson 过程](poisson.md)
 - 后续：[Brown 运动](brownian.md)、[鞅过程](martingale.md)
-- 对照：[Markov 链](markov-chain.md)（平稳分布与极限分布）
+- 对照：[Markov 链](markov-chain.md)
 - 应用：[概率分析与随机化算法](../../cs/algo/probabilistic.md)

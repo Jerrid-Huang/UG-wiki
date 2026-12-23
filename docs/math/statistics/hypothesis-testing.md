@@ -1,282 +1,251 @@
 # 假设检验
 
-点估计回答「参数是多少」，假设检验回答「数据是否支持关于参数的某个断言」。它把关于总体的断言分成互补的原假设与备择假设，先用拒绝域作出判决，再用功效函数、水平与无偏性评价这个判决，并以似然比、Bayes 后验、并-交与交-并等办法构造检验；Neyman–Pearson 引理与单调似然比给出最优性的边界，$p$ 值与损失函数则把二元判决转成连续证据和可比较的代价。
+点估计回答「参数是多少」，假设检验回答「数据是否支持关于参数的某个断言」。它把参数空间分成互补的原假设与备择假设，先用拒绝域作出判决，再用功效函数、水平与无偏性评价判决；Neyman–Pearson 引理与单调似然比刻画最优检验，似然比检验、并-交与交-并检验给出构造，$p$ 值与损失则把二元判决转成证据尺度与可比较的代价。
 
 !!! tip "前置与后续"
-    前置：样本、统计量与抽样分布见[随机样本的性质](random-sample.md)与[统计推断](statistical-inference.md)，似然函数与极大似然估计见[点估计](estimation-mle.md)，充分统计量与因子分解定理见[数据简化原理（充分性、极小充分、辅助统计量、完备性与指数族）](sufficiency-crlb.md)。
-    后续：检验与置信集的对偶、区间估计见[区间估计](interval-estimation.md)；大样本下统计量的分布见[大样本理论](asymptotic-theory.md)；用重抽样估计 $p$ 值与功效见[蒙特卡罗方法与马尔可夫链采样](../../cs/ml/monte-carlo.md)。
+    前置：[随机样本的性质](random-sample.md)给出检验统计量的抽样分布，[点估计](estimation-mle.md)给出似然函数与极大似然估计。
+    后续：[区间估计](interval-estimation.md)讨论检验与置信集的对偶，[大样本理论](asymptotic-theory.md)给出检验统计量的渐近分布。
 
-## 1. 假设、检验与拒绝域
+## 1. 假设、拒绝域与两类错误
 
-点估计只给出参数大约是多少，并不作对错裁决；假设检验则把关于总体的陈述分成两个互补的假设，并指定在哪些样本下拒绝哪一个。判据可以写成拒绝域，也可以写成只取 $0$、$1$ 的检验函数，后续所有构造与评价都在这个框架内进行。
+点估计给出参数的数值，却不判定数据是否与某个参数值相容。假设检验把参数空间切成互补的两部分，并规定哪些样本导致拒绝；后续的最优性、水平与 $p$ 值都建立在这个判决框架上。
 
 !!! abstract "定义 1.1（原假设与备择假设）"
-    设总体的分布由参数 $\theta\in\Theta$ 决定。关于 $\theta$ 的陈述称为**假设**（hypothesis）。把 $\Theta$ 分成互补的两部分 $\Theta_0$ 与 $\Theta_0^c$，称 $H_0:\theta\in\Theta_0$ 为**原假设**（null hypothesis），$H_1:\theta\in\Theta_0^c$ 为**备择假设**（alternative hypothesis）。若 $\Theta_0$ 只含一个点，称 $H_0$ 为**简单假设**（simple hypothesis），否则称为**复合假设**（composite hypothesis）；对 $H_1$ 同样区分。
+    设样本 $X_1,\dots,X_n$ 的联合分布由 $\theta\in\Theta$ 决定，$f(x\mid\theta)$ 为密度或概率质量函数。把 $\Theta$ 分成互补的两部分 $\Theta_0$ 与 $\Theta_0^c$，称 $H_0:\theta\in\Theta_0$ 为**原假设**（null hypothesis），$H_1:\theta\in\Theta_0^c$ 为**备择假设**（alternative hypothesis）。若 $\Theta_0$ 为单点集，称 $H_0$ 为**简单假设**（simple hypothesis），否则为**复合假设**（composite hypothesis）；对 $H_1$ 同样区分。定义不要求 $H_0$ 为真，也不要求 $\Theta_0$ 只含一个点。
 
-!!! abstract "定义 1.2（检验、拒绝域与检验统计量）"
-    一个**假设检验**（test）是规定哪些样本值拒绝 $H_0$ 的法则。使检验拒绝 $H_0$ 的样本值集合 $R$ 称为**拒绝域**（rejection region），其补集 $R^c$ 称为**接受域**（acceptance region）。试验者常先取样本函数 $W(X)$ 作为**检验统计量**（test statistic），再令 $R=\{x:W(x)\in B\}$；拒绝域的示性函数 $\varphi(x)=\mathbf{1}_{R}(x)$ 称为**检验函数**（test function），允许 $\varphi$ 在边界取 $0$ 与 $1$ 之间的值即允许随机化检验。
+!!! abstract "定义 1.2（检验、拒绝域与检验函数）"
+    一个**假设检验**（test）是样本空间上的判决规则。记使检验拒绝 $H_0$ 的样本值集合为**拒绝域**（rejection region）$R$；若 $R=\{x:W(x)\in B\}$（$B$ 为实数集），称样本函数 $W(X)$ 为**检验统计量**（test statistic）。拒绝域的示性函数 $\varphi(x)=\mathbf{1}_{R}(x)$ 称为**检验函数**（test function）；允许 $\varphi(x)\in[0,1]$ 并以概率 $\varphi(x)$ 拒绝 $H_0$，即随机化检验。定义不要求 $R$ 由单个统计量的阈值给出，也不要求 $\varphi$ 只取 $0$、$1$。
 
-两类错误与此相关：真值在 $\Theta_0$ 却拒绝 $H_0$ 是第一类错误，真值在 $\Theta_0^c$ 却不拒绝 $H_0$ 是第二类错误。把希望数据支持的断言放在 $H_1$（研究假设），再用小水平限制错误拒绝它的概率，是实践中最常见的安排。
-
-## 2. 检验的构造：似然比、Bayes 与并-交
-
-给定假设之后，第一步是造出检验统计量并把拒绝域写成可计算的形式。似然比比较无约束与受约束的极大似然，Bayes 方法比较两个后验概率，并-交与交-并方法把复杂假设拆成若干简单假设再组合。它们只给出检验的形式，其中的常数还要在评价阶段按水平选定。
-
-!!! abstract "定义 2.1（似然比检验）"
-    设 $X_1,\dots,X_n$ 的联合密度或概率质量函数为 $L(\theta\mid x)=\prod_{i=1}^n f(x_i\mid\theta)$，$\Theta_0\subset\Theta$。检验 $H_0:\theta\in\Theta_0$ 对 $H_1:\theta\in\Theta_0^c$ 的**似然比统计量**（likelihood ratio statistic）为
-    
-    $$\lambda(x)=\frac{\sup_{\theta\in\Theta_0}L(\theta\mid x)}{\sup_{\theta\in\Theta}L(\theta\mid x)}.$$
-    
-    因 $\Theta_0\subset\Theta$，有 $0\le\lambda(x)\le1$；当无约束与受约束极大似然估计 $\hat\theta$、$\hat\theta_0$ 存在时，$\lambda(x)=L(\hat\theta_0\mid x)/L(\hat\theta\mid x)$。拒绝域形如 $\{x:\lambda(x)\le c\}$ 的检验称为**似然比检验**（likelihood ratio test，LRT），其中 $0\le c\le1$。
-
-似然比小，说明备择一侧存在比所有原假设参数都更能解释样本的参数值；离散时分子是原假设下样本出现的最大概率，分母是全参数空间上的最大概率。下面的定理说明，若存在充分统计量，LRT 可以只在充分统计量上构造。
-
-!!! abstract "定理 2.2（充分统计量下的 LRT 不变性）"
-    设 $T(X)$ 是关于 $\theta$ 的充分统计量，其密度或概率质量函数为 $g(t\mid\theta)$。令 $\lambda^*(t)$ 为基于 $g$ 的 LRT 统计量，则对样本空间中的每个 $x$ 有 $\lambda^*(T(x))=\lambda(x)$。
+!!! abstract "定理 1.1（检验函数与两类错误）"
+    设 $\varphi$ 为检验函数，定义 $\beta(\theta)=\mathbb E_\theta\varphi(X)$。则 $\theta\in\Theta_0$ 时 $\beta(\theta)$ 是犯第一类错误的概率，$\theta\in\Theta_0^c$ 时 $1-\beta(\theta)$ 是犯第二类错误的概率。
 
 ??? note "证明"
-    **要证**：基于 $T$ 与基于 $X$ 的似然比统计量逐点相等。
+    **要证**：$\beta(\theta)=\mathbb E_\theta\varphi(X)$ 在上述两个参数区域分别表示第一、第二类错误的概率。
     
-    **已知**：(1) 因子分解定理给出 $f(x\mid\theta)=g(T(x)\mid\theta)h(x)$，其中 $h(x)\ge0$ 不依赖 $\theta$；(2) $\lambda^*$ 由 $g$ 按定义 2.1 构造。
+    **已知**：检验函数满足 $0\le\varphi(x)\le1$；随机化检验在样本 $x$ 处以概率 $\varphi(x)$ 拒绝 $H_0$。
     
-    **第一步**（代入并约去）：把 $L(\theta\mid x)=f(x\mid\theta)=g(T(x)\mid\theta)h(x)$ 代入 $\lambda(x)$。分子分母都有公共因子 $h(x)$，约去后得到
+    **第一步**（非随机化情形）：若 $\varphi=\mathbf{1}_R$，则 $\mathbb E_\theta\varphi(X)=P_\theta(X\in R)$，即拒绝 $H_0$ 的概率。当 $\theta\in\Theta_0$ 时它是第一类错误概率；当 $\theta\in\Theta_0^c$ 时 $P_\theta(X\notin R)=1-\beta(\theta)$ 是第二类错误概率。
     
-    $$\lambda(x)=\frac{\sup_{\theta\in\Theta_0}g(T(x)\mid\theta)}{\sup_{\theta\in\Theta}g(T(x)\mid\theta)}.$$
+    **第二步**（随机化情形）：一般 $\varphi$ 下，给定 $X=x$ 后以概率 $\varphi(x)$ 拒绝，故由全期望公式 $\beta(\theta)=\mathbb E_\theta[\varphi(X)]$；两类错误的解释与第一步相同。
     
-    **第二步**（识别为 $\lambda^*$）：右边正是以 $g$ 为似然、在点 $T(x)$ 处的定义式，即 $\lambda^*(T(x))$。
+    **结论**：$\beta(\theta)$ 统一表示拒绝概率，两类错误是它在 $\Theta_0$ 与 $\Theta_0^c$ 上的互补解读。$\square$
+
+连续分布下通常无需随机化，离散分布则可能只有通过随机化才能把真实水平精确调到给定的 $\alpha$；随机化检验的 $\varphi$ 取值在 $(0,1)$ 时表示“部分拒绝”，是研究者事先约定的判决策略，而不是数据本身的性质。
+
+## 2. 真实水平、水平与无偏性
+
+同一检验在不同参数值处的拒绝概率形成一条功效函数：在原假设范围内它是犯第一类错误的概率，在备择范围内它是检出能力。把这条函数压在同一条水平线之下，才能比较不同检验；进一步要求备择处不劣于原假设处，就是无偏性。
+
+!!! abstract "定义 2.1（真实水平与水平）"
+    设检验的功效函数为 $\beta(\theta)$。若 $\sup_{\theta\in\Theta_0}\beta(\theta)=\alpha$，称检验具有**真实水平**（size）$\alpha$；若 $\sup_{\theta\in\Theta_0}\beta(\theta)\le\alpha$，称其为**水平**（level）$\alpha$ 的检验。真实水平为 $\alpha$ 的检验必是水平 $\alpha$ 的检验；对复合原假设或离散分布，上确界不一定取到。定义不要求上确界由某个 $\theta\in\Theta_0$ 达到。
+
+!!! abstract "定义 2.2（无偏检验）"
+    若对每个 $\theta'\in\Theta_0^c$ 与每个 $\theta\in\Theta_0$ 都有 $\beta(\theta')\ge\beta(\theta)$，则称该检验是**无偏的**（unbiased）。也就是说，备择下的功效从不低于原假设下的功效；定义只比较功效，不要求 $\beta$ 连续。
+
+!!! abstract "定理 2.1（离散情形下的水平随机化）"
+    设 $H_0:\theta=\theta_0$ 为简单原假设，检验统计量 $W$ 在 $\theta_0$ 下的分布至多可数，$0\le\alpha\le1$。若对某个 $c$ 有 $P_{\theta_0}(W>c)\le\alpha\le P_{\theta_0}(W\ge c)$，且 $P_{\theta_0}(W=c)>0$，则存在真实水平为 $\alpha$ 的随机化检验。
+
+??? note "证明"
+    **要证**：存在检验函数 $\varphi$ 使 $\mathbb E_{\theta_0}\varphi(X)=\alpha$。
     
-    **结论**：$\lambda(x)=\lambda^*(T(x))$，故 LRT 的拒绝域可只通过 $T(x)$ 表示。$\square$
+    **已知**：$P_{\theta_0}(W>c)\le\alpha\le P_{\theta_0}(W\ge c)$，$q=P_{\theta_0}(W=c)>0$。
+    
+    **第一步**（取随机化概率）：令 $p=P_{\theta_0}(W>c)$，定义 $\gamma=(\alpha-p)/q$。由已知夹逼 $0\le\alpha-p\le q$，故 $0\le\gamma\le1$。
+    
+    **第二步**（计算期望）：取 $\varphi(x)=\mathbf{1}_{\{W(x)>c\}}+\gamma\mathbf{1}_{\{W(x)=c\}}$，于是
+    
+    $$\mathbb E_{\theta_0}\varphi(X)=p+\gamma q=\alpha.$$
+    
+    **结论**：该检验在原假设下的拒绝概率恰为 $\alpha$，真实水平为 $\alpha$。$\square$
 
-Bayes 检验从先验 $\pi(\theta)$ 与后验 $\pi(\theta\mid x)$ 出发：当 $P(\theta\in\Theta_0\mid x)\ge P(\theta\in\Theta_0^c\mid x)$ 时接受 $H_0$，等价地拒绝域为 $\{x:P(\theta\in\Theta_0^c\mid x)>1/2\}$；若想更严格地防止错误拒绝，可把阈值提高到 $0.99$ 等。经典学派把 $\theta$ 看作固定值，后验概率对其不是频率意义上的错误概率。正态先验 $\mathcal N(\mu,\tau^2)$ 配合正态样本 $\mathcal N(\theta,\sigma^2)$ 时，接受 $H_0:\theta\le\theta_0$ 当且仅当后验均值不超过 $\theta_0$，即 $\bar x\le\theta_0+\sigma^2(\theta_0-\mu)/(n\tau^2)$。
+当 $W$ 连续时临界值可把概率精确调到 $\alpha$，无须随机化；当 $W$ 离散时，非随机化检验只能取到尾概率的跳跃值，随机化正是在跳点 $W=c$ 处补足 $\alpha$ 的唯一办法。若原假设为复合假设，$\sup_{\theta\in\Theta_0}\beta(\theta)$ 还可能在边界点取到，判断真实水平必须检查上确界是否达到。显著性水平 $\alpha$ 是事先给定的水平阈值，控制它只约束第一类错误，并不自动使功效变大。
 
-!!! abstract "定义 2.3（并-交检验与交-并检验）"
-    若 $H_0:\theta\in\Theta_0$ 可写成 $\Theta_0=\bigcap_{\gamma\in\Gamma}\Theta_\gamma$，且对每个 $H_{0\gamma}:\theta\in\Theta_\gamma$ 有拒绝域 $R_\gamma$，则**并-交检验**（union-intersection test，UIT）的拒绝域为 $\bigcup_{\gamma\in\Gamma}R_\gamma$：只要任何一个 $H_{0\gamma}$ 被拒绝就拒绝 $H_0$。若 $\Theta_0=\bigcup_{\gamma\in\Gamma}\Theta_\gamma$，则**交-并检验**（intersection-union test，IUT）的拒绝域为 $\bigcap_{\gamma\in\Gamma}R_\gamma$：只有所有 $H_{0\gamma}$ 都被拒绝才拒绝 $H_0$。当各 $R_\gamma=\{x:T_\gamma(x)>c\}$ 用同一临界值时，UIT 的统计量为 $\sup_\gamma T_\gamma(x)$；当 $R_\gamma=\{x:T_\gamma(x)\ge c\}$ 时，IUT 的统计量为 $\inf_\gamma T_\gamma(x)$。
+## 3. Neyman–Pearson 引理
 
-冗余参数（nuisance parameter）出现在模型中却不直接是兴趣所在。检验正态均值而 $\sigma^2$ 未知时，LRT 仍可按定义计算：把 $\sigma^2$ 在 $\mu\le\mu_0$ 与全空间分别最大化后，所得检验等价于 $t$ 检验。LRT 的普适性正在于它不需要先消去冗余参数。
+水平 $\alpha$ 的检验有无穷多个，如何在其中挑出最好的一个？在简单原假设对简单备择假设时，Neyman–Pearson 引理给出了答案：最优势检验就是似然比的阈值检验。它也是下一节把结论推广到复合假设的起点。
 
-## 3. 功效函数、水平与无偏性
+!!! abstract "定义 3.1（一致最优势检验）"
+    设 $\mathcal C$ 是关于 $H_0:\theta\in\Theta_0$ 对 $H_1:\theta\in\Theta_0^c$ 的检验族，记 $\beta_\varphi$ 为检验函数 $\varphi$ 的功效函数。若 $\varphi\in\mathcal C$ 对每个 $\theta\in\Theta_0^c$ 与每个 $\psi\in\mathcal C$ 都有 $\beta_\varphi(\theta)\ge\beta_\psi(\theta)$，则称 $\varphi$ 是 $\mathcal C$ 中的**一致最优势检验**（uniformly most powerful test，UMP）。当 $\mathcal C$ 取全体水平 $\alpha$ 检验时，就称 $\varphi$ 为水平 $\alpha$ 的 UMP 检验；定义要求在整个备择集上同时占优，而不是只在某一点占优。
 
-构造出检验的形式后，需要评价它在真值取不同位置时的表现。对一个拒绝域 $R$，关键是概率 $P_\theta(X\in R)$ 如何随 $\theta$ 变化：它在原假设范围内是犯第一类错误的概率，在备择范围内是功效。把这条函数压在一个水平之下，就得到可供比较的检验类。
-
-!!! abstract "定义 3.1（功效函数、两类错误与功效）"
-    拒绝域为 $R$ 的检验的**功效函数**（power function）为 $\beta(\theta)=P_\theta(X\in R)$。当 $\theta\in\Theta_0$ 时，$\beta(\theta)$ 是犯第一类错误的概率；当 $\theta\in\Theta_0^c$ 时，$1-\beta(\theta)$ 是犯第二类错误的概率，而 $\beta(\theta)$ 称为该点的**功效**（power）。
-
-!!! abstract "定义 3.2（真实水平与水平）"
-    设 $0\le\alpha\le1$。若 $\sup_{\theta\in\Theta_0}\beta(\theta)=\alpha$，称该检验为**真实水平 $\alpha$**（size $\alpha$）的检验；若 $\sup_{\theta\in\Theta_0}\beta(\theta)\le\alpha$，称其为**水平 $\alpha$**（level $\alpha$）的检验。真实水平为 $\alpha$ 的检验必是水平 $\alpha$ 的检验，反过来不一定成立；对离散分布或复合假设，常只能得到水平 $\alpha$ 而达不到真实水平 $\alpha$。
-
-!!! abstract "定义 3.3（无偏检验）"
-    若对每个 $\theta'\in\Theta_0^c$ 和每个 $\theta''\in\Theta_0$ 都有 $\beta(\theta')\ge\beta(\theta'')$，则称该检验是**无偏的**（unbiased）。也就是说，备择下的功效从不低于原假设下的功效。
-
-固定样本量时，一般不能让两类错误同时任意小；常见做法是先把检验限制在水平 $\alpha$ 的类里，再在其中让备择处的 $\beta$ 尽可能大。试验者常取 $\alpha=0.01$、$0.05$、$0.10$：控制犯第一类错误的概率只保护原假设，若希望数据支持某个断言，应把它放在 $H_1$ 并用小 $\alpha$ 防止错误地支持它。另一些评价标准关注无偏性：若 $\beta$ 在 $\Theta_0$ 上不高于 $\Theta_0^c$，检验不会在备择处反而更不愿拒绝。
-
-## 4. 最大功效检验：Neyman–Pearson、MLR 与 Karlin–Rubin
-
-在水平 $\alpha$ 的检验类中，最理想的检验应在每个备择参数处都达到最大功效。Neyman–Pearson 引理先在简单假设对简单假设时给出这种检验的似然比形状；再借助充分统计量与单调似然比，把结论推广到单侧复合假设，得到 Karlin–Rubin 定理。
-
-!!! abstract "定义 4.1（一致最优势检验）"
-    设 $\mathcal{C}$ 是关于 $H_0:\theta\in\Theta_0$ 对 $H_1:\theta\in\Theta_0^c$ 的检验类。若 $\varphi\in\mathcal{C}$ 满足：对每个 $\theta\in\Theta_0^c$ 和每个 $\psi\in\mathcal{C}$ 都有 $\beta_\varphi(\theta)\ge\beta_\psi(\theta)$，则称 $\varphi$ 是 $\mathcal{C}$ 中的**一致最优势检验**（uniformly most powerful test，UMP）。当 $\mathcal{C}$ 取全体水平 $\alpha$ 检验时，就称其为水平 $\alpha$ 的 UMP 检验。
-
-!!! abstract "定理 4.2（Neyman–Pearson 引理）"
-    考虑 $H_0:\theta=\theta_0$ 对 $H_1:\theta=\theta_1$，相应的密度或概率质量函数为 $f(x\mid\theta_i)$，$i=0,1$。若存在 $k\ge0$ 与检验函数 $\varphi$ 满足：$f(x\mid\theta_1)>kf(x\mid\theta_0)$ 时 $\varphi(x)=1$，$f(x\mid\theta_1)<kf(x\mid\theta_0)$ 时 $\varphi(x)=0$，且 $\mathbb{E}_{\theta_0}\varphi(X)=\alpha$，则 $\varphi$ 是水平 $\alpha$ 的 UMP 检验。若 $k>0$，则每个水平 $\alpha$ 的 UMP 检验都必有 $\mathbb{E}_{\theta_0}\varphi(X)=\alpha$，并在 $\{f(\cdot\mid\theta_1)\ne kf(\cdot\mid\theta_0)\}$ 上几乎处处取相同形状。
+!!! abstract "定理 3.1（Neyman–Pearson 引理）"
+    考虑 $H_0:\theta=\theta_0$ 对 $H_1:\theta=\theta_1$，记 $f_i(x)=f(x\mid\theta_i)$，$i=0,1$。若存在 $k\ge0$ 与检验函数 $\varphi$ 满足：$f_1(x)>kf_0(x)$ 时 $\varphi(x)=1$，$f_1(x)<kf_0(x)$ 时 $\varphi(x)=0$，且 $\mathbb E_{\theta_0}\varphi(X)=\alpha$，则 $\varphi$ 是水平 $\alpha$ 的 UMP 检验。若 $k>0$，则每个水平 $\alpha$ 的 UMP 检验 $\psi$ 都满足 $\mathbb E_{\theta_0}\psi(X)=\alpha$，并在 $\{f_1\ne kf_0\}$ 上与 $\varphi$ 几乎处处相同。
 
 ??? note "证明"
     **要证**：任意水平 $\alpha$ 的检验 $\psi$ 在 $\theta_1$ 处的功效不超过 $\varphi$。
     
-    **已知**：(1) 在 $f_1>kf_0$ 处 $\varphi=1$，在 $f_1<kf_0$ 处 $\varphi=0$；(2) $\mathbb{E}_{\theta_0}\varphi=\alpha$；(3) $0\le\psi\le1$ 且 $\mathbb{E}_{\theta_0}\psi\le\alpha$；(4) $k\ge0$。
+    **已知**：(1) 在 $f_1>kf_0$ 处 $\varphi=1$，在 $f_1<kf_0$ 处 $\varphi=0$；(2) $\mathbb E_{\theta_0}\varphi=\alpha$；(3) $0\le\psi\le1$ 且 $\mathbb E_{\theta_0}\psi\le\alpha$；(4) $k\ge0$；记 $\mu$ 为同时控制 $P_{\theta_0}$ 与 $P_{\theta_1}$ 的测度。
     
     **第一步**（逐点比较）：按 $f_1-kf_0$ 的符号分三块。在 $f_1>kf_0$ 上 $(\varphi-\psi)(f_1-kf_0)=(1-\psi)(f_1-kf_0)\ge0$；在 $f_1<kf_0$ 上 $(\varphi-\psi)(f_1-kf_0)=-\psi(f_1-kf_0)\ge0$；在 $f_1=kf_0$ 上乘积为 $0$。故
     
     $$\int(\varphi-\psi)(f_1-kf_0)\,\mathrm{d}\mu\ge0.$$
     
-    **第二步**（展开成期望）：上式左边等于 $\mathbb{E}_{\theta_1}\varphi-\mathbb{E}_{\theta_1}\psi-k(\mathbb{E}_{\theta_0}\varphi-\mathbb{E}_{\theta_0}\psi)$。由于 $\mathbb{E}_{\theta_0}\varphi=\alpha\ge\mathbb{E}_{\theta_0}\psi$ 且 $k\ge0$，移项即得 $\mathbb{E}_{\theta_1}\varphi\ge\mathbb{E}_{\theta_1}\psi$。
+    **第二步**（展开成期望）：上式左边等于 $\mathbb E_{\theta_1}\varphi-\mathbb E_{\theta_1}\psi-k(\mathbb E_{\theta_0}\varphi-\mathbb E_{\theta_0}\psi)$。由于 $\mathbb E_{\theta_0}\varphi=\alpha\ge\mathbb E_{\theta_0}\psi$ 且 $k\ge0$，移项即得 $\mathbb E_{\theta_1}\varphi\ge\mathbb E_{\theta_1}\psi$。
     
-    **结论**：$\varphi$ 最优势；若 $\psi$ 也达到同样功效且 $k>0$，则两步中的不等式都取等，迫使 $\mathbb{E}_{\theta_0}\psi=\alpha$，且 $\psi$ 与 $\varphi$ 在 $f_1\ne kf_0$ 上几乎处处一致。$\square$
+    **结论**：$\varphi$ 是水平 $\alpha$ 的 UMP 检验；若 $\psi$ 也达到同样功效且 $k>0$，则两步中的不等式都取等，迫使 $\mathbb E_{\theta_0}\psi=\alpha$，且 $\psi$ 与 $\varphi$ 在 $f_1\ne kf_0$ 上几乎处处一致。$\square$
 
-!!! abstract "推论 4.3（充分统计量版本的 NP 检验）"
-    若 $T$ 关于 $\theta$ 充分，$g(t\mid\theta_i)$ 是 $T$ 的密度，且基于 $T$ 的拒绝域 $S$ 满足 $g(t\mid\theta_1)>kg(t\mid\theta_0)$ 时 $t\in S$、$g(t\mid\theta_1)<kg(t\mid\theta_0)$ 时 $t\in S^c$ 以及 $P_{\theta_0}(T\in S)=\alpha$，则 $S$ 给出水平 $\alpha$ 的 UMP 检验。
+上式的积分在 $\mu$ 下理解，离散情形就是求和；当 $f_0$ 与 $f_1$ 的支撑不同时，$f_0=0$ 的点上阈值不等式要按扩展实数解释，并检查是否需要在阈值边界随机化。引理只处理简单对简单；双侧复合问题通常不存在 UMP，下一节把单侧复合问题交给单调似然比。
 
-??? note "证明"
-    **要证**：基于 $T$ 的检验在原样本空间上满足定理 4.2 的条件。
-    
-    **已知**：因子分解 $f(x\mid\theta_i)=g(T(x)\mid\theta_i)h(x)$，$h(x)\ge0$；关于 $g$ 的条件如题设。
-    
-    **第一步**（乘非负因子）：在 $g(T(x)\mid\theta_1)>kg(T(x)\mid\theta_0)$ 的点，两边乘以 $h(x)\ge0$ 得 $f(x\mid\theta_1)>kf(x\mid\theta_0)$，故 $x$ 落入 $R=\{x:T(x)\in S\}$；小于号同理。
-    
-    **第二步**（核对水平）：$P_{\theta_0}(X\in R)=P_{\theta_0}(T(X)\in S)=\alpha$。
-    
-    **结论**：$R$ 满足定理 4.2，故检验为水平 $\alpha$ 的 UMP。$\square$
+## 4. 单调似然比与 Karlin–Rubin 定理
 
-!!! abstract "定义 4.4（单调似然比）"
-    设 $T$ 的分布族为 $\{g(t\mid\theta):\theta\in\Theta\}$。若对每个 $\theta_2>\theta_1$，比值 $g(t\mid\theta_2)/g(t\mid\theta_1)$ 在 $\{t:g(t\mid\theta_1)>0\text{ 或 }g(t\mid\theta_2)>0\}$ 上是 $t$ 的非降函数（约定 $c/0=\infty$，$c>0$），则称该族**关于 $\theta$ 具有单调似然比**（monotone likelihood ratio，MLR）。指数族 $g(t\mid\theta)=h(t)c(\theta)\mathrm{e}^{w(\theta)t}$ 中只要 $w(\theta)$ 非降就具有 MLR；正态均值（方差已知）、泊松、二项分布都属于这种情形。
+Neyman–Pearson 引理只比较两个参数点。若分布族具有单调似然比，似然比阈值会随参数单调移动，单侧问题的最优势检验就能统一选为统计量的尾部检验。本节把这一结构写成 MLR，并给出 Karlin–Rubin 定理。
 
-!!! abstract "定理 4.5（Karlin–Rubin 定理）"
-    考虑 $H_0:\theta\le\theta_0$ 对 $H_1:\theta>\theta_0$。设 $T$ 是关于 $\theta$ 的充分统计量且 $\{g(t\mid\theta)\}$ 关于 $\theta$ 具有 MLR。对任意 $t_0$，检验「$T>t_0$ 时拒绝 $H_0$」是水平 $\alpha=P_{\theta_0}(T>t_0)$ 的 UMP 检验。对称地，若检验问题为 $H_0:\theta\ge\theta_0$ 对 $H_1:\theta<\theta_0$，则「$T<t_0$ 时拒绝」是水平 $\alpha=P_{\theta_0}(T<t_0)$ 的 UMP 检验。
+!!! abstract "定义 4.1（单调似然比）"
+    设 $\Theta$ 为实数区间，统计量 $T$ 的分布族为 $\{g(t\mid\theta):\theta\in\Theta\}$，$g$ 为密度或概率质量函数。若对每个 $\theta_2>\theta_1$，比值 $g(t\mid\theta_2)/g(t\mid\theta_1)$ 在 $\{t:g(t\mid\theta_1)>0$ 或 $g(t\mid\theta_2)>0\}$ 上是 $t$ 的非降函数（约定 $c/0=\infty$，$c>0$），则称该族关于 $\theta$ 具有**单调似然比**（monotone likelihood ratio，MLR）。指数族 $g(t\mid\theta)=h(t)c(\theta)\mathrm e^{w(\theta)t}$ 中只要 $w(\theta)$ 非降便有 MLR；正态均值（方差已知）、泊松与二项分布都属于这种情形。定义不要求支撑不随 $\theta$ 变化，但支撑移动时要按扩展实数解释比值。
+
+!!! abstract "定理 4.1（Karlin–Rubin 定理）"
+    考虑 $H_0:\theta\le\theta_0$ 对 $H_1:\theta>\theta_0$，$\Theta$ 为实数区间。设 $T$ 是关于 $\theta$ 的充分统计量，各 $g(\cdot\mid\theta)$ 的支撑相同，且其分布族 $\{g(t\mid\theta)\}$ 具有 MLR。则对任意 $t_0$，检验「$T>t_0$ 时拒绝 $H_0$」是水平 $\alpha=P_{\theta_0}(T>t_0)$ 的 UMP 检验。对称地，若问题为 $H_0:\theta\ge\theta_0$ 对 $H_1:\theta<\theta_0$，则「$T<t_0$ 时拒绝」是水平 $\alpha=P_{\theta_0}(T<t_0)$ 的 UMP 检验。
 
 ??? note "证明"
-    **要证**：对任意 $\theta'>\theta_0$ 和任意水平 $\alpha$ 的检验 $\psi$，有 $\beta(\theta')\ge\beta_\psi(\theta')$，其中 $\beta(\theta)=P_\theta(T>t_0)$。
+    **要证**：对任意 $\theta'>\theta_0$ 与任意水平 $\alpha$ 的检验 $\psi$，有 $P_{\theta'}(T>t_0)\ge\mathbb E_{\theta'}\psi(X)$。
     
-    **已知**：(1) 族具有 MLR，故对 $\theta_2>\theta_1$ 有 $g(t\mid\theta_2)/g(t\mid\theta_1)$ 关于 $t$ 非降；(2) 由 MLR，$\beta(\theta)$ 关于 $\theta$ 非降；(3) 任取 $\theta'>\theta_0$。
+    **已知**：(1) $T$ 充分，故 $f(x\mid\theta)=g(T(x)\mid\theta)h(x)$；(2) 族 $\{g(t\mid\theta)\}$ 具有 MLR，支撑不随 $\theta$ 变化；(3) $\alpha=P_{\theta_0}(T>t_0)$；(4) 记 $\mu$ 为支撑上的计数或勒贝格测度，$t_0$ 在支撑内（阈值在支撑外时尾概率为 $0$ 或 $1$，结论直接成立）。
     
-    **第一步**（定水平）：由 $\beta$ 非降，$\sup_{\theta\le\theta_0}\beta(\theta)=\beta(\theta_0)=P_{\theta_0}(T>t_0)=\alpha$。
+    **第一步**（尾概率随 $\theta$ 非降）：固定 $\theta_2>\theta_1$，令 $r(t)=g(t\mid\theta_2)/g(t\mid\theta_1)$，它关于 $t$ 非降。若 $r(t_0)\ge1$，则 $t>t_0$ 时 $r(t)\ge1$，故 $\int_{t>t_0}(r-1)g(t\mid\theta_1)\,\mathrm{d}\mu(t)\ge0$；若 $r(t_0)\le1$，则 $t\le t_0$ 时 $r(t)\le1$，结合 $\int(r-1)g(t\mid\theta_1)\,\mathrm{d}\mu(t)=0$ 得同一不等式。于是 $P_{\theta_2}(T>t_0)\ge P_{\theta_1}(T>t_0)$。
     
-    **第二步**（套用充分统计量 NP）：对简单问题 $H_0':\theta=\theta_0$ 对 $H_1':\theta=\theta'$，MLR 说明 $g(t\mid\theta')/g(t\mid\theta_0)$ 非降，故某个常数 $k'$ 使 $T>t_0$ 等价于 $g(t\mid\theta')>k'g(t\mid\theta_0)$（重合点按随机化处理）。由推论 4.3，该检验是水平 $\alpha$ 的 UMP。而水平 $\alpha$ 的 $\psi$ 满足 $\beta_\psi(\theta_0)\le\alpha$，故 $\beta(\theta')\ge\beta_\psi(\theta')$。
+    **第二步**（套用 Neyman–Pearson 引理）：固定 $\theta'>\theta_0$。由因子分解，$f(x\mid\theta')/f(x\mid\theta_0)=g(T(x)\mid\theta')/g(T(x)\mid\theta_0)$，$h(x)$ 约去；MLR 说明该比值在 $T$ 上非降，故存在 $k'$ 使 $\{f(x\mid\theta')>k'f(x\mid\theta_0)\}$ 与 $\{T>t_0\}$ 至多在 $T=t_0$ 处不同。由定理 3.1，检验「$T>t_0$ 时拒绝，边界随机化」是水平 $\alpha$ 的 UMP 检验。由第一步，$\sup_{\theta\le\theta_0}P_\theta(T>t_0)=P_{\theta_0}(T>t_0)=\alpha$；$\theta'$ 任意，故一致最优。
     
-    **结论**：$\theta'$ 任意，故检验为水平 $\alpha$ 的 UMP；$T<t_0$ 的一侧把 $\theta$ 变为 $-\theta$ 同理。$\square$
+    **结论**：$T>t_0$ 检验是水平 $\alpha$ 的 UMP 检验；$T<t_0$ 一侧令 $T\mapsto-T$、$\theta\mapsto-\theta$ 同理。$\square$
 
-双侧问题通常没有 UMP。以方差已知的正态均值为例，$H_0:\theta=\theta_0$ 对 $H_1:\theta\ne\theta_0$。对任意给定的 $\theta_1<\theta_0$，低尾检验 $\bar X<\theta_0-z_\alpha\sigma/\sqrt n$ 在该点达到最高功效；若 UMP 存在，它必须就是这个低尾检验。但取 $\theta_2>\theta_0$，高尾检验在该点的功效严格高于低尾检验，矛盾。把检验类缩小到无偏检验后，双侧 $t$ 检验（拒绝域 $|T|>t_{n-1,1-\alpha/2}$）是 UMP 无偏的。
+这里的充分性保证似然比只通过 $T$ 依赖样本；若 $T$ 的分布族具有 MLR 但 $T$ 不充分，单凭 $g$ 的尾部检验不一定是原样本空间上的 UMP。双侧 $H_0:\theta=\theta_0$ 对 $H_1:\theta\ne\theta_0$ 一般没有 UMP：低尾检验在 $\theta_1<\theta_0$ 处最佳，取 $\theta_2>\theta_0$ 时高尾检验又严格优于它；把检验族限制到无偏检验后，方差已知的正态均值检验 $\{|\bar X-\theta_0|>z_{1-\alpha/2}\sigma/\sqrt n\}$ 才是水平 $\alpha$ 的 UMP 无偏检验。
 
-## 5. 并-交与交-并检验的真实水平、$p$ 值
+## 5. 似然比检验与并-交、交-并检验
 
-UIT 与 IUT 的构造虽然直接，但它们的真实水平并不自动等于各个构件检验的水平。下面的定理给出 UIT 与 IUT 的水平上界，并说明 IUT 何时恰好达到上界。随后 $p$ 值把一个固定水平下的二元判决换成连续的证据尺度。
+复合假设往往没有现成的充分统计量，也未必存在 UMP 检验。似然比检验用无约束与受约束的极大似然之比构造拒绝域；并-交与交-并把一个复杂的原假设拆成若干简单原假设，再组合各自的拒绝域。
 
-!!! abstract "定理 5.1（UIT 的真实水平上界）"
-    设 $H_0:\theta\in\Theta_0=\bigcap_{\gamma\in\Gamma}\Theta_\gamma$，$\lambda_\gamma$ 是对 $H_{0\gamma}$ 的 LRT 统计量，$\lambda$ 是对 $H_0$ 的 LRT 统计量，并令 $T=\inf_{\gamma\in\Gamma}\lambda_\gamma$。则由 $\{T<c\}=\bigcup_\gamma\{\lambda_\gamma<c\}$ 定义的 UIT 满足：(a) $T(x)\ge\lambda(x)$；(b) 对每个 $\theta$，$\beta_T(\theta)\le\beta_\lambda(\theta)$；(c) 若全面 LRT 是水平 $\alpha$ 的检验，则 UIT 也是水平 $\alpha$ 的检验。
-
-??? note "证明"
-    **要证**：$T\ge\lambda$，从而 UIT 的功效不超过 LRT，水平也不超过 LRT。
+!!! abstract "定义 5.1（似然比检验）"
+    设 $L(\theta\mid x)=\prod_{i=1}^n f(x_i\mid\theta)$，$\Theta_0\subset\Theta$。检验 $H_0:\theta\in\Theta_0$ 对 $H_1:\theta\in\Theta_0^c$ 的**似然比统计量**（likelihood ratio statistic）为
     
-    **已知**：对每个 $\gamma$ 有 $\Theta_0\subset\Theta_\gamma$；$\lambda_\gamma$ 与 $\lambda$ 按定义 2.1 取同分母 $\sup_\Theta L$。
+    $$\lambda(x)=\frac{\sup_{\theta\in\Theta_0}L(\theta\mid x)}{\sup_{\theta\in\Theta}L(\theta\mid x)}.$$
     
-    **第一步**（比较分子）：由 $\Theta_0\subset\Theta_\gamma$，$\sup_{\Theta_\gamma}L\ge\sup_{\Theta_0}L$，同除以 $\sup_\Theta L$ 得 $\lambda_\gamma(x)\ge\lambda(x)$。对所有 $\gamma$ 取下确界得 $T(x)\ge\lambda(x)$。
-    
-    **第二步**（传递到功效与水平）：于是 $\{x:T(x)<c\}\subset\{x:\lambda(x)<c\}$，取概率得 $\beta_T(\theta)\le\beta_\lambda(\theta)$；对 $\theta\in\Theta_0$ 取上确界得 $\sup_{\Theta_0}\beta_T\le\sup_{\Theta_0}\beta_\lambda\le\alpha$。
-    
-    **结论**：(a)(b)(c) 都成立。$\square$
+    记 $\hat\theta$、$\hat\theta_0$ 分别为 $\Theta$ 与 $\Theta_0$ 上的极大似然估计；当二者存在时 $\lambda(x)=L(\hat\theta_0\mid x)/L(\hat\theta\mid x)$。因 $\Theta_0\subset\Theta$，有 $0\le\lambda(x)\le1$；拒绝域形如 $\{x:\lambda(x)\le c\}$ 的检验称为**似然比检验**（likelihood ratio test，LRT）。定义不要求它们闭式可求，边界极大值也可能落在 $\Theta_0$ 的边界上。
 
-!!! abstract "定理 5.2（IUT 的水平上界）"
-    设 $H_0:\theta\in\Theta_0=\bigcup_{\gamma\in\Gamma}\Theta_\gamma$，$R_\gamma$ 是检验 $H_{0\gamma}:\theta\in\Theta_\gamma$ 的真实水平为 $\alpha_\gamma$ 的拒绝域。则拒绝域 $R=\bigcap_{\gamma\in\Gamma}R_\gamma$ 的 IUT 是水平 $\alpha=\sup_{\gamma\in\Gamma}\alpha_\gamma$ 的检验。
+!!! abstract "定理 5.1（充分统计量下的 LRT 不变性）"
+    设 $T(X)$ 是关于 $\theta$ 的充分统计量，其密度或概率质量函数为 $g(t\mid\theta)$。令 $\lambda^*(t)$ 为以 $g$ 为似然构造的似然比统计量，则对样本空间中的每个 $x$ 有 $\lambda^*(T(x))=\lambda(x)$。
 
 ??? note "证明"
-    **要证**：$\sup_{\theta\in\Theta_0}P_\theta(X\in R)\le\alpha$。
+    **要证**：基于 $T$ 与基于 $X$ 的似然比统计量逐点相等。
     
-    **已知**：(1) $\Theta_0=\bigcup_\gamma\Theta_\gamma$；(2) 对每个 $\gamma$，$\theta\in\Theta_\gamma$ 时 $P_\theta(X\in R_\gamma)\le\alpha_\gamma$。
+    **已知**：因子分解定理给出 $f(x\mid\theta)=g(T(x)\mid\theta)h(x)$，其中 $h(x)\ge0$ 不依赖 $\theta$；$\lambda^*$ 按定义 5.1 用 $g$ 构造。
     
-    **第一步**（落在一个分量里）：任取 $\theta\in\Theta_0$，则存在 $\gamma_0$ 使 $\theta\in\Theta_{\gamma_0}$。
+    **第一步**（代入并约去）：把 $L(\theta\mid x)=g(T(x)\mid\theta)h(x)$ 代入 $\lambda(x)$。分子分母同乘 $h(x)$，约去后
     
-    **第二步**（用交集包含于分量）：$P_\theta(X\in R)\leP_\theta(X\in R_{\gamma_0})\le\alpha_{\gamma_0}\le\alpha$。对 $\theta\in\Theta_0$ 取上确界即得结论。$\square$
+    $$\lambda(x)=\frac{\sup_{\theta\in\Theta_0}g(T(x)\mid\theta)}{\sup_{\theta\in\Theta}g(T(x)\mid\theta)}.$$
+    
+    **第二步**（识别为 $\lambda^*$）：右边正是以 $g$ 为似然、在 $T(x)$ 处的定义式，即 $\lambda^*(T(x))$。
+    
+    **结论**：$\lambda(x)=\lambda^*(T(x))$，故 LRT 的拒绝域可只通过 $T(x)$ 表示。$\square$
 
-!!! abstract "定理 5.3（IUT 真实水平恰为 $\alpha$ 的条件）"
-    设 $H_0:\theta\in\Theta_0=\bigcup_{j=1}^k\Theta_j$，$R_j$ 是 $H_{0j}:\theta\in\Theta_j$ 的水平 $\alpha$ 检验的拒绝域。若对某个 $i$，存在序列 $\theta_l\in\Theta_i$ 使 $\lim_{l\to\infty}P_{\theta_l}(X\in R_i)=\alpha$，且对每个 $j\ne i$ 有 $\lim_{l\to\infty}P_{\theta_l}(X\in R_j)=1$，则 $R=\bigcap_{j=1}^k R_j$ 的 IUT 的真实水平等于 $\alpha$。
+!!! abstract "定义 5.2（并-交检验与交-并检验）"
+    设 $\Gamma$ 为指标集。若 $H_0:\theta\in\Theta_0$ 可写成 $\Theta_0=\bigcup_{\gamma\in\Gamma}\Theta_\gamma$，且对每个 $H_{0\gamma}:\theta\in\Theta_\gamma$ 有拒绝域 $R_\gamma$，则**并-交检验**（intersection-union test，IUT）的拒绝域为 $\bigcap_{\gamma\in\Gamma}R_\gamma$：只有所有 $H_{0\gamma}$ 都被拒绝才拒绝 $H_0$。若 $\Theta_0=\bigcap_{\gamma\in\Gamma}\Theta_\gamma$，则**交-并检验**（union-intersection test，UIT）的拒绝域为 $\bigcup_{\gamma\in\Gamma}R_\gamma$：只要有一个 $H_{0\gamma}$ 被拒绝就拒绝 $H_0$。当各 $R_\gamma=\{x:T_\gamma(x)\ge c\}$（$T_\gamma$ 为相应检验统计量）用同一临界值时，并-交检验的统计量为 $\inf_\gamma T_\gamma(x)$；当 $R_\gamma=\{x:T_\gamma(x)>c\}$ 时，交-并检验的统计量为 $\sup_\gamma T_\gamma(x)$。
+
+!!! abstract "定理 5.2（并-交检验的水平上界）"
+    设 $H_0:\theta\in\Theta_0=\bigcup_{\gamma\in\Gamma}\Theta_\gamma$，$R_\gamma$ 是 $H_{0\gamma}:\theta\in\Theta_\gamma$ 的拒绝域，且对每个 $\theta\in\Theta_\gamma$ 有 $P_\theta(X\in R_\gamma)\le\alpha_\gamma$。则并-交检验 $R=\bigcap_{\gamma\in\Gamma}R_\gamma$ 满足
+    
+    $$\sup_{\theta\in\Theta_0}P_\theta(X\in R)\le\sup_{\gamma\in\Gamma}\alpha_\gamma.$$
 
 ??? note "证明"
-    **要证**：既 $\sup_{\Theta_0}P_\theta(X\in R)\le\alpha$，又该上确界 $\ge\alpha$。
+    **要证**：任取 $\theta\in\Theta_0$，有 $P_\theta(X\in R)\le\sup_{\gamma\in\Gamma}\alpha_\gamma$。
     
-    **已知**：定理 5.2 已给上半；序列 $\theta_l\in\Theta_i\subset\Theta_0$ 的极限行为如题设。
+    **已知**：(1) $\Theta_0=\bigcup_\gamma\Theta_\gamma$；(2) 对每个 $\gamma$ 与 $\theta\in\Theta_\gamma$，$P_\theta(X\in R_\gamma)\le\alpha_\gamma$；(3) $R=\bigcap_\gamma R_\gamma$。
     
-    **第一步**（下界）：由 Bonferroni 不等式，$P_{\theta_l}(X\in R)\ge\sum_{j=1}^kP_{\theta_l}(X\in R_j)-(k-1)$。令 $l\to\infty$，右边趋向 $\alpha+(k-1)-(k-1)=\alpha$，故 $\sup_{\Theta_0}P_\theta(X\in R)\ge\alpha$。
+    **第一步**（落在一个分量里）：任取 $\theta\in\Theta_0$，存在 $\gamma_0$ 使 $\theta\in\Theta_{\gamma_0}$。
     
-    **第二步**（合并）：与定理 5.2 的 $\le\alpha$ 合并，恰为 $\alpha$。
-    
-    **结论**：IUT 的尺寸为 $\alpha$，不是保守上界。$\square$
+    **第二步**（用交集包含于分量）：$R\subset R_{\gamma_0}$，故 $P_\theta(X\in R)\le P_\theta(X\in R_{\gamma_0})\le\alpha_{\gamma_0}\le\sup_\gamma\alpha_\gamma$。对 $\theta$ 取上确界即得结论。$\square$
 
-!!! abstract "定义 5.4（$p$ 值）"
-    **$p$ 值**（$p$-value）$p(X)$ 是取值于 $[0,1]$ 的检验统计量，其小值支持 $H_1$。称 $p(X)$ 是**有效的**（valid），若对每个 $\theta\in\Theta_0$ 与每个 $0\le\alpha\le1$ 有 $P_\theta(p(X)\le\alpha)\le\alpha$。于是「当且仅当 $p(X)\le\alpha$ 时拒绝 $H_0$」就是水平 $\alpha$ 的检验。
+组合检验的真实水平不等于各分量的水平：若各 $R_\gamma$ 为水平 $\alpha$，并-交检验的 $\sup_{\theta\in\Theta_0}\beta(\theta)\le\alpha$ 已由定理 5.2 给出；交-并检验由并的界只给 $\beta(\theta)\le\sum_\gamma\alpha_\gamma$，要水平 $\alpha$ 通常需把有限个分量取为 $\alpha/|\Gamma|$。两者都可能严格保守；当 $\Gamma$ 有限时，并-交检验的真实水平要等于 $\alpha$，还需存在某个 $\Theta_{\gamma_0}$ 内的序列使 $P_\theta(X\in R_{\gamma_0})\to\alpha$ 而其余分量的拒绝概率趋于 $1$，再用 Bonferroni 不等式下界。LRT 的临界值同样要由 $\lambda$ 的零分布确定；大样本近似见[大样本理论](asymptotic-theory.md)。
 
-!!! abstract "定理 5.5（由尾概率构造有效 $p$ 值）"
-    设 $W(X)$ 是检验统计量且其大值支持 $H_1$。对每个样本点 $x$ 定义 $p(x)=\sup_{\theta\in\Theta_0}P_\theta(W(X)\ge W(x))$，则 $p(X)$ 是有效 $p$ 值。
+## 6. $p$ 值与损失函数
+
+固定水平 $\alpha$ 的判决只给出「拒绝/不拒绝」的二元回答；$p$ 值把观测数据在原假设下的尾部概率报告为证据尺度。与之互补的是损失函数：它把两类错误的非对称代价纳入评价，使一条拒绝域可以与另一条按风险比较。
+
+!!! abstract "定义 6.1（$p$ 值）"
+    **$p$ 值**（$p$-value）$p(X)$ 是取值于 $[0,1]$ 的检验统计量，其小值支持 $H_1$。称 $p(X)$ 是**有效的**（valid），若对每个 $\theta\in\Theta_0$ 与每个 $0\le\alpha\le1$ 有 $P_\theta(p(X)\le\alpha)\le\alpha$；于是「当且仅当 $p(X)\le\alpha$ 时拒绝 $H_0$」是水平 $\alpha$ 的检验。定义不要求 $p$ 在 $H_0$ 下服从均匀分布，也不要求它是某个固定拒绝域的尾概率。
+
+!!! abstract "定理 6.1（由尾概率构造有效 $p$ 值）"
+    设 $W(X)$ 是检验统计量且其大值支持 $H_1$。对每个样本点 $x$ 定义 $p(x)=\sup_{\theta\in\Theta_0}P_\theta(W(X)\ge W(x))$，则 $p(X)$ 是有效的 $p$ 值。
 
 ??? note "证明"
     **要证**：对每个 $\theta\in\Theta_0$ 与 $\alpha\in[0,1]$，$P_\theta(p(X)\le\alpha)\le\alpha$。
     
     **已知**：对固定 $\theta$，记 $p_\theta(x)=P_\theta(W(X)\ge W(x))$，则 $p(x)=\sup_{\theta'\in\Theta_0}p_{\theta'}(x)\ge p_\theta(x)$。
     
-    **第一步**（把 $p_\theta$ 写成分布函数）：设 $F_\theta$ 为 $-W(X)$ 的分布函数，则 $p_\theta(x)=F_\theta(-W(x))$，故 $p_\theta(X)=F_\theta(-W(X))$。概率积分变换说明 $F_\theta(-W(X))$ 的分布随机大于均匀分布，于是 $P_\theta(p_\theta(X)\le\alpha)\le\alpha$。
+    **第一步**（把 $p_\theta$ 写成分布函数）：设 $F_\theta$ 为 $-W(X)$ 的分布函数，则 $p_\theta(x)=F_\theta(-W(x))$，故 $p_\theta(X)=F_\theta(-W(X))$；由概率积分变换，$P_\theta(p_\theta(X)\le\alpha)\le\alpha$。
     
     **第二步**（从 $p_\theta$ 到 $p$）：由 $\{p(X)\le\alpha\}\subset\{p_\theta(X)\le\alpha\}$，
     
-    $$P_\theta(p(X)\le\alpha)\leP_\theta(p_\theta(X)\le\alpha)\le\alpha.$$
+    $$P_\theta(p(X)\le\alpha)\le P_\theta(p_\theta(X)\le\alpha)\le\alpha.$$
     
-    **结论**：$p(X)$ 有效。$\square$
+    **结论**：$p(X)$ 是有效的 $p$ 值。$\square$
 
-双侧 $t$ 检验取 $W=|\bar X-\mu_0|/(S/\sqrt n)$；由于 $H_0$ 下 $W$ 的分布不依赖冗余参数 $\sigma$，$p=2P(T_{n-1}\ge W(x))$。单侧 $t$ 检验取 $W>0$ 的一侧，上确界在边界 $\mu=\mu_0$ 处达到，$p=P(T_{n-1}\ge W(x))$；若 $W$ 的小值反而支持 $H_1$，把不等号反向。复合原假设下计算上确界可能困难，替代做法是在给定原假设下充分统计量 $S$ 的条件下计算条件概率 $p(x)=P(W(X)\ge W(x)\mid S=S(x))$，它对离散模型尤其有用：两二项总体比较 $p_1>p_2$ 时，$S=S_1+S_2$ 在 $p_1=p_2$ 下充分，给定 $S=s$ 后 $S_1$ 服从超几何分布，由此得到 Fisher 精确检验。
+不要把 $p$ 值与显著性水平、真实水平、功效混为一谈：$p$ 值是样本的函数，$\alpha$ 由研究者事先选定，真实水平是 $\sup_{\theta\in\Theta_0}\beta(\theta)$，功效是 $\beta(\theta)$ 在具体备择点的值。
 
-## 6. 损失函数与风险
-
-功效函数只看两类错误的概率，不看它们的代价是否相同。若错误拒绝的代价与错误接受的代价相差很大，用 0-1 损失衡量对错就不够；决策分析给每个错误赋一个损失，并用风险函数比较检验，功效函数仍会在其中扮演核心角色。
-
-!!! abstract "定义 6.1（0-1 损失与广义 0-1 损失）"
-    检验问题只有两个行动：接受 $H_0$ 记作 $a_0$，拒绝 $H_0$ 记作 $a_1$。**0-1 损失**定义为 $L(\theta,a_0)=1$ 当 $\theta\in\Theta_0^c$ 否则为 $0$，$L(\theta,a_1)=1$ 当 $\theta\in\Theta_0$ 否则为 $0$。**广义 0-1 损失**对两类错误赋不同代价：
+!!! abstract "定义 6.2（0-1 损失与广义 0-1 损失）"
+    检验只有两个行动：不拒绝 $H_0$ 记作 $a_0$，拒绝 $H_0$ 记作 $a_1$。**0-1 损失**定义为 $L(\theta,a_0)=1$ 当 $\theta\in\Theta_0^c$ 否则为 $0$，$L(\theta,a_1)=1$ 当 $\theta\in\Theta_0$ 否则为 $0$。**广义 0-1 损失**对两类错误赋不同代价：
     
     $$L(\theta,a_0)=\begin{cases}0,&\theta\in\Theta_0,\\ c_2,&\theta\in\Theta_0^c,\end{cases}\qquad L(\theta,a_1)=\begin{cases}c_1,&\theta\in\Theta_0,\\ 0,&\theta\in\Theta_0^c,\end{cases}$$
     
-    其中 $c_1>0$ 是错误拒绝 $H_0$ 的代价，$c_2>0$ 是错误接受 $H_0$ 的代价；比较检验时起作用的是比值 $c_2/c_1$，取 $c_1=c_2$ 就还原为 0-1 损失。
+    其中 $c_1>0$ 是错误拒绝 $H_0$ 的代价，$c_2>0$ 是错误不拒绝 $H_0$ 的代价；比较检验时起作用的是比值 $c_2/c_1$，取 $c_1=c_2$ 就还原为 0-1 损失。
 
-!!! abstract "命题 6.2（风险函数与功效函数）"
-    设检验 $\delta$ 的拒绝域为 $R$、功效函数为 $\beta(\theta)$。在 0-1 损失或广义 0-1 损失下，风险函数为
+!!! abstract "命题 6.1（风险函数与功效函数）"
+    设检验 $\delta$ 的功效函数为 $\beta(\theta)$，风险函数定义为 $R(\theta,\delta)=\mathbb E_\theta L(\theta,\delta(X))$。在 0-1 损失或广义 0-1 损失下，$R(\theta,\delta)$ 为
     
     $$R(\theta,\delta)=\begin{cases}c_1\beta(\theta),&\theta\in\Theta_0,\\ c_2(1-\beta(\theta)),&\theta\in\Theta_0^c,\end{cases}$$
     
     而对一般损失函数 $L(\theta,a_0),L(\theta,a_1)$，有 $R(\theta,\delta)=L(\theta,a_0)(1-\beta(\theta))+L(\theta,a_1)\beta(\theta)$。
 
 ??? note "证明"
-    **要证**：上述风险公式。
+    **要证**：上述两个风险公式。
     
     **已知**：$\beta(\theta)=P_\theta(\delta(X)=a_1)$，故 $P_\theta(\delta(X)=a_0)=1-\beta(\theta)$。
     
-    **第一步**（按 $\theta$ 所在区域取损失）：若 $\theta\in\Theta_0$，只有 $\delta(X)=a_1$ 时有损失 $c_1$，故 $R=c_1\beta(\theta)$；若 $\theta\in\Theta_0^c$，只有 $\delta(X)=a_0$ 时有损失 $c_2$，故 $R=c_2(1-\beta(\theta))$。
+    **第一步**（按 $\theta$ 所在区域取损失）：若 $\theta\in\Theta_0$，只有 $\delta(X)=a_1$ 时有损失 $c_1$，故 $R(\theta,\delta)=c_1\beta(\theta)$；若 $\theta\in\Theta_0^c$，只有 $\delta(X)=a_0$ 时有损失 $c_2$，故 $R(\theta,\delta)=c_2(1-\beta(\theta))$。
     
-    **第二步**（一般情形）：对 $L(\theta,a_0)$ 与 $L(\theta,a_1)$ 加权求和，即得 $R=L(\theta,a_0)(1-\beta)+L(\theta,a_1)\beta$。
+    **第二步**（一般情形）：按 $a_0$、$a_1$ 的取值概率加权，即得 $R(\theta,\delta)=L(\theta,a_0)(1-\beta(\theta))+L(\theta,a_1)\beta(\theta)$。
     
-    **结论**：功效函数决定风险；在 $\Theta_0$ 与 $\Theta_0^c$ 的分界处两类损失切换，$c_1\ne c_2$ 时风险可以在这点发生跳变。$\square$
+    **结论**：风险由功效函数与损失决定；$c_1\ne c_2$ 时，在 $\Theta_0$ 与 $\Theta_0^c$ 的分界处风险可能发生跳变。$\square$
 
-损失函数也可以按偏离方向加权：检验 $H_0:\theta\ge\theta_0$ 对 $H_1:\theta<\theta_0$ 时，让错误拒绝 $H_1$ 的代价随 $\theta-\theta_0$ 增大，可设 $L(\theta,a_1)=c(\theta-\theta_0)^2$；这类风险仍可写成 $L(\theta,a_0)(1-\beta)+L(\theta,a_1)\beta$。在给定损失后，可比较不同检验的风险，或像极小极大原则那样控制风险的最大值；这也从决策角度说明为什么仅报告「拒绝/不拒绝」不够，应同时报告功效或 $p$ 值。
+损失也可以按偏离方向加权：检验 $H_0:\theta\ge\theta_0$ 对 $H_1:\theta<\theta_0$ 时，可让犯第二类错误的代价随 $|\theta-\theta_0|$ 增大；这类风险仍写成 $L(\theta,a_0)(1-\beta)+L(\theta,a_1)\beta$。给定损失后可以比较不同检验的风险，或按极小极大原则控制最坏风险；这正是仅报告「拒绝/不拒绝」不够、还应同时报告功效或 $p$ 值的决策论理由。
 
 ## 例题
 
-!!! example "例 1.1（正态均值的似然比检验）"
-    设 $X_1,\dots,X_n$ 独立同分布服从 $\mathcal N(\theta,1)$，检验 $H_0:\theta=\theta_0$ 对 $H_1:\theta\ne\theta_0$。求 LRT 统计量与水平 $\alpha$ 的拒绝域。
+!!! example "例 2.1（二项检验的真实水平与功效）"
+    设 $X\sim\mathrm{Binomial}(5,\theta)$，检验 $H_0:\theta\le1/2$ 对 $H_1:\theta>1/2$。比较两个拒绝域：检验一在 $X=5$ 时拒绝，检验二在 $X\ge3$ 时拒绝。求各自的真实水平与 $\theta=0.8$ 处的功效。
 
 ??? note "解答"
-    $\theta$ 的无约束 MLE 是 $\bar X$，受约束 MLE 是 $\theta_0$。于是
+    **检验一**：$\beta_1(\theta)=P_\theta(X=5)=\theta^5$。它在 $\theta\le1/2$ 上递增，故真实水平为 $\sup_{\theta\le1/2}\theta^5=(1/2)^5\approx0.0312$，功效为 $\beta_1(0.8)=0.8^5\approx0.328$。
     
-    $$\lambda(x)=\frac{L(\theta_0\mid x)}{L(\bar x\mid x)}=\exp\Big[-\frac{n(\bar x-\theta_0)^2}{2}\Big].$$
+    **检验二**：$\beta_2(\theta)=\sum_{x=3}^5\binom{5}{x}\theta^x(1-\theta)^{5-x}$，同样在 $\theta\le1/2$ 上递增，真实水平 $\beta_2(0.5)=P_{0.5}(X\ge3)=(10+5+1)/32=0.5$，功效 $\beta_2(0.8)\approx0.942$。由单调似然比，单侧问题的最优势检验也应在 $X$ 大时拒绝，而这两个拒绝域只是同一尾部的不同截断。
     
-    $\lambda(x)$ 关于 $(\bar x-\theta_0)^2$ 递减，故拒绝域 $\lambda(x)\le c$ 等价于 $|\bar x-\theta_0|\ge\sqrt{-2\log c/n}$。在 $H_0$ 下 $\sqrt n(\bar X-\theta_0)\sim\mathcal N(0,1)$，取临界值 $z_{1-\alpha/2}$ 使 $P(|Z|\ge z_{1-\alpha/2})=\alpha$，得到拒绝域
-    
-    $$\Big|\frac{\bar x-\theta_0}{1/\sqrt n}\Big|\ge z_{1-\alpha/2}.$$
-    
-    这就是水平 $\alpha$ 的双侧 $z$ 检验，其真实水平恰为 $\alpha$。$\square$
+    检验一的水平低但功效也低；检验二功效高却把第一类错误概率推到 $0.5$。选择哪一个取决于研究者能容忍哪种错误结构；若要同时控制水平又提高功效，应增大样本量。$\square$
 
-!!! example "例 2.1（二项分布的功效与检验的选择）"
-    设 $X\sim\mathrm{Binomial}(5,\theta)$，检验 $H_0:\theta\le1/2$ 对 $H_1:\theta>1/2$。比较两个检验：检验一在 $X=5$ 时拒绝；检验二在 $X\ge3$ 时拒绝。求各自的真实水平与 $\theta=0.8$ 处的功效。
+!!! example "例 6.1（双侧 $t$ 检验的 $p$ 值）"
+    设总体为 $\mathcal N(\mu,\sigma^2)$，取 $n=16$；样本给出 $\bar x=10.6$、样本标准差 $s=1.2$。检验 $H_0:\mu=10$ 对 $H_1:\mu\ne10$。求检验统计量、$p$ 值与 $\alpha=0.05$ 下的结论。
 
 ??? note "解答"
-    检验一：$\beta_1(\theta)=P_\theta(X=5)=\theta^5$，故真实水平 $\sup_{\theta\le0.5}\theta^5=(1/2)^5\approx0.0312$，功效 $\beta_1(0.8)=0.8^5\approx0.328$。
-    
-    检验二：$\beta_2(\theta)=\sum_{x=3}^5\binom{5}{x}\theta^x(1-\theta)^{5-x}$，在 $\theta\le0.5$ 上递增，故真实水平 $\beta_2(0.5)$。计算得 $P_{0.5}(X\ge3)=(10+5+1)/32=0.5$，功效 $\beta_2(0.8)=0.942$。
-    
-    检验一水平低但功效也低，检验二功效高却把第一类错误概率推到 $0.5$。选择哪一个取决于研究者能接受哪种错误结构；若要同时控制水平又提高功效，应增大样本量。$\square$
-
-!!! example "例 3.1（双侧 $t$ 检验的 $p$ 值）"
-    正态总体取 $n=16$，样本给出 $\bar x=10.6$、$s=1.2$。检验 $H_0:\mu=10$ 对 $H_1:\mu\ne10$。求检验统计量、$p$ 值与 $\alpha=0.05$ 下的结论。
-
-??? note "解答"
-    方差未知时 $\mu$ 的 LRT 拒绝域为 $|\bar x-\mu_0|/(s/\sqrt n)$ 过大；在 $H_0$ 下该统计量服从 $t_{n-1}$。这里
+    **统计量与零分布**：方差未知时，$\mu$ 的 LRT 在 $|\bar x-\mu_0|/(s/\sqrt n)$ 过大时拒绝，其中 $\mu_0=10$；在 $H_0$ 下该统计量服从 $t_{n-1}$。代入得
     
     $$t=\frac{10.6-10}{1.2/4}=2.00,\qquad p=2P(T_{15}\ge2.00)\approx0.064.$$
     
-    因为 $p\approx0.064>0.05$，所以在 $\alpha=0.05$ 下不拒绝 $H_0$；若取 $\alpha=0.10$ 则拒绝。$p$ 值把结论写成连续尺度，读者可自己选择显著性水平。$\square$
+    **结论**：因为 $p\approx0.064>0.05$，在 $\alpha=0.05$ 下不拒绝 $H_0$；若取 $\alpha=0.10$ 则拒绝。$p$ 值把结论报告成证据尺度，读者可自行选择显著性水平。$\square$
 
 ## 习题
 
 1. 设 $X\sim\mathrm{Poisson}(\lambda)$，检验 $H_0:\lambda\le1$ 对 $H_1:\lambda>1$。观测到 $X=3$，求 $p$ 值，并据此在 $\alpha=0.05$ 下作结论。
 2. 设 $X_1,\dots,X_n$ 独立同分布服从 $\mathcal N(0,\sigma^2)$，检验 $H_0:\sigma=\sigma_0$ 对 $H_1:\sigma=\sigma_1$，其中 $\sigma_0<\sigma_1$。求水平 $\alpha$ 的最大功效检验的拒绝域。
-3. 设 $X_1,\dots,X_n$ 独立同分布服从 $\mathcal N(\theta,\sigma^2)$，$\sigma^2$ 已知，先验 $\theta\sim\mathcal N(\mu,\tau^2)$，检验 $H_0:\theta\le\theta_0$ 对 $H_1:\theta>\theta_0$。按「$P(\theta\in\Theta_0\mid x)\ge P(\theta\in\Theta_0^c\mid x)$ 时接受 $H_0$」的法则导出其拒绝域。
 
 ??? note "习题答案"
-    **1.** 对 $H_0$ 取最不利的 $\lambda=1$（尾概率在 $\lambda\le1$ 上随 $\lambda$ 增大而增大），$p=P_{\lambda=1}(X\ge3)=1-e^{-1}(1+1+1/2)\approx1-0.9197=0.0803$。因 $0.0803>0.05$，不拒绝 $H_0$。
+    **1.** 对 $H_0$ 取最不利的 $\lambda=1$（$P_\lambda(X\ge3)$ 在 $\lambda\le1$ 上随 $\lambda$ 增大而增大），
+    
+    $$p=P_{\lambda=1}(X\ge3)=1-\mathrm e^{-1}\Big(1+1+\frac12\Big)\approx0.0803.$$
+    
+    因 $0.0803>0.05$，不拒绝 $H_0$。
     
     **2.** 密度之比为 $f_{\sigma_1}/f_{\sigma_0}=(\sigma_0/\sigma_1)^n\exp\big[\frac12(1/\sigma_0^2-1/\sigma_1^2)\sum x_i^2\big]$，因 $\sigma_1>\sigma_0$，它关于 $\sum x_i^2$ 递增，故由 Neyman–Pearson 引理，最优势检验在 $\sum X_i^2$ 过大时拒绝。在 $H_0$ 下 $\sum X_i^2/\sigma_0^2\sim\chi^2_n$，取 $c=\sigma_0^2\chi^2_{n,1-\alpha}$，拒绝域为 $\{\sum X_i^2>c\}$。
-    
-    **3.** 后验分布为 $\pi(\theta\mid\bar x)=\mathcal N\big((n\tau^2\bar x+\sigma^2\mu)/(n\tau^2+\sigma^2),\ \tau^2\sigma^2/(n\tau^2+\sigma^2)\big)$。后验对称，故 $P(\theta\le\theta_0\mid\bar x)\ge1/2$ 当且仅当后验均值 $\le\theta_0$，即 $n\tau^2\bar x+\sigma^2\mu\le\theta_0(n\tau^2+\sigma^2)$，整理得 $\bar x\le\theta_0+\sigma^2(\theta_0-\mu)/(n\tau^2)$；拒绝域为 $\bar x>\theta_0+\sigma^2(\theta_0-\mu)/(n\tau^2)$。
 
 ## 相关页面
 
-- [统计推断](statistical-inference.md)：样本、统计量与统计推断全景。
-- [点估计](estimation-mle.md)：似然函数、MLE 与渐近正态性。
-- [数据简化原理（充分性、极小充分、辅助统计量、完备性与指数族）](sufficiency-crlb.md)：因子分解定理与充分统计量。
-- [区间估计](interval-estimation.md)：置信集与检验的对偶、枢轴量法。
-- [大样本理论](asymptotic-theory.md)：收敛方式与渐近分布背景。
-- [概率论基础](../probability/foundations.md)：分布、条件分布与期望。
-- [母函数、特征函数与极限定理](../probability/generating-functions.md)：中心极限定理。
-- [蒙特卡罗方法与马尔可夫链采样](../../cs/ml/monte-carlo.md)：用重抽样估计 $p$ 值与功效。
+- 先修：[数据简化原理（充分性、极小充分、辅助统计量、完备性与指数族）](sufficiency-crlb.md)（因子分解定理与充分统计量）。
+- 先修：[概率论基础](../probability/foundations.md)（分布、条件概率与尾部概率）。
+- 后续：[统计推断](statistical-inference.md)（点估计、区间估计与假设检验的复习速览）。
+- 工具：[蒙特卡罗方法与马尔可夫链采样](../../cs/ml/monte-carlo.md)（用重抽样估计 $p$ 值与功效）。
+- 延伸：[母函数、特征函数与极限定理](../probability/generating-functions.md)（中心极限定理与渐近分布）。

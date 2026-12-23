@@ -16,7 +16,7 @@
     
     $$\boldsymbol L=\frac{1}{\hbar}\boldsymbol r\times\boldsymbol p=-\mathrm{i}\boldsymbol r\times\nabla,\qquad L_i=\epsilon_{ijk}x_jp_k/\hbar,$$
     
-    其中 $\boldsymbol r$ 为位置算符、$\boldsymbol p$ 为动量算符。对易关系与**卡西米尔算符**（Casimir operator）为
+    其中 $\epsilon_{ijk}$ 为 Levi-Civita 符号（$\epsilon_{123}=1$，全反对称），$\boldsymbol r$ 为位置算符、$\boldsymbol p$ 为动量算符。对易关系与**卡西米尔算符**（Casimir operator）为
     
     $$[L_i,L_j]=\mathrm{i}\epsilon_{ijk}L_k,\qquad L^2=L_1^2+L_2^2+L_3^2.$$
     
@@ -64,7 +64,7 @@
     
     $$\|L_-|lm\rangle\|^2=\langle lm|L_+L_-|lm\rangle=l(l+1)-m(m-1),$$
     
-    它在 $m=-l$ 处为零，故从 $m=l$ 反复下降得到 $m=-l,-l+1,\dots,l$，共 $2l+1$ 个态。
+    它在 $m=-l$ 处为零，而在 $m>-l$ 上为正，故从 $m=l$ 反复下降得到 $m=-l,-l+1,\dots,l$，共 $2l+1$ 个态。
     
     **结论**：$l$ 只能是非负整数，$m=-l,\dots,l$，且最高权态为 $c_l(\sin\theta)^le^{\mathrm{i}l\varphi}$。$\square$
 
@@ -74,7 +74,7 @@
 
 代数谱只把 $j$ 限制为整数或半整数；实现到空间波函数上时还有一条几何要求：绕轴转 $2\pi$ 后各点回到原位，单值波函数也必须回到自身。转动算符在两种 $j$ 上给出的符号不同，正好把半整数分支挡在轨道角动量之外。
 
-记 $J^2=J_1^2+J_2^2+J_3^2$，$|jm\rangle$ 为 $J^2,J_3$ 的共同本征态，$J^2|jm\rangle=\hbar^2j(j+1)|jm\rangle$、$J_3|jm\rangle=\hbar m|jm\rangle$。
+记 $J^2=J_1^2+J_2^2+J_3^2$，$|jm\rangle$ 为 $J^2,J_3$ 的共同本征态，$J^2|jm\rangle=\hbar^2j(j+1)|jm\rangle$、$J_3|jm\rangle=\hbar m|jm\rangle$。对只有轨道自由度的系统，$\boldsymbol J=\hbar\boldsymbol L$，于是 $Y_{lm}$ 就是 $|lm\rangle$ 的坐标表示。
 
 !!! abstract "命题 3.1（$2\pi$ 转动与单值性）"
     设 $D_z(\varphi)=\exp(-\mathrm{i}\varphi J_3/\hbar)$，其中 $J_3=J_z$ 是绕 $z$ 轴的角动量分量。在共同本征态 $|jm\rangle$ 上
@@ -102,7 +102,7 @@
 
 ## 4. 转动对称变换与算符分类
 
-对称性在量子力学里比经典力学更强：它不仅给出守恒量，还固定算符在转动下的变换方式与跃迁的选择定则（selection rule）。以下用 $H$ 记系统的哈密顿量；先把「什么算是对称变换」以及算符按转动如何分类写成定义。
+对称性在量子力学里比经典力学更强：它不仅给出守恒量，还固定算符在转动下的变换方式与跃迁的**选择定则**（selection rule）。以下用 $H$ 记系统的哈密顿量；先把「什么算是对称变换」以及算符按转动如何分类写成定义。
 
 !!! abstract "定义 4.1（对称变换、标量算符与矢量算符）"
     若幺正算符 $U$ 保持所有概率 $|\langle\phi|\psi\rangle|^2$ 不变，称 $U$ 为一个**对称变换**（symmetry transformation）；可观测量按 $A\mapsto U^\dagger AU$ 变换。设 $\boldsymbol J$ 为一般角动量，若 $[A,J_i]=0$ 对 $i=1,2,3$ 都成立，称 $A$ 为转动**标量**（scalar operator）；若三个算符 $V_i$ 满足
@@ -121,7 +121,7 @@
     
     **已知**：$G$ 厄米且不显含时间；$U(\alpha)=e^{-\mathrm{i}\alpha G/\hbar}$；$U^\dagger(\alpha)HU(\alpha)=H$；[形式体系与态矢量](formalism.md) 的定理 5.1（Ehrenfest 定理）。
     
-    **第一步（无穷小形式）**：取 $\alpha$ 为无穷小量，$U=I-\frac{\mathrm{i}\alpha}{\hbar}G+O(\alpha^2)$，代入 $U^\dagger HU=H$ 并保留一阶项：
+    **第一步（无穷小形式）**：取 $\alpha$ 为无穷小量，$U=I-\frac{\mathrm{i}\alpha}{\hbar}G+O(\alpha^2)$（$I$ 为单位算符），代入 $U^\dagger HU=H$ 并保留一阶项：
     
     $$H+\frac{\mathrm{i}\alpha}{\hbar}[G,H]+O(\alpha^2)=H,$$
     
@@ -167,7 +167,7 @@
 
 ## 6. 球谐函数的宇称与选择定则
 
-除转动外，空间反演也保持距离；它在原子与散射问题中给球谐函数再添一个标记。定义宇称算子（parity operator）$P$ 为 $P\psi(\boldsymbol r)=\psi(-\boldsymbol r)$；在球坐标中它把 $(\theta,\varphi)$ 送到 $(\pi-\theta,\varphi+\pi)$。
+除转动外，空间反演也保持距离；它在原子与散射问题中给球谐函数再添一个标记。定义**宇称算子**（parity operator）$P$ 为 $P\psi(\boldsymbol r)=\psi(-\boldsymbol r)$；在球坐标中它把 $(\theta,\varphi)$ 送到 $(\pi-\theta,\varphi+\pi)$。
 
 !!! abstract "命题 6.1（球谐函数的宇称）"
     设 $P$ 为空间反演算符。对 $Y_{lm}$（$l=0,1,2,\dots$，$m=-l,\dots,l$）有
@@ -179,7 +179,7 @@
 ??? note "证明"
     **要证**：$PY_{lm}=(-1)^lY_{lm}$ 对所有 $m=-l,\dots,l$ 成立。
     
-    **已知**：$PY_{lm}(\theta,\varphi)=Y_{lm}(\pi-\theta,\varphi+\pi)$；$Y_{ll}=c_l(\sin\theta)^le^{\mathrm{i}l\varphi}$（定理 2.1）；$R(-\boldsymbol r)=-R\boldsymbol r$ 表明 $P$ 与任意转动 $R$ 可交换，故 $[P,L_i]=0$、$[P,L_\pm]=0$；$L_-$ 把 $m$ 降 $1$（第 2 节），且 $L_-Y_{lm}=c_{lm}Y_{l,m-1}$、$m>-l$ 时 $c_{lm}\ne0$。
+    **已知**：$PY_{lm}(\theta,\varphi)=Y_{lm}(\pi-\theta,\varphi+\pi)$；$Y_{ll}=c_l(\sin\theta)^le^{\mathrm{i}l\varphi}$（定理 2.1）；$R(-\boldsymbol r)=-R\boldsymbol r$ 表明 $P$ 与任意转动 $R$ 可交换；$L_-$ 把 $m$ 降 $1$（第 2 节），且 $L_-Y_{lm}=c_{lm}Y_{l,m-1}$、$m>-l$ 时 $c_{lm}\ne0$。
     
     **第一步（最高权态的宇称）**：$P$ 把 $(\theta,\varphi)$ 送到 $(\pi-\theta,\varphi+\pi)$，而 $\sin(\pi-\theta)=\sin\theta$、$e^{\mathrm{i}l(\varphi+\pi)}=(-1)^le^{\mathrm{i}l\varphi}$，故 $PY_{ll}=(-1)^lY_{ll}$。
     

@@ -8,12 +8,12 @@
 
 ## 1. 交流电的产生与描述
 
-同步发电机让线圈在匀强磁场中以角速度 $\omega$ 匀速转动，每匝磁通按 $\Phi=\Phi_m\cos\omega t$ 变化；由法拉第电磁感应定律，$N$ 匝线圈中的电动势为 $\mathcal E(t)=N\omega\Phi_m\sin\omega t=\mathcal E_m\sin\omega t$。磁极对数 $P$ 与转速 $n$（转/分）决定频率 $f=Pn/60$，电力系统常用 $50\ \mathrm{Hz}$ 或 $60\ \mathrm{Hz}$；非正弦周期波可分解为不同频率的简谐分量，因此只需研究正弦稳态。
+同步发电机让线圈在匀强磁场中以角速度 $\omega$ 匀速转动，每匝磁通按 $\Phi=\Phi_m\cos\omega t$ 变化；由法拉第电磁感应定律，$N$ 匝线圈中的电动势为 $\mathcal E(t)=N\omega\Phi_m\sin\omega t=\mathcal E_m\sin\omega t$。磁极对数 $P$ 与转速 $n$（$\mathrm{r/min}$）决定频率 $f=Pn/60$，电力系统常用 $50\ \mathrm{Hz}$ 或 $60\ \mathrm{Hz}$；非正弦周期波可分解为不同频率的简谐分量，因此只需研究正弦稳态。
 
 在似稳条件（quasi-steady condition）$l\ll\lambda$ 下（$l$ 为电路尺寸，$\lambda$ 为工作波长），同一时刻各处的电流、电压可用集总参数描述；$50\ \mathrm{Hz}$ 时 $\lambda\approx6.0\times10^6\ \mathrm{m}$，一般电子线路远小于它。此时欧姆定律与基尔霍夫定律照常适用，只是各量随时间作同步简谐变化。
 
 !!! abstract "定义 1.1（简谐交流电学量）"
-    电动势、电压与电流随时间按余弦规律变化时，可统一写成 $A(t)=A_m\cos(\omega t+\varphi_A)$，其中 $A_m$ 为峰值，$\varphi_A$ 为初相位，$\omega=2\pi f=2\pi/T$ 为圆频率；瞬时值记作 $u(t),i(t)$。
+    电动势、电压与电流随时间按余弦规律变化时，可统一写成 $A(t)=A_m\cos(\omega t+\varphi_A)$，其中 $A_m$ 为峰值，$\varphi_A$ 为初相位，$\omega=2\pi f=2\pi/T$ 为圆频率（$T$ 为周期）；瞬时值记作 $u(t),i(t)$。
 
 !!! abstract "定理 1.1（交流电的有效值）"
     把有效值（root-mean-square value, rms）$I$ 定义为与交流电流 $i(t)=I_m\cos(\omega t+\varphi_i)$ 在同一电阻 $R$ 上一周期内产生相同焦耳热的直流电流，则
@@ -35,7 +35,7 @@
 
 ## 2. 交流元件与相量法
 
-直流电路中只有电阻一种基本元件；设电阻、电感、电容值分别为 $R,L,C$，在交流电路中，电感因自感电动势而阻碍电流变化，电容因充放电使电流超前电压，两者都使电压与电流不再同相。描述一个元件必须同时给出幅度比和相位差。
+设电阻、电感、电容值分别为 $R,L,C$。直流电路中只有电阻一种基本元件；在交流电路中，电感因自感电动势而阻碍电流变化，电容因充放电使电流超前电压，两者都使电压与电流不再同相。描述一个元件必须同时给出幅度比和相位差。
 
 !!! abstract "定义 2.1（阻抗与相位差）"
     设元件两端电压与电流为 $u=U_m\cos(\omega t+\varphi_u)$、$i=I_m\cos(\omega t+\varphi_i)$。定义阻抗（impedance）$Z=U_m/I_m=U/I$ 与相位差（phase difference）$\varphi=\varphi_u-\varphi_i$：$Z$ 描述幅度比，$\varphi$ 描述电压超前电流的相位角。
@@ -45,7 +45,7 @@
 
     $$Z_R=R,\ \varphi_R=0;\qquad Z_C=\frac1{\omega C},\ \varphi_C=-\frac\pi2;\qquad Z_L=\omega L,\ \varphi_L=\frac\pi2 .$$
 
-    电容电压落后电流 $90^\circ$，电感电压超前电流 $90^\circ$；容抗与频率成反比、感抗与频率成正比，故电容通高频阻低频，电感通低频阻高频。
+    电容电压落后电流 $90^\circ$，电感电压超前电流 $90^\circ$；其中 $X_L=\omega L$ 为感抗、$X_C=(\omega C)^{-1}$ 为容抗，它们分别与频率成正比、反比，故电感通低频阻高频、电容通高频阻低频。
 
 ??? note "推导"
     **要证**：上述三个元件的阻抗与相位差关系。
@@ -78,7 +78,7 @@
 
     $$\sum\tilde I=0,\qquad \sum\tilde I_n\tilde Z_n=\sum\tilde{\mathcal E}_k .$$
 
-    这与直流电路方程形式一致，区别只是电阻换成复阻抗、实数换成复数；若两个电感之间存在互感 $M$，回路方程再补上 $\mathrm{j}\omega M\tilde I$ 项。
+    其中 $\tilde I_n,\tilde Z_n$ 为第 $n$ 个元件的复电流与复阻抗，$\tilde{\mathcal E}_k$ 为第 $k$ 个电源电动势的复数表示。这与直流电路方程形式一致，区别只是电阻换成复阻抗、实数换成复数；若两个电感之间存在互感 $M$，回路方程再补上 $\mathrm{j}\omega M\tilde I$ 项。
 
 ??? note "推导"
     **要证**：复阻抗的串并联规则与复数形式的基尔霍夫方程成立。
@@ -89,7 +89,7 @@
 
     **第二步**（并联）：并联电压相同，$\tilde I=\tilde I_1+\tilde I_2=\tilde U(\tilde Z_1^{-1}+\tilde Z_2^{-1})$，故 $\tilde Z^{-1}=\tilde Z_1^{-1}+\tilde Z_2^{-1}$。
 
-    **第三步**（节点与回路）：各节点电流和、各回路电压降代数和在每一时刻为零，逐项替换为复有效值即得 $\sum\tilde I=0$、$\sum\tilde I_n\tilde Z_n=\sum\tilde{\mathcal E}_k$。
+    **第三步**（节点与回路）：各节点电流和、各回路电压降代数和在每一时刻为零，逐项替换为复数表示即得 $\sum\tilde I=0$、$\sum\tilde I_n\tilde Z_n=\sum\tilde{\mathcal E}_k$。
 
     **结论**：复数电路方程与直流形式一致。$\square$
 
@@ -132,12 +132,12 @@
 
     $$Z=\sqrt{R^2+\Big(\omega L-\frac1{\omega C}\Big)^2},\qquad \varphi=\arctan\frac{\omega L-(\omega C)^{-1}}{R}.$$
 
-    当 $\omega_0L=(\omega_0C)^{-1}$ 时，$Z$ 最小、电流最大、$\varphi=0$，电路出现串联谐振；谐振角频率与频率为 $\omega_0=1/\sqrt{LC}$、$f_0=1/(2\pi\sqrt{LC})$。
+    当 $\omega L=(\omega C)^{-1}$ 时，$Z$ 最小、电流最大、$\varphi=0$，电路出现串联谐振；谐振角频率与频率为 $\omega_0=1/\sqrt{LC}$、$f_0=1/(2\pi\sqrt{LC})$。
 
 ??? note "推导"
     **要证**：$Z$ 在 $\omega_0=1/\sqrt{LC}$ 处取最小值且 $\varphi=0$。
 
-    **已知**：(1) 定理 3.1 的串联复阻抗 $\tilde Z=R+\mathrm{j}[\omega L-(\omega C)^{-1}]$；(2) 定理 2.1 中 $\tilde Z_L=\mathrm{j}\omega L$、$\tilde Z_C=(\mathrm{j}\omega C)^{-1}$。
+    **已知**：(1) 定理 3.1 的串联复阻抗 $\tilde Z=R+\mathrm{j}[\omega L-(\omega C)^{-1}]$；(2) 定义 3.1 中 $\tilde Z_R=R$、$\tilde Z_L=\mathrm{j}\omega L$、$\tilde Z_C=(\mathrm{j}\omega C)^{-1}$。
 
     **第一步**：由 $\tilde Z=\tilde Z_R+\tilde Z_L+\tilde Z_C$ 得 $Z=\sqrt{R^2+X^2}$、$\varphi=\arctan(X/R)$，其中 $X=\omega L-(\omega C)^{-1}$。
 
@@ -150,7 +150,7 @@
 
     $$Q=\frac{\omega_0L}{R}=\frac1R\sqrt{\frac LC}=2\pi\frac{W_S}{W_R},$$
 
-    其中 $W_S$ 是电路储存的电磁能，$W_R$ 是每周期电阻消耗的能量。谐振时 $U_L=U_C=QU$（$Q$ 为电压放大倍数）；通频带宽度 $\Delta f=f_0/Q$，$Q$ 越大谐振峰越尖锐、选频能力越强。
+    其中 $W_S$ 是电路储存的电磁能，$W_R$ 是每周期电阻消耗的能量。谐振时电感与电容上的电压有效值满足 $U_L=U_C=QU$（$Q$ 为电压放大倍数）；通频带宽度 $\Delta f=f_0/Q$，$Q$ 越大谐振峰越尖锐、选频能力越强。
 
 并联谐振时总阻抗最大、总电流最小，支路电流可达总电流的 $Q$ 倍，此时 $Q$ 表现为电流放大倍数。
 
@@ -183,12 +183,12 @@
 
     $$\frac{U_1}{U_2}=\frac{\mathcal E_1}{\mathcal E_2}=\frac{N_1}{N_2}=K,\qquad \frac{I_1}{I_2}=\frac{N_2}{N_1}=\frac1K,\qquad |Z'|=K^2|Z|.$$
 
-    其中 $K=N_1/N_2$ 为匝数比。前两式由电压比与能量守恒 $U_1I_1\approx U_2I_2$ 得到；$|Z'|=K^2|Z|$ 表示副边接负载 $Z$ 时，从原边看进去的等效阻抗被放大 $K^2$ 倍，可用于阻抗匹配；$K>1$ 为降压，$K<1$ 为升压。
+    其中 $K=N_1/N_2$ 为匝数比。电压比由法拉第定律与匝数比得到，电流比由两侧功率相等 $U_1I_1\approx U_2I_2$ 得到；$|Z'|=K^2|Z|$ 表示副边接负载 $Z$ 时，从原边看进去的等效阻抗被放大 $K^2$ 倍，可用于阻抗匹配；$K>1$ 为降压，$K<1$ 为升压。
 
 ??? note "推导"
     **要证**：$U_1/U_2=N_1/N_2=K$、$I_1/I_2=N_2/N_1$、$|Z'|=K^2|Z|$。
 
-    **已知**：(1) 法拉第电磁感应定律 $\mathcal E(t)=-N\,d\Phi/dt$；(2) 理想条件：无漏磁、绕组电阻为零、铁芯损耗为零；(3) 能量守恒 $P_1=P_2$。
+    **已知**：(1) 法拉第电磁感应定律 $\mathcal E(t)=-N\,d\Phi/dt$；(2) 理想条件：无漏磁、绕组电阻为零、铁芯损耗为零；(3) 能量守恒 $P_1=P_2$（$P_1,P_2$ 为输入、输出功率）。
 
     **第一步**（电压比）：设 $\Phi=\Phi_m\cos\omega t$，则电动势有效值 $\mathcal E=N\omega\Phi_m/\sqrt2=\sqrt2\pi fN\Phi_m\approx4.44fN\Phi_m$；忽略绕组压降时有 $U_1\approx\mathcal E_1$、$U_2\approx\mathcal E_2$，相比得 $U_1/U_2=N_1/N_2=K$。
 
@@ -198,13 +198,13 @@
 
     **结论**：变压、变流与阻抗变换关系成立。$\square$
 
-带负载后，初级电流随次级电流增大，绕组内部压降使 $U_2$ 略降；用电压变化率 $\Delta U\%=(U_{20}-U_2)/U_{20}\times100\%$ 描述稳压程度（$U_{20}$ 为空载次级电压）。铜损来自绕组电阻，铁损来自磁滞与涡流（铁芯用相互绝缘的硅钢片叠成）；变压器效率 $\eta=P_2/P_1=P_2/(P_2+\Delta P_{\mathrm{Cu}}+\Delta P_{\mathrm{Fe}})$，大容量变压器可达 $98\%$–$99\%$。
+带负载后，初级电流随次级电流增大，绕组内部压降使 $U_2$ 略降；用电压变化率 $\Delta U\%=(U_{20}-U_2)/U_{20}\times100\%$ 描述稳压程度（$U_{20}$ 为空载次级电压）。铜损来自绕组电阻，铁损来自磁滞与涡流（铁芯用相互绝缘的硅钢片叠成）；变压器效率 $\eta=P_2/P_1=P_2/(P_2+\Delta P_{\mathrm{Cu}}+\Delta P_{\mathrm{Fe}})$（$P_1,P_2$ 为输入、输出功率，$\Delta P_{\mathrm{Cu}},\Delta P_{\mathrm{Fe}}$ 分别为铜损与铁损），大容量变压器可达 $98\%$–$99\%$。
 
-三相（three-phase）对称输电时，线电压为 $U$、线电流为 $I$、每相功率因数为 $\cos\varphi$，输送功率 $P=\sqrt3UI\cos\varphi$。若每相线路电阻为 $R$，总损耗为 $3I^2R$；代入 $I=P/(\sqrt3U\cos\varphi)$ 与 $R=\rho_eL/S$ 得
+三相（three-phase）对称输电时，线电压为 $U$、线电流为 $I$、每相功率因数为 $\cos\varphi$，输送功率 $P=\sqrt3UI\cos\varphi$。若每相线路电阻为 $R$，总损耗 $\Delta P=3I^2R$；代入 $I=P/(\sqrt3U\cos\varphi)$ 与 $R=\rho_ed/A_{\mathrm{c}}$ 得
 
-$$\Delta P=3I^2R=\frac{\rho_e P^2L}{U^2S\cos^2\varphi},$$
+$$\Delta P=3I^2R=\frac{\rho_e P^2d}{U^2A_{\mathrm{c}}\cos^2\varphi},$$
 
-其中 $\rho_e$ 是导线电阻率、$L$ 是输电距离、$S$ 是导线截面积。$P,L,\rho_e,\cos\varphi$ 一定时，升压减小 $\Delta P$ 并减小所需导线截面；但电压不能无限升高，绝缘、杆塔与变电站造价随电压上升，需在降损与建设成本之间折中。
+其中 $\rho_e$ 是导线电阻率、$d$ 是输电距离、$A_{\mathrm{c}}$ 是导线截面积。$P,d,\rho_e,\cos\varphi$ 一定时，升压减小 $\Delta P$ 并减小所需导线截面；但电压不能无限升高，绝缘、杆塔与变电站造价随电压上升，需在降损与建设成本之间折中。
 
 ## 例题
 
