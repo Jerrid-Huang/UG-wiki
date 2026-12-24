@@ -46,6 +46,8 @@ $$R_3R_2R_1=\mathbb 1+\eta(A_1+A_2+A_3)+O(\eta^2).$$
 !!! abstract "定义 2.1（欧拉角）"
     取惯性系 $Oxyz$ 与固连本体系 $Ox'y'z'$，两系原点重合于定点 $O$，$z$ 轴在惯性系中固定，$z'$ 轴固连刚体，$\hat{\boldsymbol e}_z,\hat{\boldsymbol e}_{z'}$ 为两系 $z$ 轴的单位矢量；设 $z$ 轴与 $z'$ 轴不平行。两平面 $xy$ 与 $x'y'$ 的交线称**节线**，取单位矢量 $\hat{\boldsymbol n}=(\hat{\boldsymbol e}_z\times\hat{\boldsymbol e}_{z'})/\sin\theta$。**进动角** $\varphi$ 是绕 $z$ 轴从 $x$ 量到 $\hat{\boldsymbol n}$ 的角；**章动角** $\theta$ 是 $z$ 轴与 $z'$ 轴的夹角；**自转角** $\psi$ 是绕 $z'$ 轴从 $\hat{\boldsymbol n}$ 量到 $x'$ 的角。$\varphi,\psi$ 的正方向由右手定则确定，取值范围 $\varphi\in[0,2\pi)$、$\theta\in(0,\pi)$、$\psi\in[0,2\pi)$；三者合称**欧拉角**。
 
+![欧拉角示意图-理论力学-刘树新](https://github.com/user-attachments/assets/f3b8ac51-02a1-4f90-a339-cd058cec2423)
+
 !!! abstract "定理 2.1（角速度的欧拉角分量）"
     在上述约定下，角速度为
 
